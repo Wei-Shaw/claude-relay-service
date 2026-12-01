@@ -740,7 +740,6 @@
     "output_cost_per_token_batches": 1.25e-05,
     "prompt_cache_min_tokens": 1024,
     "provider_specific_entry": {
-      "fast": 2.0,
       "us": 1.1
     },
     "search_context_cost_per_query": {
@@ -753,7 +752,7 @@
     "supports_anthropic_compaction": true,
     "supports_assistant_prefill": false,
     "supports_computer_use": true,
-    "supports_fast_mode": true,
+    "supports_fast_mode": false,
     "supports_function_calling": true,
     "supports_low_reasoning_effort": true,
     "supports_max_reasoning_effort": true,
@@ -765,7 +764,7 @@
     "supports_reasoning": true,
     "supports_response_schema": true,
     "supports_sampling_params": false,
-    "supports_speed": true,
+    "supports_speed": false,
     "supports_thinking_cache_preservation": true,
     "supports_tool_choice": true,
     "supports_vision": true,
