@@ -3799,8 +3799,8 @@
     "supports_web_search": true
   },
   "gemini-4-argon": {
-    "cache_creation_input_token_cost": 2e-06,
-    "cache_creation_input_token_cost_priority": 3.6e-06,
+    "cache_creation_input_token_cost": 4e-06,
+    "cache_creation_input_token_cost_priority": 7.2e-06,
     "cache_read_input_token_cost": 2e-07,
     "cache_read_input_token_cost_batches": 1e-07,
     "cache_read_input_token_cost_flex": 1e-07,
@@ -3870,6 +3870,8 @@
     "web_search_billing_unit": "per_query"
   },
   "gemini-4-argon-cyber-permissive": {
+    "cache_creation_input_token_cost": 4e-06,
+    "cache_creation_input_token_cost_priority": 7.2e-06,
     "cache_read_input_token_cost": 2e-07,
     "cache_read_input_token_cost_batches": 1e-07,
     "cache_read_input_token_cost_priority": 3.6e-07,
@@ -3935,8 +3937,8 @@
     "web_search_billing_unit": "per_query"
   },
   "gemini-4-carbon": {
-    "cache_creation_input_token_cost": 2e-06,
-    "cache_creation_input_token_cost_priority": 3.6e-06,
+    "cache_creation_input_token_cost": 4e-06,
+    "cache_creation_input_token_cost_priority": 7.2e-06,
     "cache_read_input_token_cost": 2e-07,
     "cache_read_input_token_cost_batches": 1e-07,
     "cache_read_input_token_cost_flex": 1e-07,
@@ -4004,6 +4006,8 @@
     "web_search_billing_unit": "per_query"
   },
   "gemini-4-carbon-cyber-permissive": {
+    "cache_creation_input_token_cost": 4e-06,
+    "cache_creation_input_token_cost_priority": 7.2e-06,
     "cache_read_input_token_cost": 2e-07,
     "cache_read_input_token_cost_batches": 1e-07,
     "cache_read_input_token_cost_priority": 3.6e-07,
@@ -4210,6 +4214,8 @@
     "web_search_billing_unit": "per_query"
   },
   "gemini-4-neon-cyber-permissive": {
+    "cache_creation_input_token_cost": 3e-06,
+    "cache_creation_input_token_cost_priority": 5.4e-06,
     "cache_read_input_token_cost": 1.5e-07,
     "cache_read_input_token_cost_batches": 7.5e-08,
     "cache_read_input_token_cost_priority": 2.7e-07,
