@@ -1102,6 +1102,7 @@
     "supports_adaptive_thinking": true,
     "supports_anthropic_compaction": true,
     "supports_assistant_prefill": false,
+    "supports_between_tools_thinking": true,
     "supports_computer_use": true,
     "supports_forced_tool_use": false,
     "supports_function_calling": true,
