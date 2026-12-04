@@ -10121,7 +10121,7 @@
     "supports_xhigh_reasoning_effort": true
   },
   "gpt-astra-latest": {
-    "alias_of": "gpt-6-astra"
+    "alias_of": "gpt-6.2-astra"
   },
   "gpt-audio": {
     "deprecation_date": "2027-01-20",
@@ -11098,7 +11098,7 @@
     "source": "https://developers.openai.com/api/docs/pricing"
   },
   "gpt-sol-latest": {
-    "alias_of": "gpt-6.1-sol"
+    "alias_of": "gpt-6.2-sol"
   },
   "gpt-terra-latest": {
     "alias_of": "gpt-6.1-terra"
