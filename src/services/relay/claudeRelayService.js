@@ -1222,15 +1222,32 @@ class ClaudeRelayService {
     // 原因：Anthropic 基于 system 参数内容检测第三方应用，仅前置追加 Claude Code 提示词
     //       无法通过检测，因为后续内容仍为非 Claude Code 格式
     if (!isRealClaudeCode) {
-      // 提取原始 system prompt 文本
-      let originalSystemText = ''
+      // 按原 system 的文本块逐块迁移，每块带上自己的 cache_control，
+      // 否则客户端设置的 prompt caching 断点在改写时丢失（或被移到全部文本之后），
+      // 整段 system 每次都按全价计费
+      const instructionBlocks = []
       if (typeof processedBody.system === 'string') {
-        originalSystemText = processedBody.system
+        if (processedBody.system.trim()) {
+          instructionBlocks.push({ type: 'text', text: processedBody.system })
+        }
       } else if (Array.isArray(processedBody.system)) {
-        originalSystemText = processedBody.system
-          .filter((item) => item && item.type === 'text' && item.text)
-          .map((item) => item.text)
-          .join('\n\n')
+        for (const item of processedBody.system) {
+          if (!item || item.type !== 'text' || typeof item.text !== 'string') {
+            continue
+          }
+          if (item.text.trim()) {
+            const block = { type: 'text', text: item.text }
+            if (item.cache_control) {
+              block.cache_control = { ...item.cache_control }
+            }
+            instructionBlocks.push(block)
+          } else if (item.cache_control && instructionBlocks.length > 0) {
+            // 空白块无法单独发送，把它的断点挂到前一个保留的块上，位置等价
+            instructionBlocks[instructionBlocks.length - 1].cache_control = {
+              ...item.cache_control
+            }
+          }
+        }
       }
 
       // 将 system 替换为 Claude Code 标准提示词
@@ -1238,15 +1255,14 @@ class ClaudeRelayService {
 
       // 将原始 system prompt 作为 user/assistant 消息对注入到 messages 开头
       // 模型仍通过 messages 接收完整指令，保留客户端功能
-      if (originalSystemText && originalSystemText.trim()) {
+      if (instructionBlocks.length > 0) {
+        const first = instructionBlocks[0]
+        first.text = `[System Instructions - follow these strictly]\n${first.text.trimStart()}`
+        const last = instructionBlocks[instructionBlocks.length - 1]
+        last.text = last.text.trimEnd()
         const instructionMessage = {
           role: 'user',
-          content: [
-            {
-              type: 'text',
-              text: `[System Instructions - follow these strictly]\n${originalSystemText.trim()}`
-            }
-          ]
+          content: instructionBlocks
         }
         const ackMessage = {
           role: 'assistant',
