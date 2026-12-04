@@ -1224,6 +1224,16 @@ class ClaudeRelayService {
     if (!isRealClaudeCode) {
       // 提取原始 system prompt 文本
       let originalSystemText = ''
+      // 记录原 system 中最后一个 cache_control，迁移后挂到指令消息上，
+      // 否则客户端设置的 prompt caching 断点在改写时丢失，整段 system 每次都按全价计费
+      let originalCacheControl = null
+      if (Array.isArray(processedBody.system)) {
+        for (const item of processedBody.system) {
+          if (item && item.cache_control) {
+            originalCacheControl = item.cache_control
+          }
+        }
+      }
       if (typeof processedBody.system === 'string') {
         originalSystemText = processedBody.system
       } else if (Array.isArray(processedBody.system)) {
@@ -1244,7 +1254,8 @@ class ClaudeRelayService {
           content: [
             {
               type: 'text',
-              text: `[System Instructions - follow these strictly]\n${originalSystemText.trim()}`
+              text: `[System Instructions - follow these strictly]\n${originalSystemText.trim()}`,
+              ...(originalCacheControl ? { cache_control: { ...originalCacheControl } } : {})
             }
           ]
         }
