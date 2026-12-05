@@ -10898,7 +10898,8 @@
     "supports_prompt_caching": true,
     "supports_reasoning": true,
     "supports_system_messages": true,
-    "supports_tool_choice": true
+    "supports_tool_choice": true,
+    "supports_vision": true
   },
   "gpt-realtime-2.1-mini": {
     "cache_creation_input_audio_token_cost": 3e-07,
@@ -10936,7 +10937,8 @@
     "supports_prompt_caching": true,
     "supports_reasoning": true,
     "supports_system_messages": true,
-    "supports_tool_choice": true
+    "supports_tool_choice": true,
+    "supports_vision": true
   },
   "gpt-realtime-2025-08-28": {
     "cache_creation_input_audio_token_cost": 4e-07,
