@@ -6,6 +6,10 @@ const path = require('path')
 const fs = require('fs')
 const os = require('os')
 
+// 日志脱敏：URL 查询串中的密钥参数（Gemini SDK 用 ?key= 传 API Key，originalUrl 会带上）
+const redactUrlSecrets = (str) =>
+  str.replace(/([?&])(key|api-key|api_key)=[^&\s"'#]*/gi, '$1$2=[REDACTED]')
+
 // 安全的 JSON 序列化函数，处理循环引用和特殊字符
 const safeStringify = (obj, maxDepth = Infinity) => {
   const seen = new WeakSet()
@@ -19,7 +23,7 @@ const safeStringify = (obj, maxDepth = Infinity) => {
     if (typeof value === 'string') {
       try {
         // 移除或转义可能导致JSON解析错误的字符
-        const cleanValue = value
+        const cleanValue = redactUrlSecrets(value)
           // eslint-disable-next-line no-control-regex
           .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '') // 移除控制字符
           .replace(/[\uD800-\uDFFF]/g, '') // 移除孤立的代理对字符
@@ -129,7 +133,7 @@ const createConsoleFormat = () =>
       // 时间戳只取时分秒
       const shortTime = timestamp ? timestamp.split(' ').pop() : ''
 
-      let logMessage = `${shortTime} ${message}`
+      let logMessage = `${shortTime} ${redactUrlSecrets(String(message))}`
 
       // 收集要显示的 metadata
       const entries = Object.entries(rest).filter(([k]) => !CONSOLE_SKIP_KEYS.has(k))
@@ -140,7 +144,9 @@ const createConsoleFormat = () =>
           const isLast = i === entries.length - 1
           const branch = isLast ? '└─' : '├─'
           const displayValue =
-            value !== null && typeof value === 'object' ? safeStringify(value) : String(value)
+            value !== null && typeof value === 'object'
+              ? safeStringify(value)
+              : redactUrlSecrets(String(value))
           logMessage += `\n${indent}${branch} ${key}: ${displayValue}`
         })
       }
