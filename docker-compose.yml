@@ -23,6 +23,8 @@ services:
       
       # 🔧 请求体大小配置
       - REQUEST_MAX_SIZE_MB=60
+      - PUBLIC_ROUTE_BODY_LIMIT=${PUBLIC_ROUTE_BODY_LIMIT:-1mb}
+      - PUBLIC_RATE_LIMIT_MAX=${PUBLIC_RATE_LIMIT_MAX:-}
       
       # 🔐 安全配置（必填）
       - JWT_SECRET=${JWT_SECRET}  # 必填：至少32字符的随机字符串

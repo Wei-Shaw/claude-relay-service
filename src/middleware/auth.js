@@ -1,10 +1,11 @@
 const { v4: uuidv4 } = require('uuid')
+const express = require('express')
 const config = require('../../config/config')
 const apiKeyService = require('../services/apiKeyService')
 const userService = require('../services/userService')
 const logger = require('../utils/logger')
 const redis = require('../models/redis')
-// const { RateLimiterRedis } = require('rate-limiter-flexible') // 暂时未使用
+const { RateLimiterRedis } = require('rate-limiter-flexible')
 const ClientValidator = require('../validators/clientValidator')
 const ClaudeCodeValidator = require('../validators/clients/claudeCodeValidator')
 const claudeRelayConfigService = require('../services/claudeRelayConfigService')
@@ -2002,78 +2003,46 @@ const errorHandler = (error, req, res, _next) => {
   res.status(statusCode).json(errorResponse)
 }
 
-// 🌐 全局速率限制中间件（延迟初始化）
-// const rateLimiter = null // 暂时未使用
+// 🌐 公共路由（无需 API Key）的 IP 速率限制
+// 默认关闭；设置 PUBLIC_RATE_LIMIT_MAX（每 15 分钟每 IP 请求数）后启用
+let publicRateLimiter = null
+let publicRateLimiterPoints = 0
 
-// 暂时注释掉未使用的函数
-// const getRateLimiter = () => {
-//   if (!rateLimiter) {
-//     try {
-//       const client = redis.getClient()
-//       if (!client) {
-//         logger.warn('⚠️ Redis client not available for rate limiter')
-//         return null
-//       }
-//
-//       rateLimiter = new RateLimiterRedis({
-//         storeClient: client,
-//         keyPrefix: 'global_rate_limit',
-//         points: 1000, // 请求数量
-//         duration: 900, // 15分钟 (900秒)
-//         blockDuration: 900 // 阻塞时间15分钟
-//       })
-//
-//       logger.info('✅ Rate limiter initialized successfully')
-//     } catch (error) {
-//       logger.warn('⚠️ Rate limiter initialization failed, using fallback', { error: error.message })
-//       return null
-//     }
-//   }
-//   return rateLimiter
-// }
-
-const globalRateLimit = async (req, res, next) =>
-  // 已禁用全局IP限流 - 直接跳过所有请求
-  next()
-
-// 以下代码已被禁用
-/*
-  // 跳过健康检查和内部请求
-  if (req.path === '/health' || req.path === '/api/health') {
-    return next()
-  }
-
-  const limiter = getRateLimiter()
-  if (!limiter) {
-    // 如果Redis不可用，直接跳过速率限制
+const globalRateLimit = async (req, res, next) => {
+  const points = parseInt(process.env.PUBLIC_RATE_LIMIT_MAX || '0', 10)
+  if (!(points > 0)) {
     return next()
   }
 
   const clientIP = req.ip || req.connection?.remoteAddress || 'unknown'
-
   try {
-    await limiter.consume(clientIP)
-    return next()
+    if (!publicRateLimiter || publicRateLimiterPoints !== points) {
+      publicRateLimiter = new RateLimiterRedis({
+        storeClient: redis.getClientSafe(),
+        keyPrefix: 'public_rate_limit',
+        points,
+        duration: 900
+      })
+      publicRateLimiterPoints = points
+    }
+    await publicRateLimiter.consume(clientIP)
   } catch (rejRes) {
-    const remainingPoints = rejRes.remainingPoints || 0
-    const msBeforeNext = rejRes.msBeforeNext || 900000
-
-    logger.security(`🚦 Global rate limit exceeded for IP: ${clientIP}`)
-
-    res.set({
-      'Retry-After': Math.round(msBeforeNext / 1000) || 900,
-      'X-RateLimit-Limit': 1000,
-      'X-RateLimit-Remaining': remainingPoints,
-      'X-RateLimit-Reset': new Date(Date.now() + msBeforeNext).toISOString()
-    })
-
+    if (rejRes instanceof Error) {
+      // Redis 不可用时放行，避免阻断服务
+      logger.warn('⚠️ Public rate limit check failed:', rejRes.message)
+      return next()
+    }
+    const retryAfter = Math.ceil((rejRes.msBeforeNext || 900000) / 1000)
+    logger.security(`🚦 Public rate limit exceeded for IP: ${clientIP}`)
+    res.set('Retry-After', String(retryAfter))
     return res.status(429).json({
       error: 'Too Many Requests',
       message: 'Too many requests from this IP, please try again later.',
-      retryAfter: Math.round(msBeforeNext / 1000)
+      retryAfter
     })
   }
-  */
+  return next()
+}
 
 // 📊 请求大小限制中间件
 const requestSizeLimit = (req, res, next) => {
@@ -2093,6 +2062,12 @@ const requestSizeLimit = (req, res, next) => {
   return next()
 }
 
+// 🔧 公共路由（无需 API Key）的请求体解析，上限由 PUBLIC_ROUTE_BODY_LIMIT 配置，默认 1mb
+const publicBodyParser = (limit = config.server?.publicRouteBodyLimit || '1mb') => [
+  express.json({ limit }),
+  express.urlencoded({ extended: true, limit })
+]
+
 module.exports = {
   authenticateApiKey,
   authenticateAdmin,
@@ -2105,5 +2080,6 @@ module.exports = {
   securityMiddleware,
   errorHandler,
   globalRateLimit,
-  requestSizeLimit
+  requestSizeLimit,
+  publicBodyParser
 }

@@ -7,7 +7,9 @@ const config = {
     port: parseInt(process.env.PORT) || 3000,
     host: process.env.HOST || '0.0.0.0',
     nodeEnv: process.env.NODE_ENV || 'development',
-    trustProxy: process.env.TRUST_PROXY === 'true'
+    trustProxy: process.env.TRUST_PROXY === 'true',
+    // 公共路由（/apiStats、/web、/users）请求体上限
+    publicRouteBodyLimit: process.env.PUBLIC_ROUTE_BODY_LIMIT || '1mb'
   },
 
   // 🔐 安全配置
