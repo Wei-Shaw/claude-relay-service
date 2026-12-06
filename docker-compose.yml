@@ -35,6 +35,7 @@ services:
       # 👤 管理员凭据（可选）
       - ADMIN_USERNAME=${ADMIN_USERNAME:-}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_LOGIN_MAX_FAILURES=${ADMIN_LOGIN_MAX_FAILURES:-}
       
       # 📊 Redis 配置
       - REDIS_HOST=redis

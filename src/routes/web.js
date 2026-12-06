@@ -6,8 +6,28 @@ const fs = require('fs')
 const redis = require('../models/redis')
 const logger = require('../utils/logger')
 const config = require('../../config/config')
+const { RateLimiterRedis } = require('rate-limiter-flexible')
 
 const router = express.Router()
+
+// 🚦 管理员登录失败次数限制（按 IP，15 分钟窗口）
+// 默认关闭；设置 ADMIN_LOGIN_MAX_FAILURES 后启用
+let adminLoginLimiter = null
+function getAdminLoginLimiter() {
+  const points = parseInt(process.env.ADMIN_LOGIN_MAX_FAILURES || '0', 10)
+  if (!(points > 0)) {
+    return null
+  }
+  if (!adminLoginLimiter || adminLoginLimiter.points !== points) {
+    adminLoginLimiter = new RateLimiterRedis({
+      storeClient: redis.getClientSafe(),
+      keyPrefix: 'admin_login_fail',
+      points,
+      duration: 900
+    })
+  }
+  return adminLoginLimiter
+}
 
 // 🏠 服务静态文件
 router.use('/assets', express.static(path.join(__dirname, '../../web/assets')))
@@ -21,6 +41,21 @@ router.get('/', (req, res) => {
 router.post('/auth/login', async (req, res) => {
   try {
     const { username, password } = req.body
+    const clientIp = req.ip || 'unknown'
+    const loginLimiter = getAdminLoginLimiter()
+
+    if (loginLimiter) {
+      // Redis 不可用时放行
+      const record = await loginLimiter.get(clientIp).catch(() => null)
+      if (record && record.consumedPoints >= loginLimiter.points) {
+        logger.security(`🚫 Admin login blocked after too many failures from IP: ${clientIp}`)
+        res.set('Retry-After', String(Math.ceil(record.msBeforeNext / 1000) || 900))
+        return res.status(429).json({
+          error: 'Too many requests',
+          message: 'Too many failed login attempts. Please try again later.'
+        })
+      }
+    }
 
     if (!username || !password) {
       return res.status(400).json({
@@ -75,6 +110,9 @@ router.post('/auth/login', async (req, res) => {
 
     if (!isValidUsername || !isValidPassword) {
       logger.security(`Failed login attempt for username: ${username}`)
+      if (loginLimiter) {
+        await loginLimiter.consume(clientIp).catch(() => {})
+      }
       return res.status(401).json({
         error: 'Invalid credentials',
         message: 'Invalid username or password'
@@ -95,6 +133,11 @@ router.post('/auth/login', async (req, res) => {
 
     // 不再更新 Redis 中的最后登录时间，因为 Redis 只是缓存
     // init.json 是唯一真实数据源
+
+    // 登录成功：清零该 IP 的失败计数
+    if (loginLimiter) {
+      await loginLimiter.delete(clientIp).catch(() => {})
+    }
 
     logger.success(`Admin login successful: ${username}`)
 
