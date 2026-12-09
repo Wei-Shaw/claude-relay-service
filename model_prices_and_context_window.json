@@ -1311,7 +1311,7 @@
     "supports_web_search": true
   },
   "deepseek-flash-latest": {
-    "alias_of": "deepseek-v4-flash"
+    "alias_of": "deepseek-flash"
   },
   "deepseek-pro-latest": {
     "alias_of": "deepseek-v4-pro"
@@ -1401,6 +1401,8 @@
   "deepseek-v4-flash": {
     "cache_creation_input_token_cost": 0.0,
     "cache_read_input_token_cost": 6e-09,
+    "deprecation_date": "2026-09-10",
+    "deprecation_source": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-release",
     "input_cost_per_token": 3e-07,
     "input_cost_per_token_cache_hit": 6e-09,
     "litellm_provider": "deepseek",
@@ -1437,6 +1439,7 @@
     },
     "output_cost_per_token": 1.2e-06,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "successor_model": "deepseek-flash",
     "supported_endpoints": [
       "/v1/chat/completions"
     ],
@@ -1455,6 +1458,8 @@
   "deepseek-v4-flash-vision-exp": {
     "cache_creation_input_token_cost": 0.0,
     "cache_read_input_token_cost": 6e-09,
+    "deprecation_date": "2026-09-10",
+    "deprecation_source": "https://api-docs.deepseek.com/updates#deepseek-v41-flash-release",
     "input_cost_per_token": 3e-07,
     "input_cost_per_token_cache_hit": 6e-09,
     "litellm_provider": "deepseek",
@@ -1491,6 +1496,7 @@
     },
     "output_cost_per_token": 1.2e-06,
     "source": "https://api-docs.deepseek.com/quick_start/pricing",
+    "successor_model": "deepseek-flash",
     "supported_endpoints": [
       "/v1/chat/completions"
     ],
