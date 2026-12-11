@@ -284,7 +284,7 @@ function createOpenAITestPayload(model = 'gpt-5', options = {}) {
     input: [
       {
         role: 'user',
-        content: prompt
+        content: [{ type: 'input_text', text: prompt }]
       }
     ],
     max_output_tokens: maxTokens,
