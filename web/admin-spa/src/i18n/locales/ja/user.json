@@ -139,6 +139,11 @@
       "quarter": "過去 90 日間",
       "week": "過去 7 日間"
     },
+    "status": {
+      "enabled": "有効",
+      "disabled": "無効",
+      "deleted": "削除済み"
+    },
     "subtitle": "API の使用統計とコストを確認します",
     "title": "使用統計"
   },

@@ -193,3 +193,21 @@ test('gestion des utilisateurs : confirmation suit la langue', async ({ page }) 
   )
   expect(await page.evaluate(() => window.__noReload)).toBe(true)
 })
+
+test('login-user : code d’erreur du serveur traduit', async ({ page }) => {
+  await openScreen(page, 'login-user-user-login', 'de')
+  await page.route('**/users/login', (route) =>
+    route.fulfill({
+      status: 401,
+      json: {
+        error: 'Invalid credentials',
+        message: '用户名或密码错误',
+        code: 'INVALID_CREDENTIALS'
+      }
+    })
+  )
+  await page.locator('#username').fill('alice')
+  await page.locator('#password').fill('wrong')
+  await page.locator('button[type="submit"]').click()
+  await expect(page.locator('.bg-red-50')).toHaveText('Benutzername oder Passwort ist falsch')
+})

@@ -11,7 +11,7 @@
     "viewDetailsTitle": "Voir les statistiques détaillées"
   },
   "binding": {
-    "apiDedicated": "🔒 Dédié API-{name}",
+    "apiDedicated": "🔒 API dédiée-{name}",
     "consoleMissing": "⚠️ Compte Console introuvable",
     "dedicated": "🔒 Dédié-{name}",
     "group": "Groupe-{name}",

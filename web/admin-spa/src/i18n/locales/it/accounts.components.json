@@ -171,7 +171,7 @@
     "manual": "Autorizzazione manuale",
     "cookie": "Autorizzazione automatica tramite cookie",
     "cookieIntro": "Completa automaticamente l'autorizzazione OAuth con la sessionKey di claude.ai, senza aprire il browser.",
-    "keyCount": "{count}",
+    "keyCount": "{count} chiave | {count} chiavi",
     "sessionKeyPlaceholder": "Una sessionKey per riga, ad esempio:\n{examples}",
     "batchHint": "Verrà creato {count} account | Verranno creati {count} account",
     "helpTitle": "Come ottenere la sessionKey",
@@ -360,6 +360,6 @@
     "chartCost": "Costo (USD)",
     "chartRequests": "Richieste",
     "chartValue": "{label}: {value}",
-    "chartRequestsValue": "{label}: {value}"
+    "chartRequestsValue": "{label}: {value} richiesta | {label}: {value} richieste"
   }
 }

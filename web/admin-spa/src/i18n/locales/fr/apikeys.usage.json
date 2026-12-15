@@ -3,7 +3,7 @@
   "columns": {
     "account": "Compte",
     "cache": "Cache (écr./lect.)",
-    "time": "Date"
+    "time": "Date et heure"
   },
   "csv": {
     "account": "Compte",
@@ -14,7 +14,7 @@
     "inputTokens": "Jetons d'entrée",
     "model": "Modèle",
     "outputTokens": "Jetons de sortie",
-    "time": "Date",
+    "time": "Date et heure",
     "totalTokens": "Total des jetons"
   },
   "empty": "Aucun enregistrement",

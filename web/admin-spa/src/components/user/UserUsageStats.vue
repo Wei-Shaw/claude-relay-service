@@ -321,10 +321,10 @@
                   >
                     {{
                       apiKey.isDeleted === 'true' || apiKey.deletedAt
-                        ? t('user.status.deleted')
+                        ? t('user.usage.status.deleted')
                         : apiKey.isActive
-                          ? t('common.status.enabled')
-                          : t('common.status.disabled')
+                          ? t('user.usage.status.enabled')
+                          : t('user.usage.status.disabled')
                     }}
                   </span>
                 </td>

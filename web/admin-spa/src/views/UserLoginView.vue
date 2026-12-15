@@ -190,7 +190,7 @@ const handleLogin = async () => {
     router.push('/user-dashboard')
   } catch (err) {
     console.error('Login error:', err)
-    error.value = err.response?.data?.message || err.message || t('login.user.failed')
+    error.value = err.message || t('login.user.failed')
   } finally {
     loading.value = false
   }

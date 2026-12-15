@@ -18,8 +18,8 @@ describe('errorMessage', () => {
   })
 
   it('finds a code in its group file (errors.<group>.json)', () => {
-    expect(errorMessage({ code: 'VALIDATION_FAILED', message: 'x' }, 400, '')).toBe(
-      'Invalid parameters'
+    expect(errorMessage({ code: 'INTERNAL_ERROR', message: 'x' }, 500, '')).toBe(
+      'Internal server error'
     )
   })
 

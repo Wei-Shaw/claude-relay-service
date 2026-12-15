@@ -6,18 +6,12 @@ jest.mock('../src/utils/logger', () => ({
 }))
 
 describe('errorCodes', () => {
-  let CodedError, errorBody, withCode, buildCatalog, ERROR_CODES, logger
+  let CodedError, withCode, buildCatalog, ERROR_CODES, logger
   const env = process.env.NODE_ENV
 
   beforeEach(() => {
     jest.resetModules()
-    ;({
-      CodedError,
-      errorBody,
-      withCode,
-      buildCatalog,
-      ERROR_CODES
-    } = require('../src/utils/errorCodes'))
+    ;({ CodedError, withCode, buildCatalog, ERROR_CODES } = require('../src/utils/errorCodes'))
     logger = require('../src/utils/logger')
   })
 
@@ -26,53 +20,21 @@ describe('errorCodes', () => {
     jest.clearAllMocks()
   })
 
-  it('adds the code of a CodedError and keeps its message', () => {
-    expect(errorBody(new CodedError('ACCOUNT_NOT_FOUND', '账户不存在'))).toEqual({
-      error: '账户不存在',
-      message: '账户不存在',
-      code: 'ACCOUNT_NOT_FOUND'
-    })
-  })
-
   it('copies params and keeps status on the error', () => {
-    const err = new CodedError('VALIDATION_FAILED', 'bad', { field: 'name' }, 400)
+    const err = new CodedError('INTERNAL_ERROR', 'bad', { field: 'name' }, 400)
     expect(err.status).toBe(400)
     expect(err).toBeInstanceOf(Error)
-    expect(errorBody(err)).toEqual({
-      error: 'bad',
-      message: 'bad',
-      code: 'VALIDATION_FAILED',
-      params: { field: 'name' }
-    })
-  })
-
-  it('leaves a plain Error or string without code', () => {
-    expect(errorBody(new Error('x'))).toEqual({ error: 'x', message: 'x' })
-    expect(errorBody('y')).toEqual({ error: 'y', message: 'y' })
-  })
-
-  it('uses the fallback code only for an uncoded error', () => {
-    expect(errorBody('z', { code: 'NOT_FOUND', params: { id: 1 } })).toEqual({
-      error: 'z',
-      message: 'z',
-      code: 'NOT_FOUND',
-      params: { id: 1 }
-    })
-    expect(errorBody(new CodedError('ACCOUNT_NOT_FOUND', 'a'), { code: 'NOT_FOUND' }).code).toBe(
-      'ACCOUNT_NOT_FOUND'
-    )
+    expect(err.params).toEqual({ field: 'name' })
   })
 
   it('throws on an unknown code in test', () => {
     expect(() => new CodedError('NO_SUCH_CODE', 'x')).toThrow(/NO_SUCH_CODE/)
-    expect(() => errorBody('x', { code: 'NO_SUCH_CODE' })).toThrow(/NO_SUCH_CODE/)
   })
 
   it('only warns on an unknown code in production', () => {
     process.env.NODE_ENV = 'production'
-    expect(errorBody(new CodedError('NO_SUCH_CODE', 'x'))).toEqual({
+    expect(withCode({ error: 'x' }, new CodedError('NO_SUCH_CODE', 'x'))).toEqual({
       error: 'x',
-      message: 'x',
       code: 'NO_SUCH_CODE'
     })
     expect(logger.warn).toHaveBeenCalled()
@@ -89,26 +51,29 @@ describe('errorCodes', () => {
 
   describe('withCode', () => {
     it('adds the code to each body shape and changes nothing else', () => {
-      expect(withCode({ error: 'e' }, 'NOT_FOUND')).toEqual({ error: 'e', code: 'NOT_FOUND' })
-      expect(withCode({ success: false, message: 'm' }, 'NOT_FOUND')).toEqual({
+      expect(withCode({ error: 'e' }, 'ACCOUNT_NOT_FOUND')).toEqual({
+        error: 'e',
+        code: 'ACCOUNT_NOT_FOUND'
+      })
+      expect(withCode({ success: false, message: 'm' }, 'ACCOUNT_NOT_FOUND')).toEqual({
         success: false,
         message: 'm',
-        code: 'NOT_FOUND'
+        code: 'ACCOUNT_NOT_FOUND'
       })
-      expect(withCode({ error: 'e', message: 'm' }, 'NOT_FOUND', { id: 1 })).toEqual({
+      expect(withCode({ error: 'e', message: 'm' }, 'ACCOUNT_NOT_FOUND', { id: 1 })).toEqual({
         error: 'e',
         message: 'm',
-        code: 'NOT_FOUND',
+        code: 'ACCOUNT_NOT_FOUND',
         params: { id: 1 }
       })
     })
 
     it('takes code and params from a CodedError', () => {
-      const err = new CodedError('VALIDATION_FAILED', 'bad', { field: 'name' })
+      const err = new CodedError('INTERNAL_ERROR', 'bad', { field: 'name' })
       expect(withCode({ error: 'Failed', message: err.message }, err)).toEqual({
         error: 'Failed',
         message: 'bad',
-        code: 'VALIDATION_FAILED',
+        code: 'INTERNAL_ERROR',
         params: { field: 'name' }
       })
     })
@@ -127,17 +92,11 @@ describe('errorCodes', () => {
   })
 
   it('keeps the params given with a CodedError that has none', () => {
-    const err = new CodedError('NOT_FOUND', 'x')
+    const err = new CodedError('ACCOUNT_NOT_FOUND', 'x')
     expect(withCode({ error: 'e' }, err, { id: 1 })).toEqual({
       error: 'e',
-      code: 'NOT_FOUND',
+      code: 'ACCOUNT_NOT_FOUND',
       params: { id: 1 }
     })
-  })
-
-  it('never throws on an odd error value', () => {
-    expect(errorBody(undefined)).toEqual({ error: 'undefined', message: 'undefined' })
-    expect(errorBody(null)).toEqual({ error: 'null', message: 'null' })
-    expect(errorBody(42)).toEqual({ error: '42', message: '42' })
   })
 })

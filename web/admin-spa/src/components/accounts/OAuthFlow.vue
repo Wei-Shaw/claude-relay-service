@@ -72,7 +72,11 @@
                       class="rounded-full bg-blue-500 px-2 py-0.5 text-xs text-white"
                     >
                       {{
-                        t('accounts.components.oauth.keyCount', { count: parsedSessionKeyCount })
+                        t(
+                          'accounts.components.oauth.keyCount',
+                          { count: parsedSessionKeyCount },
+                          parsedSessionKeyCount
+                        )
                       }}
                     </span>
                     <button

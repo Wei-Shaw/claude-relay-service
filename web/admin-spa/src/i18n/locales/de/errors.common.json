@@ -1,6 +1,4 @@
 {
   "ACCOUNT_NOT_FOUND": "Konto nicht gefunden",
-  "VALIDATION_FAILED": "Ungültige Parameter",
-  "NOT_FOUND": "Die angeforderte Ressource existiert nicht",
   "INTERNAL_ERROR": "Interner Serverfehler"
 }

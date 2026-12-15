@@ -139,6 +139,11 @@
       "quarter": "過去 90 天",
       "week": "過去 7 天"
     },
+    "status": {
+      "enabled": "啟用",
+      "disabled": "停用",
+      "deleted": "已刪除"
+    },
     "subtitle": "檢視您的 API 使用統計與費用",
     "title": "使用統計"
   },

@@ -182,6 +182,7 @@ import { ref, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from '@/stores/user'
 import { showToast } from '@/utils/tools'
+import { errorMessage } from '@/utils/request'
 
 const props = defineProps({
   show: {
@@ -232,11 +233,15 @@ const handleSubmit = async () => {
       newApiKey.value = result.apiKey
       showToast(t('user.createKey.success'), 'success')
     } else {
-      error.value = result.message || t('user.createKey.failed')
+      error.value = errorMessage(result, undefined, t('user.createKey.failed'))
     }
   } catch (err) {
     console.error('Create API key error:', err)
-    error.value = err.response?.data?.message || err.message || t('user.createKey.failed')
+    error.value = errorMessage(
+      err.response?.data,
+      err.response?.status,
+      err.message || t('user.createKey.failed')
+    )
   } finally {
     loading.value = false
   }

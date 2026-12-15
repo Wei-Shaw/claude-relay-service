@@ -139,6 +139,11 @@
       "quarter": "Letzte 90 Tage",
       "week": "Letzte 7 Tage"
     },
+    "status": {
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "deleted": "Gelöscht"
+    },
     "subtitle": "Sehen Sie Ihre API-Nutzungsstatistiken und Kosten ein",
     "title": "Nutzungsstatistiken"
   },

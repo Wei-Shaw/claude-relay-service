@@ -150,3 +150,18 @@ export async function setLocale(code, { persist = true } = {}) {
     if (!elementLocale.value && fallback) elementLocale.value = fallback.default
   }
 }
+
+/**
+ * Startup: load the detected language without saving it. If it fails, load English so the
+ * page never shows raw keys.
+ */
+export async function loadInitialLocale() {
+  try {
+    await setLocale(i18n.global.locale.value, { persist: false })
+  } catch (error) {
+    console.error('[i18n] failed to load the language', error)
+    await setLocale('en', { persist: false }).catch((e) =>
+      console.error('[i18n] failed to load the language', e)
+    )
+  }
+}

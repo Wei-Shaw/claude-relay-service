@@ -253,12 +253,12 @@
     "costDetails": "Détail des coûts",
     "inputCost": "Coût d'entrée",
     "outputCost": "Coût de sortie",
-    "time": "Date",
+    "time": "Date et heure",
     "title": "Détails de la requête",
     "tokenUsage": "Utilisation des jetons",
     "total": "Total",
     "unknownModel": "Modèle inconnu",
-    "unknownTime": "Date inconnue"
+    "unknownTime": "Date et heure inconnues"
   },
   "renew": {
     "confirm": "Confirmer le renouvellement",

@@ -1,6 +1,4 @@
 {
   "ACCOUNT_NOT_FOUND": "账户不存在",
-  "VALIDATION_FAILED": "参数验证失败",
-  "NOT_FOUND": "请求的资源不存在",
   "INTERNAL_ERROR": "服务器内部错误"
 }

@@ -139,6 +139,11 @@
       "quarter": "Ultimi 90 giorni",
       "week": "Ultimi 7 giorni"
     },
+    "status": {
+      "enabled": "Abilitata",
+      "disabled": "Disabilitata",
+      "deleted": "Eliminata"
+    },
     "subtitle": "Consultare le statistiche di utilizzo e i costi dell'API",
     "title": "Statistiche di utilizzo"
   },

@@ -684,10 +684,11 @@ const renderChart = async () => {
                   value: formatCost(context.parsed.y)
                 })
               }
-              return t('accounts.components.usage.chartRequestsValue', {
-                label,
-                value: formatNumber(context.parsed.y)
-              })
+              return t(
+                'accounts.components.usage.chartRequestsValue',
+                { label, value: formatNumber(context.parsed.y) },
+                context.parsed.y
+              )
             }
           }
         }

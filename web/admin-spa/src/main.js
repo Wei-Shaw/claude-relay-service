@@ -7,7 +7,7 @@ import './assets/fonts/inter/inter.css'
 import App from './App.vue'
 import router from './router'
 import { useUserStore } from './stores/user'
-import { i18n, setLocale } from './i18n/index.js'
+import { i18n, loadInitialLocale } from './i18n/index.js'
 import './assets/styles/main.css'
 import './assets/styles/global.css'
 
@@ -32,6 +32,4 @@ const userStore = useUserStore()
 userStore.setupAxiosInterceptors()
 
 // 加载检测到的语言后挂载应用（不保存为用户选择）
-setLocale(i18n.global.locale.value, { persist: false })
-  .catch((error) => console.error('[i18n] failed to load the language', error))
-  .finally(() => app.mount('#app'))
+loadInitialLocale().finally(() => app.mount('#app'))

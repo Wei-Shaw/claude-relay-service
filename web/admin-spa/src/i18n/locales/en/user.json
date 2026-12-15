@@ -139,6 +139,11 @@
       "quarter": "Last 90 days",
       "week": "Last 7 days"
     },
+    "status": {
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "deleted": "Deleted"
+    },
     "subtitle": "View your API usage statistics and costs",
     "title": "Usage statistics"
   },

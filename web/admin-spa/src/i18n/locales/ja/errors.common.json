@@ -1,6 +1,4 @@
 {
   "ACCOUNT_NOT_FOUND": "アカウントが見つかりません",
-  "VALIDATION_FAILED": "パラメーターが無効です",
-  "NOT_FOUND": "リクエストされたリソースは存在しません",
   "INTERNAL_ERROR": "サーバー内部エラー"
 }

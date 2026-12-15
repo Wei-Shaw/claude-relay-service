@@ -54,28 +54,6 @@ class CodedError extends Error {
 }
 
 /**
- * Error response body: `error` and `message` carry the text as before, plus `code` (and
- * `params`) when the error is a CodedError or a fallback code is given.
- * @param {Error|string} error
- * @param {{ code: string, params?: object }} [fallback] code for an error that has none
- */
-function errorBody(error, fallback) {
-  const text = error?.message ?? String(error)
-  const body = { error: text, message: text }
-  const coded = error instanceof CodedError ? error : fallback
-  if (coded?.code) {
-    if (coded === fallback) {
-      checkCode(coded.code)
-    }
-    body.code = coded.code
-    if (coded.params) {
-      body.params = coded.params
-    }
-  }
-  return body
-}
-
-/**
  * Adds `code` (and `params`) to an existing response body, keeping its shape and fields.
  * @param {object} body e.g. { error }, { success: false, message }, { error, message }
  * @param {CodedError|Error|string} codeOrError a code, or an error carrying one (else body as is)
@@ -94,4 +72,4 @@ function withCode(body, codeOrError, params) {
   return params ? { ...body, code, params } : { ...body, code }
 }
 
-module.exports = { CodedError, errorBody, withCode, buildCatalog, ERROR_CODES }
+module.exports = { CodedError, withCode, buildCatalog, ERROR_CODES }
