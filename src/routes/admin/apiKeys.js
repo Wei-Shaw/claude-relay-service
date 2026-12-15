@@ -7,8 +7,20 @@ const CostCalculator = require('../../utils/costCalculator')
 const config = require('../../../config/config')
 const requestBodyRuleService = require('../../services/requestBodyRuleService')
 const { withCode } = require('../../utils/errorCodes')
+const { isValidMaxEffort } = require('../../utils/effortLimiter')
 
 const router = express.Router()
+
+// 最大推理强度不合法时的 400 响应
+const sendMaxEffortInvalid = (res) =>
+  res
+    .status(400)
+    .json(
+      withCode(
+        { error: 'Max effort must be one of low, medium, high, xhigh or max' },
+        'MAX_EFFORT_INVALID'
+      )
+    )
 
 // 有效的权限值列表
 const VALID_PERMISSIONS = ['claude', 'gemini', 'openai', 'droid', 'grok']
@@ -1557,7 +1569,8 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
       weeklyResetHour, // 周费用重置时 (0-23)
       enableOpenAIResponsesCodexAdaptation,
       enableOpenAIResponsesPayloadRules,
-      openaiResponsesPayloadRules
+      openaiResponsesPayloadRules,
+      maxEffort // 最大推理强度
     } = req.body
 
     // 输入验证
@@ -1587,6 +1600,10 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
             'API_KEY_DESCRIPTION_INVALID'
           )
         )
+    }
+
+    if (!isValidMaxEffort(maxEffort)) {
+      return sendMaxEffortInvalid(res)
     }
 
     if (tokenLimit && (!Number.isInteger(Number(tokenLimit)) || Number(tokenLimit) < 0)) {
@@ -1885,7 +1902,8 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
           : true,
       enableOpenAIResponsesPayloadRules:
         enableOpenAIResponsesPayloadRules !== undefined ? enableOpenAIResponsesPayloadRules : false,
-      openaiResponsesPayloadRules: payloadRulesValidation.rules
+      openaiResponsesPayloadRules: payloadRulesValidation.rules,
+      maxEffort
     })
 
     logger.success(`🔑 Admin created new API key: ${name}`)
@@ -1929,7 +1947,8 @@ router.post('/api-keys/batch', authenticateAdmin, async (req, res) => {
       activationUnit,
       expirationMode,
       icon,
-      serviceRates
+      serviceRates,
+      maxEffort // 最大推理强度
     } = req.body
 
     // 输入验证
@@ -1964,6 +1983,10 @@ router.post('/api-keys/batch', authenticateAdmin, async (req, res) => {
             'API_KEY_BASE_NAME_TOO_LONG'
           )
         )
+    }
+
+    if (!isValidMaxEffort(maxEffort)) {
+      return sendMaxEffortInvalid(res)
     }
 
     // 验证服务权限字段（支持数组格式）
@@ -2014,7 +2037,8 @@ router.post('/api-keys/batch', authenticateAdmin, async (req, res) => {
           activationUnit,
           expirationMode,
           icon,
-          serviceRates
+          serviceRates,
+          maxEffort
         })
 
         // 保留原始 API Key 供返回
@@ -2333,7 +2357,8 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
       weeklyResetHour, // 周费用重置时 (0-23)
       enableOpenAIResponsesCodexAdaptation,
       enableOpenAIResponsesPayloadRules,
-      openaiResponsesPayloadRules
+      openaiResponsesPayloadRules,
+      maxEffort // 最大推理强度，空字符串 = 取消限制
     } = req.body
 
     // 只允许更新指定字段
@@ -2369,6 +2394,13 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
           )
       }
       updates.tokenLimit = Number(tokenLimit)
+    }
+
+    if (maxEffort !== undefined) {
+      if (!isValidMaxEffort(maxEffort)) {
+        return sendMaxEffortInvalid(res)
+      }
+      updates.maxEffort = maxEffort || ''
     }
 
     if (concurrencyLimit !== undefined && concurrencyLimit !== null && concurrencyLimit !== '') {

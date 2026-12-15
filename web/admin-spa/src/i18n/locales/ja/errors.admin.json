@@ -42,6 +42,7 @@
   "EXPIRATION_DATE_INVALID": "有効期限の形式が無効です",
   "WEEKLY_RESET_DAY_INVALID": "週次リセット日は 1（月曜日）から 7（日曜日）の整数にしてください",
   "WEEKLY_RESET_HOUR_INVALID": "週次リセットの時刻は 0 から 23 の整数にしてください",
+  "MAX_EFFORT_INVALID": "最大エフォートは low、medium、high、xhigh、max のいずれかにしてください",
   "API_KEY_BASE_NAME_REQUIRED": "ベース名を入力してください",
   "API_KEY_BASE_NAME_TOO_LONG": "番号を付けられるよう、ベース名は 90 文字未満にしてください",
   "API_KEY_BATCH_COUNT_INVALID": "数は 2 から 500 の整数にしてください",

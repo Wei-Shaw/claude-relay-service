@@ -42,6 +42,7 @@
   "EXPIRATION_DATE_INVALID": "Formato della data di scadenza non valido",
   "WEEKLY_RESET_DAY_INVALID": "Il giorno di reimpostazione settimanale deve essere un numero intero da 1 (lun) a 7 (dom)",
   "WEEKLY_RESET_HOUR_INVALID": "L'ora di reimpostazione settimanale deve essere un numero intero da 0 a 23",
+  "MAX_EFFORT_INVALID": "Lo sforzo massimo deve essere low, medium, high, xhigh o max",
   "API_KEY_BASE_NAME_REQUIRED": "Il nome di base è obbligatorio",
   "API_KEY_BASE_NAME_TOO_LONG": "Il nome di base deve contenere meno di 90 caratteri per consentire la numerazione",
   "API_KEY_BATCH_COUNT_INVALID": "Il numero deve essere un intero compreso tra 2 e 500",

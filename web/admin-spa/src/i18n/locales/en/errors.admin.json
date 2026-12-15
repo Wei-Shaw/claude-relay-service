@@ -42,6 +42,7 @@
   "EXPIRATION_DATE_INVALID": "Invalid expiration date format",
   "WEEKLY_RESET_DAY_INVALID": "Weekly reset day must be an integer from 1 (Mon) to 7 (Sun)",
   "WEEKLY_RESET_HOUR_INVALID": "Weekly reset hour must be an integer from 0 to 23",
+  "MAX_EFFORT_INVALID": "Max effort must be one of low, medium, high, xhigh or max",
   "API_KEY_BASE_NAME_REQUIRED": "Base name is required and must be a non-empty string",
   "API_KEY_BASE_NAME_TOO_LONG": "Base name must be less than 90 characters to allow for numbering",
   "API_KEY_BATCH_COUNT_INVALID": "Count must be an integer between 2 and 500",

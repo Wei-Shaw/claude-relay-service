@@ -42,6 +42,7 @@
   "EXPIRATION_DATE_INVALID": "過期時間格式無效",
   "WEEKLY_RESET_DAY_INVALID": "每週重設日必須是 1（週一）到 7（週日）之間的整數",
   "WEEKLY_RESET_HOUR_INVALID": "每週重設小時必須是 0 到 23 之間的整數",
+  "MAX_EFFORT_INVALID": "最大推理強度必須是 low、medium、high、xhigh 或 max",
   "API_KEY_BASE_NAME_REQUIRED": "基礎名稱不能為空",
   "API_KEY_BASE_NAME_TOO_LONG": "基礎名稱必須少於 90 個字元，以便附加編號",
   "API_KEY_BATCH_COUNT_INVALID": "數量必須是 2 到 500 之間的整數",

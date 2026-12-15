@@ -42,6 +42,7 @@
   "EXPIRATION_DATE_INVALID": "Ungültiges Format des Ablaufdatums",
   "WEEKLY_RESET_DAY_INVALID": "Der wöchentliche Rücksetztag muss eine ganze Zahl von 1 (Mo) bis 7 (So) sein",
   "WEEKLY_RESET_HOUR_INVALID": "Die Stunde des wöchentlichen Zurücksetzens muss eine ganze Zahl von 0 bis 23 sein",
+  "MAX_EFFORT_INVALID": "Der maximale Aufwand muss low, medium, high, xhigh oder max sein",
   "API_KEY_BASE_NAME_REQUIRED": "Der Basisname ist erforderlich",
   "API_KEY_BASE_NAME_TOO_LONG": "Der Basisname muss kürzer als 90 Zeichen sein, damit eine Nummerierung angehängt werden kann",
   "API_KEY_BATCH_COUNT_INVALID": "Die Anzahl muss eine ganze Zahl zwischen 2 und 500 sein",

@@ -42,6 +42,7 @@
   "EXPIRATION_DATE_INVALID": "Format de date d'expiration invalide",
   "WEEKLY_RESET_DAY_INVALID": "Le jour de réinitialisation hebdomadaire doit être un entier de 1 (lundi) à 7 (dimanche)",
   "WEEKLY_RESET_HOUR_INVALID": "L'heure de réinitialisation hebdomadaire doit être un entier de 0 à 23",
+  "MAX_EFFORT_INVALID": "L'effort maximal doit être low, medium, high, xhigh ou max",
   "API_KEY_BASE_NAME_REQUIRED": "Le nom de base est obligatoire",
   "API_KEY_BASE_NAME_TOO_LONG": "Le nom de base doit faire moins de 90 caractères pour laisser place à la numérotation",
   "API_KEY_BATCH_COUNT_INVALID": "Le nombre doit être un entier entre 2 et 500",

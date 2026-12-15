@@ -11,6 +11,7 @@ const claudeRelayConfigService = require('../services/claudeRelayConfigService')
 const { calculateWaitTimeStats } = require('../utils/statsHelper')
 const { isClaudeFamilyModel } = require('../utils/modelHelper')
 const { withCode } = require('../utils/errorCodes')
+const { clampEffort } = require('../utils/effortLimiter')
 
 // 工具函数
 function sleep(ms) {
@@ -1305,6 +1306,7 @@ const authenticateApiKey = async (req, res, next) => {
       openaiAccountId: validation.keyData.openaiAccountId, // 添加 OpenAI 账号ID
       bedrockAccountId: validation.keyData.bedrockAccountId, // 添加 Bedrock 账号ID
       droidAccountId: validation.keyData.droidAccountId,
+      maxEffort: validation.keyData.maxEffort,
       permissions: validation.keyData.permissions,
       concurrencyLimit: validation.keyData.concurrencyLimit,
       rateLimitWindow: validation.keyData.rateLimitWindow,
@@ -1322,6 +1324,9 @@ const authenticateApiKey = async (req, res, next) => {
       enableOpenAIResponsesPayloadRules: validation.keyData.enableOpenAIResponsesPayloadRules,
       openaiResponsesPayloadRules: validation.keyData.openaiResponsesPayloadRules
     }
+
+    // 按 Key 的最大推理强度压低请求体（未设置时不改动）
+    clampEffort(req.body, req.apiKey.maxEffort)
 
     const authDuration = Date.now() - startTime
     const userAgent = req.headers['user-agent'] || 'No User-Agent'
