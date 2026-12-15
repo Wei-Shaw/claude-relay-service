@@ -44,6 +44,9 @@ const config = {
   claude: {
     apiUrl: process.env.CLAUDE_API_URL || 'https://api.anthropic.com/v1/messages',
     apiVersion: process.env.CLAUDE_API_VERSION || '2023-06-01',
+    // 未捕获到真实 Claude Code 请求头时使用的默认 User-Agent。
+    // 版本过旧会被 Anthropic 以 400 claude_code_version_too_old 拒绝（新模型要求更高版本）。
+    defaultUserAgent: process.env.CLAUDE_DEFAULT_USER_AGENT || 'claude-cli/2.1.347 (external, cli)',
     // 专属账号不可用时是否回退到共享池。
     // 默认 false：API Key 绑定了专属账号就必须使用该账号，不可用时直接报错，
     // 否则「限定账号」的语义会被破坏（请求会静默用到别的账号）。
