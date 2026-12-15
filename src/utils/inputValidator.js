@@ -1,3 +1,5 @@
+const { CodedError } = require('./errorCodes')
+
 /**
  * 输入验证工具类
  * 提供各种输入验证和清理功能，防止注入攻击
@@ -11,25 +13,25 @@ class InputValidator {
    */
   validateUsername(username) {
     if (!username || typeof username !== 'string') {
-      throw new Error('用户名必须是非空字符串')
+      throw new CodedError('USERNAME_REQUIRED', '用户名必须是非空字符串')
     }
 
     const trimmed = username.trim()
 
     // 长度检查
     if (trimmed.length < 3 || trimmed.length > 64) {
-      throw new Error('用户名长度必须在3-64个字符之间')
+      throw new CodedError('USERNAME_LENGTH_INVALID', '用户名长度必须在3-64个字符之间')
     }
 
     // 格式检查：只允许字母、数字、下划线、连字符
     const usernameRegex = /^[a-zA-Z0-9_-]+$/
     if (!usernameRegex.test(trimmed)) {
-      throw new Error('用户名只能包含字母、数字、下划线和连字符')
+      throw new CodedError('USERNAME_CHARS_INVALID', '用户名只能包含字母、数字、下划线和连字符')
     }
 
     // 不能以连字符开头或结尾
     if (trimmed.startsWith('-') || trimmed.endsWith('-')) {
-      throw new Error('用户名不能以连字符开头或结尾')
+      throw new CodedError('USERNAME_HYPHEN_EDGE', '用户名不能以连字符开头或结尾')
     }
 
     return trimmed
@@ -70,17 +72,17 @@ class InputValidator {
    */
   validatePassword(password) {
     if (!password || typeof password !== 'string') {
-      throw new Error('密码必须是非空字符串')
+      throw new CodedError('PASSWORD_REQUIRED', '密码必须是非空字符串')
     }
 
     // 最小长度
     if (password.length < 8) {
-      throw new Error('密码至少需要8个字符')
+      throw new CodedError('PASSWORD_TOO_SHORT', '密码至少需要8个字符')
     }
 
     // 最大长度（防止DoS攻击）
     if (password.length > 128) {
-      throw new Error('密码不能超过128个字符')
+      throw new CodedError('PASSWORD_TOO_LONG', '密码不能超过128个字符')
     }
 
     return true

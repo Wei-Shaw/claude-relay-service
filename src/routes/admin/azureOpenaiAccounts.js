@@ -5,6 +5,7 @@ const apiKeyService = require('../../services/apiKeyService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const axios = require('axios')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
@@ -94,11 +95,16 @@ router.get('/azure-openai-accounts', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('Failed to fetch Azure OpenAI accounts:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to fetch accounts',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to fetch accounts',
+          error: error.message
+        },
+        'ACCOUNT_LIST_FAILED'
+      )
+    )
   }
 })
 
@@ -124,40 +130,65 @@ router.post('/azure-openai-accounts', authenticateAdmin, async (req, res) => {
 
     // 验证必填字段
     if (!name) {
-      return res.status(400).json({
-        success: false,
-        message: 'Account name is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: 'Account name is required'
+          },
+          'ACCOUNT_NAME_REQUIRED'
+        )
+      )
     }
 
     if (!azureEndpoint) {
-      return res.status(400).json({
-        success: false,
-        message: 'Azure endpoint is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: 'Azure endpoint is required'
+          },
+          'AZURE_ENDPOINT_REQUIRED'
+        )
+      )
     }
 
     if (!apiKey) {
-      return res.status(400).json({
-        success: false,
-        message: 'API key is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: 'API key is required'
+          },
+          'ACCOUNT_API_KEY_REQUIRED'
+        )
+      )
     }
 
     if (!deploymentName) {
-      return res.status(400).json({
-        success: false,
-        message: 'Deployment name is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: 'Deployment name is required'
+          },
+          'AZURE_DEPLOYMENT_NAME_REQUIRED'
+        )
+      )
     }
 
     // 验证 Azure endpoint 格式
     if (!azureEndpoint.match(/^https:\/\/[\w-]+\.openai\.azure\.com$/)) {
-      return res.status(400).json({
-        success: false,
-        message:
-          'Invalid Azure OpenAI endpoint format. Expected: https://your-resource.openai.azure.com'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message:
+              'Invalid Azure OpenAI endpoint format. Expected: https://your-resource.openai.azure.com'
+          },
+          'AZURE_ENDPOINT_INVALID'
+        )
+      )
     }
 
     // 测试连接
@@ -175,10 +206,15 @@ router.post('/azure-openai-accounts', authenticateAdmin, async (req, res) => {
       if (testError.response?.status === 404) {
         logger.warn('Azure OpenAI deployment not found, but continuing with account creation')
       } else if (testError.response?.status === 401) {
-        return res.status(400).json({
-          success: false,
-          message: 'Invalid API key or unauthorized access'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              success: false,
+              message: 'Invalid API key or unauthorized access'
+            },
+            'ACCOUNT_API_KEY_INVALID'
+          )
+        )
       }
     }
 
@@ -216,11 +252,16 @@ router.post('/azure-openai-accounts', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('Failed to create Azure OpenAI account:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to create account',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to create account',
+          error: error.message
+        },
+        'ACCOUNT_CREATE_FAILED'
+      )
+    )
   }
 })
 
@@ -242,11 +283,16 @@ router.put('/azure-openai-accounts/:id', authenticateAdmin, async (req, res) => 
     })
   } catch (error) {
     logger.error('Failed to update Azure OpenAI account:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to update account',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to update account',
+          error: error.message
+        },
+        'ACCOUNT_UPDATE_FAILED'
+      )
+    )
   }
 })
 
@@ -274,11 +320,16 @@ router.delete('/azure-openai-accounts/:id', authenticateAdmin, async (req, res) 
     })
   } catch (error) {
     logger.error('Failed to delete Azure OpenAI account:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to delete account',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to delete account',
+          error: error.message
+        },
+        'ACCOUNT_DELETE_FAILED'
+      )
+    )
   }
 })
 
@@ -289,10 +340,15 @@ router.put('/azure-openai-accounts/:id/toggle', authenticateAdmin, async (req, r
 
     const account = await azureOpenaiAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     const newStatus = account.isActive === 'true' ? 'false' : 'true'
@@ -305,11 +361,16 @@ router.put('/azure-openai-accounts/:id/toggle', authenticateAdmin, async (req, r
     })
   } catch (error) {
     logger.error('Failed to toggle Azure OpenAI account status:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to toggle account status',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to toggle account status',
+          error: error.message
+        },
+        'ACCOUNT_STATUS_TOGGLE_FAILED'
+      )
+    )
   }
 })
 
@@ -347,11 +408,16 @@ router.put(
       })
     } catch (error) {
       logger.error('切换 Azure OpenAI 账户调度状态失败:', error)
-      return res.status(500).json({
-        success: false,
-        message: '切换调度状态失败',
-        error: error.message
-      })
+      return res.status(500).json(
+        withCode(
+          {
+            success: false,
+            message: '切换调度状态失败',
+            error: error.message
+          },
+          'ACCOUNT_SCHEDULABLE_TOGGLE_FAILED'
+        )
+      )
     }
   }
 )
@@ -368,11 +434,16 @@ router.post('/azure-openai-accounts/:id/health-check', authenticateAdmin, async 
     })
   } catch (error) {
     logger.error('Failed to perform health check:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to perform health check',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to perform health check',
+          error: error.message
+        },
+        'ACCOUNT_HEALTH_CHECK_FAILED'
+      )
+    )
   }
 })
 
@@ -387,11 +458,16 @@ router.post('/azure-openai-accounts/health-check-all', authenticateAdmin, async 
     })
   } catch (error) {
     logger.error('Failed to perform batch health check:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to perform batch health check',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to perform batch health check',
+          error: error.message
+        },
+        'ACCOUNT_BATCH_HEALTH_CHECK_FAILED'
+      )
+    )
   }
 })
 
@@ -406,11 +482,16 @@ router.post('/migrate-api-keys-azure', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('Failed to migrate API keys:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to migrate API keys',
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: 'Failed to migrate API keys',
+          error: error.message
+        },
+        'AZURE_API_KEY_MIGRATION_FAILED'
+      )
+    )
   }
 })
 
@@ -427,13 +508,20 @@ router.post('/azure-openai-accounts/:accountId/test', authenticateAdmin, async (
     // 获取账户信息
     const account = await azureOpenaiAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 获取解密后的 API Key
     const apiKey = await azureOpenaiAccountService.getDecryptedApiKey(accountId)
     if (!apiKey) {
-      return res.status(401).json({ error: 'API Key not found or decryption failed' })
+      return res
+        .status(401)
+        .json(
+          withCode(
+            { error: 'API Key not found or decryption failed' },
+            'ACCOUNT_API_KEY_DECRYPT_FAILED'
+          )
+        )
     }
 
     // 构造测试请求

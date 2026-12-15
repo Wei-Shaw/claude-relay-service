@@ -1,0 +1,6 @@
+{
+  "ACCOUNT_NOT_FOUND": "Account non trovato",
+  "VALIDATION_FAILED": "Parametri non validi",
+  "NOT_FOUND": "La risorsa richiesta non esiste",
+  "INTERNAL_ERROR": "Errore interno del server"
+}

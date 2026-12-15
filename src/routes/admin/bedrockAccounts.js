@@ -11,6 +11,7 @@ const accountGroupService = require('../../services/accountGroupService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
 
@@ -130,26 +131,38 @@ router.post('/', authenticateAdmin, async (req, res) => {
     } = req.body
 
     if (!name) {
-      return res.status(400).json({ error: 'Name is required' })
+      return res.status(400).json(withCode({ error: 'Name is required' }, 'ACCOUNT_NAME_REQUIRED'))
     }
 
     // 验证priority的有效性（1-100）
     if (priority !== undefined && (priority < 1 || priority > 100)) {
-      return res.status(400).json({ error: 'Priority must be between 1 and 100' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Priority must be between 1 and 100' }, 'ACCOUNT_PRIORITY_INVALID'))
     }
 
     // 验证accountType的有效性
     if (accountType && !['shared', 'dedicated'].includes(accountType)) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared" or "dedicated"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared" or "dedicated"' },
+            'ACCOUNT_TYPE_SHARED_OR_DEDICATED'
+          )
+        )
     }
 
     // 验证credentialType的有效性
     if (credentialType && !['access_key', 'bearer_token'].includes(credentialType)) {
-      return res.status(400).json({
-        error: 'Invalid credential type. Must be "access_key" or "bearer_token"'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid credential type. Must be "access_key" or "bearer_token"'
+          },
+          'BEDROCK_CREDENTIAL_TYPE_INVALID'
+        )
+      )
     }
 
     const result = await bedrockAccountService.createAccount({
@@ -195,14 +208,21 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
       mappedUpdates.priority !== undefined &&
       (mappedUpdates.priority < 1 || mappedUpdates.priority > 100)
     ) {
-      return res.status(400).json({ error: 'Priority must be between 1 and 100' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Priority must be between 1 and 100' }, 'ACCOUNT_PRIORITY_INVALID'))
     }
 
     // 验证accountType的有效性
     if (mappedUpdates.accountType && !['shared', 'dedicated'].includes(mappedUpdates.accountType)) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared" or "dedicated"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared" or "dedicated"' },
+            'ACCOUNT_TYPE_SHARED_OR_DEDICATED'
+          )
+        )
     }
 
     // 验证credentialType的有效性
@@ -210,9 +230,14 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
       mappedUpdates.credentialType &&
       !['access_key', 'bearer_token'].includes(mappedUpdates.credentialType)
     ) {
-      return res.status(400).json({
-        error: 'Invalid credential type. Must be "access_key" or "bearer_token"'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid credential type. Must be "access_key" or "bearer_token"'
+          },
+          'BEDROCK_CREDENTIAL_TYPE_INVALID'
+        )
+      )
     }
 
     const result = await bedrockAccountService.updateAccount(accountId, mappedUpdates)
@@ -275,7 +300,7 @@ router.put('/:accountId/toggle', authenticateAdmin, async (req, res) => {
 
     const accountResult = await bedrockAccountService.getAccount(accountId)
     if (!accountResult.success) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const newStatus = !accountResult.data.isActive
@@ -310,7 +335,7 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
 
     const accountResult = await bedrockAccountService.getAccount(accountId)
     if (!accountResult.success) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const newSchedulable = !accountResult.data.schedulable

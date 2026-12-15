@@ -127,3 +127,20 @@ test('apistats : dates invalides', async ({ page }) => {
   await expect(quotaPanel(page).locator('.space-y-3 > div')).toContainText('Invalid Date')
   expect(errors).toEqual([])
 })
+
+// A redemption refused with a known code shows the translated text, not the server's Chinese
+test('apistats : erreur d’échange traduite', async ({ page }) => {
+  await open(page, 'apistats-stats', 'de')
+  await page.route('**/apiStats/api/redeem-card', (route) =>
+    route.fulfill({
+      status: 400,
+      json: { success: false, error: '卡号不存在', code: 'STATS_CARD_NOT_FOUND' }
+    })
+  )
+  await page.locator('.fixed.inset-0 > div button').click()
+  await tabs(page).nth(1).click()
+  await quotaPanel(page).locator('input').fill('CARD-0000')
+  await quotaPanel(page).locator('button.w-full').click()
+  await expect(quotaPanel(page).getByText('Kartennummer nicht gefunden')).toBeVisible()
+  await expect(page.getByText('卡号不存在')).toHaveCount(0)
+})

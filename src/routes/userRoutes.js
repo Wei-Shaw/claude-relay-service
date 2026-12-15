@@ -6,6 +6,7 @@ const apiKeyService = require('../services/apiKeyService')
 const logger = require('../utils/logger')
 const config = require('../../config/config')
 const inputValidator = require('../utils/inputValidator')
+const { withCode } = require('../utils/errorCodes')
 const { RateLimiterRedis } = require('rate-limiter-flexible')
 const redis = require('../models/redis')
 const { authenticateUser, authenticateUserOrAdmin, requireAdmin } = require('../middleware/auth')
@@ -65,10 +66,15 @@ router.post('/login', async (req, res) => {
         const retryAfter = Math.round(rateLimiterRes.msBeforeNext / 1000) || 900
         logger.security(`🚫 Login rate limit exceeded for IP: ${clientIp}`)
         res.set('Retry-After', String(retryAfter))
-        return res.status(429).json({
-          error: 'Too many requests',
-          message: `Too many login attempts from this IP. Please try again later.`
-        })
+        return res.status(429).json(
+          withCode(
+            {
+              error: 'Too many requests',
+              message: `Too many login attempts from this IP. Please try again later.`
+            },
+            'USER_LOGIN_RATE_LIMITED'
+          )
+        )
       }
     }
 
@@ -80,18 +86,28 @@ router.post('/login', async (req, res) => {
         const retryAfter = Math.round(rateLimiterRes.msBeforeNext / 1000) || 3600
         logger.security(`🚫 Strict rate limit exceeded for IP: ${clientIp} - possible brute force`)
         res.set('Retry-After', String(retryAfter))
-        return res.status(429).json({
-          error: 'Too many requests',
-          message: 'Too many login attempts detected. Access temporarily blocked.'
-        })
+        return res.status(429).json(
+          withCode(
+            {
+              error: 'Too many requests',
+              message: 'Too many login attempts detected. Access temporarily blocked.'
+            },
+            'USER_LOGIN_BLOCKED'
+          )
+        )
       }
     }
 
     if (!username || !password) {
-      return res.status(400).json({
-        error: 'Missing credentials',
-        message: 'Username and password are required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Missing credentials',
+            message: 'Username and password are required'
+          },
+          'CREDENTIALS_REQUIRED'
+        )
+      )
     }
 
     // 验证输入格式
@@ -100,26 +116,41 @@ router.post('/login', async (req, res) => {
       validatedUsername = inputValidator.validateUsername(username)
       inputValidator.validatePassword(password)
     } catch (validationError) {
-      return res.status(400).json({
-        error: 'Invalid input',
-        message: validationError.message
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid input',
+            message: validationError.message
+          },
+          validationError
+        )
+      )
     }
 
     // 检查用户管理是否启用
     if (!config.userManagement.enabled) {
-      return res.status(503).json({
-        error: 'Service unavailable',
-        message: 'User management is not enabled'
-      })
+      return res.status(503).json(
+        withCode(
+          {
+            error: 'Service unavailable',
+            message: 'User management is not enabled'
+          },
+          'USER_MANAGEMENT_DISABLED'
+        )
+      )
     }
 
     // 检查LDAP是否启用
     if (!config.ldap || !config.ldap.enabled) {
-      return res.status(503).json({
-        error: 'Service unavailable',
-        message: 'LDAP authentication is not enabled'
-      })
+      return res.status(503).json(
+        withCode(
+          {
+            error: 'Service unavailable',
+            message: 'LDAP authentication is not enabled'
+          },
+          'LDAP_AUTH_DISABLED'
+        )
+      )
     }
 
     // 尝试LDAP认证
@@ -128,10 +159,15 @@ router.post('/login', async (req, res) => {
     if (!authResult.success) {
       // 登录失败
       logger.info(`🚫 Failed login attempt for user: ${validatedUsername} from IP: ${clientIp}`)
-      return res.status(401).json({
-        error: 'Authentication failed',
-        message: authResult.message
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Authentication failed',
+            message: authResult.message
+          },
+          authResult.code
+        )
+      )
     }
 
     // 登录成功
@@ -153,10 +189,15 @@ router.post('/login', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ User login error:', error)
-    res.status(500).json({
-      error: 'Login error',
-      message: 'Internal server error during login'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Login error',
+          message: 'Internal server error during login'
+        },
+        'USER_LOGIN_ERROR'
+      )
+    )
   }
 })
 
@@ -173,10 +214,15 @@ router.post('/logout', authenticateUser, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ User logout error:', error)
-    res.status(500).json({
-      error: 'Logout error',
-      message: 'Internal server error during logout'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Logout error',
+          message: 'Internal server error during logout'
+        },
+        'USER_LOGOUT_ERROR'
+      )
+    )
   }
 })
 
@@ -185,10 +231,15 @@ router.get('/profile', authenticateUser, async (req, res) => {
   try {
     const user = await userService.getUserById(req.user.id)
     if (!user) {
-      return res.status(404).json({
-        error: 'User not found',
-        message: 'User profile not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'User not found',
+            message: 'User profile not found'
+          },
+          'USER_PROFILE_NOT_FOUND'
+        )
+      )
     }
 
     res.json({
@@ -214,10 +265,15 @@ router.get('/profile', authenticateUser, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Get user profile error:', error)
-    res.status(500).json({
-      error: 'Profile error',
-      message: 'Failed to retrieve user profile'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Profile error',
+          message: 'Failed to retrieve user profile'
+        },
+        'USER_PROFILE_LOAD_FAILED'
+      )
+    )
   }
 })
 
@@ -279,10 +335,15 @@ router.get('/api-keys', authenticateUser, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Get user API keys error:', error)
-    res.status(500).json({
-      error: 'API Keys error',
-      message: 'Failed to retrieve API keys'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'API Keys error',
+          message: 'Failed to retrieve API keys'
+        },
+        'USER_API_KEYS_LOAD_FAILED'
+      )
+    )
   }
 })
 
@@ -292,10 +353,15 @@ router.post('/api-keys', authenticateUser, async (req, res) => {
     const { name, description, tokenLimit, expiresAt, dailyCostLimit, totalCostLimit } = req.body
 
     if (!name || !name.trim()) {
-      return res.status(400).json({
-        error: 'Missing name',
-        message: 'API key name is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Missing name',
+            message: 'API key name is required'
+          },
+          'USER_API_KEY_NAME_REQUIRED'
+        )
+      )
     }
 
     if (
@@ -304,19 +370,30 @@ router.post('/api-keys', authenticateUser, async (req, res) => {
       totalCostLimit !== '' &&
       (Number.isNaN(Number(totalCostLimit)) || Number(totalCostLimit) < 0)
     ) {
-      return res.status(400).json({
-        error: 'Invalid total cost limit',
-        message: 'Total cost limit must be a non-negative number'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid total cost limit',
+            message: 'Total cost limit must be a non-negative number'
+          },
+          'USER_API_KEY_COST_LIMIT_INVALID'
+        )
+      )
     }
 
     // 检查用户API Key数量限制
     const userApiKeys = await apiKeyService.getUserApiKeys(req.user.id)
     if (userApiKeys.length >= config.userManagement.maxApiKeysPerUser) {
-      return res.status(400).json({
-        error: 'API key limit exceeded',
-        message: `You can only have up to ${config.userManagement.maxApiKeysPerUser} API keys`
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'API key limit exceeded',
+            message: `You can only have up to ${config.userManagement.maxApiKeysPerUser} API keys`
+          },
+          'USER_API_KEY_LIMIT_EXCEEDED',
+          { max: config.userManagement.maxApiKeysPerUser }
+        )
+      )
     }
 
     // 创建API Key数据
@@ -358,10 +435,15 @@ router.post('/api-keys', authenticateUser, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Create user API key error:', error)
-    res.status(500).json({
-      error: 'API Key creation error',
-      message: 'Failed to create API key'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'API Key creation error',
+          message: 'Failed to create API key'
+        },
+        'USER_API_KEY_CREATE_FAILED'
+      )
+    )
   }
 })
 
@@ -372,20 +454,30 @@ router.delete('/api-keys/:keyId', authenticateUser, async (req, res) => {
 
     // 检查是否允许用户删除自己的API Keys
     if (!config.userManagement.allowUserDeleteApiKeys) {
-      return res.status(403).json({
-        error: 'Operation not allowed',
-        message:
-          'Users are not allowed to delete their own API keys. Please contact an administrator.'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            error: 'Operation not allowed',
+            message:
+              'Users are not allowed to delete their own API keys. Please contact an administrator.'
+          },
+          'USER_API_KEY_DELETE_FORBIDDEN'
+        )
+      )
     }
 
     // 检查API Key是否属于当前用户
     const existingKey = await apiKeyService.getApiKeyById(keyId)
     if (!existingKey || existingKey.userId !== req.user.id) {
-      return res.status(404).json({
-        error: 'API key not found',
-        message: 'API key not found or you do not have permission to access it'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'API key not found',
+            message: 'API key not found or you do not have permission to access it'
+          },
+          'USER_API_KEY_NOT_OWNED'
+        )
+      )
     }
 
     await apiKeyService.deleteApiKey(keyId, req.user.username, 'user')
@@ -402,10 +494,15 @@ router.delete('/api-keys/:keyId', authenticateUser, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Delete user API key error:', error)
-    res.status(500).json({
-      error: 'API Key deletion error',
-      message: 'Failed to delete API key'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'API Key deletion error',
+          message: 'Failed to delete API key'
+        },
+        'USER_API_KEY_DELETE_FAILED'
+      )
+    )
   }
 })
 
@@ -441,10 +538,15 @@ router.get('/usage-stats', authenticateUser, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Get user usage stats error:', error)
-    res.status(500).json({
-      error: 'Usage stats error',
-      message: 'Failed to retrieve usage statistics'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Usage stats error',
+          message: 'Failed to retrieve usage statistics'
+        },
+        'USER_USAGE_STATS_LOAD_FAILED'
+      )
+    )
   }
 })
 
@@ -488,10 +590,15 @@ router.get('/', authenticateUserOrAdmin, requireAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Get users list error:', error)
-    res.status(500).json({
-      error: 'Users list error',
-      message: 'Failed to retrieve users list'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Users list error',
+          message: 'Failed to retrieve users list'
+        },
+        'USERS_LIST_LOAD_FAILED'
+      )
+    )
   }
 })
 
@@ -502,10 +609,15 @@ router.get('/:userId', authenticateUserOrAdmin, requireAdmin, async (req, res) =
 
     const user = await userService.getUserById(userId)
     if (!user) {
-      return res.status(404).json({
-        error: 'User not found',
-        message: 'User not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'User not found',
+            message: 'User not found'
+          },
+          'USER_NOT_FOUND'
+        )
+      )
     }
 
     // 获取用户的API Keys（包括已删除的以保留统计数据）
@@ -550,10 +662,15 @@ router.get('/:userId', authenticateUserOrAdmin, requireAdmin, async (req, res) =
     })
   } catch (error) {
     logger.error('❌ Get user details error:', error)
-    res.status(500).json({
-      error: 'User details error',
-      message: 'Failed to retrieve user details'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'User details error',
+          message: 'Failed to retrieve user details'
+        },
+        'USER_DETAILS_LOAD_FAILED'
+      )
+    )
   }
 })
 
@@ -564,10 +681,15 @@ router.patch('/:userId/status', authenticateUserOrAdmin, requireAdmin, async (re
     const { isActive } = req.body
 
     if (typeof isActive !== 'boolean') {
-      return res.status(400).json({
-        error: 'Invalid status',
-        message: 'isActive must be a boolean value'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid status',
+            message: 'isActive must be a boolean value'
+          },
+          'USER_STATUS_INVALID'
+        )
+      )
     }
 
     const updatedUser = await userService.updateUserStatus(userId, isActive)
@@ -589,10 +711,15 @@ router.patch('/:userId/status', authenticateUserOrAdmin, requireAdmin, async (re
     })
   } catch (error) {
     logger.error('❌ Update user status error:', error)
-    res.status(500).json({
-      error: 'Update status error',
-      message: error.message || 'Failed to update user status'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Update status error',
+          message: error.message || 'Failed to update user status'
+        },
+        error
+      )
+    )
   }
 })
 
@@ -604,10 +731,16 @@ router.patch('/:userId/role', authenticateUserOrAdmin, requireAdmin, async (req,
 
     const validRoles = ['user', 'admin']
     if (!role || !validRoles.includes(role)) {
-      return res.status(400).json({
-        error: 'Invalid role',
-        message: `Role must be one of: ${validRoles.join(', ')}`
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid role',
+            message: `Role must be one of: ${validRoles.join(', ')}`
+          },
+          'USER_ROLE_INVALID',
+          { roles: validRoles.join(', ') }
+        )
+      )
     }
 
     const updatedUser = await userService.updateUserRole(userId, role)
@@ -627,10 +760,15 @@ router.patch('/:userId/role', authenticateUserOrAdmin, requireAdmin, async (req,
     })
   } catch (error) {
     logger.error('❌ Update user role error:', error)
-    res.status(500).json({
-      error: 'Update role error',
-      message: error.message || 'Failed to update user role'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Update role error',
+          message: error.message || 'Failed to update user role'
+        },
+        error
+      )
+    )
   }
 })
 
@@ -641,10 +779,15 @@ router.post('/:userId/disable-keys', authenticateUserOrAdmin, requireAdmin, asyn
 
     const user = await userService.getUserById(userId)
     if (!user) {
-      return res.status(404).json({
-        error: 'User not found',
-        message: 'User not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'User not found',
+            message: 'User not found'
+          },
+          'USER_NOT_FOUND'
+        )
+      )
     }
 
     const result = await apiKeyService.disableUserApiKeys(userId)
@@ -659,10 +802,15 @@ router.post('/:userId/disable-keys', authenticateUserOrAdmin, requireAdmin, asyn
     })
   } catch (error) {
     logger.error('❌ Disable user API keys error:', error)
-    res.status(500).json({
-      error: 'Disable keys error',
-      message: 'Failed to disable user API keys'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Disable keys error',
+          message: 'Failed to disable user API keys'
+        },
+        'USER_API_KEYS_DISABLE_FAILED'
+      )
+    )
   }
 })
 
@@ -674,10 +822,15 @@ router.get('/:userId/usage-stats', authenticateUserOrAdmin, requireAdmin, async 
 
     const user = await userService.getUserById(userId)
     if (!user) {
-      return res.status(404).json({
-        error: 'User not found',
-        message: 'User not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'User not found',
+            message: 'User not found'
+          },
+          'USER_NOT_FOUND'
+        )
+      )
     }
 
     // 获取用户的API Keys（包括已删除的以保留统计数据）
@@ -717,10 +870,15 @@ router.get('/:userId/usage-stats', authenticateUserOrAdmin, requireAdmin, async 
     })
   } catch (error) {
     logger.error('❌ Get user usage stats (admin) error:', error)
-    res.status(500).json({
-      error: 'Usage stats error',
-      message: 'Failed to retrieve user usage statistics'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Usage stats error',
+          message: 'Failed to retrieve user usage statistics'
+        },
+        'USER_USAGE_STATS_ADMIN_LOAD_FAILED'
+      )
+    )
   }
 })
 
@@ -735,10 +893,15 @@ router.get('/stats/overview', authenticateUserOrAdmin, requireAdmin, async (req,
     })
   } catch (error) {
     logger.error('❌ Get user stats overview error:', error)
-    res.status(500).json({
-      error: 'Stats error',
-      message: 'Failed to retrieve user statistics'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Stats error',
+          message: 'Failed to retrieve user statistics'
+        },
+        'USER_STATS_LOAD_FAILED'
+      )
+    )
   }
 })
 
@@ -754,10 +917,15 @@ router.get('/admin/ldap-test', authenticateUserOrAdmin, requireAdmin, async (req
     })
   } catch (error) {
     logger.error('❌ LDAP test error:', error)
-    res.status(500).json({
-      error: 'LDAP test error',
-      message: 'Failed to test LDAP connection'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'LDAP test error',
+          message: 'Failed to test LDAP connection'
+        },
+        'LDAP_TEST_FAILED'
+      )
+    )
   }
 })
 
@@ -773,33 +941,53 @@ router.post('/redeem-card', authenticateUser, async (req, res) => {
     const { code, apiKeyId } = req.body
 
     if (!code) {
-      return res.status(400).json({
-        error: 'Missing card code',
-        message: 'Card code is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Missing card code',
+            message: 'Card code is required'
+          },
+          'USER_CARD_CODE_REQUIRED'
+        )
+      )
     }
 
     if (!apiKeyId) {
-      return res.status(400).json({
-        error: 'Missing API key ID',
-        message: 'API key ID is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Missing API key ID',
+            message: 'API key ID is required'
+          },
+          'USER_API_KEY_ID_REQUIRED'
+        )
+      )
     }
 
     // 验证 API Key 属于当前用户
     const keyData = await redis.getApiKey(apiKeyId)
     if (!keyData || Object.keys(keyData).length === 0) {
-      return res.status(404).json({
-        error: 'API key not found',
-        message: 'The specified API key does not exist'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'API key not found',
+            message: 'The specified API key does not exist'
+          },
+          'USER_API_KEY_NOT_FOUND'
+        )
+      )
     }
 
     if (keyData.userId !== req.user.id) {
-      return res.status(403).json({
-        error: 'Forbidden',
-        message: 'You can only redeem cards to your own API keys'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            error: 'Forbidden',
+            message: 'You can only redeem cards to your own API keys'
+          },
+          'USER_CARD_REDEEM_FORBIDDEN'
+        )
+      )
     }
 
     // 执行核销
@@ -813,10 +1001,15 @@ router.post('/redeem-card', authenticateUser, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Redeem card error:', error)
-    res.status(400).json({
-      error: 'Redeem failed',
-      message: error.message
-    })
+    res.status(400).json(
+      withCode(
+        {
+          error: 'Redeem failed',
+          message: error.message
+        },
+        error
+      )
+    )
   }
 })
 
@@ -850,26 +1043,41 @@ router.get('/quota-info', authenticateUser, async (req, res) => {
     const { apiKeyId } = req.query
 
     if (!apiKeyId) {
-      return res.status(400).json({
-        error: 'Missing API key ID',
-        message: 'API key ID is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Missing API key ID',
+            message: 'API key ID is required'
+          },
+          'USER_API_KEY_ID_REQUIRED'
+        )
+      )
     }
 
     // 验证 API Key 属于当前用户
     const keyData = await redis.getApiKey(apiKeyId)
     if (!keyData || Object.keys(keyData).length === 0) {
-      return res.status(404).json({
-        error: 'API key not found',
-        message: 'The specified API key does not exist'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'API key not found',
+            message: 'The specified API key does not exist'
+          },
+          'USER_API_KEY_NOT_FOUND'
+        )
+      )
     }
 
     if (keyData.userId !== req.user.id) {
-      return res.status(403).json({
-        error: 'Forbidden',
-        message: 'You can only view your own API key quota'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            error: 'Forbidden',
+            message: 'You can only view your own API key quota'
+          },
+          'USER_QUOTA_VIEW_FORBIDDEN'
+        )
+      )
     }
 
     // 检查是否为聚合 Key

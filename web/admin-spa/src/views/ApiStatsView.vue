@@ -640,9 +640,9 @@ const handleRedeem = async () => {
   } else {
     redeemResult.value = {
       success: false,
-      message: res.error || res.message || t('apistats.quota.failed')
+      message: res.message || res.error || t('apistats.quota.failed')
     }
-    showToast(res.error || res.message || t('apistats.quota.failed'), 'error')
+    showToast(res.message || res.error || t('apistats.quota.failed'), 'error')
   }
 }
 

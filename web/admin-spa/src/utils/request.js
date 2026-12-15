@@ -31,27 +31,42 @@ axiosInstance.interceptors.response.use(
   }
 )
 
+// errors.<code>, or errors.<group>.<code> from a file errors.<group>.json; undefined if unknown
+function codeKey(code) {
+  const { te, tm } = i18n.global
+  if (!code) return undefined
+  const groups = Object.keys(tm('errors')).map((g) => `errors.${g}.${code}`)
+  return [`errors.${code}`, ...groups].find((key) => te(key))
+}
+
 /**
- * Text to show for a failed request: a known backend code (errors.<code>), else the server's
- * message, else the HTTP status text (errors.http.<status>), else fallback.
+ * Text to show for a failed request: a known backend code, else the server's message, else the
+ * HTTP status text (errors.http.<status>), else fallback.
  */
 export function errorMessage(data, status, fallback) {
   const { t, te } = i18n.global
-  if (data?.code && te(`errors.${data.code}`)) return t(`errors.${data.code}`, data.params || {})
+  const key = codeKey(data?.code)
+  if (key) return t(key, data.params || {})
   if (data?.message || data?.error) return data.message || data.error
   if (status && te(`errors.http.${status}`)) return t(`errors.http.${status}`)
   return fallback
 }
 
+// A { success: false, code } body gets its message translated; any other body is left as is
+function translated(data) {
+  const key = data?.success === false && codeKey(data.code)
+  return key ? { ...data, message: i18n.global.t(key, data.params || {}) } : data
+}
+
 // 通用请求函数 - 只会 resolve，调用方无需 try-catch
 const request = async (config) => {
   try {
-    return await axiosInstance(config)
+    return translated(await axiosInstance(config))
   } catch (error) {
     console.error('Request failed:', error)
     const data = error.response?.data
     // 如果后端返回了 { success, message } 格式的数据，直接返回
-    if (data && typeof data.success !== 'undefined') return data
+    if (data && typeof data.success !== 'undefined') return translated(data)
     const fallback = error.message || i18n.global.t('errors.requestFailed')
     return { success: false, message: errorMessage(data, error.response?.status, fallback) }
   }

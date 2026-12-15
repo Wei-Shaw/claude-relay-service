@@ -1,5 +1,6 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { errorMessage as errorBodyText } from '@/utils/request'
 
 export const useTestState = () => {
   const { t } = useI18n()
@@ -150,7 +151,8 @@ export const useTestState = () => {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.message || errorData.error || `HTTP ${response.status}`)
+        // No status: without a known code, keep the server text, else `HTTP <status>`, as before
+        throw new Error(errorBodyText(errorData, undefined, `HTTP ${response.status}`))
       }
 
       if (useSSE) {

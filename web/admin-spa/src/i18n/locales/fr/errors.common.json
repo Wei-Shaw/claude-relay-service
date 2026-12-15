@@ -1,0 +1,6 @@
+{
+  "ACCOUNT_NOT_FOUND": "Compte introuvable",
+  "VALIDATION_FAILED": "Paramètres invalides",
+  "NOT_FOUND": "La ressource demandée n'existe pas",
+  "INTERNAL_ERROR": "Erreur interne du serveur"
+}
