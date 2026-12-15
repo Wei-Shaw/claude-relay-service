@@ -1,6 +1,5 @@
 {
   "actions": {
-    "details": "Details",
     "disable": "Deaktivieren",
     "editExpiry": "Ablaufdatum bearbeiten",
     "enable": "Aktivieren",
@@ -12,45 +11,35 @@
     "viewDetailsTitle": "Detaillierte Statistiken anzeigen"
   },
   "binding": {
-    "apiDedicated": "🔒 API-dediziert-{name}",
+    "apiDedicated": "🔒 API-dediziert: {name}",
     "consoleMissing": "⚠️ Console-Konto nicht gefunden",
-    "dedicated": "🔒 Dediziert-{name}",
-    "group": "Gruppe-{name}",
-    "missing": "⚠️ {name} (Konto nicht gefunden)",
-    "unknownAccount": "Unbekanntes Konto"
+    "dedicated": "🔒 Dediziert: {name}",
+    "group": "Gruppe: {name}",
+    "missing": "⚠️ {name} (Konto nicht gefunden)"
   },
   "columns": {
     "account": "Konto",
-    "actions": "Aktionen",
-    "cost": "Kosten",
-    "createdAt": "Erstellt",
+    "createdAt": "Erstellt am",
     "creator": "Ersteller",
     "deletedAt": "Gelöscht am",
     "deletedBy": "Gelöscht von",
     "expiresAt": "Ablaufdatum",
     "indexUpdating": "Index wird aktualisiert",
-    "lastUsed": "Zuletzt verwendet",
     "limits": "Limits",
-    "name": "Name",
-    "requests": "Anfragen",
-    "status": "Status",
-    "tags": "Tags",
-    "tokens": "Tokens"
+    "tags": "Tags"
   },
   "confirm": {
     "batchDelete": {
-      "message": "Möchten Sie {count} ausgewählten API-Schlüssel löschen? Diese Aktion kann nicht rückgängig gemacht werden. | Möchten Sie die {count} ausgewählten API-Schlüssel löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "message": "Möchten Sie den ausgewählten API-Schlüssel löschen? Dieser Vorgang kann nicht rückgängig gemacht werden. | Möchten Sie die {count} ausgewählten API-Schlüssel löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
       "title": "Ausgewählte API-Schlüssel löschen"
     },
     "clearAll": {
       "confirm": "Alle entfernen",
-      "message": "Möchten Sie {count} gelöschten API-Schlüssel endgültig löschen? Diese Aktion kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht. | Möchten Sie alle {count} gelöschten API-Schlüssel endgültig löschen? Diese Aktion kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht.",
+      "message": "Möchten Sie den gelöschten API-Schlüssel endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht. | Möchten Sie alle {count} gelöschten API-Schlüssel endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht.",
       "title": "Alle gelöschten API-Schlüssel entfernen"
     },
     "delete": {
-      "confirm": "Löschen",
-      "message": "Möchten Sie diesen API-Schlüssel löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
-      "title": "API-Schlüssel löschen"
+      "message": "Möchten Sie diesen API-Schlüssel löschen? Dieser Vorgang kann nicht rückgängig gemacht werden."
     },
     "disable": {
       "confirm": "Deaktivieren",
@@ -59,7 +48,7 @@
     },
     "permanentDelete": {
       "confirm": "Endgültig löschen",
-      "message": "Möchten Sie diesen API-Schlüssel endgültig löschen? Diese Aktion kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht.",
+      "message": "Möchten Sie diesen API-Schlüssel endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht.",
       "title": "API-Schlüssel endgültig löschen"
     },
     "restore": {
@@ -88,7 +77,6 @@
     "restoreTitle": "API-Schlüssel wiederherstellen"
   },
   "export": {
-    "allServices": "Alle Dienste",
     "columns": {
       "activated": "Aktivierung erfolgt",
       "activatedAt": "Aktivierungsdatum",
@@ -127,7 +115,7 @@
       "restrictedModels": "Beschränkte Modelle",
       "status": "Status",
       "tags": "Tags",
-      "tokenLimit": "Tokenlimit",
+      "tokenLimit": "Token-Limit",
       "tokens": "Tokens",
       "totalCostLimit": "Gesamtkostenlimit ($)",
       "userId": "Benutzer-ID",
@@ -156,7 +144,6 @@
     }
   },
   "filters": {
-    "allModels": "Alle Modelle",
     "allTags": "Alle Tags",
     "endDate": "Enddatum",
     "rangeSeparator": "bis",
@@ -173,13 +160,12 @@
   },
   "lastUsage": {
     "deleted": "Gelöscht",
-    "other": "Andere",
+    "other": "Sonstige",
     "unknown": "Unbekanntes Konto"
   },
   "limits": {
     "daily": "Tageslimit",
     "total": "Gesamtlimit",
-    "unlimited": "Unbegrenzt",
     "weeklyClaude": "Claude-Wochenlimit",
     "window": "Fensterkosten",
     "windowMinutes": "{count}-Min.-Fenster",
@@ -193,7 +179,6 @@
   "mobile": {
     "account": "Konto",
     "cumulative": "Kumulierte Nutzung",
-    "requests": "Anfragen",
     "todayUsage": "Nutzung heute"
   },
   "modelStats": {
@@ -207,8 +192,8 @@
     "loading": "Modellstatistiken werden geladen...",
     "output": "Ausgabe:",
     "presets": {
-      "30days": "30 Tage",
-      "7days": "7 Tage",
+      "30days": "30 Tage",
+      "7days": "7 Tage",
       "custom": "Benutzerdefiniert",
       "today": "Heute"
     },
@@ -221,24 +206,20 @@
   },
   "pagination": {
     "perPage": "Anzeigen",
-    "perPageUnit": "pro Seite",
-    "total": "{count} Eintrag | {count} Einträge"
+    "perPageUnit": "pro Seite"
   },
   "relative": {
     "daysAgo": "vor {count} Tag | vor {count} Tagen",
     "hoursAgo": "vor {count} Stunde | vor {count} Stunden",
-    "justNow": "Gerade eben",
     "minutesAgo": "vor {count} Minute | vor {count} Minuten"
   },
   "subtitle": "Verwalten und überwachen Sie Ihre API-Schlüssel",
   "table": {
-    "clickToCopy": "Zum Kopieren klicken",
     "expired": "Abgelaufen",
-    "neverExpires": "Kein Ablauf",
     "neverUsed": "Nie verwendet",
     "noTags": "Keine Tags",
     "noUsageAccount": "Noch kein Konto verwendet",
-    "notActivatedDays": "Noch nicht aktiviert ({count} Tag) | Noch nicht aktiviert ({count} Tage)",
+    "notActivatedDays": "Noch nicht aktiviert ({count} Tag) | Noch nicht aktiviert ({count} Tage)",
     "notActivatedHours": "Noch nicht aktiviert ({count} Std.) | Noch nicht aktiviert ({count} Std.)",
     "requestsUnit": "Anfr.",
     "sharedPool": "Gemeinsamer Pool",
@@ -251,8 +232,8 @@
     "label": "Tabs"
   },
   "timeRange": {
-    "30days": "Letzte 30 Tage",
-    "7days": "Letzte 7 Tage",
+    "30days": "Letzte 30 Tage",
+    "7days": "Letzte 7 Tage",
     "all": "Gesamter Zeitraum",
     "custom": "Benutzerdefiniert",
     "today": "Heute"

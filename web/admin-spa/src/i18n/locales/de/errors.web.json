@@ -49,7 +49,7 @@
   "USER_API_KEY_NOT_OWNED": "API-Schlüssel nicht gefunden oder Sie haben keine Zugriffsberechtigung",
   "USER_API_KEY_DELETE_FAILED": "Der API-Schlüssel konnte nicht gelöscht werden",
   "USER_USAGE_STATS_LOAD_FAILED": "Die Nutzungsstatistiken konnten nicht abgerufen werden",
-  "USER_CARD_CODE_REQUIRED": "Der Kartencode ist erforderlich",
+  "USER_CARD_CODE_REQUIRED": "Die Kartennummer ist erforderlich",
   "USER_API_KEY_ID_REQUIRED": "Die ID des API-Schlüssels ist erforderlich",
   "USER_API_KEY_NOT_FOUND": "Der angegebene API-Schlüssel existiert nicht",
   "USER_CARD_REDEEM_FORBIDDEN": "Sie können Karten nur für Ihre eigenen API-Schlüssel einlösen",

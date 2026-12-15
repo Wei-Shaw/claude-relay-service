@@ -2,7 +2,6 @@
   "createCard": "Create card",
   "createModal": {
     "count": "Number of cards",
-    "creating": "Creating...",
     "note": "Note (optional)",
     "notePlaceholder": "e.g. New Year promotion",
     "quotaAmount": "Quota amount ($)",
@@ -22,10 +21,8 @@
     "protection": "Redemption limits"
   },
   "messages": {
-    "bulkDeleteConfirm": "Delete {count} selected card? | Delete {count} selected cards?",
+    "bulkDeleteConfirm": "Delete the {count} selected card? | Delete the {count} selected cards?",
     "bulkDeleted": "{count} card deleted | {count} cards deleted",
-    "configSaved": "Settings saved",
-    "confirmDelete": "Delete",
     "copiedAll": "All card numbers copied",
     "copyFailed": "Copy failed",
     "createFailed": "Failed to create cards",
@@ -38,8 +35,7 @@
   },
   "pagination": {
     "after": "per page",
-    "before": "Show",
-    "total": "{count} record | {count} records"
+    "before": "Show"
   },
   "resultModal": {
     "copyAll": "Copy all",
@@ -70,13 +66,10 @@
     "revoked": "Revoked",
     "unused": "Unused"
   },
-  "subtitle": "Manage quota cards and time cards: each card used adds quota for the user",
+  "subtitle": "Manage quota cards and time cards, which users can use to add quota",
   "table": {
-    "actions": "Actions",
     "added": "Added",
     "amount": "Quota/time",
-    "apiKey": "API key",
-    "clickToCopy": "Click to copy",
     "code": "Card number",
     "createdAt": "Created",
     "noCards": "No cards",
@@ -84,7 +77,6 @@
     "redeemedAt": "Used at",
     "redeemedBy": "Used by",
     "revoke": "Revoke card use",
-    "status": "Status",
     "type": "Type",
     "user": "User"
   },
@@ -100,7 +92,6 @@
     "time": "Time card"
   },
   "units": {
-    "days": "Days",
     "hours": "Hours",
     "months": "Months"
   }

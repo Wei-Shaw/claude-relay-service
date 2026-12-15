@@ -230,7 +230,7 @@
                 <div class="ml-5 w-0 flex-1">
                   <dl>
                     <dt class="truncate text-sm font-medium text-gray-500 dark:text-gray-400">
-                      {{ t('user.fields.inputTokens') }}
+                      {{ t('common.fields.inputTokens') }}
                     </dt>
                     <dd class="text-lg font-medium text-gray-900 dark:text-white">
                       {{ formatNumber(userProfile?.totalUsage?.inputTokens || 0) }}
@@ -284,7 +284,7 @@
               <dl class="divide-y divide-gray-200 dark:divide-gray-700">
                 <div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4 sm:py-5">
                   <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">
-                    {{ t('user.fields.username') }}
+                    {{ t('common.fields.username') }}
                   </dt>
                   <dd class="mt-1 text-sm text-gray-900 dark:text-white sm:col-span-2 sm:mt-0">
                     {{ userProfile?.username }}

@@ -13,18 +13,15 @@
   },
   "apiKeysTrend": {
     "requests": "Requests",
-    "requestsShort": "Requests",
     "summary": "{count} API key in total | {count} API keys in total",
     "summaryTop": "{count} API key in total, showing the top 10 by usage | {count} API keys in total, showing the top 10 by usage",
     "title": "API key usage trend",
     "tokens": "Tokens",
-    "tokensShort": "Tokens",
     "tooltipRequests": "{rank}{label}: {value} request | {rank}{label}: {value} requests",
     "tooltipTokens": "{rank}{label}: {value} token ({cost}) | {rank}{label}: {value} tokens ({cost})"
   },
   "balance": {
     "allNormal": "All normal",
-    "balance": "Balance: {value}",
     "count": "{count} account | {count} accounts",
     "loadFailed": "Failed to load the balance summary",
     "loading": "Loading...",
@@ -45,7 +42,7 @@
     "endDate": "End date",
     "hourRangeSwitched": "With hourly granularity, the date range cannot exceed 24 hours. Switched to the last 24 hours.",
     "hourRangeTooLong": "With hourly granularity, the date range cannot exceed 24 hours.",
-    "max24h": "24 hours max.",
+    "max24h": "24 hours max",
     "presets": {
       "dayBefore": "Day before yesterday",
       "days30": "30 days",
@@ -61,10 +58,8 @@
     "title": "Model usage and token trend"
   },
   "models": {
-    "cost": "Cost",
     "details": "Detailed statistics",
     "distribution": "Token usage distribution",
-    "model": "Model",
     "noData": "No model usage data",
     "requests": "Req.",
     "share": "%",
@@ -104,7 +99,6 @@
     "date": "Date",
     "input": "Input",
     "output": "Output",
-    "requests": "Requests",
     "time": "Time",
     "title": "Token usage trend",
     "tokens": "Tokens",
@@ -113,13 +107,12 @@
   },
   "uptime": {
     "daysHours": "{days}d {hours}h | {days}d {hours}h",
-    "hoursMinutes": "{hours}h {minutes} min",
-    "minutes": "{minutes} min"
+    "hoursMinutes": "{hours}h {minutes} min"
   },
   "widgets": {
     "cumulative": "Cumulative",
     "lastDays": "Last day | Last {count} days",
-    "modelDistribution": "Model usage distribution",
+    "modelDistribution": "Usage by model",
     "requestsCount": "{value} request | {value} requests",
     "requestsLabel": "Requests: {value}",
     "tokenUsage": "Token usage",

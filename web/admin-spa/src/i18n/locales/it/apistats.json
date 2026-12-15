@@ -4,8 +4,6 @@
     "otherKeys": "{count} altra chiave | {count} altre chiavi",
     "title": "Quota di utilizzo"
   },
-  "allServices": "Tutti i servizi",
-  "clickToCopy": "Fare clic per copiare",
   "copied": "Copiato",
   "duration": {
     "days": "{d} g | {d} g",
@@ -16,10 +14,10 @@
     "seconds": "{s} s"
   },
   "errors": {
-    "allKeysInvalid": "Tutte le chiavi API non sono valide",
+    "allKeysInvalid": "Nessuna chiave API è valida",
     "batchFailed": "Ricerca multipla non riuscita",
-    "batchModelStatsFailed": "Impossibile caricare le statistiche multiple per modello",
-    "batchStatsFailed": "Impossibile caricare le statistiche multiple",
+    "batchModelStatsFailed": "Impossibile caricare le statistiche in blocco per modello",
+    "batchStatsFailed": "Impossibile caricare le statistiche in blocco",
     "enterKey": "Inserire una chiave API",
     "enterOneValidKey": "Inserire almeno una chiave API valida",
     "invalidFormat": "Formato della chiave API non valido: la lunghezza deve essere tra 10 e 512 caratteri",
@@ -113,7 +111,7 @@
     "expiresAfterDays": "Scade {count} giorno dopo il primo utilizzo | Scade {count} giorni dopo il primo utilizzo",
     "expiresAfterHours": "Scade {count} ora dopo il primo utilizzo | Scade {count} ore dopo il primo utilizzo",
     "expiresAt": "Data di scadenza",
-    "inactive": "Disattivata",
+    "inactive": "Disabilitata",
     "invalidKeys": "Chiavi non valide",
     "keyCount": "{count} chiave | {count} chiavi",
     "keyInfo": "Chiave API",
@@ -136,13 +134,11 @@
         "monthly": "Token del mese"
       }
     },
-    "name": "Nome",
-    "neverExpires": "Nessuna scadenza",
     "noQuotaData": "Nessun dato di utilizzo della quota",
     "noWindowInfo": "Nessuna finestra temporale",
     "notActivated": "In attesa di attivazione",
     "notRateLimited": "Nessun limite attivo",
-    "permissions": "Autorizzazioni",
+    "permissions": "Permessi",
     "queriedKeys": "Chiavi cercate",
     "quotaWindow": "Finestra di quota",
     "rateLimited": "Frequenza limitata",
@@ -152,7 +148,6 @@
     "serviceRate": "{service}: {rate}x",
     "serviceRates": "Moltiplicatori per servizio",
     "sessionWindow": "Finestra di sessione",
-    "status": "Stato",
     "statusUnknown": "Stato sconosciuto",
     "topContributors": "Quota dei primi 3",
     "totalCost": "Costo totale",
@@ -160,10 +155,9 @@
     "totalTokens": "Token totali",
     "usageOverview": "Panoramica utilizzo",
     "validKeys": "Chiavi valide",
-    "weekly": "Sett."
+    "weekly": "Settimana"
   },
   "page": {
-    "adminPanel": "Amministrazione",
     "notice": {
       "dontShowAgain": "Non mostrare più in questa sessione",
       "ok": "Ho capito",
@@ -208,7 +202,7 @@
       },
       "empty": "Nessun riscatto",
       "quota": "Quota +{amount}",
-      "revoked": "Revocato",
+      "revoked": "Revocata",
       "time": "Validità +{amount}"
     },
     "historyTab": "Cronologia riscatti",
@@ -240,18 +234,10 @@
   "tokens": {
     "cacheCreate": "Token scrittura cache",
     "cacheRead": "Token lettura cache",
-    "input": "Token di input",
-    "output": "Token di output",
     "title": "Ripartizione dei token",
     "total": {
       "daily": "Totale di oggi",
       "monthly": "Totale del mese"
     }
-  },
-  "usage": {
-    "cacheCreate": "Scrittura cache",
-    "cacheRead": "Lettura cache",
-    "input": "Input",
-    "output": "Output"
   }
 }

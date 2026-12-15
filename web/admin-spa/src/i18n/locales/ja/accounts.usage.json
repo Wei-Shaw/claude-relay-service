@@ -2,43 +2,28 @@
   "back": "← 戻る",
   "card": {
     "cache": "キャッシュ書込/読取：{create} / {read}",
-    "cost": "コスト：{value}",
-    "input": "入力：{value}",
     "model": "モデル：{value}",
-    "output": "出力：{value}",
     "totalTokens": "総トークン数：{value}"
   },
   "channel": "チャネル：{name}",
   "claudeOfficial": "Claude 公式",
   "columns": {
-    "actions": "操作",
-    "apiKey": "API キー",
-    "cache": "キャッシュ (書込/読取)",
-    "cost": "コスト",
-    "input": "入力",
-    "model": "モデル",
-    "output": "出力",
+    "cache": "キャッシュ（書込/読取）",
     "time": "日時",
     "totalTokens": "総トークン数"
   },
   "csv": {
-    "apiKey": "API キー",
     "cacheCreateTokens": "キャッシュ書き込みトークン",
     "cacheReadTokens": "キャッシュ読み取りトークン",
-    "cost": "コスト",
     "inputTokens": "入力トークン",
-    "model": "モデル",
     "outputTokens": "出力トークン",
     "time": "日時",
     "totalTokens": "総トークン数"
   },
-  "details": "詳細",
   "empty": "記録がありません",
-  "exportCsv": "CSV をエクスポート",
-  "eyebrow": "アカウントのリクエスト履歴",
+  "eyebrow": "アカウントのリクエストのタイムライン",
   "filters": {
     "allKeys": "すべての API キー",
-    "allModels": "すべてのモデル",
     "end": "終了日時",
     "newest": "新しい順",
     "oldest": "古い順",
@@ -49,17 +34,13 @@
   "latestRecords": "直近 {count} 件の記録を表示",
   "messages": {
     "exportFailed": "エクスポートに失敗しました：{error}",
-    "exported": "CSV をエクスポートしました",
-    "loadFailed": "リクエスト記録の読み込みに失敗しました：{error}",
-    "nothingToExport": "エクスポートできる記録がありません"
+    "loadFailed": "リクエスト記録の読み込みに失敗しました：{error}"
   },
   "summary": {
-    "avgCost": "平均コスト/回",
+    "avgCost": "リクエストあたりの平均コスト",
     "cost": "総コスト",
     "requests": "総リクエスト数",
     "tokens": "総トークン数"
   },
-  "total": "全 {count} 件",
-  "unknownChannel": "不明なチャネル",
   "unknownKey": "不明なキー"
 }

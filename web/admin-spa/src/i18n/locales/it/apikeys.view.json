@@ -1,6 +1,5 @@
 {
   "actions": {
-    "details": "Dettagli",
     "disable": "Disabilita",
     "editExpiry": "Modifica data di scadenza",
     "enable": "Abilita",
@@ -16,26 +15,18 @@
     "consoleMissing": "⚠️ Account Console inesistente",
     "dedicated": "🔒 Dedicato-{name}",
     "group": "Gruppo-{name}",
-    "missing": "⚠️ {name} (account inesistente)",
-    "unknownAccount": "Account sconosciuto"
+    "missing": "⚠️ {name} (account inesistente)"
   },
   "columns": {
     "account": "Account",
-    "actions": "Azioni",
-    "cost": "Costo",
-    "createdAt": "Creazione",
+    "createdAt": "Creata il",
     "creator": "Creatore",
-    "deletedAt": "Eliminazione",
+    "deletedAt": "Eliminata il",
     "deletedBy": "Eliminata da",
     "expiresAt": "Data di scadenza",
     "indexUpdating": "Aggiornamento indice",
-    "lastUsed": "Ultimo utilizzo",
     "limits": "Limiti",
-    "name": "Nome",
-    "requests": "Richieste",
-    "status": "Stato",
-    "tags": "Tag",
-    "tokens": "Token"
+    "tags": "Tag"
   },
   "confirm": {
     "batchDelete": {
@@ -48,9 +39,7 @@
       "title": "Rimuovi tutte le chiavi API eliminate"
     },
     "delete": {
-      "confirm": "Elimina",
-      "message": "Eliminare questa chiave API? L'operazione è irreversibile.",
-      "title": "Elimina chiave API"
+      "message": "Eliminare questa chiave API? L'operazione è irreversibile."
     },
     "disable": {
       "confirm": "Disabilita",
@@ -79,7 +68,7 @@
     "updatingRetry": "L'indice di ordinamento per costo è in aggiornamento. Riprovare più tardi."
   },
   "deleted": {
-    "admin": "Admin",
+    "admin": "Amministratore",
     "clearAll": "Rimuovi tutte le eliminate ({count})",
     "empty": "Nessuna chiave API eliminata",
     "emptyHint": "Le chiavi API eliminate compaiono qui.",
@@ -88,7 +77,6 @@
     "restoreTitle": "Ripristina chiave API"
   },
   "export": {
-    "allServices": "Tutti i servizi",
     "columns": {
       "activated": "Attivata",
       "activatedAt": "Data di attivazione",
@@ -120,7 +108,7 @@
       "name": "Nome",
       "openaiAccount": "Account OpenAI dedicato",
       "outputTokens": "Token di output",
-      "permissions": "Autorizzazioni dei servizi",
+      "permissions": "Permessi dei servizi",
       "rateLimitRequests": "Richieste per finestra",
       "rateLimitWindow": "Finestra limite di frequenza (minuti)",
       "requests": "Richieste totali",
@@ -156,7 +144,6 @@
     }
   },
   "filters": {
-    "allModels": "Tutti i modelli",
     "allTags": "Tutti i tag",
     "endDate": "Data di fine",
     "rangeSeparator": "a",
@@ -179,7 +166,6 @@
   "limits": {
     "daily": "Limite giornaliero",
     "total": "Limite di costo totale",
-    "unlimited": "Illimitato",
     "weeklyClaude": "Limite sett. Claude",
     "window": "Costo finestra",
     "windowMinutes": "Finestra di {count} min",
@@ -193,7 +179,6 @@
   "mobile": {
     "account": "Account",
     "cumulative": "Utilizzo cumulativo",
-    "requests": "Richieste",
     "todayUsage": "Utilizzo di oggi"
   },
   "modelStats": {
@@ -221,20 +206,16 @@
   },
   "pagination": {
     "perPage": "Mostra",
-    "perPageUnit": "per pagina",
-    "total": "{count} record | {count} record"
+    "perPageUnit": "per pagina"
   },
   "relative": {
     "daysAgo": "{count} giorno fa | {count} giorni fa",
     "hoursAgo": "{count} ora fa | {count} ore fa",
-    "justNow": "Proprio ora",
     "minutesAgo": "{count} minuto fa | {count} minuti fa"
   },
   "subtitle": "Gestione e monitoraggio delle chiavi API",
   "table": {
-    "clickToCopy": "Fare clic per copiare",
     "expired": "Scaduta",
-    "neverExpires": "Nessuna scadenza",
     "neverUsed": "Mai utilizzata",
     "noTags": "Nessun tag",
     "noUsageAccount": "Nessun account utilizzato",

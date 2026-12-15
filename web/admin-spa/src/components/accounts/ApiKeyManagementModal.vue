@@ -619,7 +619,7 @@ const loadApiKeys = async () => {
 const deleteApiKey = async (apiKey) => {
   if (
     !(await showConfirm(
-      t('accounts.components.apiKeys.deleteTitle'),
+      t('common.actions.deleteApiKey'),
       t('accounts.components.apiKeys.deleteMessage', { key: maskApiKey(apiKey.key) }),
       t('common.actions.delete'),
       t('common.actions.cancel'),

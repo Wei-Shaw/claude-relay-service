@@ -584,7 +584,7 @@
                               >{{ TECH.geminiApi }}</span
                             >
                             <span class="text-xs text-gray-500 dark:text-gray-400">{{
-                              t('accounts.form.apiKeyLabelPlain')
+                              t('common.fields.apiKey')
                             }}</span>
                           </div>
                         </div>
@@ -832,7 +832,7 @@
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                   @change="updateAccountExpireAt"
                 >
-                  <option value="">{{ t('accounts.form.expiry.never') }}</option>
+                  <option value="">{{ t('common.states.neverExpires') }}</option>
                   <option value="30d">{{ t('accounts.form.expiry.days', 30) }}</option>
                   <option value="90d">{{ t('accounts.form.expiry.days', 90) }}</option>
                   <option value="180d">{{ t('accounts.form.expiry.days', 180) }}</option>
@@ -2642,7 +2642,7 @@
                 @click="createAccount"
               >
                 <div v-if="loading" class="loading-spinner mr-2" />
-                {{ loading ? t('accounts.form.creating') : t('common.actions.create') }}
+                {{ loading ? t('common.states.creating') : t('common.actions.create') }}
               </button>
             </div>
           </div>
@@ -3114,7 +3114,7 @@
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 @change="updateAccountExpireAt"
               >
-                <option value="">{{ t('accounts.form.expiry.never') }}</option>
+                <option value="">{{ t('common.states.neverExpires') }}</option>
                 <option value="30d">{{ t('accounts.form.expiry.days', 30) }}</option>
                 <option value="90d">{{ t('accounts.form.expiry.days', 90) }}</option>
                 <option value="180d">{{ t('accounts.form.expiry.days', 180) }}</option>
@@ -3455,7 +3455,7 @@
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700">{{
-                t('accounts.form.apiKeyLabelPlain')
+                t('common.fields.apiKey')
               }}</label>
               <input
                 v-model="form.apiKey"
@@ -4270,7 +4270,7 @@
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
-                t('accounts.form.apiKeyLabelPlain')
+                t('common.fields.apiKey')
               }}</label>
               <input
                 v-model="form.apiKey"
@@ -4524,7 +4524,7 @@
               @click="updateAccount"
             >
               <div v-if="loading" class="loading-spinner mr-2" />
-              {{ loading ? t('accounts.form.updating') : t('accounts.form.update') }}
+              {{ loading ? t('common.states.updating') : t('accounts.form.update') }}
             </button>
           </div>
         </div>
@@ -7381,7 +7381,7 @@ const clearUnifiedCache = async () => {
     // Failed to clear unified User-Agent cache
     showToast(
       t('accounts.form.toast.clearCacheFailedWith', {
-        error: error.message || t('common.testModal.unknownError')
+        error: error.message || t('common.messages.unknownError')
       }),
       'error'
     )

@@ -20,13 +20,18 @@
     "add": "Ajouter",
     "back": "Retour",
     "cancel": "Annuler",
+    "clickToCopy": "Cliquer pour copier",
     "close": "Fermer",
     "confirm": "Confirmer",
+    "confirmDelete": "Supprimer",
     "continue": "Continuer",
     "copy": "Copier",
     "create": "Créer",
     "delete": "Supprimer",
+    "deleteApiKey": "Supprimer la clé d'API",
+    "details": "Détails",
     "edit": "Modifier",
+    "exportCsv": "Exporter en CSV",
     "more": "Plus d'actions",
     "ok": "OK",
     "refresh": "Actualiser",
@@ -41,12 +46,53 @@
     "placeholder": "Sélectionner",
     "selectedCount": "{count} sélectionné | {count} sélectionnés"
   },
+  "fields": {
+    "actions": "Actions",
+    "adminPanel": "Administration",
+    "allServices": "Tous les services",
+    "apiKey": "Clé d'API",
+    "balanceValue": "Solde : {value}",
+    "cacheCreate": "Écriture du cache",
+    "cacheRead": "Lecture du cache",
+    "cost": "Coût",
+    "costValue": "Coût : {value}",
+    "input": "Entrée",
+    "inputTokens": "Jetons d'entrée",
+    "inputValue": "Entrée : {value}",
+    "lastUsed": "Dernière utilisation",
+    "model": "Modèle",
+    "name": "Nom",
+    "output": "Sortie",
+    "outputTokens": "Jetons de sortie",
+    "outputValue": "Sortie : {value}",
+    "platform": "Plateforme",
+    "requests": "Requêtes",
+    "requestsShort": "Requêtes",
+    "status": "Statut",
+    "tokens": "Jetons",
+    "totalCost": "Coût total",
+    "unknownAccount": "Compte inconnu",
+    "unknownChannel": "Canal inconnu",
+    "username": "Nom d'utilisateur"
+  },
+  "filters": {
+    "all": "Tous",
+    "allAccounts": "Tous les comptes",
+    "allModels": "Tous les modèles"
+  },
   "language": {
     "loadFailed": "Impossible de charger la langue",
     "select": "Choisir la langue"
   },
   "loading": "Chargement...",
   "logo": "Logo",
+  "messages": {
+    "csvExported": "CSV exporté",
+    "nothingToExport": "Aucun enregistrement à exporter",
+    "settingsSaved": "Paramètres enregistrés",
+    "testFailed": "Échec du test",
+    "unknownError": "Erreur inconnue"
+  },
   "modelSelector": {
     "backToList": "Revenir à la liste",
     "custom": "Modèle personnalisé...",
@@ -54,7 +100,17 @@
   },
   "no": "Non",
   "noData": "Aucune donnée",
+  "pagination": {
+    "total": "{count} enregistrement | {count} enregistrements"
+  },
   "saving": "Enregistrement...",
+  "states": {
+    "creating": "Création...",
+    "neverExpires": "N'expire jamais",
+    "refreshing": "Actualisation...",
+    "unlimited": "Illimité",
+    "updating": "Mise à jour..."
+  },
   "status": {
     "active": "Actif",
     "disabled": "Désactivé",
@@ -67,7 +123,6 @@
   "testModal": {
     "accountType": "Type de compte",
     "aiResponse": "Réponse de l'IA",
-    "apiKey": "Clé d'API",
     "chars": "{count} caractère | {count} caractères",
     "connectionFailed": "Échec de la connexion",
     "currentApiKey": "Clé d'API actuelle",
@@ -78,7 +133,6 @@
     "idleApiKey": "Cliquez sur le bouton ci-dessous pour tester la connectivité de la clé d'API.",
     "maxTokens": "Jetons de sortie max.",
     "model": "Modèle de test",
-    "platformType": "Plateforme",
     "prompt": "Prompt",
     "promptPlaceholder": "Saisissez le prompt de test...",
     "retest": "Relancer le test",
@@ -96,8 +150,6 @@
     "testingDescription": "Envoi de la requête de test, en attente de la réponse",
     "titleAccount": "Test de connectivité du compte",
     "titleApiKey": "Test du point de terminaison de la clé d'API",
-    "unknownAccount": "Compte inconnu",
-    "unknownError": "Erreur inconnue",
     "waiting": "En attente de la réponse..."
   },
   "theme": {
@@ -119,6 +171,10 @@
     },
     "toggle": "Changer de thème",
     "toggleTitle": "Cliquez pour changer de thème - {mode}"
+  },
+  "units": {
+    "days": "Jours",
+    "minutes": "{minutes} min"
   },
   "yes": "Oui"
 }

@@ -20,13 +20,18 @@
     "add": "新增",
     "back": "返回",
     "cancel": "取消",
+    "clickToCopy": "按一下以複製",
     "close": "關閉",
     "confirm": "確認",
+    "confirmDelete": "確定刪除",
     "continue": "繼續",
     "copy": "複製",
     "create": "建立",
     "delete": "刪除",
+    "deleteApiKey": "刪除 API Key",
+    "details": "詳情",
     "edit": "編輯",
+    "exportCsv": "匯出 CSV",
     "more": "更多操作",
     "ok": "確定",
     "refresh": "重新整理",
@@ -41,12 +46,53 @@
     "placeholder": "請選擇",
     "selectedCount": "已選 {count} 個"
   },
+  "fields": {
+    "actions": "操作",
+    "adminPanel": "管理後台",
+    "allServices": "全部服務",
+    "apiKey": "API Key",
+    "balanceValue": "餘額: {value}",
+    "cacheCreate": "快取寫入",
+    "cacheRead": "快取讀取",
+    "cost": "費用",
+    "costValue": "費用：{value}",
+    "input": "輸入",
+    "inputTokens": "輸入 Token",
+    "inputValue": "輸入：{value}",
+    "lastUsed": "最後使用",
+    "model": "模型",
+    "name": "名稱",
+    "output": "輸出",
+    "outputTokens": "輸出 Token",
+    "outputValue": "輸出：{value}",
+    "platform": "平台類型",
+    "requests": "請求數",
+    "requestsShort": "請求",
+    "status": "狀態",
+    "tokens": "Token",
+    "totalCost": "總費用",
+    "unknownAccount": "未知帳戶",
+    "unknownChannel": "未知管道",
+    "username": "使用者名稱"
+  },
+  "filters": {
+    "all": "全部",
+    "allAccounts": "所有帳戶",
+    "allModels": "所有模型"
+  },
   "language": {
     "loadFailed": "語言載入失敗",
     "select": "選擇語言"
   },
   "loading": "載入中...",
   "logo": "Logo",
+  "messages": {
+    "csvExported": "匯出 CSV 成功",
+    "nothingToExport": "沒有可匯出的紀錄",
+    "settingsSaved": "設定已儲存",
+    "testFailed": "測試失敗",
+    "unknownError": "未知錯誤"
+  },
   "modelSelector": {
     "backToList": "返回清單",
     "custom": "自訂模型...",
@@ -54,7 +100,17 @@
   },
   "no": "否",
   "noData": "暫無資料",
+  "pagination": {
+    "total": "共 {count} 筆紀錄"
+  },
   "saving": "儲存中...",
+  "states": {
+    "creating": "建立中...",
+    "neverExpires": "永不過期",
+    "refreshing": "重新整理中...",
+    "unlimited": "無限制",
+    "updating": "更新中..."
+  },
   "status": {
     "active": "活躍",
     "disabled": "停用",
@@ -67,18 +123,16 @@
   "testModal": {
     "accountType": "帳戶類型",
     "aiResponse": "AI 回應",
-    "apiKey": "API Key",
     "chars": "{count} 字元",
     "connectionFailed": "連線失敗",
     "currentApiKey": "目前的 API Key",
     "duration": "耗時 {seconds} 秒",
     "endpoint": "測試端點",
     "errorDescription": "無法連線到 {api}",
-    "idleAccount": "點擊下方按鈕開始測試帳戶連線",
-    "idleApiKey": "點擊下方按鈕開始測試 API Key 連線",
+    "idleAccount": "按一下下方按鈕開始測試帳戶連線",
+    "idleApiKey": "按一下下方按鈕開始測試 API Key 連線",
     "maxTokens": "最大輸出 Token",
     "model": "測試模型",
-    "platformType": "平台類型",
     "prompt": "提示詞",
     "promptPlaceholder": "輸入測試提示詞...",
     "retest": "重新測試",
@@ -96,8 +150,6 @@
     "testingDescription": "正在傳送測試請求並等待回應",
     "titleAccount": "帳戶連線測試",
     "titleApiKey": "API Key 端點測試",
-    "unknownAccount": "未知帳戶",
-    "unknownError": "未知錯誤",
     "waiting": "等待回應中..."
   },
   "theme": {
@@ -118,7 +170,11 @@
       "rouge": "胭脂"
     },
     "toggle": "切換主題",
-    "toggleTitle": "點擊切換主題 - {mode}"
+    "toggleTitle": "按一下切換主題 - {mode}"
+  },
+  "units": {
+    "days": "天",
+    "minutes": "{minutes}分鐘"
   },
   "yes": "是"
 }

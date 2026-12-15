@@ -53,7 +53,6 @@
     "concurrentQueueDesc": "当 API Key 并发请求超限时进入队列等待，而非直接拒绝",
     "concurrentTimeout": "排队超时时间（毫秒）",
     "concurrentTimeoutHint": "请求在排队中等待的最大时间，超时将返回 429 错误（5秒-5分钟，默认10秒）",
-    "days": "天",
     "delay": "请求间隔（毫秒）",
     "delayHint": "同一账户的用户消息请求之间的最小间隔时间（0-10000毫秒）",
     "errors": {
@@ -122,7 +121,6 @@
       "passive": "被动",
       "timeSensitive": "时效性"
     },
-    "name": "名称",
     "namePlaceholder": "例如：运维群通知、开发测试群",
     "pass": "密码 / 应用密码",
     "passHint": "建议使用应用专用密码，而非邮箱登录密码",
@@ -160,7 +158,6 @@
     "toHint": "接收通知的邮箱地址",
     "type": "平台类型",
     "typeLocked": "编辑模式下不能更改平台类型",
-    "user": "用户名",
     "webhookUrl": "Webhook URL"
   },
   "howItWorks": "工作原理：",
@@ -171,10 +168,7 @@
   "loadingConfig": "正在加载配置...",
   "optional": "(可选)",
   "pricing": {
-    "all": "全部",
     "columns": {
-      "cacheCreate": "缓存创建",
-      "cacheRead": "缓存读取",
       "context": "上下文窗口",
       "input": "输入 $/MTok",
       "name": "模型名称",
@@ -188,7 +182,6 @@
     "refreshFailed": "刷新失败",
     "refreshNow": "立即刷新",
     "refreshed": "价格数据已刷新",
-    "refreshing": "刷新中...",
     "searchPlaceholder": "搜索模型名称...",
     "showing": "显示 {shown} / {count} 个模型",
     "statusFailed": "获取价格状态失败"
@@ -259,7 +252,6 @@
     "sendTest": "发送测试通知",
     "signEnabled": "已启用签名验证",
     "testConnection": "测试连接",
-    "testFailed": "测试失败",
     "testSent": "测试通知已发送",
     "testSuccess": "测试成功",
     "timeout": "超时时间 (毫秒)",

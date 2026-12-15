@@ -12,7 +12,7 @@
     "error": "Fehler",
     "pending": "Prüfung ausstehend",
     "quotaExceeded": "Kontingent überschritten",
-    "rateLimited": "Ratenlimit erreicht",
+    "rateLimited": "Limitiert",
     "tokenError": "Token-Fehler",
     "unauthorized": "Nicht autorisiert"
   },
@@ -20,13 +20,18 @@
     "add": "Hinzufügen",
     "back": "Zurück",
     "cancel": "Abbrechen",
+    "clickToCopy": "Zum Kopieren klicken",
     "close": "Schließen",
     "confirm": "Bestätigen",
+    "confirmDelete": "Löschen",
     "continue": "Weiter",
     "copy": "Kopieren",
     "create": "Erstellen",
     "delete": "Löschen",
+    "deleteApiKey": "API-Schlüssel löschen",
+    "details": "Details",
     "edit": "Bearbeiten",
+    "exportCsv": "CSV exportieren",
     "more": "Weitere Aktionen",
     "ok": "OK",
     "refresh": "Aktualisieren",
@@ -41,12 +46,53 @@
     "placeholder": "Auswählen",
     "selectedCount": "{count} ausgewählt | {count} ausgewählt"
   },
+  "fields": {
+    "actions": "Aktionen",
+    "adminPanel": "Verwaltung",
+    "allServices": "Alle Dienste",
+    "apiKey": "API-Schlüssel",
+    "balanceValue": "Guthaben: {value}",
+    "cacheCreate": "Cache-Schreiben",
+    "cacheRead": "Cache-Lesen",
+    "cost": "Kosten",
+    "costValue": "Kosten: {value}",
+    "input": "Eingabe",
+    "inputTokens": "Eingabetokens",
+    "inputValue": "Eingabe: {value}",
+    "lastUsed": "Zuletzt verwendet",
+    "model": "Modell",
+    "name": "Name",
+    "output": "Ausgabe",
+    "outputTokens": "Ausgabetokens",
+    "outputValue": "Ausgabe: {value}",
+    "platform": "Plattform",
+    "requests": "Anfragen",
+    "requestsShort": "Anfragen",
+    "status": "Status",
+    "tokens": "Tokens",
+    "totalCost": "Gesamtkosten",
+    "unknownAccount": "Unbekanntes Konto",
+    "unknownChannel": "Unbekannter Kanal",
+    "username": "Benutzername"
+  },
+  "filters": {
+    "all": "Alle",
+    "allAccounts": "Alle Konten",
+    "allModels": "Alle Modelle"
+  },
   "language": {
     "loadFailed": "Sprache konnte nicht geladen werden",
     "select": "Sprache wählen"
   },
   "loading": "Wird geladen...",
   "logo": "Logo",
+  "messages": {
+    "csvExported": "CSV exportiert",
+    "nothingToExport": "Keine Einträge zum Exportieren",
+    "settingsSaved": "Einstellungen gespeichert",
+    "testFailed": "Test fehlgeschlagen",
+    "unknownError": "Unbekannter Fehler"
+  },
   "modelSelector": {
     "backToList": "Zurück zur Liste",
     "custom": "Eigenes Modell...",
@@ -54,7 +100,17 @@
   },
   "no": "Nein",
   "noData": "Keine Daten",
+  "pagination": {
+    "total": "{count} Eintrag | {count} Einträge"
+  },
   "saving": "Wird gespeichert...",
+  "states": {
+    "creating": "Wird erstellt...",
+    "neverExpires": "Kein Ablauf",
+    "refreshing": "Wird aktualisiert...",
+    "unlimited": "Unbegrenzt",
+    "updating": "Wird aktualisiert..."
+  },
   "status": {
     "active": "Aktiv",
     "disabled": "Deaktiviert",
@@ -67,7 +123,6 @@
   "testModal": {
     "accountType": "Kontotyp",
     "aiResponse": "KI-Antwort",
-    "apiKey": "API-Schlüssel",
     "chars": "{count} Zeichen | {count} Zeichen",
     "connectionFailed": "Verbindung fehlgeschlagen",
     "currentApiKey": "Aktueller API-Schlüssel",
@@ -78,7 +133,6 @@
     "idleApiKey": "Klicken Sie unten auf die Schaltfläche, um die Verbindung des API-Schlüssels zu testen.",
     "maxTokens": "Max. Ausgabetokens",
     "model": "Testmodell",
-    "platformType": "Plattform",
     "prompt": "Prompt",
     "promptPlaceholder": "Testprompt eingeben...",
     "retest": "Erneut testen",
@@ -88,17 +142,15 @@
       "error": "Test fehlgeschlagen",
       "idle": "Bereit",
       "success": "Test erfolgreich",
-      "testing": "Test läuft..."
+      "testing": "Wird getestet..."
     },
     "successAccount": "Das Konto kann {api} erreichen.",
     "successApiKey": "Der API-Schlüssel kann den Dienst erreichen.",
-    "testing": "Test läuft...",
+    "testing": "Wird getestet...",
     "testingDescription": "Testanfrage wird gesendet, Antwort wird erwartet",
     "titleAccount": "Konto-Verbindungstest",
     "titleApiKey": "API-Schlüssel-Endpunkttest",
-    "unknownAccount": "Unbekanntes Konto",
-    "unknownError": "Unbekannter Fehler",
-    "waiting": "Warte auf Antwort..."
+    "waiting": "Warten auf Antwort..."
   },
   "theme": {
     "auto": "Systemstandard",
@@ -118,7 +170,11 @@
       "rouge": "Karmin"
     },
     "toggle": "Design wechseln",
-    "toggleTitle": "Klicken Sie, um das Design zu wechseln - {mode}"
+    "toggleTitle": "Design wechseln – {mode}"
+  },
+  "units": {
+    "days": "Tage",
+    "minutes": "{minutes} Min."
   },
   "yes": "Ja"
 }

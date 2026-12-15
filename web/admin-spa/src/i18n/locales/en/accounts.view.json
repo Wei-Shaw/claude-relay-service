@@ -1,7 +1,6 @@
 {
   "actions": {
     "deleteTitle": "Delete account",
-    "details": "Details",
     "detailsTitle": "View usage details",
     "disableScheduling": "Click to stop scheduling",
     "editTitle": "Edit account",
@@ -22,7 +21,6 @@
     "test": "Test",
     "testTitle": "Test account connectivity"
   },
-  "authApiKey": "API key",
   "badges": {
     "customRelay": "Custom relay",
     "dedicated": "Dedicated",
@@ -32,21 +30,16 @@
     "shared": "Shared"
   },
   "balance": {
-    "noScriptOnPage": "No balance script on this page, nothing to refresh",
-    "refreshTooltip": "Refresh the balances on this page (accounts with a balance script only)",
-    "refreshing": "Refreshing..."
+    "noScriptOnPage": "No account on this page has a balance script; nothing to refresh",
+    "refreshTooltip": "Refresh the balances on this page (accounts with a balance script only)"
   },
   "columns": {
-    "actions": "Actions",
     "balance": "Balance/quota",
     "expiresAt": "Expiration date",
-    "lastUsed": "Last used",
-    "name": "Name",
     "platform": "Platform/type",
     "priority": "Priority",
     "proxy": "Proxy",
     "sessionWindow": "Session window",
-    "status": "Status",
     "todayUsage": "Usage today"
   },
   "confirm": {
@@ -65,14 +58,12 @@
     "resetButton": "Reset",
     "resetTitle": "Reset account status"
   },
-  "copyTitle": "Click to copy",
   "duration": {
     "days": "{days}d | {days}d",
     "daysHours": "{days}d {hours}h | {days}d {hours}h",
     "hours": "{hours}h",
     "hoursMinutes": "{hours}h {minutes} min",
-    "minutes": "{minutes} min",
-    "seconds": "{seconds} s"
+    "seconds": "{seconds}s"
   },
   "empty": "No accounts",
   "emptyHint": "Click the button above to add your first account",
@@ -85,7 +76,6 @@
     "status": "Select status"
   },
   "groupFilter": {
-    "all": "All accounts",
     "ungrouped": "Ungrouped accounts"
   },
   "keyCount": "x{count}",
@@ -95,9 +85,9 @@
     "accountNotFound": "Account not found",
     "balanceQueryFailed": "Failed to query the balance",
     "balanceRefreshPartial": "Refresh done: {success} succeeded, {failed} failed",
-    "balanceRefreshPartialSkipped": "Refresh done: {success} succeeded, {failed} failed, skipped without script: {skipped}",
+    "balanceRefreshPartialSkipped": "Refresh done: {success} succeeded, {failed} failed, {skipped} skipped (no script)",
     "balanceRefreshed": "Balance refreshed for {success} account | Balances refreshed for {success} accounts",
-    "balanceRefreshedSkipped": "Balance refreshed for {success} account; skipped without script: {skipped} | Balances refreshed for {success} accounts; skipped without script: {skipped}",
+    "balanceRefreshedSkipped": "Balance refreshed for {success} account; {skipped} skipped (no script) | Balances refreshed for {success} accounts; {skipped} skipped (no script)",
     "balanceScriptSaved": "Balance script saved",
     "batchDeleteFailed": "Failed to delete {count} account:\n{details} | Failed to delete {count} accounts:\n{details}",
     "batchDeleted": "{count} account deleted | {count} accounts deleted",
@@ -130,13 +120,11 @@
     "usageLoadFailed": "Failed to load the account usage details",
     "usageUnsupported": "Usage details are not available for this account type"
   },
-  "neverExpires": "Never expires",
   "neverUsed": "Never used",
   "noProxy": "No proxy",
   "pagination": {
     "perPage": "Show",
-    "perPageUnit": "per page",
-    "total": "{count} record | {count} records"
+    "perPageUnit": "per page"
   },
   "platforms": {
     "all": "All platforms",
@@ -172,7 +160,7 @@
     "schedulingPaused": "Scheduling paused",
     "statusError": "Account in error",
     "subscriptionExpired": "Subscription expired",
-    "tempError": "Temporary error (upstream error)",
+    "tempError": "Temporary error (upstream)",
     "tempPausedDetail": "Temporarily paused ({detail})",
     "upstreamBanned": "Account banned by the upstream",
     "upstreamOverloaded": "Upstream overload protection (529)"
@@ -180,7 +168,6 @@
   "relative": {
     "daysAgo": "{count} day ago | {count} days ago",
     "hoursAgo": "{count} hour ago | {count} hours ago",
-    "justNow": "Just now",
     "minutesAgo": "{count} min ago | {count} min ago"
   },
   "sessionHelp": {
@@ -216,7 +203,6 @@
   "stats": {
     "note": "Note: the rate limit columns count the accounts whose remaining rate limit time falls in that range",
     "other": "Other",
-    "platform": "Platform",
     "rateLimit0to1": "Rate limited 0-1h",
     "rateLimit12to24": "Rate limited 12-24h",
     "rateLimit1to5": "Rate limited 1-5h",
@@ -234,7 +220,6 @@
     "notRoutableTitle": "Why it is not routable",
     "overloaded": "Overload protection",
     "paused": "Paused",
-    "rateLimited": "Rate limited",
     "tempError": "Temporary error",
     "tempPaused": "Temporarily paused",
     "unschedulable": "Not schedulable"

@@ -1,6 +1,5 @@
 {
   "actions": {
-    "details": "详情",
     "disable": "禁用",
     "editExpiry": "编辑过期时间",
     "enable": "激活",
@@ -16,26 +15,18 @@
     "consoleMissing": "⚠️ Console账户不存在",
     "dedicated": "🔒 专属-{name}",
     "group": "分组-{name}",
-    "missing": "⚠️ {name} (账户不存在)",
-    "unknownAccount": "未知账户"
+    "missing": "⚠️ {name} (账户不存在)"
   },
   "columns": {
     "account": "所属账号",
-    "actions": "操作",
-    "cost": "费用",
     "createdAt": "创建时间",
     "creator": "创建者",
     "deletedAt": "删除时间",
     "deletedBy": "删除者",
     "expiresAt": "过期时间",
     "indexUpdating": "索引更新中",
-    "lastUsed": "最后使用",
     "limits": "限制",
-    "name": "名称",
-    "requests": "请求数",
-    "status": "状态",
-    "tags": "标签",
-    "tokens": "Token"
+    "tags": "标签"
   },
   "confirm": {
     "batchDelete": {
@@ -48,9 +39,7 @@
       "title": "清空所有已删除的 API Keys"
     },
     "delete": {
-      "confirm": "确定删除",
-      "message": "确定要删除这个 API Key 吗？此操作不可恢复。",
-      "title": "删除 API Key"
+      "message": "确定要删除这个 API Key 吗？此操作不可恢复。"
     },
     "disable": {
       "confirm": "确定禁用",
@@ -88,7 +77,6 @@
     "restoreTitle": "恢复 API Key"
   },
   "export": {
-    "allServices": "全部服务",
     "columns": {
       "activated": "已激活",
       "activatedAt": "激活时间",
@@ -156,7 +144,6 @@
     }
   },
   "filters": {
-    "allModels": "所有模型",
     "allTags": "所有标签",
     "endDate": "结束日期",
     "rangeSeparator": "至",
@@ -179,7 +166,6 @@
   "limits": {
     "daily": "每日限制",
     "total": "总费用限制",
-    "unlimited": "无限制",
     "weeklyClaude": "Claude 周限制",
     "window": "窗口费用",
     "windowMinutes": "{count}分钟窗口",
@@ -193,7 +179,6 @@
   "mobile": {
     "account": "账号",
     "cumulative": "累计统计",
-    "requests": "请求",
     "todayUsage": "今日使用"
   },
   "modelStats": {
@@ -221,20 +206,16 @@
   },
   "pagination": {
     "perPage": "每页显示",
-    "perPageUnit": "条",
-    "total": "共 {count} 条记录"
+    "perPageUnit": "条"
   },
   "relative": {
     "daysAgo": "{count} 天前",
     "hoursAgo": "{count} 小时前",
-    "justNow": "刚刚",
     "minutesAgo": "{count} 分钟前"
   },
   "subtitle": "管理和监控您的 API 密钥",
   "table": {
-    "clickToCopy": "点击复制",
     "expired": "已过期",
-    "neverExpires": "永不过期",
     "neverUsed": "从未使用",
     "noTags": "无标签",
     "noUsageAccount": "暂无使用账号",

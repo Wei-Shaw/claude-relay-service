@@ -2,56 +2,39 @@
   "back": "← Indietro",
   "card": {
     "cache": "Cache scr./lett.: {create} / {read}",
-    "cost": "Costo: {value}",
-    "input": "Input: {value}",
     "model": "Modello: {value}",
-    "output": "Output: {value}",
     "totalTokens": "Token totali: {value}"
   },
   "channel": "Canale: {name}",
   "claudeOfficial": "Claude (ufficiale)",
   "columns": {
-    "actions": "Azioni",
-    "apiKey": "Chiave API",
     "cache": "Cache (scr./lett.)",
-    "cost": "Costo",
-    "input": "Input",
-    "model": "Modello",
-    "output": "Output",
-    "time": "Ora",
+    "time": "Data e ora",
     "totalTokens": "Token totali"
   },
   "csv": {
-    "apiKey": "Chiave API",
     "cacheCreateTokens": "Token di scrittura cache",
     "cacheReadTokens": "Token di lettura cache",
-    "cost": "Costo",
     "inputTokens": "Token di input",
-    "model": "Modello",
     "outputTokens": "Token di output",
-    "time": "Ora",
+    "time": "Data e ora",
     "totalTokens": "Token totali"
   },
-  "details": "Dettagli",
   "empty": "Nessun record",
-  "exportCsv": "Esporta CSV",
   "eyebrow": "Cronologia delle richieste dell'account",
   "filters": {
     "allKeys": "Tutte le chiavi API",
-    "allModels": "Tutti i modelli",
-    "end": "Fine",
+    "end": "Data di fine",
     "newest": "Più recenti",
     "oldest": "Meno recenti",
     "sort": "Ordinamento",
-    "start": "Inizio"
+    "start": "Data di inizio"
   },
   "id": "ID: {id}",
   "latestRecords": "Ultimi {count} record",
   "messages": {
     "exportFailed": "Esportazione non riuscita: {error}",
-    "exported": "CSV esportato",
-    "loadFailed": "Impossibile caricare i record delle richieste: {error}",
-    "nothingToExport": "Nessun record da esportare"
+    "loadFailed": "Impossibile caricare i record delle richieste: {error}"
   },
   "summary": {
     "avgCost": "Costo medio/richiesta",
@@ -59,7 +42,5 @@
     "requests": "Richieste totali",
     "tokens": "Token totali"
   },
-  "total": "{count} record | {count} record",
-  "unknownChannel": "Canale sconosciuto",
   "unknownKey": "Chiave sconosciuta"
 }

@@ -1,9 +1,9 @@
 {
   "accountSelector": {
     "dedicated": "{platform} 専用アカウント",
-    "groupLabel": "{name} (メンバー {count} 人)",
+    "groupLabel": "{name}（{count} アカウント）",
     "groups": "スケジューリンググループ",
-    "memberCount": "メンバー {count} 人",
+    "memberCount": "{count} アカウント",
     "noMatch": "一致するアカウントが見つかりません",
     "searchPlaceholder": "アカウント名を検索...",
     "sharedPool": "共有アカウントプールを使用"
@@ -12,7 +12,7 @@
     "error": "エラー",
     "pending": "検証待ち",
     "quotaExceeded": "クォータ超過",
-    "rateLimited": "レート制限中",
+    "rateLimited": "制限中",
     "tokenError": "トークンエラー",
     "unauthorized": "未認証"
   },
@@ -20,13 +20,18 @@
     "add": "追加",
     "back": "戻る",
     "cancel": "キャンセル",
+    "clickToCopy": "クリックしてコピー",
     "close": "閉じる",
     "confirm": "確認",
+    "confirmDelete": "削除する",
     "continue": "続行",
     "copy": "コピー",
     "create": "作成",
     "delete": "削除",
+    "deleteApiKey": "API キーを削除",
+    "details": "詳細",
     "edit": "編集",
+    "exportCsv": "CSV をエクスポート",
     "more": "その他の操作",
     "ok": "OK",
     "refresh": "更新",
@@ -39,7 +44,41 @@
   "appTitle": "{siteName} - 管理画面",
   "dropdown": {
     "placeholder": "選択してください",
-    "selectedCount": "{count} 件選択"
+    "selectedCount": "{count} 件を選択中"
+  },
+  "fields": {
+    "actions": "操作",
+    "adminPanel": "管理画面",
+    "allServices": "すべてのサービス",
+    "apiKey": "API キー",
+    "balanceValue": "残高：{value}",
+    "cacheCreate": "キャッシュ書き込み",
+    "cacheRead": "キャッシュ読み取り",
+    "cost": "コスト",
+    "costValue": "コスト：{value}",
+    "input": "入力",
+    "inputTokens": "入力トークン",
+    "inputValue": "入力：{value}",
+    "lastUsed": "最終使用",
+    "model": "モデル",
+    "name": "名前",
+    "output": "出力",
+    "outputTokens": "出力トークン",
+    "outputValue": "出力：{value}",
+    "platform": "プラットフォーム",
+    "requests": "リクエスト数",
+    "requestsShort": "リクエスト",
+    "status": "ステータス",
+    "tokens": "トークン",
+    "totalCost": "総コスト",
+    "unknownAccount": "不明なアカウント",
+    "unknownChannel": "不明なチャネル",
+    "username": "ユーザー名"
+  },
+  "filters": {
+    "all": "すべて",
+    "allAccounts": "すべてのアカウント",
+    "allModels": "すべてのモデル"
   },
   "language": {
     "loadFailed": "言語の読み込みに失敗しました",
@@ -47,6 +86,13 @@
   },
   "loading": "読み込み中...",
   "logo": "ロゴ",
+  "messages": {
+    "csvExported": "CSV をエクスポートしました",
+    "nothingToExport": "エクスポートできる記録がありません",
+    "settingsSaved": "設定を保存しました",
+    "testFailed": "テストに失敗しました",
+    "unknownError": "不明なエラー"
+  },
   "modelSelector": {
     "backToList": "リストに戻る",
     "custom": "カスタムモデル...",
@@ -54,7 +100,17 @@
   },
   "no": "いいえ",
   "noData": "データがありません",
+  "pagination": {
+    "total": "全 {count} 件"
+  },
   "saving": "保存中...",
+  "states": {
+    "creating": "作成中...",
+    "neverExpires": "無期限",
+    "refreshing": "更新中...",
+    "unlimited": "無制限",
+    "updating": "更新中..."
+  },
   "status": {
     "active": "アクティブ",
     "disabled": "無効",
@@ -67,7 +123,6 @@
   "testModal": {
     "accountType": "アカウントの種類",
     "aiResponse": "AI の応答",
-    "apiKey": "API キー",
     "chars": "{count} 文字",
     "connectionFailed": "接続に失敗しました",
     "currentApiKey": "現在の API キー",
@@ -78,7 +133,6 @@
     "idleApiKey": "下のボタンをクリックして API キーの接続テストを開始します",
     "maxTokens": "最大出力トークン",
     "model": "テストモデル",
-    "platformType": "プラットフォーム",
     "prompt": "プロンプト",
     "promptPlaceholder": "テストプロンプトを入力...",
     "retest": "再テスト",
@@ -96,14 +150,12 @@
     "testingDescription": "テストリクエストを送信し、応答を待っています",
     "titleAccount": "アカウント接続テスト",
     "titleApiKey": "API キーのエンドポイントテスト",
-    "unknownAccount": "不明なアカウント",
-    "unknownError": "不明なエラー",
     "waiting": "応答を待っています..."
   },
   "theme": {
     "auto": "システム設定に従う",
     "autoShort": "自動",
-    "colorScheme": "カラー: {name}",
+    "colorScheme": "配色：{name}",
     "dark": "ダークモード",
     "darkShort": "ダーク",
     "light": "ライトモード",
@@ -119,6 +171,10 @@
     },
     "toggle": "テーマを切り替え",
     "toggleTitle": "クリックしてテーマを切り替え - {mode}"
+  },
+  "units": {
+    "days": "日",
+    "minutes": "{minutes} 分"
   },
   "yes": "はい"
 }

@@ -88,7 +88,7 @@
                   <div class="ml-5 w-0 flex-1">
                     <dl>
                       <dt class="truncate text-sm font-medium text-blue-600">
-                        {{ t('user.admin.userUsage.requests') }}
+                        {{ t('common.fields.requests') }}
                       </dt>
                       <dd class="text-lg font-medium text-blue-900">
                         {{ formatNumber(usageStats?.totalRequests || 0) }}
@@ -120,7 +120,7 @@
                   <div class="ml-5 w-0 flex-1">
                     <dl>
                       <dt class="truncate text-sm font-medium text-green-600">
-                        {{ t('user.admin.userUsage.inputTokens') }}
+                        {{ t('common.fields.inputTokens') }}
                       </dt>
                       <dd class="text-lg font-medium text-green-900">
                         {{ formatNumber(usageStats?.totalInputTokens || 0) }}
@@ -152,7 +152,7 @@
                   <div class="ml-5 w-0 flex-1">
                     <dl>
                       <dt class="truncate text-sm font-medium text-purple-600">
-                        {{ t('user.admin.userUsage.outputTokens') }}
+                        {{ t('common.fields.outputTokens') }}
                       </dt>
                       <dd class="text-lg font-medium text-purple-900">
                         {{ formatNumber(usageStats?.totalOutputTokens || 0) }}
@@ -184,7 +184,7 @@
                   <div class="ml-5 w-0 flex-1">
                     <dl>
                       <dt class="truncate text-sm font-medium text-yellow-600">
-                        {{ t('user.admin.userUsage.totalCost') }}
+                        {{ t('common.fields.totalCost') }}
                       </dt>
                       <dd class="text-lg font-medium text-yellow-900">
                         {{ formatCost(usageStats?.totalCost) }}
@@ -214,37 +214,37 @@
                       class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                       scope="col"
                     >
-                      {{ t('user.admin.userUsage.columns.apiKey') }}
+                      {{ t('common.fields.apiKey') }}
                     </th>
                     <th
                       class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                       scope="col"
                     >
-                      {{ t('user.admin.userUsage.columns.status') }}
+                      {{ t('common.fields.status') }}
                     </th>
                     <th
                       class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                       scope="col"
                     >
-                      {{ t('user.admin.userUsage.columns.requests') }}
+                      {{ t('common.fields.requests') }}
                     </th>
                     <th
                       class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                       scope="col"
                     >
-                      {{ t('user.admin.userUsage.columns.tokens') }}
+                      {{ t('common.fields.tokens') }}
                     </th>
                     <th
                       class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                       scope="col"
                     >
-                      {{ t('user.admin.userUsage.columns.cost') }}
+                      {{ t('common.fields.cost') }}
                     </th>
                     <th
                       class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                       scope="col"
                     >
-                      {{ t('user.admin.userUsage.columns.lastUsed') }}
+                      {{ t('common.fields.lastUsed') }}
                     </th>
                   </tr>
                 </thead>

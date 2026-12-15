@@ -1,15 +1,14 @@
 {
   "addType": {
     "apiKeyOrRelay": "Chiave API ufficiale / relay personalizzato",
-    "apiKeys": "Usa chiavi API (anche più di una)",
+    "apiKeys": "Con chiavi API (anche più di una)",
     "label": "Metodo di aggiunta",
-    "manualToken": "Inserisci Access Token manualmente",
+    "manualToken": "Inserire manualmente l'Access Token",
     "oauth": "Autorizzazione OAuth",
     "setupToken": "Setup Token (lunga durata)",
     "usageVisible": "(utilizzo visibile)"
   },
   "apiKeyLabel": "Chiave API *",
-  "apiKeyLabelPlain": "Chiave API",
   "azure": {
     "apiKeyHint": "Chiave API ottenuta dal portale Azure",
     "apiVersion": "Versione API",
@@ -115,7 +114,7 @@
     "authorizing": "Autorizzazione...",
     "batchCreate": "Verrà creato {count} account | Verranno creati {count} account",
     "errors": {
-      "allFailed": "Tutte le autorizzazioni non sono riuscite; verificare che le sessionKey siano valide",
+      "allFailed": "Nessuna autorizzazione è riuscita; verificare che le sessionKey siano valide",
       "empty": "Inserire almeno una sessionKey",
       "someFailed": "{count} autorizzazione non riuscita | {count} autorizzazioni non riuscite"
     },
@@ -134,7 +133,6 @@
     "step5": "5. Trovare la riga con chiave {v}",
     "step6": "6. Copiare il contenuto della colonna {v} (valore)"
   },
-  "creating": "Creazione...",
   "customRelay": "Relay personalizzato",
   "droid": {
     "desc": "Inserire una o più chiavi API Factory.ai. A ogni richiesta ne viene scelta una a caso e mantenuta per la sessione tramite un hash di sessione, così il contesto della conversazione resta stabile.",
@@ -145,7 +143,7 @@
     "strategy1": "Una nuova sessione riceve una chiave a caso e la mantiene per tutta la sua durata.",
     "strategy2": "Se una chiave smette di funzionare, subentrano automaticamente le altre per massimizzare la percentuale di successo.",
     "strategy3": "Se l'upstream restituisce un errore 4xx, la chiave viene contrassegnata automaticamente come in errore; quando tutte le chiavi sono in errore, la pianificazione dell'account viene sospesa.",
-    "title": "Pianifica Droid con chiavi API"
+    "title": "Pianificazione Droid con chiavi API"
   },
   "droidEdit": {
     "manage": "Gestisci chiavi API",
@@ -197,7 +195,6 @@
     "days": "{count} giorno | {count} giorni",
     "hint": "Impostare la data di scadenza dell'abbonamento Claude Max/Pro; dopo la scadenza l'account non viene più pianificato",
     "label": "Data di scadenza (facoltativo)",
-    "never": "Nessuna scadenza",
     "willExpire": "Scade il {date}"
   },
   "gemini": {
@@ -217,7 +214,7 @@
     "autoAppend": "(/v1beta/models viene aggiunto automaticamente)",
     "formatDomain": "Dominio:",
     "formatModels": "Che termina con /models:",
-    "formatTemplate": "Modello:",
+    "formatTemplate": "Template URL:",
     "formats": "Sono supportati tre formati, riconosciuti automaticamente:"
   },
   "grok": {
@@ -337,7 +334,7 @@
     "chooseMethod": "Scegliere il metodo di autorizzazione:",
     "codeHint": "Incollare l'Authorization Code copiato dalla pagina di autorizzazione di Claude Code",
     "codePlaceholder": "Incollare l'Authorization Code ottenuto dalla pagina di autorizzazione di Claude Code...",
-    "cookie": "Autorizzazione automatica con cookie",
+    "cookie": "Autorizzazione automatica tramite cookie",
     "copyLink": "Copia link",
     "generate": "Genera link di autorizzazione Setup Token",
     "generating": "Generazione...",
@@ -402,7 +399,6 @@
     "passOriginal": "Lasciare vuoto per inoltrare invariato lo User-Agent originale"
   },
   "update": "Aggiorna",
-  "updating": "Aggiornamento...",
   "upstreamErrors": {
     "label": "Gestione degli errori upstream",
     "noPause": "Non sospendere la pianificazione per errori upstream",

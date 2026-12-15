@@ -8,7 +8,6 @@
     "title": "Benutzerrolle ändern",
     "update": "Rolle ändern",
     "updated": "Benutzerrolle auf {role} geändert",
-    "updating": "Wird aktualisiert...",
     "user": "Benutzer",
     "userDescription": "Normaler Benutzer mit Grundberechtigungen",
     "warningGrant": "Mit Administratorrechten erhält dieser Benutzer Vollzugriff auf das System, einschließlich der Verwaltung anderer Benutzer und ihrer API-Schlüssel.",
@@ -19,25 +18,15 @@
     "active": "Aktiviert",
     "apiKeysUsage": "Nutzung der API-Schlüssel",
     "chartNote": "(Ein Diagramm kann mit Chart.js, D3.js oder einer ähnlichen Bibliothek eingebunden werden)",
-    "columns": {
-      "apiKey": "API-Schlüssel",
-      "cost": "Kosten",
-      "lastUsed": "Zuletzt verwendet",
-      "requests": "Anfragen",
-      "status": "Status",
-      "tokens": "Tokens"
-    },
     "dailyTrends": "Tägliche Nutzungstrends (Zeitraum: {period})",
     "disabled": "Deaktiviert",
     "in": "Eingabe: {value}",
-    "inputTokens": "Eingabetokens",
     "loadFailed": "Nutzungsstatistiken konnten nicht geladen werden",
     "loading": "Nutzungsstatistiken werden geladen...",
     "never": "Nie",
     "noData": "Keine Nutzungsdaten",
     "noDataHint": "Dieser Benutzer hat im gewählten Zeitraum keine API-Anfragen gestellt.",
     "out": "Ausgabe: {value}",
-    "outputTokens": "Ausgabetokens",
     "periodWord": {
       "day": "Tag",
       "month": "Monat",
@@ -45,14 +34,12 @@
       "week": "Woche"
     },
     "periods": {
-      "day": "Letzte 24 Stunden",
-      "month": "Letzte 30 Tage",
-      "quarter": "Letzte 90 Tage",
-      "week": "Letzte 7 Tage"
+      "day": "Letzte 24 Stunden",
+      "month": "Letzte 30 Tage",
+      "quarter": "Letzte 90 Tage",
+      "week": "Letzte 7 Tage"
     },
-    "requests": "Anfragen",
-    "title": "Nutzungsstatistiken - {name}",
-    "totalCost": "Gesamtkosten",
+    "title": "Nutzungsstatistiken – {name}",
     "usageChart": "Nutzungsdiagramm",
     "usageTrend": "Nutzungstrend"
   }

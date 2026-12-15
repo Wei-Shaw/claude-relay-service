@@ -40,7 +40,7 @@
   "claude": {
     "bodyPreview": "Aperçu du corps de la requête",
     "bodyPreviewFailed": "Échec de la mise à jour de l'aperçu du corps",
-    "bodyPreviewHint": "La désactivation arrête seulement l'enregistrement des aperçus des nouvelles requêtes ; les aperçus existants peuvent être effacés à la main dans la page « Détails des requêtes ».",
+    "bodyPreviewHint": "La désactivation arrête seulement l'enregistrement des aperçus des nouvelles requêtes ; les aperçus existants peuvent être effacés à la main sur la page « Détails des requêtes ».",
     "bodyPreviewToggle": "Activer ou désactiver l'aperçu du corps",
     "bodyPreviewWarning": "Les aperçus du corps des requêtes augmentent la charge de stockage Redis",
     "captured": "Données collectées :",
@@ -53,7 +53,6 @@
     "concurrentQueueDesc": "Quand une clé d'API dépasse sa limite de requêtes simultanées, les requêtes en trop attendent dans une file au lieu d'être refusées",
     "concurrentTimeout": "Délai d'attente dans la file (ms)",
     "concurrentTimeoutHint": "Temps d'attente maximal dans la file ; au-delà, une erreur 429 est renvoyée (5 s-5 min, 10 s par défaut)",
-    "days": "Jours",
     "delay": "Intervalle entre requêtes (ms)",
     "delayHint": "Intervalle minimal entre les requêtes de messages utilisateur d'un même compte (0-10000 ms)",
     "errors": {
@@ -77,9 +76,9 @@
     "pollutionHint": "Message d'erreur renvoyé au client quand un ancien sessionId n'a aucun historique de planification",
     "queueTimeout": "Délai d'expiration de la file (ms)",
     "queueTimeoutHint": "Temps d'attente maximal d'une requête dans la file ; au-delà, une erreur 503 est renvoyée (1000-300000 ms)",
-    "requestDetail": "Collecte du détail des requêtes",
+    "requestDetail": "Collecte des détails de requêtes",
     "requestDetailDesc": "Collecte un résumé des requêtes, consultable dans l'onglet « Détails des requêtes » par date, clé d'API, compte, modèle et point de terminaison",
-    "retention": "Conservation du détail des requêtes",
+    "retention": "Conservation des détails de requêtes",
     "retentionHint": "Les nouveaux détails sont conservés à l'heure près : combinez 0-30 jours et 0-23 heures, soit 1-720 heures au total. Désactiver la collecte conserve les données existantes jusqu'à leur expiration.",
     "saveFailed": "Échec de l'enregistrement de la configuration du relais Claude",
     "saved": "Configuration du relais Claude enregistrée",
@@ -122,7 +121,6 @@
       "passive": "Passif",
       "timeSensitive": "Sensible au facteur temps"
     },
-    "name": "Nom",
     "namePlaceholder": "ex. : Alertes d'exploitation, Groupe de test",
     "pass": "Mot de passe / mot de passe d'application",
     "passHint": "Utilisez de préférence un mot de passe d'application plutôt que celui de votre messagerie",
@@ -160,7 +158,6 @@
     "toHint": "Adresse e-mail qui reçoit les notifications",
     "type": "Type de plateforme",
     "typeLocked": "Le type de plateforme ne peut pas être modifié en édition",
-    "user": "Nom d'utilisateur",
     "webhookUrl": "URL du webhook"
   },
   "howItWorks": "Fonctionnement : ",
@@ -171,10 +168,7 @@
   "loadingConfig": "Chargement de la configuration...",
   "optional": "(facultatif)",
   "pricing": {
-    "all": "Tous",
     "columns": {
-      "cacheCreate": "Écriture du cache",
-      "cacheRead": "Lecture du cache",
       "context": "Fenêtre de contexte",
       "input": "Entrée $/MTok",
       "name": "Nom du modèle",
@@ -188,7 +182,6 @@
     "refreshFailed": "Échec de l'actualisation",
     "refreshNow": "Actualiser maintenant",
     "refreshed": "Tarifs actualisés",
-    "refreshing": "Actualisation...",
     "searchPlaceholder": "Rechercher un modèle...",
     "showing": "{shown} / {count} modèle affiché | {shown} / {count} modèles affichés",
     "statusFailed": "Échec de la récupération de l'état des tarifs"
@@ -259,7 +252,6 @@
     "sendTest": "Envoyer une notification de test",
     "signEnabled": "Vérification de signature activée",
     "testConnection": "Tester la connexion",
-    "testFailed": "Échec du test",
     "testSent": "Notification de test envoyée",
     "testSuccess": "Test réussi",
     "timeout": "Délai d'expiration (ms)",

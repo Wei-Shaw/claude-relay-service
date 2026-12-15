@@ -13,18 +13,15 @@
   },
   "apiKeysTrend": {
     "requests": "Requêtes",
-    "requestsShort": "Requêtes",
     "summary": "{count} clé d'API au total | {count} clés d'API au total",
     "summaryTop": "{count} clé d'API au total, les 10 plus utilisées affichées | {count} clés d'API au total, les 10 plus utilisées affichées",
     "title": "Tendance d'utilisation des clés d'API",
     "tokens": "Jetons",
-    "tokensShort": "Jetons",
     "tooltipRequests": "{rank}{label} : {value} requête | {rank}{label} : {value} requêtes",
     "tooltipTokens": "{rank}{label} : {value} jeton ({cost}) | {rank}{label} : {value} jetons ({cost})"
   },
   "balance": {
     "allNormal": "Tout est normal",
-    "balance": "Solde : {value}",
     "count": "{count} compte | {count} comptes",
     "loadFailed": "Échec du chargement du récapitulatif des soldes",
     "loading": "Chargement...",
@@ -61,10 +58,8 @@
     "title": "Répartition par modèle et tendance des jetons"
   },
   "models": {
-    "cost": "Coût",
     "details": "Statistiques détaillées",
     "distribution": "Répartition des jetons",
-    "model": "Modèle",
     "noData": "Aucune donnée d'utilisation des modèles",
     "requests": "Req.",
     "share": "%",
@@ -104,7 +99,6 @@
     "date": "Date",
     "input": "Entrée",
     "output": "Sortie",
-    "requests": "Requêtes",
     "time": "Heure",
     "title": "Tendance des jetons",
     "tokens": "Jetons",
@@ -113,8 +107,7 @@
   },
   "uptime": {
     "daysHours": "{days} j {hours} h | {days} j {hours} h",
-    "hoursMinutes": "{hours} h {minutes} min",
-    "minutes": "{minutes} min"
+    "hoursMinutes": "{hours} h {minutes} min"
   },
   "widgets": {
     "cumulative": "Cumul",

@@ -1,7 +1,6 @@
 {
   "actions": {
     "deleteTitle": "Supprimer le compte",
-    "details": "Détails",
     "detailsTitle": "Voir les détails d'utilisation",
     "disableScheduling": "Cliquer pour arrêter la planification",
     "editTitle": "Modifier le compte",
@@ -22,7 +21,6 @@
     "test": "Tester",
     "testTitle": "Tester la connexion du compte"
   },
-  "authApiKey": "Clé d'API",
   "badges": {
     "customRelay": "Relais personnalisé",
     "dedicated": "Dédié",
@@ -33,20 +31,15 @@
   },
   "balance": {
     "noScriptOnPage": "Aucun script de solde sur cette page : rien à actualiser",
-    "refreshTooltip": "Actualiser les soldes de cette page (comptes avec un script de solde uniquement)",
-    "refreshing": "Actualisation..."
+    "refreshTooltip": "Actualiser les soldes de cette page (comptes avec un script de solde uniquement)"
   },
   "columns": {
-    "actions": "Actions",
     "balance": "Solde/quota",
     "expiresAt": "Date d'expiration",
-    "lastUsed": "Dernière utilisation",
-    "name": "Nom",
     "platform": "Plateforme/type",
     "priority": "Priorité",
     "proxy": "Proxy",
     "sessionWindow": "Fenêtre de session",
-    "status": "Statut",
     "todayUsage": "Utilisation du jour"
   },
   "confirm": {
@@ -65,13 +58,11 @@
     "resetButton": "Réinitialiser",
     "resetTitle": "Réinitialiser le statut du compte"
   },
-  "copyTitle": "Cliquer pour copier",
   "duration": {
     "days": "{days} j | {days} j",
     "daysHours": "{days} j {hours} h | {days} j {hours} h",
     "hours": "{hours} h",
     "hoursMinutes": "{hours} h {minutes} min",
-    "minutes": "{minutes} min",
     "seconds": "{seconds} s"
   },
   "empty": "Aucun compte",
@@ -85,7 +76,6 @@
     "status": "Choisir le statut"
   },
   "groupFilter": {
-    "all": "Tous les comptes",
     "ungrouped": "Comptes sans groupe"
   },
   "keyCount": "x{count}",
@@ -130,13 +120,11 @@
     "usageLoadFailed": "Échec du chargement des détails d'utilisation du compte",
     "usageUnsupported": "Les détails d'utilisation ne sont pas disponibles pour ce type de compte"
   },
-  "neverExpires": "N'expire jamais",
   "neverUsed": "Jamais utilisé",
   "noProxy": "Sans proxy",
   "pagination": {
     "perPage": "Afficher",
-    "perPageUnit": "par page",
-    "total": "{count} enregistrement | {count} enregistrements"
+    "perPageUnit": "par page"
   },
   "platforms": {
     "all": "Toutes les plateformes",
@@ -168,7 +156,7 @@
     "rateLimited": "Débit limité (429)",
     "rateLimited429": "Débit limité (erreur 429)",
     "rateLimitedFor": "Débit limité (reprise dans environ {time})",
-    "recoveryAt": "Reprise prévue {time}",
+    "recoveryAt": "Reprise prévue : {time}",
     "schedulingPaused": "Planification suspendue",
     "statusError": "Compte en erreur",
     "subscriptionExpired": "Abonnement expiré",
@@ -180,7 +168,6 @@
   "relative": {
     "daysAgo": "il y a {count} jour | il y a {count} jours",
     "hoursAgo": "il y a {count} h | il y a {count} h",
-    "justNow": "À l'instant",
     "minutesAgo": "il y a {count} min | il y a {count} min"
   },
   "sessionHelp": {
@@ -216,7 +203,6 @@
   "stats": {
     "note": "Remarque : les colonnes « Limité » comptent les comptes dont la durée de limitation restante est dans cette plage",
     "other": "Autres",
-    "platform": "Plateforme",
     "rateLimit0to1": "Limité 0-1 h",
     "rateLimit12to24": "Limité 12-24 h",
     "rateLimit1to5": "Limité 1-5 h",
@@ -231,10 +217,9 @@
     "boundKeys": "Associé : {count} clé d'API | Associé : {count} clés d'API",
     "modelRateLimited": "{model} limité",
     "notRoutable": "Non routable : {reasons}",
-    "notRoutableTitle": "Raisons du blocage",
+    "notRoutableTitle": "Raisons de non-routage",
     "overloaded": "Protection surcharge",
     "paused": "Suspendu",
-    "rateLimited": "Débit limité",
     "tempError": "Erreur temporaire",
     "tempPaused": "Pause temp.",
     "unschedulable": "Non planifiable"

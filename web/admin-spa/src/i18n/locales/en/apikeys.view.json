@@ -1,8 +1,7 @@
 {
   "actions": {
-    "details": "Details",
     "disable": "Disable",
-    "editExpiry": "Edit expiration date",
+    "editExpiry": "Change expiration date",
     "enable": "Enable",
     "models": "Models",
     "permanentDelete": "Delete permanently",
@@ -12,34 +11,26 @@
     "viewDetailsTitle": "View detailed statistics"
   },
   "binding": {
-    "apiDedicated": "🔒 API dedicated-{name}",
+    "apiDedicated": "🔒 Dedicated (API): {name}",
     "consoleMissing": "⚠️ Console account not found",
-    "dedicated": "🔒 Dedicated-{name}",
-    "group": "Group-{name}",
-    "missing": "⚠️ {name} (account not found)",
-    "unknownAccount": "Unknown account"
+    "dedicated": "🔒 Dedicated: {name}",
+    "group": "Group: {name}",
+    "missing": "⚠️ {name} (account not found)"
   },
   "columns": {
     "account": "Account",
-    "actions": "Actions",
-    "cost": "Cost",
     "createdAt": "Created",
     "creator": "Creator",
     "deletedAt": "Deleted at",
     "deletedBy": "Deleted by",
     "expiresAt": "Expiration date",
     "indexUpdating": "Index updating",
-    "lastUsed": "Last used",
     "limits": "Limits",
-    "name": "Name",
-    "requests": "Requests",
-    "status": "Status",
-    "tags": "Tags",
-    "tokens": "Tokens"
+    "tags": "Tags"
   },
   "confirm": {
     "batchDelete": {
-      "message": "Delete {count} selected API key? This action cannot be undone. | Delete the {count} selected API keys? This action cannot be undone.",
+      "message": "Delete the {count} selected API key? This action cannot be undone. | Delete the {count} selected API keys? This action cannot be undone.",
       "title": "Delete selected API keys"
     },
     "clearAll": {
@@ -48,9 +39,7 @@
       "title": "Clear all deleted API keys"
     },
     "delete": {
-      "confirm": "Delete",
-      "message": "Delete this API key? This action cannot be undone.",
-      "title": "Delete API key"
+      "message": "Delete this API key? This action cannot be undone."
     },
     "disable": {
       "confirm": "Disable",
@@ -64,19 +53,19 @@
     },
     "restore": {
       "confirm": "Restore",
-      "message": "Restore this API key? It can be used again after restoration.",
+      "message": "Restore this API key? It can then be used again.",
       "title": "Restore API key"
     }
   },
   "costSort": {
-    "calculating": "Sorting by cost, this may take a few seconds...",
+    "calculating": "Sorting by cost. This may take a few seconds...",
     "customHint": "Click to sort by cost (computed live, may take a few seconds)",
     "fallback": "The cost sort index for this time range is not ready. Switched to the default sort.",
     "notInitialized": "Cost sort index not initialized",
     "ready": "Click to sort by cost (index updated at {time})",
     "unknown": "Cost sort index status unknown",
     "updating": "Cost sort index updating...",
-    "updatingRetry": "The cost sort index is being updated. Please try again later."
+    "updatingRetry": "The cost sort index is being updated. Try again later."
   },
   "deleted": {
     "admin": "Admin",
@@ -88,7 +77,6 @@
     "restoreTitle": "Restore API key"
   },
   "export": {
-    "allServices": "All services",
     "columns": {
       "activated": "Activated",
       "activatedAt": "Activated at",
@@ -138,7 +126,7 @@
       "activation": "Activated on first use",
       "fixed": "Fixed date"
     },
-    "failed": "Export failed. Please try again.",
+    "failed": "Export failed. Try again.",
     "fileName": "API_Keys_usage_{range}_{timestamp}.xlsx",
     "modelColumns": {
       "cost": "Cost ($)",
@@ -156,7 +144,6 @@
     }
   },
   "filters": {
-    "allModels": "All models",
     "allTags": "All tags",
     "endDate": "End date",
     "rangeSeparator": "to",
@@ -179,7 +166,6 @@
   "limits": {
     "daily": "Daily limit",
     "total": "Total cost limit",
-    "unlimited": "Unlimited",
     "weeklyClaude": "Claude weekly limit",
     "window": "Window cost",
     "windowMinutes": "{count}-min window",
@@ -193,7 +179,6 @@
   "mobile": {
     "account": "Account",
     "cumulative": "Cumulative usage",
-    "requests": "Requests",
     "todayUsage": "Usage today"
   },
   "modelStats": {
@@ -221,20 +206,16 @@
   },
   "pagination": {
     "perPage": "Show",
-    "perPageUnit": "per page",
-    "total": "{count} record | {count} records"
+    "perPageUnit": "per page"
   },
   "relative": {
     "daysAgo": "{count} day ago | {count} days ago",
     "hoursAgo": "{count} hour ago | {count} hours ago",
-    "justNow": "Just now",
     "minutesAgo": "{count} minute ago | {count} minutes ago"
   },
   "subtitle": "Manage and monitor your API keys",
   "table": {
-    "clickToCopy": "Click to copy",
     "expired": "Expired",
-    "neverExpires": "Never expires",
     "neverUsed": "Never used",
     "noTags": "No tags",
     "noUsageAccount": "No account used yet",

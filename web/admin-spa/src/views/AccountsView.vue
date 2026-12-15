@@ -271,7 +271,7 @@
                   :class="shouldShowCheckboxes ? 'left-[50px]' : 'left-0'"
                   @click="sortAccounts('name')"
                 >
-                  {{ t('accounts.view.columns.name') }}
+                  {{ t('common.fields.name') }}
                   <i
                     v-if="accountsSortBy === 'name'"
                     :class="[
@@ -301,7 +301,7 @@
                   class="w-[120px] min-w-[180px] max-w-[200px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('status')"
                 >
-                  {{ t('accounts.view.columns.status') }}
+                  {{ t('common.fields.status') }}
                   <i
                     v-if="accountsSortBy === 'status'"
                     :class="[
@@ -474,7 +474,7 @@
                 <th
                   class="min-w-[80px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
-                  {{ t('accounts.view.columns.lastUsed') }}
+                  {{ t('common.fields.lastUsed') }}
                 </th>
                 <th
                   class="min-w-[80px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
@@ -515,7 +515,7 @@
                   class="operations-column sticky right-0 z-20 px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   :class="needsHorizontalScroll ? 'min-w-[170px]' : 'min-w-[200px]'"
                 >
-                  {{ t('accounts.view.columns.actions') }}
+                  {{ t('common.fields.actions') }}
                 </th>
               </tr>
             </thead>
@@ -549,7 +549,7 @@
                       <div class="flex items-center gap-2">
                         <div
                           class="cursor-pointer truncate text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                          :title="t('accounts.view.copyTitle')"
+                          :title="t('common.actions.clickToCopy')"
                           @click.stop="copyText(account.name)"
                         >
                           {{ account.name }}
@@ -624,7 +624,7 @@
                       }}</span>
                       <span class="mx-1 h-4 w-px bg-purple-300" />
                       <span class="text-xs font-medium text-purple-700">{{
-                        t('accounts.view.authApiKey')
+                        t('common.fields.apiKey')
                       }}</span>
                     </div>
                     <div
@@ -663,7 +663,7 @@
                       }}</span>
                       <span class="mx-1 h-4 w-px bg-blue-300 dark:bg-blue-600" />
                       <span class="text-xs font-medium text-blue-700 dark:text-blue-400">{{
-                        t('accounts.view.authApiKey')
+                        t('common.fields.apiKey')
                       }}</span>
                     </div>
                     <div
@@ -676,7 +676,7 @@
                       }}</span>
                       <span class="mx-1 h-4 w-px bg-teal-300 dark:bg-teal-600" />
                       <span class="text-xs font-medium text-teal-700 dark:text-teal-400">{{
-                        t('accounts.view.authApiKey')
+                        t('common.fields.apiKey')
                       }}</span>
                     </div>
                     <div
@@ -758,7 +758,7 @@
                       }}</span>
                       <span class="mx-1 h-4 w-px bg-amber-300 dark:bg-amber-600" />
                       <span class="text-xs font-medium text-amber-700 dark:text-amber-400">{{
-                        t('accounts.view.authApiKey')
+                        t('common.fields.apiKey')
                       }}</span>
                     </div>
                     <div
@@ -822,7 +822,7 @@
                       class="inline-flex items-center rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800"
                     >
                       <i class="fas fa-exclamation-triangle mr-1" />
-                      {{ t('accounts.view.status.rateLimited') }}
+                      {{ t('common.accountStatus.rateLimited') }}
                       <span
                         v-if="
                           account.rateLimitStatus &&
@@ -1571,7 +1571,7 @@
                       @click.stop="startEditAccountExpiry(account)"
                     >
                       <i class="fas fa-infinity mr-1 text-xs" />
-                      {{ t('accounts.view.neverExpires') }}
+                      {{ t('common.states.neverExpires') }}
                     </span>
                   </div>
                 </td>
@@ -1630,7 +1630,7 @@
                       @click="openAccountUsageModal(account)"
                     >
                       <i class="fas fa-chart-line" />
-                      <span class="ml-1">{{ t('accounts.view.actions.details') }}</span>
+                      <span class="ml-1">{{ t('common.actions.details') }}</span>
                     </button>
                     <button
                       class="rounded bg-red-100 px-2.5 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-200 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-800/50"
@@ -1780,7 +1780,7 @@
               <div>
                 <h4
                   class="cursor-pointer text-sm font-semibold text-gray-900 hover:text-blue-600 dark:hover:text-blue-400"
-                  :title="t('accounts.view.copyTitle')"
+                  :title="t('common.actions.clickToCopy')"
                   @click.stop="copyText(account.name || account.email)"
                 >
                   {{ account.name || account.email }}
@@ -2275,7 +2275,7 @@
             <!-- 最后使用时间 -->
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-500 dark:text-gray-400">{{
-                t('accounts.view.columns.lastUsed')
+                t('common.fields.lastUsed')
               }}</span>
               <span class="text-gray-700 dark:text-gray-200">
                 {{
@@ -2353,7 +2353,7 @@
               @click="openAccountUsageModal(account)"
             >
               <i class="fas fa-chart-line" />
-              {{ t('accounts.view.actions.details') }}
+              {{ t('common.actions.details') }}
             </button>
             <button
               class="flex flex-1 items-center justify-center gap-1 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-800/50"
@@ -2405,7 +2405,7 @@
     >
       <div class="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
         <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
-          {{ t('accounts.view.pagination.total', sortedAccounts.length) }}
+          {{ t('common.pagination.total', sortedAccounts.length) }}
         </span>
         <div class="flex items-center gap-2">
           <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{{
@@ -2595,7 +2595,7 @@
             <thead class="bg-gray-100 dark:bg-gray-700">
               <tr>
                 <th class="border border-gray-300 px-4 py-2 text-left dark:border-gray-600">
-                  {{ t('accounts.view.stats.platform') }}
+                  {{ t('common.fields.platform') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
                   {{ t('common.status.normal') }}
@@ -3068,7 +3068,7 @@ const statusOptions = computed(() => [
 
 const groupOptions = computed(() => {
   const options = [
-    { value: 'all', label: t('accounts.view.groupFilter.all'), icon: 'fa-globe' },
+    { value: 'all', label: t('common.filters.allAccounts'), icon: 'fa-globe' },
     { value: 'ungrouped', label: t('accounts.view.groupFilter.ungrouped'), icon: 'fa-user' }
   ]
   accountGroups.value.forEach((group) => {
@@ -3196,7 +3196,7 @@ const getAccountActions = (account) => {
   if (canViewUsage(account)) {
     actions.push({
       key: 'usage',
-      label: t('accounts.view.actions.details'),
+      label: t('common.actions.details'),
       icon: 'fa-chart-line',
       color: 'indigo',
       handler: () => openAccountUsageModal(account)
@@ -3651,7 +3651,7 @@ const canRefreshVisibleBalances = computed(() => {
 
 const refreshBalanceTooltip = computed(() => {
   if (accountsLoading.value) return t('accounts.view.loading')
-  if (refreshingBalances.value) return t('accounts.view.balance.refreshing')
+  if (refreshingBalances.value) return t('common.states.refreshing')
   if (!canRefreshVisibleBalances.value) return t('accounts.view.balance.noScriptOnPage')
   return t('accounts.view.balance.refreshTooltip')
 })
@@ -4123,7 +4123,7 @@ const formatLastUsed = (dateString) => {
   const now = new Date()
   const diff = now - date
 
-  if (diff < 60000) return t('accounts.view.relative.justNow')
+  if (diff < 60000) return t('common.utils.relativeTime.justNow')
   if (diff < 3600000) return t('accounts.view.relative.minutesAgo', Math.floor(diff / 60000))
   if (diff < 86400000) return t('accounts.view.relative.hoursAgo', Math.floor(diff / 3600000))
   if (diff < 604800000) return t('accounts.view.relative.daysAgo', Math.floor(diff / 86400000))
@@ -4298,7 +4298,7 @@ const formatRemainingTime = (minutes) => {
   if (hours > 0) {
     return t('accounts.view.duration.hoursMinutes', { hours, minutes: mins })
   }
-  return t('accounts.view.duration.minutes', { minutes: mins })
+  return t('common.units.minutes', { minutes: mins })
 }
 
 // 格式化限流时间（支持显示天数）
@@ -4392,7 +4392,7 @@ const formatRateLimitTime = (minutes) => {
     return t('accounts.view.duration.hours', { hours })
   } else {
     // 不到1小时，只显示分钟
-    return t('accounts.view.duration.minutes', { minutes: mins })
+    return t('common.units.minutes', { minutes: mins })
   }
 }
 
@@ -4972,7 +4972,7 @@ const getDroidAuthType = (account) => {
 const isDroidApiKeyMode = (account) => getDroidAuthType(account) === API_KEY_AUTH
 
 // Shown auth type: OAuth and Setup are names, the API key mode is translated
-const formatAuthType = (type) => (type === API_KEY_AUTH ? t('accounts.view.authApiKey') : type)
+const formatAuthType = (type) => (type === API_KEY_AUTH ? t('common.fields.apiKey') : type)
 
 // 获取 Droid 账号的 API Key 数量
 const getDroidApiKeyCount = (account) => {
@@ -5546,7 +5546,7 @@ const formatClaudeRemaining = (window) => {
     return t('accounts.view.duration.hours', { hours })
   }
   if (minutes > 0) {
-    return t('accounts.view.duration.minutes', { minutes })
+    return t('common.units.minutes', { minutes })
   }
   return t('accounts.view.duration.seconds', { seconds: Math.floor(seconds % 60) })
 }
@@ -5746,7 +5746,7 @@ const formatCodexRemaining = (usageItem) => {
     return t('accounts.view.duration.hours', { hours })
   }
   if (minutes > 0) {
-    return t('accounts.view.duration.minutes', { minutes })
+    return t('common.units.minutes', { minutes })
   }
   return t('accounts.view.duration.seconds', { seconds: secs })
 }

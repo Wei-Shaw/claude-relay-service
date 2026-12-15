@@ -20,13 +20,18 @@
     "add": "添加",
     "back": "返回",
     "cancel": "取消",
+    "clickToCopy": "点击复制",
     "close": "关闭",
     "confirm": "确认",
+    "confirmDelete": "确定删除",
     "continue": "继续",
     "copy": "复制",
     "create": "创建",
     "delete": "删除",
+    "deleteApiKey": "删除 API Key",
+    "details": "详情",
     "edit": "编辑",
+    "exportCsv": "导出 CSV",
     "more": "更多操作",
     "ok": "确定",
     "refresh": "刷新",
@@ -41,12 +46,53 @@
     "placeholder": "请选择",
     "selectedCount": "已选 {count} 个"
   },
+  "fields": {
+    "actions": "操作",
+    "adminPanel": "管理后台",
+    "allServices": "全部服务",
+    "apiKey": "API Key",
+    "balanceValue": "余额: {value}",
+    "cacheCreate": "缓存创建",
+    "cacheRead": "缓存读取",
+    "cost": "费用",
+    "costValue": "费用：{value}",
+    "input": "输入",
+    "inputTokens": "输入 Token",
+    "inputValue": "输入：{value}",
+    "lastUsed": "最后使用",
+    "model": "模型",
+    "name": "名称",
+    "output": "输出",
+    "outputTokens": "输出 Token",
+    "outputValue": "输出：{value}",
+    "platform": "平台类型",
+    "requests": "请求数",
+    "requestsShort": "请求",
+    "status": "状态",
+    "tokens": "Token",
+    "totalCost": "总费用",
+    "unknownAccount": "未知账户",
+    "unknownChannel": "未知渠道",
+    "username": "用户名"
+  },
+  "filters": {
+    "all": "全部",
+    "allAccounts": "所有账户",
+    "allModels": "所有模型"
+  },
   "language": {
     "loadFailed": "语言加载失败",
     "select": "选择语言"
   },
   "loading": "加载中...",
   "logo": "Logo",
+  "messages": {
+    "csvExported": "导出 CSV 成功",
+    "nothingToExport": "没有可导出的记录",
+    "settingsSaved": "配置已保存",
+    "testFailed": "测试失败",
+    "unknownError": "未知错误"
+  },
   "modelSelector": {
     "backToList": "返回列表",
     "custom": "自定义模型...",
@@ -54,7 +100,17 @@
   },
   "no": "否",
   "noData": "暂无数据",
+  "pagination": {
+    "total": "共 {count} 条记录"
+  },
   "saving": "保存中...",
+  "states": {
+    "creating": "创建中...",
+    "neverExpires": "永不过期",
+    "refreshing": "刷新中...",
+    "unlimited": "无限制",
+    "updating": "更新中..."
+  },
   "status": {
     "active": "活跃",
     "disabled": "禁用",
@@ -67,7 +123,6 @@
   "testModal": {
     "accountType": "账号类型",
     "aiResponse": "AI 响应",
-    "apiKey": "API Key",
     "chars": "{count} 字符",
     "connectionFailed": "连接失败",
     "currentApiKey": "当前 API Key",
@@ -78,7 +133,6 @@
     "idleApiKey": "点击下方按钮开始测试 API Key 连通性",
     "maxTokens": "最大输出 Token",
     "model": "测试模型",
-    "platformType": "平台类型",
     "prompt": "提示词",
     "promptPlaceholder": "输入测试提示词...",
     "retest": "重新测试",
@@ -96,8 +150,6 @@
     "testingDescription": "正在发送测试请求并等待响应",
     "titleAccount": "账户连通性测试",
     "titleApiKey": "API Key 端点测试",
-    "unknownAccount": "未知账户",
-    "unknownError": "未知错误",
     "waiting": "等待响应中..."
   },
   "theme": {
@@ -119,6 +171,10 @@
     },
     "toggle": "切换主题",
     "toggleTitle": "点击切换主题 - {mode}"
+  },
+  "units": {
+    "days": "天",
+    "minutes": "{minutes}分钟"
   },
   "yes": "是"
 }

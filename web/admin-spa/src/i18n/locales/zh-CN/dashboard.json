@@ -13,18 +13,15 @@
   },
   "apiKeysTrend": {
     "requests": "请求次数",
-    "requestsShort": "请求",
     "summary": "共 {count} 个 API Key",
     "summaryTop": "共 {count} 个 API Key，显示使用量前 10 个",
     "title": "API Keys 使用趋势",
     "tokens": "Token 数量",
-    "tokensShort": "Token",
     "tooltipRequests": "{rank}{label}: {value} 次",
     "tooltipTokens": "{rank}{label}: {value} tokens ({cost})"
   },
   "balance": {
     "allNormal": "全部正常",
-    "balance": "余额: {value}",
     "count": "{count} 个",
     "loadFailed": "加载余额汇总失败",
     "loading": "正在加载...",
@@ -61,10 +58,8 @@
     "title": "模型使用分布与Token使用趋势"
   },
   "models": {
-    "cost": "费用",
     "details": "详细统计数据",
     "distribution": "Token使用分布",
-    "model": "模型",
     "noData": "暂无模型使用数据",
     "requests": "请求数",
     "share": "占比",
@@ -104,7 +99,6 @@
     "date": "日期",
     "input": "输入Token",
     "output": "输出Token",
-    "requests": "请求数",
     "time": "时间",
     "title": "Token使用趋势",
     "tokens": "Token数量",
@@ -113,8 +107,7 @@
   },
   "uptime": {
     "daysHours": "{days}天 {hours}小时",
-    "hoursMinutes": "{hours}小时 {minutes}分钟",
-    "minutes": "{minutes}分钟"
+    "hoursMinutes": "{hours}小时 {minutes}分钟"
   },
   "widgets": {
     "cumulative": "累计",

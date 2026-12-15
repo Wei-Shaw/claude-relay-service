@@ -23,7 +23,7 @@
     <div v-if="showProgress" class="space-y-0.5">
       <div v-if="hasRequestLimit" class="space-y-0.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-gray-400">{{ t('apikeys.components.window.requests') }}</span>
+          <span class="text-gray-400">{{ t('common.fields.requestsShort') }}</span>
           <span class="text-gray-600"> {{ currentRequests || 0 }}/{{ requestLimit }} </span>
         </div>
         <div class="h-1 w-full rounded-full bg-gray-200">
@@ -38,7 +38,7 @@
       <!-- Token限制（向后兼容） -->
       <div v-if="hasTokenLimit" class="space-y-0.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-gray-400">{{ t('apikeys.components.window.tokens') }}</span>
+          <span class="text-gray-400">{{ t('common.fields.tokens') }}</span>
           <span class="text-gray-600">
             {{ formatTokenCount(currentTokens || 0) }}/{{ formatTokenCount(tokenLimit) }}
           </span>
@@ -55,7 +55,7 @@
       <!-- 费用限制（新功能） -->
       <div v-if="hasCostLimit" class="space-y-0.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-gray-400">{{ t('apikeys.components.window.cost') }}</span>
+          <span class="text-gray-400">{{ t('common.fields.cost') }}</span>
           <span class="text-gray-600">
             ${{ (currentCost || 0).toFixed(2) }}/${{ costLimit.toFixed(2) }}
           </span>
@@ -191,7 +191,7 @@ const formatDetailedTime = (seconds) => {
   if (hours > 0) {
     return t('apikeys.components.window.hoursMinutes', { hours, minutes })
   } else {
-    return t('apikeys.components.window.minutesOnly', { minutes })
+    return t('common.units.minutes', { minutes })
   }
 }
 

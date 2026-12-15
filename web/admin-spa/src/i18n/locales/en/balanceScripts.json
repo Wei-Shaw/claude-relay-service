@@ -1,5 +1,4 @@
 {
-  "apiKey": "API key",
   "availableVariables": "Available variables: {variables}",
   "baseUrl": "Request URL (baseUrl)",
   "editor": {
@@ -11,18 +10,15 @@
   "interval": "Auto query interval (min)",
   "listSeparator": ", ",
   "messages": {
-    "saveFailed": "Failed to save",
-    "saved": "Settings saved",
-    "testDone": "Test complete",
-    "testFailed": "Test failed"
+    "saveFailed": "Save failed",
+    "testDone": "Test complete"
   },
   "reload": "Reload",
   "save": "Save settings",
   "subtitle": "Use a custom script and template variables to work with any balance API",
   "test": {
     "accountId": "Account ID",
-    "accountIdPlaceholder": "Account identifier, optional",
-    "balance": "Balance: {value}",
+    "accountIdPlaceholder": "Account identifier (optional)",
     "error": "Error: {value}",
     "extra": "Extra parameters (extra)",
     "optional": "Optional",

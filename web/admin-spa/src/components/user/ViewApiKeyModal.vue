@@ -25,7 +25,7 @@
           <!-- API Key Name -->
           <div>
             <label class="block text-sm font-medium text-gray-700">{{
-              t('user.fields.name')
+              t('common.fields.name')
             }}</label>
             <p class="mt-1 text-sm text-gray-900">{{ apiKey.name }}</p>
           </div>
@@ -41,7 +41,7 @@
           <!-- API Key -->
           <div>
             <label class="block text-sm font-medium text-gray-700">{{
-              t('user.fields.apiKey')
+              t('common.fields.apiKey')
             }}</label>
             <div class="mt-1 flex items-center space-x-2">
               <div class="flex-1">
@@ -123,7 +123,7 @@
           <!-- Status -->
           <div>
             <label class="block text-sm font-medium text-gray-700">{{
-              t('user.fields.status')
+              t('common.fields.status')
             }}</label>
             <div class="mt-1">
               <span

@@ -5,9 +5,7 @@
     "password": "Passwort",
     "passwordPlaceholder": "Passwort eingeben",
     "submit": "Anmelden",
-    "submitting": "Anmeldung...",
-    "subtitle": "Verwaltung",
-    "username": "Benutzername",
+    "submitting": "Wird angemeldet...",
     "usernamePlaceholder": "Benutzername eingeben"
   },
   "user": {
@@ -17,11 +15,10 @@
     "password": "Passwort",
     "passwordPlaceholder": "Passwort eingeben",
     "submit": "Anmelden",
-    "submitting": "Anmeldung...",
+    "submitting": "Wird angemeldet...",
     "subtitle": "Melden Sie sich an, um Ihre API-Schlüssel zu verwalten",
     "success": "Anmeldung erfolgreich",
     "title": "Benutzeranmeldung",
-    "username": "Benutzername",
     "usernamePlaceholder": "Benutzername eingeben"
   }
 }

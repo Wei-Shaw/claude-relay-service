@@ -99,7 +99,7 @@
             <div class="ml-5 w-0 flex-1">
               <dl>
                 <dt class="truncate text-sm font-medium text-gray-500">
-                  {{ t('user.fields.inputTokens') }}
+                  {{ t('common.fields.inputTokens') }}
                 </dt>
                 <dd class="text-lg font-medium text-gray-900">
                   {{ formatNumber(usageStats?.totalInputTokens || 0) }}
@@ -131,7 +131,7 @@
             <div class="ml-5 w-0 flex-1">
               <dl>
                 <dt class="truncate text-sm font-medium text-gray-500">
-                  {{ t('user.fields.outputTokens') }}
+                  {{ t('common.fields.outputTokens') }}
                 </dt>
                 <dd class="text-lg font-medium text-gray-900">
                   {{ formatNumber(usageStats?.totalOutputTokens || 0) }}
@@ -256,7 +256,7 @@
                   class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                   scope="col"
                 >
-                  {{ t('user.fields.apiKey') }}
+                  {{ t('common.fields.apiKey') }}
                 </th>
                 <th
                   class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
@@ -268,25 +268,25 @@
                   class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                   scope="col"
                 >
-                  {{ t('user.fields.inputTokens') }}
+                  {{ t('common.fields.inputTokens') }}
                 </th>
                 <th
                   class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                   scope="col"
                 >
-                  {{ t('user.fields.outputTokens') }}
+                  {{ t('common.fields.outputTokens') }}
                 </th>
                 <th
                   class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                   scope="col"
                 >
-                  {{ t('user.fields.cost') }}
+                  {{ t('common.fields.cost') }}
                 </th>
                 <th
                   class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500"
                   scope="col"
                 >
-                  {{ t('user.fields.status') }}
+                  {{ t('common.fields.status') }}
                 </th>
               </tr>
             </thead>

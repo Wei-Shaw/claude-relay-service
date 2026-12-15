@@ -131,7 +131,7 @@
         <div v-if="showAuth" class="grid grid-cols-2 gap-4">
           <div>
             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">{{
-              t('accounts.components.proxy.username')
+              t('common.fields.username')
             }}</label>
             <input
               v-model="proxy.username"

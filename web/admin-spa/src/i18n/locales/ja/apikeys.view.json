@@ -1,6 +1,5 @@
 {
   "actions": {
-    "details": "詳細",
     "disable": "無効にする",
     "editExpiry": "有効期限を編集",
     "enable": "有効にする",
@@ -16,41 +15,31 @@
     "consoleMissing": "⚠️ Console アカウントが存在しません",
     "dedicated": "🔒 専用-{name}",
     "group": "グループ-{name}",
-    "missing": "⚠️ {name}（アカウントが存在しません）",
-    "unknownAccount": "不明なアカウント"
+    "missing": "⚠️ {name}（アカウントが存在しません）"
   },
   "columns": {
     "account": "アカウント",
-    "actions": "操作",
-    "cost": "コスト",
     "createdAt": "作成日時",
     "creator": "作成者",
     "deletedAt": "削除日時",
     "deletedBy": "削除者",
     "expiresAt": "有効期限",
     "indexUpdating": "インデックス更新中",
-    "lastUsed": "最終使用",
     "limits": "制限",
-    "name": "名前",
-    "requests": "リクエスト数",
-    "status": "ステータス",
-    "tags": "タグ",
-    "tokens": "トークン"
+    "tags": "タグ"
   },
   "confirm": {
     "batchDelete": {
-      "message": "選択した {count} 件の API キーを削除しますか？この操作は元に戻せません。",
+      "message": "選択した {count} 個の API キーを削除しますか？この操作は元に戻せません。",
       "title": "API キーを一括削除"
     },
     "clearAll": {
       "confirm": "すべて消去する",
-      "message": "削除済みの API キー {count} 件をすべて完全に削除しますか？この操作は元に戻せず、関連するすべてのデータが完全に削除されます。",
+      "message": "削除済みの API キー {count} 個をすべて完全に削除しますか？この操作は元に戻せず、関連するすべてのデータが完全に削除されます。",
       "title": "削除済み API キーをすべて消去"
     },
     "delete": {
-      "confirm": "削除する",
-      "message": "この API キーを削除しますか？この操作は元に戻せません。",
-      "title": "API キーを削除"
+      "message": "この API キーを削除しますか？この操作は元に戻せません。"
     },
     "disable": {
       "confirm": "無効にする",
@@ -71,12 +60,12 @@
   "costSort": {
     "calculating": "コストで並べ替え中です。数秒かかる場合があります...",
     "customHint": "クリックしてコストで並べ替え（リアルタイム計算のため数秒かかる場合があります）",
-    "fallback": "この期間のコスト並べ替えインデックスの準備ができていないため、既定の並べ替えに切り替えました。",
+    "fallback": "この期間のコスト並べ替えインデックスの準備ができていないため、デフォルトの並べ替えに切り替えました。",
     "notInitialized": "コスト並べ替えのインデックスが初期化されていません",
-    "ready": "クリックしてコストで並べ替え（インデックス更新日時: {time}）",
+    "ready": "クリックしてコストで並べ替え（インデックス更新日時：{time}）",
     "unknown": "コスト並べ替えのインデックスの状態が不明です",
     "updating": "コスト並べ替えのインデックスを更新中...",
-    "updatingRetry": "コスト並べ替えのインデックスを更新中です。しばらくしてから再試行してください。"
+    "updatingRetry": "コスト並べ替えのインデックスを更新中です。しばらくしてからもう一度お試しください。"
   },
   "deleted": {
     "admin": "管理者",
@@ -88,7 +77,6 @@
     "restoreTitle": "API キーを復元"
   },
   "export": {
-    "allServices": "すべてのサービス",
     "columns": {
       "activated": "アクティベート済み",
       "activatedAt": "アクティベート日時",
@@ -102,7 +90,7 @@
       "claudeConsoleAccount": "Claude Console アカウント",
       "clientRestriction": "クライアント制限を有効化",
       "concurrencyLimit": "同時実行数の上限",
-      "cost": "合計コスト ($)",
+      "cost": "総コスト ($)",
       "createdAt": "作成日時",
       "createdBy": "作成者",
       "dailyCostLimit": "1 日のコスト上限 ($)",
@@ -123,7 +111,7 @@
       "permissions": "サービス権限",
       "rateLimitRequests": "枠あたりのリクエスト上限",
       "rateLimitWindow": "レート制限枠（分）",
-      "requests": "合計リクエスト数",
+      "requests": "総リクエスト数",
       "restrictedModels": "制限対象モデル",
       "status": "ステータス",
       "tags": "タグ",
@@ -149,14 +137,13 @@
     },
     "none": "なし",
     "sheetName": "使用量統計",
-    "success": "{count} 件の API キーの使用量データをエクスポートしました",
+    "success": "{count} 個の API キーの使用量データをエクスポートしました",
     "units": {
       "days": "日",
       "hours": "時間"
     }
   },
   "filters": {
-    "allModels": "すべてのモデル",
     "allTags": "すべてのタグ",
     "endDate": "終了日",
     "rangeSeparator": "～",
@@ -179,7 +166,6 @@
   "limits": {
     "daily": "1 日の上限",
     "total": "総コスト上限",
-    "unlimited": "無制限",
     "weeklyClaude": "Claude 週間上限",
     "window": "枠のコスト",
     "windowMinutes": "{count} 分枠",
@@ -193,19 +179,18 @@
   "mobile": {
     "account": "アカウント",
     "cumulative": "累計使用量",
-    "requests": "リクエスト",
     "todayUsage": "今日の使用量"
   },
   "modelStats": {
-    "cacheCreate": "キャッシュ書き込み:",
-    "cacheRead": "キャッシュ読み取り:",
-    "cost": "コスト:",
+    "cacheCreate": "キャッシュ書き込み：",
+    "cacheRead": "キャッシュ読み取り：",
+    "cost": "コスト：",
     "count": "{count} 個のモデル",
     "empty": "モデルの使用データがありません",
     "emptyHint": "期間を変更するか、「更新」をクリックしてデータを再読み込みしてください。",
-    "input": "入力:",
+    "input": "入力：",
     "loading": "モデル統計を読み込み中...",
-    "output": "出力:",
+    "output": "出力：",
     "presets": {
       "30days": "30 日",
       "7days": "7 日",
@@ -213,29 +198,25 @@
       "today": "今日"
     },
     "requests": "{count} 件のリクエスト",
-    "resetTitle": "フィルターをリセットして更新",
+    "resetTitle": "絞り込み条件をリセットして更新",
     "summary": "合計",
     "title": "モデル別使用量",
-    "totalRequests": "合計リクエスト:",
-    "totalTokens": "合計トークン:"
+    "totalRequests": "総リクエスト数：",
+    "totalTokens": "総トークン数："
   },
   "pagination": {
     "perPage": "表示件数",
-    "perPageUnit": "件",
-    "total": "全 {count} 件"
+    "perPageUnit": "件"
   },
   "relative": {
     "daysAgo": "{count} 日前",
     "hoursAgo": "{count} 時間前",
-    "justNow": "たった今",
     "minutesAgo": "{count} 分前"
   },
   "subtitle": "API キーの管理と監視",
   "table": {
-    "clickToCopy": "クリックしてコピー",
     "expired": "期限切れ",
-    "neverExpires": "無期限",
-    "neverUsed": "未使用",
+    "neverUsed": "使用履歴なし",
     "noTags": "タグなし",
     "noUsageAccount": "使用アカウントなし",
     "notActivatedDays": "未アクティベート（{count} 日）",
@@ -262,17 +243,17 @@
     "activated": "API キーをアクティベートしました",
     "batchAllFailed": "すべての API キーの削除に失敗しました",
     "batchDeleteFailed": "一括削除に失敗しました",
-    "batchDeleted": "{count} 件の API キーを削除しました",
-    "batchPartialFailed": "{count} 件の削除に失敗しました:\n{errors}",
+    "batchDeleted": "{count} 個の API キーを削除しました",
+    "batchPartialFailed": "{count} 個の削除に失敗しました：\n{errors}",
     "clearFailed": "消去に失敗しました",
-    "clearPartialFailed": "{count} 件の消去に失敗しました",
+    "clearPartialFailed": "{count} 個の消去に失敗しました",
     "cleared": "削除済み API キーをすべて消去しました",
     "deleteFailed": "削除に失敗しました",
     "deleted": "API キーを削除しました",
     "disabled": "API キーを無効にしました",
     "enabled": "API キーを有効にしました",
     "expiryUpdated": "有効期限を更新しました",
-    "filtersReset": "フィルターをリセットし、データを更新しました",
+    "filtersReset": "絞り込み条件をリセットし、データを更新しました",
     "loadDeletedFailed": "削除済み API キーの読み込みに失敗しました",
     "loadFailed": "API キーの読み込みに失敗しました",
     "modelStatsFailed": "モデル統計の読み込みに失敗しました",

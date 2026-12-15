@@ -1,6 +1,6 @@
 {
   "accountModal": {
-    "accountUpdated": "Account info updated, please sign in again",
+    "accountUpdated": "Account updated. Sign in again.",
     "changeFailed": "Failed to change password",
     "confirmPassword": "Confirm new password",
     "confirmPasswordPlaceholder": "Repeat the password",
@@ -15,7 +15,7 @@
     "newUsernameHint": "Leave empty to keep the username.",
     "newUsernamePlaceholder": "Leave empty to keep",
     "passwordHint": "At least {min} characters.",
-    "passwordUpdated": "Password changed, please sign in again",
+    "passwordUpdated": "Password changed. Sign in again.",
     "saveChanges": "Save changes",
     "tooShort": "New password must be at least {min} characters",
     "updateFailed": "Update failed"
@@ -28,7 +28,6 @@
     "logout": "Sign out",
     "newVersion": "New version",
     "newVersionAvailable": "New version available",
-    "subtitle": "Admin",
     "upToDate": "You are on the latest version",
     "updateAvailable": "Update available",
     "version": "v{version}",

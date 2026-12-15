@@ -223,7 +223,7 @@
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                {{ t('quotaCards.table.status') }}
+                {{ t('common.fields.status') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
@@ -238,7 +238,7 @@
               <th
                 class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                {{ t('quotaCards.table.actions') }}
+                {{ t('common.fields.actions') }}
               </th>
             </tr>
           </thead>
@@ -263,7 +263,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <code
                   class="cursor-pointer rounded bg-gray-100 px-2 py-1 font-mono text-xs hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                  :title="t('quotaCards.table.clickToCopy')"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(card.code)"
                 >
                   {{ card.code }}
@@ -353,7 +353,7 @@
         >
           <div class="flex items-center gap-4">
             <span class="text-sm text-gray-600 dark:text-gray-400">
-              {{ t('quotaCards.pagination.total', totalCards) }}
+              {{ t('common.pagination.total', totalCards) }}
             </span>
             <div class="flex items-center gap-2">
               <span class="text-sm text-gray-600 dark:text-gray-400">{{
@@ -413,7 +413,7 @@
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                {{ t('quotaCards.table.apiKey') }}
+                {{ t('common.fields.apiKey') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
@@ -423,7 +423,7 @@
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                {{ t('quotaCards.table.status') }}
+                {{ t('common.fields.status') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
@@ -433,7 +433,7 @@
               <th
                 class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                {{ t('quotaCards.table.actions') }}
+                {{ t('common.fields.actions') }}
               </th>
             </tr>
           </thead>
@@ -446,7 +446,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <code
                   class="cursor-pointer rounded bg-gray-100 px-2 py-1 font-mono text-xs hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                  :title="t('quotaCards.table.clickToCopy')"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(redemption.cardCode)"
                 >
                   {{ redemption.cardCode }}
@@ -455,7 +455,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <span
                   class="cursor-pointer text-sm text-gray-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
-                  :title="t('quotaCards.table.clickToCopy')"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(redemption.username || redemption.userId)"
                 >
                   {{ redemption.username || redemption.userId }}
@@ -464,7 +464,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <span
                   class="cursor-pointer text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
-                  :title="t('quotaCards.table.clickToCopy')"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(redemption.apiKeyName || redemption.apiKeyId)"
                 >
                   {{ redemption.apiKeyName || redemption.apiKeyId }}
@@ -592,7 +592,7 @@
                   class="block rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                 >
                   <option value="hours">{{ t('quotaCards.units.hours') }}</option>
-                  <option value="days">{{ t('quotaCards.units.days') }}</option>
+                  <option value="days">{{ t('common.units.days') }}</option>
                   <option value="months">{{ t('quotaCards.units.months') }}</option>
                 </select>
               </div>
@@ -640,7 +640,7 @@
               @click="createCard"
             >
               <i v-if="creating" class="fas fa-spinner fa-spin mr-2" />
-              {{ creating ? t('quotaCards.createModal.creating') : t('common.actions.create') }}
+              {{ creating ? t('common.states.creating') : t('common.actions.create') }}
             </button>
           </div>
         </div>
@@ -943,7 +943,7 @@ const loadCards = async () => {
 const saveLimitsConfig = async () => {
   const result = await httpApis.updateQuotaCardLimitsApi(limitsConfig.value)
   if (result.success) {
-    showToast(t('quotaCards.messages.configSaved'), 'success')
+    showToast(t('common.messages.settingsSaved'), 'success')
   }
 }
 
@@ -1049,7 +1049,7 @@ const deleteCard = async (card) => {
   const confirmed = await showConfirm(
     t('quotaCards.messages.deleteTitle'),
     t('quotaCards.messages.deleteConfirm', { code: card.code }),
-    t('quotaCards.messages.confirmDelete'),
+    t('common.actions.confirmDelete'),
     t('common.actions.cancel'),
     'danger'
   )
@@ -1064,7 +1064,7 @@ const deleteSelectedCards = async () => {
   const confirmed = await showConfirm(
     t('quotaCards.selection.bulkDelete'),
     t('quotaCards.messages.bulkDeleteConfirm', selectedCards.value.length),
-    t('quotaCards.messages.confirmDelete'),
+    t('common.actions.confirmDelete'),
     t('common.actions.cancel'),
     'danger'
   )

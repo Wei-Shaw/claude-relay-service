@@ -5,7 +5,6 @@
   },
   "apiKeys": {
     "created": "作成日時：{date}",
-    "delete": "API キーを削除",
     "deleteFailed": "API キーの削除に失敗しました",
     "deleteMessage": "「{name}」を削除しますか？この操作は元に戻せません。",
     "deleted": "API キーを削除しました",
@@ -17,7 +16,7 @@
     "limitReached": "API キーの上限（{max}）に達しました。新しいキーを作成するには、既存のキーを削除してください。",
     "loadFailed": "API キーの読み込みに失敗しました",
     "loading": "API キーを読み込み中...",
-    "neverUsed": "未使用",
+    "neverUsed": "使用履歴なし",
     "noDescription": "説明なし",
     "subtitle": "Claude Relay のサービスにアクセスするための API キーを管理します",
     "title": "マイ API キー",
@@ -30,11 +29,10 @@
     "copied": "API キーをクリップボードにコピーしました",
     "copyNow": "{important}API キーを今すぐコピーしてください。後から再表示することはできません。",
     "created": "API キーを作成しました",
-    "creating": "作成中...",
     "descriptionPlaceholder": "説明（任意）",
     "failed": "API キーの作成に失敗しました",
     "important": "重要：",
-    "nameMissing": "API キー名は必須です",
+    "nameMissing": "API キー名を入力してください",
     "namePlaceholder": "API キー名を入力",
     "nameRequired": "名前 *",
     "submit": "API キーを作成",
@@ -65,17 +63,10 @@
     "welcome": "ようこそ、{name} さん"
   },
   "fields": {
-    "apiKey": "API キー",
-    "cost": "コスト",
     "description": "説明",
-    "inputTokens": "入力トークン",
-    "name": "名前",
-    "outputTokens": "出力トークン",
-    "requests": "リクエスト",
-    "status": "ステータス",
-    "totalCost": "合計コスト",
-    "totalRequests": "合計リクエスト数",
-    "username": "ユーザー名"
+    "requests": "リクエスト数",
+    "totalCost": "総コスト",
+    "totalRequests": "総リクエスト数"
   },
   "management": {
     "activeUsers": "アクティブユーザー",
@@ -89,8 +80,8 @@
       "title": "ユーザーを無効にする"
     },
     "disableKeys": {
-      "confirm": "キーを無効にする",
-      "message": "ユーザー「{name}」の API キー {count} 件をすべて無効にしますか？このユーザーはサービスを利用できなくなります。",
+      "confirm": "API キーを無効にする",
+      "message": "ユーザー「{name}」の API キー {count} 個をすべて無効にしますか？このユーザーはサービスを利用できなくなります。",
       "title": "すべての API キーを無効にする"
     },
     "disabled": "ユーザーを無効にしました",
@@ -105,8 +96,8 @@
       "disableKeys": "API キーの無効化に失敗しました",
       "toggleStatus": "ユーザーのステータスの変更に失敗しました"
     },
-    "keyCount": "API キー {count} 件",
-    "keysDisabled": "API キー {count} 件を無効にしました",
+    "keyCount": "API キー {count} 個",
+    "keysDisabled": "API キー {count} 個を無効にしました",
     "lastLogin": "最終ログイン：{date}",
     "loadFailed": "ユーザーの読み込みに失敗しました",
     "loading": "ユーザーを読み込み中...",
@@ -116,7 +107,7 @@
     "searchPlaceholder": "ユーザーを検索...",
     "subtitle": "ユーザーと API キーを管理し、使用統計を確認します",
     "title": "ユーザー管理",
-    "totalCost": "合計コスト {cost}",
+    "totalCost": "総コスト {cost}",
     "totalKeys": "API キー総数",
     "totalUsers": "ユーザー総数",
     "users": "ユーザー",
@@ -163,7 +154,7 @@
     "requests": "リクエスト数：",
     "show": "表示",
     "title": "API キーの詳細",
-    "totalCost": "合計コスト：",
+    "totalCost": "総コスト：",
     "usage": "使用統計"
   }
 }

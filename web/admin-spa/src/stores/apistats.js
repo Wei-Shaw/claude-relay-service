@@ -4,7 +4,7 @@ import { ref, computed } from 'vue'
 import * as httpApis from '@/utils/http_apis'
 import { i18n } from '@/i18n'
 
-const t = (key) => i18n.global.t(`apistats.errors.${key}`)
+const errorText = (key) => i18n.global.t(`apistats.errors.${key}`)
 
 export const useApiStatsStore = defineStore('apistats', () => {
   // 状态
@@ -113,13 +113,13 @@ export const useApiStatsStore = defineStore('apistats', () => {
     const trimmedKey = apiKey.value.trim()
 
     if (!trimmedKey) {
-      error.value = t('enterKey')
+      error.value = errorText('enterKey')
       return
     }
 
     // 验证 API Key 格式：长度应在 10-512 之间
     if (trimmedKey.length < 10 || trimmedKey.length > 512) {
-      error.value = t('invalidFormat')
+      error.value = errorText('invalidFormat')
       return
     }
 
@@ -157,14 +157,14 @@ export const useApiStatsStore = defineStore('apistats', () => {
           // 保存 API Key 到 localStorage
           saveApiKeyToStorage()
         } else {
-          throw new Error(statsResult.message || t('queryFailed'))
+          throw new Error(statsResult.message || errorText('queryFailed'))
         }
       } else {
-        throw new Error(idResult.message || t('keyIdFailed'))
+        throw new Error(idResult.message || errorText('keyIdFailed'))
       }
     } catch (err) {
       console.error('Query stats error:', err)
-      error.value = err.message || t('statsFailedCheckKey')
+      error.value = err.message || errorText('statsFailedCheckKey')
       statsData.value = null
       modelStats.value = []
       apiId.value = null
@@ -273,7 +273,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
       if (result.success) {
         modelStats.value = result.data || []
       } else {
-        throw new Error(result.message || t('modelStatsFailed'))
+        throw new Error(result.message || errorText('modelStatsFailed'))
       }
     } catch (err) {
       console.error('Load model stats error:', err)
@@ -340,11 +340,11 @@ export const useApiStatsStore = defineStore('apistats', () => {
         // 清除错误信息
         error.value = ''
       } else {
-        throw new Error(result.message || t('queryFailed'))
+        throw new Error(result.message || errorText('queryFailed'))
       }
     } catch (err) {
       console.error('Load stats with apiId error:', err)
-      error.value = err.message || t('statsFailed')
+      error.value = err.message || errorText('statsFailed')
       statsData.value = null
       modelStats.value = []
     } finally {
@@ -429,7 +429,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
   async function queryBatchStats() {
     const keys = parseApiKeys()
     if (keys.length === 0) {
-      error.value = t('enterOneValidKey')
+      error.value = errorText('enterOneValidKey')
       return
     }
 
@@ -460,7 +460,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
       })
 
       if (validIds.length === 0) {
-        throw new Error(t('allKeysInvalid'))
+        throw new Error(errorText('allKeysInvalid'))
       }
 
       apiIds.value = validIds
@@ -484,11 +484,11 @@ export const useApiStatsStore = defineStore('apistats', () => {
         // 更新 URL
         updateBatchURL()
       } else {
-        throw new Error(batchResult.message || t('batchFailed'))
+        throw new Error(batchResult.message || errorText('batchFailed'))
       }
     } catch (err) {
       console.error('Batch query error:', err)
-      error.value = err.message || t('batchStatsFailed')
+      error.value = err.message || errorText('batchStatsFailed')
       aggregatedStats.value = null
       individualStats.value = []
     } finally {
@@ -508,7 +508,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
       if (result.success) {
         modelStats.value = result.data || []
       } else {
-        throw new Error(result.message || t('batchModelStatsFailed'))
+        throw new Error(result.message || errorText('batchModelStatsFailed'))
       }
     } catch (err) {
       console.error('Load batch model stats error:', err)

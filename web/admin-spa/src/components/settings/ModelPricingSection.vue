@@ -38,7 +38,7 @@
           @click="handleRefresh"
         >
           <i :class="['fas', refreshing ? 'fa-spinner fa-spin' : 'fa-sync-alt']" />
-          {{ refreshing ? t('settings.pricing.refreshing') : t('settings.pricing.refreshNow') }}
+          {{ refreshing ? t('common.states.refreshing') : t('settings.pricing.refreshNow') }}
         </button>
       </div>
     </div>
@@ -115,12 +115,12 @@
             <th
               class="hidden px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 md:table-cell"
             >
-              {{ t('settings.pricing.columns.cacheCreate') }}
+              {{ t('common.fields.cacheCreate') }}
             </th>
             <th
               class="hidden px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 md:table-cell"
             >
-              {{ t('settings.pricing.columns.cacheRead') }}
+              {{ t('common.fields.cacheRead') }}
             </th>
             <th
               class="hidden px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 lg:table-cell"
@@ -211,7 +211,7 @@ const sortField = ref('name')
 const sortAsc = ref(true)
 
 const platformTabs = computed(() => [
-  { key: 'all', label: t('settings.pricing.all') },
+  { key: 'all', label: t('common.filters.all') },
   { key: 'claude', label: 'Claude' },
   { key: 'gemini', label: 'Gemini' },
   { key: 'openai', label: 'OpenAI' },

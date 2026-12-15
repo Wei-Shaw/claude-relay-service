@@ -67,3 +67,16 @@ describe('useTestState: error body of a test route', () => {
     expect(state.errorMessage.value).toBe('HTTP 502')
   })
 })
+
+describe('stats store: local validation message', () => {
+  it('shows the translated text of a malformed key', async () => {
+    const { createPinia, setActivePinia } = await import('pinia')
+    const { useApiStatsStore } = await import('@/stores/apistats.js')
+    setActivePinia(createPinia())
+    const store = useApiStatsStore()
+    store.apiKey = 'short'
+    await store.queryStats()
+    expect(store.error).toBe(i18n.global.t('apistats.errors.invalidFormat'))
+    expect(store.error).not.toContain('apistats.')
+  })
+})

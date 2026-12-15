@@ -1,8 +1,7 @@
 {
-  "createCard": "作成",
+  "createCard": "カードを作成",
   "createModal": {
     "count": "作成枚数",
-    "creating": "作成中...",
     "note": "メモ（任意）",
     "notePlaceholder": "例：新年キャンペーン用",
     "quotaAmount": "クォータ額（$）",
@@ -24,8 +23,6 @@
   "messages": {
     "bulkDeleteConfirm": "選択した {count} 枚のカードを削除しますか？",
     "bulkDeleted": "{count} 枚のカードを削除しました",
-    "configSaved": "設定を保存しました",
-    "confirmDelete": "削除する",
     "copiedAll": "すべてのカード番号をコピーしました",
     "copyFailed": "コピーに失敗しました",
     "createFailed": "カードの作成に失敗しました",
@@ -38,8 +35,7 @@
   },
   "pagination": {
     "after": "件",
-    "before": "1 ページあたり",
-    "total": "全 {count} 件"
+    "before": "1 ページあたり"
   },
   "resultModal": {
     "copyAll": "すべてコピー",
@@ -72,11 +68,8 @@
   },
   "subtitle": "クォータカードと期間カードを管理します。カードを使用するとユーザーのクォータが増えます",
   "table": {
-    "actions": "操作",
-    "added": "追加分",
+    "added": "追加クォータ",
     "amount": "クォータ/期間",
-    "apiKey": "API キー",
-    "clickToCopy": "クリックしてコピー",
     "code": "カード番号",
     "createdAt": "作成日時",
     "noCards": "カードがありません",
@@ -84,7 +77,6 @@
     "redeemedAt": "使用日時",
     "redeemedBy": "使用ユーザー",
     "revoke": "カード使用の取り消し",
-    "status": "ステータス",
     "type": "種類",
     "user": "ユーザー"
   },
@@ -100,7 +92,6 @@
     "time": "期間カード"
   },
   "units": {
-    "days": "日",
     "hours": "時間",
     "months": "か月"
   }

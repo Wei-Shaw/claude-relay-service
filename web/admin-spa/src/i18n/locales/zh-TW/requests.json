@@ -5,18 +5,9 @@
   },
   "columns": {
     "account": "使用帳戶",
-    "actions": "操作",
-    "apiKey": "API Key",
-    "cacheCreate": "快取寫入",
     "cacheHitRate": "快取命中率",
-    "cacheRead": "快取讀取",
-    "cost": "費用",
-    "details": "詳情",
     "duration": "耗時",
     "endpoint": "端點",
-    "input": "輸入",
-    "model": "模型",
-    "output": "輸出",
     "reasoning": "推理",
     "time": "統計時間"
   },
@@ -71,14 +62,11 @@
   },
   "filters": {
     "accountOption": "{name}（{type}）",
-    "allAccounts": "所有帳戶",
     "allApiKeys": "所有 API Key",
     "allEndpoints": "所有端點",
-    "allModels": "所有模型",
     "asc": "時間升冪",
     "desc": "時間降冪",
     "end": "結束時間",
-    "export": "匯出 CSV",
     "keyword": "搜尋 Request ID / API Key / 帳戶 / 模型 / 端點",
     "reset": "重設篩選",
     "sort": "時間排序",
@@ -87,22 +75,16 @@
   "messages": {
     "exportFailed": "匯出失敗：{error}",
     "exportLimit": "資料量超過匯出上限（已匯出 {exported} 筆，共 {total} 筆），建議縮小篩選範圍後重試",
-    "exported": "匯出 CSV 成功",
     "loadFailed": "載入請求明細失敗",
-    "loadFailedWithError": "載入請求明細失敗：{error}",
-    "noExport": "沒有可匯出的紀錄",
-    "unknownError": "未知錯誤"
+    "loadFailedWithError": "載入請求明細失敗：{error}"
   },
   "mobile": {
     "account": "帳戶：{value}",
     "apiKey": "API Key：{value}",
     "cacheCreate": "快取寫：{value}",
     "cacheRead": "快取讀：{value}",
-    "cost": "費用：{value}",
     "duration": "耗時：{value}",
     "hitRate": "命中率：{value}",
-    "input": "輸入：{value}",
-    "output": "輸出：{value}",
     "reasoning": "推理：{value}"
   },
   "purge": {
@@ -125,9 +107,7 @@
     "cacheHitFormula": "讀 / (輸入 + 讀 + 建)：{numerator} / {denominator}",
     "inputOutput": "輸入 / 輸出",
     "output": "輸出 {value}",
-    "totalCost": "總費用",
     "totalRequests": "總請求"
   },
-  "title": "請求明細",
-  "total": "共 {count} 筆紀錄"
+  "title": "請求明細"
 }

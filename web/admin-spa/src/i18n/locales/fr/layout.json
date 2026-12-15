@@ -28,7 +28,6 @@
     "logout": "Se déconnecter",
     "newVersion": "Nouvelle version",
     "newVersionAvailable": "Nouvelle version disponible",
-    "subtitle": "Administration",
     "upToDate": "Vous avez la dernière version",
     "updateAvailable": "Nouvelle version",
     "version": "v{version}",

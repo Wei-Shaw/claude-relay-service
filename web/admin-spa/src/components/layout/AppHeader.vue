@@ -11,7 +11,7 @@
         <LogoTitle
           :loading="oemLoading"
           :logo-src="oemSettings.siteIconData || oemSettings.siteIcon"
-          :subtitle="t('layout.header.subtitle')"
+          :subtitle="t('common.fields.adminPanel')"
           :title="oemSettings.siteName"
           title-class="text-white dark:text-gray-100"
         >

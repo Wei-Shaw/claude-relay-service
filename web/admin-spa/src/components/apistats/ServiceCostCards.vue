@@ -43,25 +43,25 @@
         <!-- Token 详情 -->
         <div class="mb-2 space-y-0.5 text-xs text-gray-600 dark:text-gray-400">
           <div class="flex justify-between">
-            <span>{{ t('apistats.usage.input') }}</span>
+            <span>{{ t('common.fields.input') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.inputTokens)
             }}</span>
           </div>
           <div class="flex justify-between">
-            <span>{{ t('apistats.usage.output') }}</span>
+            <span>{{ t('common.fields.output') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.outputTokens)
             }}</span>
           </div>
           <div v-if="service.cacheCreateTokens" class="flex justify-between">
-            <span>{{ t('apistats.usage.cacheCreate') }}</span>
+            <span>{{ t('common.fields.cacheCreate') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.cacheCreateTokens)
             }}</span>
           </div>
           <div v-if="service.cacheReadTokens" class="flex justify-between">
-            <span>{{ t('apistats.usage.cacheRead') }}</span>
+            <span>{{ t('common.fields.cacheRead') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.cacheReadTokens)
             }}</span>
@@ -92,19 +92,19 @@
           class="space-y-0.5 border-t border-gray-200 pt-2 text-xs text-gray-500 dark:border-gray-700 dark:text-gray-500"
         >
           <div class="flex justify-between">
-            <span>{{ t('apistats.usage.input') }}</span>
+            <span>{{ t('common.fields.input') }}</span>
             <span>{{ t('apistats.perMillion', { price: service.pricing.input }) }}</span>
           </div>
           <div class="flex justify-between">
-            <span>{{ t('apistats.usage.output') }}</span>
+            <span>{{ t('common.fields.output') }}</span>
             <span>{{ t('apistats.perMillion', { price: service.pricing.output }) }}</span>
           </div>
           <div v-if="service.pricing.cacheCreate" class="flex justify-between">
-            <span>{{ t('apistats.usage.cacheCreate') }}</span>
+            <span>{{ t('common.fields.cacheCreate') }}</span>
             <span>{{ t('apistats.perMillion', { price: service.pricing.cacheCreate }) }}</span>
           </div>
           <div v-if="service.pricing.cacheRead" class="flex justify-between">
-            <span>{{ t('apistats.usage.cacheRead') }}</span>
+            <span>{{ t('common.fields.cacheRead') }}</span>
             <span>{{ t('apistats.perMillion', { price: service.pricing.cacheRead }) }}</span>
           </div>
         </div>

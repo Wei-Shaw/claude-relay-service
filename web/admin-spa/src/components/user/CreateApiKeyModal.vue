@@ -103,7 +103,7 @@
                     fill="currentColor"
                   ></path>
                 </svg>
-                {{ t('user.createKey.creating') }}
+                {{ t('common.states.creating') }}
               </span>
               <span v-else>{{ t('user.createKey.submit') }}</span>
             </button>

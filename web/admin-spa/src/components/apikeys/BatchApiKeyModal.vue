@@ -270,10 +270,10 @@ const baseName = computed(() => {
 
 // 获取权限文本
 const getPermissionText = () => {
-  if (props.apiKeys.length === 0) return t('apikeys.components.batch.unknown')
+  if (props.apiKeys.length === 0) return t('common.status.unknown')
   const permissions = props.apiKeys[0].permissions
   const permissionMap = {
-    all: t('apikeys.components.form.permission.all'),
+    all: t('common.fields.allServices'),
     claude: t('apikeys.components.form.permission.claude'),
     gemini: t('apikeys.components.form.permission.gemini')
   }
@@ -282,9 +282,9 @@ const getPermissionText = () => {
 
 // 获取过期时间文本
 const getExpiryText = () => {
-  if (props.apiKeys.length === 0) return t('apikeys.components.batch.unknown')
+  if (props.apiKeys.length === 0) return t('common.status.unknown')
   const expiresAt = props.apiKeys[0].expiresAt
-  if (!expiresAt) return t('apikeys.components.form.neverExpires')
+  if (!expiresAt) return t('common.states.neverExpires')
 
   const expiryDate = new Date(expiresAt)
   const now = new Date()

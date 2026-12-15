@@ -46,9 +46,7 @@
               <span class="font-medium">{{ formattedTime }}</span>
             </li>
             <li class="flex items-center justify-between">
-              <span class="text-gray-500 dark:text-gray-400">{{
-                t('apikeys.components.record.model')
-              }}</span>
+              <span class="text-gray-500 dark:text-gray-400">{{ t('common.fields.model') }}</span>
               <span class="font-medium">{{
                 record?.model || t('apikeys.components.record.unknownModel')
               }}</span>
@@ -58,7 +56,7 @@
                 t('apikeys.components.record.account')
               }}</span>
               <span class="font-medium">{{
-                record?.accountName || t('apikeys.components.record.unknownAccount')
+                record?.accountName || t('common.fields.unknownAccount')
               }}</span>
             </li>
             <li class="flex items-center justify-between">
@@ -66,7 +64,7 @@
                 t('apikeys.components.record.channel')
               }}</span>
               <span class="font-medium">{{
-                record?.accountTypeName || t('apikeys.components.record.unknownChannel')
+                record?.accountTypeName || t('common.fields.unknownChannel')
               }}</span>
             </li>
           </ul>
@@ -81,7 +79,7 @@
           <ul class="space-y-2 text-sm text-gray-700 dark:text-gray-300">
             <li class="flex items-center justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{
-                t('apikeys.components.record.inputTokens')
+                t('common.fields.inputTokens')
               }}</span>
               <span class="font-semibold text-blue-600 dark:text-blue-400">
                 {{ formatNumber(record?.inputTokens) }}
@@ -89,7 +87,7 @@
             </li>
             <li class="flex items-center justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{
-                t('apikeys.components.record.outputTokens')
+                t('common.fields.outputTokens')
               }}</span>
               <span class="font-semibold text-green-600 dark:text-green-400">
                 {{ formatNumber(record?.outputTokens) }}
@@ -97,7 +95,7 @@
             </li>
             <li class="flex items-center justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{
-                t('apikeys.components.record.cacheCreate')
+                t('common.fields.cacheCreate')
               }}</span>
               <span class="font-semibold text-purple-600 dark:text-purple-400">
                 {{ formatNumber(record?.cacheCreateTokens) }}
@@ -105,7 +103,7 @@
             </li>
             <li class="flex items-center justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{
-                t('apikeys.components.record.cacheRead')
+                t('common.fields.cacheRead')
               }}</span>
               <span class="font-semibold text-orange-600 dark:text-orange-400">
                 {{ formatNumber(record?.cacheReadTokens) }}
@@ -154,7 +152,7 @@
             class="flex items-center justify-between rounded-md bg-gray-50 px-3 py-2 dark:bg-gray-800"
           >
             <span class="text-sm text-gray-500 dark:text-gray-400">{{
-              t('apikeys.components.record.cacheCreate')
+              t('common.fields.cacheCreate')
             }}</span>
             <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">
               {{ formattedCosts.cacheCreate }}
@@ -164,7 +162,7 @@
             class="flex items-center justify-between rounded-md bg-gray-50 px-3 py-2 dark:bg-gray-800"
           >
             <span class="text-sm text-gray-500 dark:text-gray-400">{{
-              t('apikeys.components.record.cacheRead')
+              t('common.fields.cacheRead')
             }}</span>
             <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">
               {{ formattedCosts.cacheRead }}
@@ -175,7 +173,7 @@
           class="mt-4 flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-4 py-3 dark:border-gray-800 dark:bg-gray-800"
         >
           <span class="text-sm font-semibold text-gray-700 dark:text-gray-200">{{
-            t('apikeys.components.record.totalCost')
+            t('common.fields.totalCost')
           }}</span>
           <div class="text-base font-bold text-yellow-600 dark:text-yellow-400">
             {{ record?.costFormatted || formattedCosts.total }}

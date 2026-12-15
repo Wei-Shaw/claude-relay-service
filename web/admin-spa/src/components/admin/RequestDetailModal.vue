@@ -60,7 +60,7 @@
             </p>
           </div>
           <div class="info-card">
-            <p class="info-label">{{ t('requests.columns.cost') }}</p>
+            <p class="info-label">{{ t('common.fields.cost') }}</p>
             <p class="info-value text-amber-600 dark:text-amber-400">
               {{ formatCost(detail.cost) }}
             </p>
@@ -96,7 +96,7 @@
                 <p class="field-value">{{ formatDate(detail.timestamp) }}</p>
               </div>
               <div>
-                <p class="field-label">{{ t('requests.columns.apiKey') }}</p>
+                <p class="field-label">{{ t('common.fields.apiKey') }}</p>
                 <p class="field-value">{{ detail.apiKeyName || detail.apiKeyId || '-' }}</p>
                 <p class="field-sub">{{ detail.apiKeyId || '-' }}</p>
               </div>
@@ -106,7 +106,7 @@
                 <p class="field-sub">{{ detail.accountTypeName || detail.accountType || '-' }}</p>
               </div>
               <div>
-                <p class="field-label">{{ t('requests.columns.model') }}</p>
+                <p class="field-label">{{ t('common.fields.model') }}</p>
                 <p class="field-value">{{ detail.model || '-' }}</p>
                 <p class="field-sub">
                   {{
@@ -136,25 +136,25 @@
             <h4 class="section-title">{{ t('requests.detail.tokens') }}</h4>
             <div class="space-y-2 text-sm">
               <div class="metric-row">
-                <span>{{ t('requests.columns.input') }}</span>
+                <span>{{ t('common.fields.input') }}</span>
                 <span class="font-semibold text-blue-600 dark:text-blue-400">{{
                   formatNumber(detail.inputTokens)
                 }}</span>
               </div>
               <div class="metric-row">
-                <span>{{ t('requests.columns.output') }}</span>
+                <span>{{ t('common.fields.output') }}</span>
                 <span class="font-semibold text-green-600 dark:text-green-400">{{
                   formatNumber(detail.outputTokens)
                 }}</span>
               </div>
               <div class="metric-row">
-                <span>{{ t('requests.columns.cacheRead') }}</span>
+                <span>{{ t('common.fields.cacheRead') }}</span>
                 <span class="font-semibold text-cyan-600 dark:text-cyan-400">{{
                   formatNumber(detail.cacheReadTokens)
                 }}</span>
               </div>
               <div class="metric-row">
-                <span>{{ t('requests.columns.cacheCreate') }}</span>
+                <span>{{ t('common.fields.cacheCreate') }}</span>
                 <span class="font-semibold text-purple-600 dark:text-purple-400">{{
                   formatCacheCreate(detail.cacheCreateTokens, detail.cacheCreateNotApplicable)
                 }}</span>
@@ -177,21 +177,21 @@
           <h4 class="section-title">{{ t('requests.detail.costBreakdown') }}</h4>
           <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             <div class="cost-chip">
-              <span>{{ t('requests.columns.input') }}</span>
+              <span>{{ t('common.fields.input') }}</span>
               <strong>{{ formatCost(costBreakdown.input) }}</strong>
             </div>
             <div class="cost-chip">
-              <span>{{ t('requests.columns.output') }}</span>
+              <span>{{ t('common.fields.output') }}</span>
               <strong>{{ formatCost(costBreakdown.output) }}</strong>
             </div>
             <div class="cost-chip">
-              <span>{{ t('requests.columns.cacheCreate') }}</span>
+              <span>{{ t('common.fields.cacheCreate') }}</span>
               <strong>{{
                 formatCacheCreateCost(costBreakdown.cacheCreate, detail.cacheCreateNotApplicable)
               }}</strong>
             </div>
             <div class="cost-chip">
-              <span>{{ t('requests.columns.cacheRead') }}</span>
+              <span>{{ t('common.fields.cacheRead') }}</span>
               <strong>{{ formatCost(costBreakdown.cacheRead) }}</strong>
             </div>
             <div class="cost-chip">
@@ -420,7 +420,7 @@ const fetchDetail = async () => {
     bodyPreviewEnabled.value = false
     showToast(
       t('requests.detail.loadFailedWithError', {
-        error: error.message || t('requests.messages.unknownError')
+        error: error.message || t('common.messages.unknownError')
       }),
       'error'
     )

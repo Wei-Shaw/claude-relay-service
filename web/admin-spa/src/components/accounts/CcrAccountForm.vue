@@ -268,7 +268,7 @@
                 loading
                   ? isEdit
                     ? t('common.saving')
-                    : t('accounts.components.ccrForm.creating')
+                    : t('common.states.creating')
                   : isEdit
                     ? t('common.actions.save')
                     : t('common.actions.create')

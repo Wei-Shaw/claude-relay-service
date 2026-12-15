@@ -9,7 +9,6 @@
     "usageVisible": "(用量可视化)"
   },
   "apiKeyLabel": "API Key *",
-  "apiKeyLabelPlain": "API Key",
   "azure": {
     "apiKeyHint": "从 Azure 门户获取的 API 密钥",
     "apiVersion": "API 版本",
@@ -134,7 +133,6 @@
     "step5": "5. 找到键为 {v} 的那一行",
     "step6": "6. 复制其 {v} (值) 列的内容"
   },
-  "creating": "创建中...",
   "customRelay": "自定义中转",
   "droid": {
     "desc": "请填写一个或多个 Factory.ai API Key，系统会自动在请求时随机挑选并结合会话哈希维持粘性，确保对话上下文保持稳定。",
@@ -197,7 +195,6 @@
     "days": "{count} 天",
     "hint": "设置 Claude Max/Pro 订阅的到期时间，到期后将停止调度此账户",
     "label": "到期时间 (可选)",
-    "never": "永不过期",
     "willExpire": "将于 {date} 过期"
   },
   "gemini": {
@@ -402,7 +399,6 @@
     "passOriginal": "留空则透传原始请求的 User-Agent"
   },
   "update": "更新",
-  "updating": "更新中...",
   "upstreamErrors": {
     "label": "上游错误处理",
     "noPause": "上游错误不自动暂停调度",

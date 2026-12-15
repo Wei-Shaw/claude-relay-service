@@ -188,7 +188,7 @@
                       fill="currentColor"
                     ></path>
                   </svg>
-                  {{ t('user.admin.changeRole.updating') }}
+                  {{ t('common.states.updating') }}
                 </span>
                 <span v-else>{{ t('user.admin.changeRole.update') }}</span>
               </button>

@@ -36,7 +36,7 @@
           class="mx-auto mb-2 h-8 w-48 animate-pulse rounded bg-gray-300/50 sm:h-9 sm:w-64"
         />
         <p class="text-base text-gray-600 dark:text-gray-400 sm:text-lg">
-          {{ t('login.admin.subtitle') }}
+          {{ t('common.fields.adminPanel') }}
         </p>
       </div>
 
@@ -45,7 +45,7 @@
           <label
             class="mb-2 block text-sm font-semibold text-gray-900 dark:text-gray-100 sm:mb-3"
             for="username"
-            >{{ t('login.admin.username') }}</label
+            >{{ t('common.fields.username') }}</label
           >
           <input
             id="username"

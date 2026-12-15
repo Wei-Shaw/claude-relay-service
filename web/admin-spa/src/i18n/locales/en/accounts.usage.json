@@ -2,43 +2,28 @@
   "back": "← Back",
   "card": {
     "cache": "Cache write/read: {create} / {read}",
-    "cost": "Cost: {value}",
-    "input": "Input: {value}",
     "model": "Model: {value}",
-    "output": "Output: {value}",
     "totalTokens": "Total tokens: {value}"
   },
   "channel": "Channel: {name}",
   "claudeOfficial": "Claude (official)",
   "columns": {
-    "actions": "Actions",
-    "apiKey": "API key",
     "cache": "Cache (write/read)",
-    "cost": "Cost",
-    "input": "Input",
-    "model": "Model",
-    "output": "Output",
     "time": "Time",
     "totalTokens": "Total tokens"
   },
   "csv": {
-    "apiKey": "API key",
     "cacheCreateTokens": "Cache write tokens",
     "cacheReadTokens": "Cache read tokens",
-    "cost": "Cost",
     "inputTokens": "Input tokens",
-    "model": "Model",
     "outputTokens": "Output tokens",
     "time": "Time",
     "totalTokens": "Total tokens"
   },
-  "details": "Details",
   "empty": "No records",
-  "exportCsv": "Export CSV",
   "eyebrow": "Account request timeline",
   "filters": {
     "allKeys": "All API keys",
-    "allModels": "All models",
     "end": "End time",
     "newest": "Newest first",
     "oldest": "Oldest first",
@@ -49,17 +34,13 @@
   "latestRecords": "Showing the latest {count} records",
   "messages": {
     "exportFailed": "Export failed: {error}",
-    "exported": "CSV exported",
-    "loadFailed": "Failed to load the request records: {error}",
-    "nothingToExport": "No records to export"
+    "loadFailed": "Failed to load request records: {error}"
   },
   "summary": {
-    "avgCost": "Avg. cost/request",
+    "avgCost": "Average cost per request",
     "cost": "Total cost",
     "requests": "Total requests",
     "tokens": "Total tokens"
   },
-  "total": "{count} record | {count} records",
-  "unknownChannel": "Unknown channel",
   "unknownKey": "Unknown key"
 }

@@ -132,7 +132,7 @@
       <div v-else-if="balanceData.quota?.unlimited" class="flex items-center gap-2">
         <i class="fas fa-infinity text-blue-500 dark:text-blue-400"></i>
         <span class="text-xs text-gray-600 dark:text-gray-400">{{
-          t('accounts.components.balance.unlimited')
+          t('common.states.unlimited')
         }}</span>
       </div>
 
@@ -196,7 +196,7 @@ const sourceLabel = computed(() => {
   if (source === 'api') return 'API'
   if (source === 'cache') return t('accounts.components.balance.sourceCache')
   if (source === 'local') return t('accounts.components.balance.sourceLocal')
-  return t('accounts.components.unknown')
+  return t('common.status.unknown')
 })
 
 const quotaInfo = computed(() => {
@@ -269,7 +269,7 @@ const canRefresh = computed(() => {
 })
 
 const refreshTitle = computed(() => {
-  if (refreshing.value) return t('accounts.components.balance.refreshing')
+  if (refreshing.value) return t('common.states.refreshing')
   if (!canRefresh.value) {
     if (balanceData.value?.scriptEnabled === false) {
       return t('accounts.components.balance.scriptDisabled')
@@ -354,7 +354,7 @@ const formatResetTime = (isoString) => {
   const date = new Date(isoString)
   const now = new Date()
   const diff = date.getTime() - now.getTime()
-  if (!Number.isFinite(diff)) return t('accounts.components.unknown')
+  if (!Number.isFinite(diff)) return t('common.status.unknown')
   if (diff < 0) return t('accounts.components.expired')
 
   const minutes = Math.floor(diff / (1000 * 60))
@@ -369,7 +369,7 @@ const formatResetTime = (isoString) => {
 
 const formatCacheExpiry = (isoString) => {
   const date = new Date(isoString)
-  if (Number.isNaN(date.getTime())) return t('accounts.components.unknown')
+  if (Number.isNaN(date.getTime())) return t('common.status.unknown')
   return d(date, 'time')
 }
 

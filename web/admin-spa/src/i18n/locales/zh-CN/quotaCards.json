@@ -2,7 +2,6 @@
   "createCard": "创建卡片",
   "createModal": {
     "count": "批量生成数量",
-    "creating": "创建中...",
     "note": "备注（可选）",
     "notePlaceholder": "例如：新年促销卡",
     "quotaAmount": "额度数量 (美元)",
@@ -24,8 +23,6 @@
   "messages": {
     "bulkDeleteConfirm": "确定删除选中的 {count} 张卡片？",
     "bulkDeleted": "已删除 {count} 张卡片",
-    "configSaved": "配置已保存",
-    "confirmDelete": "确定删除",
     "copiedAll": "已复制所有卡号",
     "copyFailed": "复制失败",
     "createFailed": "创建卡片失败",
@@ -38,8 +35,7 @@
   },
   "pagination": {
     "after": "条",
-    "before": "每页",
-    "total": "共 {count} 条记录"
+    "before": "每页"
   },
   "resultModal": {
     "copyAll": "复制全部",
@@ -72,11 +68,8 @@
   },
   "subtitle": "管理额度卡和时间卡，用户可核销增加额度",
   "table": {
-    "actions": "操作",
     "added": "增加额度",
     "amount": "额度/时间",
-    "apiKey": "API Key",
-    "clickToCopy": "点击复制",
     "code": "卡号",
     "createdAt": "创建时间",
     "noCards": "暂无卡片数据",
@@ -84,7 +77,6 @@
     "redeemedAt": "核销时间",
     "redeemedBy": "核销用户",
     "revoke": "撤销核销",
-    "status": "状态",
     "type": "类型",
     "user": "用户"
   },
@@ -100,7 +92,6 @@
     "time": "时间卡"
   },
   "units": {
-    "days": "天",
     "hours": "小时",
     "months": "月"
   }

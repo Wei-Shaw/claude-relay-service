@@ -5,7 +5,6 @@
   },
   "apiKeys": {
     "created": "Création : {date}",
-    "delete": "Supprimer la clé d'API",
     "deleteFailed": "Impossible de supprimer la clé d'API",
     "deleteMessage": "Voulez-vous supprimer « {name} » ? Cette action est irréversible.",
     "deleted": "Clé d'API supprimée",
@@ -30,7 +29,6 @@
     "copied": "Clé d'API copiée dans le presse-papiers",
     "copyNow": "{important} Copiez votre clé d'API maintenant. Vous ne pourrez plus la consulter.",
     "created": "Clé d'API créée",
-    "creating": "Création...",
     "descriptionPlaceholder": "Description (facultatif)",
     "failed": "Impossible de créer la clé d'API",
     "important": "Important :",
@@ -65,17 +63,10 @@
     "welcome": "Bienvenue, {name}"
   },
   "fields": {
-    "apiKey": "Clé d'API",
-    "cost": "Coût",
     "description": "Description",
-    "inputTokens": "Jetons d'entrée",
-    "name": "Nom",
-    "outputTokens": "Jetons de sortie",
     "requests": "Requêtes",
-    "status": "Statut",
     "totalCost": "Coût total",
-    "totalRequests": "Total des requêtes",
-    "username": "Nom d'utilisateur"
+    "totalRequests": "Total des requêtes"
   },
   "management": {
     "activeUsers": "Utilisateurs actifs",
@@ -143,7 +134,7 @@
     "loadFailed": "Échec du chargement des statistiques d'utilisation",
     "loading": "Chargement des statistiques d'utilisation...",
     "periods": {
-      "day": "Dernières 24 heures",
+      "day": "24 dernières heures",
       "month": "30 derniers jours",
       "quarter": "90 derniers jours",
       "week": "7 derniers jours"

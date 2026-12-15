@@ -4,8 +4,6 @@
     "otherKeys": "{count} autre clé | {count} autres clés",
     "title": "Part d'utilisation"
   },
-  "allServices": "Tous les services",
-  "clickToCopy": "Cliquer pour copier",
   "copied": "Copié",
   "duration": {
     "days": "{d} j | {d} j",
@@ -96,8 +94,8 @@
     "loading": "Chargement des statistiques par modèle...",
     "title": "Utilisation par modèle",
     "value": {
-      "cacheCreate": "Écriture cache : {value}",
-      "cacheRead": "Lecture cache : {value}",
+      "cacheCreate": "Écriture du cache : {value}",
+      "cacheRead": "Lecture du cache : {value}",
       "input": "Entrée : {value}",
       "output": "Sortie : {value}"
     }
@@ -136,8 +134,6 @@
         "monthly": "Jetons du mois"
       }
     },
-    "name": "Nom",
-    "neverExpires": "N'expire jamais",
     "noQuotaData": "Aucune donnée d'utilisation du quota",
     "noWindowInfo": "Aucune fenêtre temporelle",
     "notActivated": "En attente d'activation",
@@ -152,7 +148,6 @@
     "serviceRate": "{service} : {rate}x",
     "serviceRates": "Coefficients par service",
     "sessionWindow": "Fenêtre de session",
-    "status": "Statut",
     "statusUnknown": "Statut inconnu",
     "topContributors": "Top 3 des contributions",
     "totalCost": "Coût total",
@@ -160,10 +155,9 @@
     "totalTokens": "Total des jetons",
     "usageOverview": "Aperçu de l'utilisation",
     "validKeys": "Clés valides",
-    "weekly": "Semaine"
+    "weekly": "Hebdo"
   },
   "page": {
-    "adminPanel": "Administration",
     "notice": {
       "dontShowAgain": "Ne plus afficher pendant cette session",
       "ok": "J'ai compris",
@@ -238,20 +232,12 @@
     "title": "Coûts par service"
   },
   "tokens": {
-    "cacheCreate": "Jetons écrits en cache",
-    "cacheRead": "Jetons lus en cache",
-    "input": "Jetons d'entrée",
-    "output": "Jetons de sortie",
+    "cacheCreate": "Jetons d'écriture du cache",
+    "cacheRead": "Jetons de lecture du cache",
     "title": "Répartition des jetons",
     "total": {
       "daily": "Total du jour",
       "monthly": "Total du mois"
     }
-  },
-  "usage": {
-    "cacheCreate": "Écriture du cache",
-    "cacheRead": "Lecture du cache",
-    "input": "Entrée",
-    "output": "Sortie"
   }
 }

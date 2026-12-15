@@ -1,7 +1,6 @@
 {
   "actions": {
     "deleteTitle": "删除账户",
-    "details": "详情",
     "detailsTitle": "查看使用详情",
     "disableScheduling": "点击禁用调度",
     "editTitle": "编辑账户",
@@ -22,7 +21,6 @@
     "test": "测试",
     "testTitle": "测试账户连通性"
   },
-  "authApiKey": "API Key",
   "badges": {
     "customRelay": "自定义中转",
     "dedicated": "专属",
@@ -33,20 +31,15 @@
   },
   "balance": {
     "noScriptOnPage": "当前页未配置余额脚本，无法刷新",
-    "refreshTooltip": "刷新当前页余额（仅对已配置余额脚本的账户生效）",
-    "refreshing": "刷新中..."
+    "refreshTooltip": "刷新当前页余额（仅对已配置余额脚本的账户生效）"
   },
   "columns": {
-    "actions": "操作",
     "balance": "余额/配额",
     "expiresAt": "到期时间",
-    "lastUsed": "最后使用",
-    "name": "名称",
     "platform": "平台/类型",
     "priority": "优先级",
     "proxy": "代理",
     "sessionWindow": "会话窗口",
-    "status": "状态",
     "todayUsage": "今日使用"
   },
   "confirm": {
@@ -65,13 +58,11 @@
     "resetButton": "确定重置",
     "resetTitle": "重置账户状态"
   },
-  "copyTitle": "点击复制",
   "duration": {
     "days": "{days}天",
     "daysHours": "{days}天{hours}小时",
     "hours": "{hours}小时",
     "hoursMinutes": "{hours}小时{minutes}分钟",
-    "minutes": "{minutes}分钟",
     "seconds": "{seconds}秒"
   },
   "empty": "暂无账户",
@@ -85,7 +76,6 @@
     "status": "选择状态"
   },
   "groupFilter": {
-    "all": "所有账户",
     "ungrouped": "未分组账户"
   },
   "keyCount": "x{count}",
@@ -130,13 +120,11 @@
     "usageLoadFailed": "加载账号使用详情失败",
     "usageUnsupported": "该账户类型暂不支持查看详情"
   },
-  "neverExpires": "永不过期",
   "neverUsed": "从未使用",
   "noProxy": "无代理",
   "pagination": {
     "perPage": "每页显示",
-    "perPageUnit": "条",
-    "total": "共 {count} 条记录"
+    "perPageUnit": "条"
   },
   "platforms": {
     "all": "所有平台",
@@ -180,7 +168,6 @@
   "relative": {
     "daysAgo": "{count} 天前",
     "hoursAgo": "{count} 小时前",
-    "justNow": "刚刚",
     "minutesAgo": "{count} 分钟前"
   },
   "sessionHelp": {
@@ -216,7 +203,6 @@
   "stats": {
     "note": "注：限流时间列表示剩余限流时间在指定范围内的账户数量",
     "other": "其他",
-    "platform": "平台类型",
     "rateLimit0to1": "限流0-1h",
     "rateLimit12to24": "限流12-24h",
     "rateLimit1to5": "限流1-5h",
@@ -234,7 +220,6 @@
     "notRoutableTitle": "不可路由原因",
     "overloaded": "过载保护中",
     "paused": "已暂停",
-    "rateLimited": "限流中",
     "tempError": "临时异常",
     "tempPaused": "临时暂停",
     "unschedulable": "不可调度"

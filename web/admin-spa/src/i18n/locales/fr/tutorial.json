@@ -121,7 +121,7 @@
     "title": "Installer l'environnement Node.js",
     "windows": {
       "chocoScoopIntro": "Si vous avez Chocolatey ou Scoop, vous pouvez installer en ligne de commande :",
-      "clickLts": "Cliquez sur la version « LTS » pour la télécharger (support à long terme, recommandé)",
+      "clickLts": "Cliquez sur la version « LTS » pour la télécharger (support à long terme, recommandé)",
       "doubleClick": "Une fois le téléchargement terminé, double-cliquez sur le fichier {file}",
       "followWizard": "Suivez l'assistant d'installation en gardant les paramètres par défaut",
       "methodOfficial": "Méthode 1 : téléchargement depuis le site officiel (recommandé)",

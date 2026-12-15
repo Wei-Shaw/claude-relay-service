@@ -14,7 +14,7 @@
       <div class="grid gap-3 md:grid-cols-2">
         <div class="space-y-2">
           <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
-            t('accounts.components.apiKey')
+            t('common.fields.apiKey')
           }}</label>
           <input v-model="form.apiKey" class="input-text" :placeholder="'access token / key'" />
         </div>
@@ -116,7 +116,7 @@
         <div class="mt-2 text-xs text-gray-600 dark:text-gray-300">
           <div>
             {{
-              t('accounts.components.script.balance', {
+              t('common.fields.balanceValue', {
                 value: displayAmount(testResult.mapped?.balance)
               })
             }}
@@ -298,7 +298,7 @@ const testScript = async () => {
     testResult.value = res.data
     showToast(t('accounts.components.script.testDone'), 'success')
   } else {
-    showToast(res?.error || t('accounts.components.script.testFailed'), 'error')
+    showToast(res?.error || t('common.messages.testFailed'), 'error')
   }
   testing.value = false
 }

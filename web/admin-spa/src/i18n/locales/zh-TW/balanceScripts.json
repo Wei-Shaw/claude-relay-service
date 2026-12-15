@@ -1,5 +1,4 @@
 {
-  "apiKey": "API Key",
   "availableVariables": "可用變數：{variables}",
   "baseUrl": "請求位址（baseUrl）",
   "editor": {
@@ -12,9 +11,7 @@
   "listSeparator": "、",
   "messages": {
     "saveFailed": "儲存失敗",
-    "saved": "設定已儲存",
-    "testDone": "測試完成",
-    "testFailed": "測試失敗"
+    "testDone": "測試完成"
   },
   "reload": "重新載入",
   "save": "儲存設定",
@@ -22,7 +19,6 @@
   "test": {
     "accountId": "帳戶 ID",
     "accountIdPlaceholder": "帳戶識別碼，選填",
-    "balance": "餘額: {value}",
     "error": "錯誤: {value}",
     "extra": "額外參數 (extra)",
     "optional": "選填",

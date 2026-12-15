@@ -12,7 +12,7 @@
     "error": "Errore",
     "pending": "In attesa di verifica",
     "quotaExceeded": "Quota superata",
-    "rateLimited": "Frequenza limitata",
+    "rateLimited": "Limitato",
     "tokenError": "Errore token",
     "unauthorized": "Non autorizzato"
   },
@@ -20,13 +20,18 @@
     "add": "Aggiungi",
     "back": "Indietro",
     "cancel": "Annulla",
+    "clickToCopy": "Fare clic per copiare",
     "close": "Chiudi",
     "confirm": "Conferma",
+    "confirmDelete": "Elimina",
     "continue": "Continua",
     "copy": "Copia",
     "create": "Crea",
     "delete": "Elimina",
+    "deleteApiKey": "Elimina chiave API",
+    "details": "Dettagli",
     "edit": "Modifica",
+    "exportCsv": "Esporta CSV",
     "more": "Altre azioni",
     "ok": "OK",
     "refresh": "Aggiorna",
@@ -41,12 +46,53 @@
     "placeholder": "Seleziona",
     "selectedCount": "{count} selezionato | {count} selezionati"
   },
+  "fields": {
+    "actions": "Azioni",
+    "adminPanel": "Amministrazione",
+    "allServices": "Tutti i servizi",
+    "apiKey": "Chiave API",
+    "balanceValue": "Saldo: {value}",
+    "cacheCreate": "Scrittura cache",
+    "cacheRead": "Lettura cache",
+    "cost": "Costo",
+    "costValue": "Costo: {value}",
+    "input": "Input",
+    "inputTokens": "Token di input",
+    "inputValue": "Input: {value}",
+    "lastUsed": "Ultimo utilizzo",
+    "model": "Modello",
+    "name": "Nome",
+    "output": "Output",
+    "outputTokens": "Token di output",
+    "outputValue": "Output: {value}",
+    "platform": "Piattaforma",
+    "requests": "Richieste",
+    "requestsShort": "Richieste",
+    "status": "Stato",
+    "tokens": "Token",
+    "totalCost": "Costo totale",
+    "unknownAccount": "Account sconosciuto",
+    "unknownChannel": "Canale sconosciuto",
+    "username": "Nome utente"
+  },
+  "filters": {
+    "all": "Tutti",
+    "allAccounts": "Tutti gli account",
+    "allModels": "Tutti i modelli"
+  },
   "language": {
     "loadFailed": "Impossibile caricare la lingua",
     "select": "Seleziona la lingua"
   },
   "loading": "Caricamento...",
   "logo": "Logo",
+  "messages": {
+    "csvExported": "CSV esportato",
+    "nothingToExport": "Nessun record da esportare",
+    "settingsSaved": "Impostazioni salvate",
+    "testFailed": "Test non riuscito",
+    "unknownError": "Errore sconosciuto"
+  },
   "modelSelector": {
     "backToList": "Torna all'elenco",
     "custom": "Modello personalizzato...",
@@ -54,7 +100,17 @@
   },
   "no": "No",
   "noData": "Nessun dato",
+  "pagination": {
+    "total": "{count} record | {count} record"
+  },
   "saving": "Salvataggio...",
+  "states": {
+    "creating": "Creazione...",
+    "neverExpires": "Nessuna scadenza",
+    "refreshing": "Aggiornamento...",
+    "unlimited": "Illimitato",
+    "updating": "Aggiornamento..."
+  },
   "status": {
     "active": "Attivo",
     "disabled": "Disabilitato",
@@ -67,7 +123,6 @@
   "testModal": {
     "accountType": "Tipo di account",
     "aiResponse": "Risposta IA",
-    "apiKey": "Chiave API",
     "chars": "{count} carattere | {count} caratteri",
     "connectionFailed": "Connessione non riuscita",
     "currentApiKey": "Chiave API corrente",
@@ -78,7 +133,6 @@
     "idleApiKey": "Fare clic sul pulsante qui sotto per testare la connettività della chiave API.",
     "maxTokens": "Token di output max",
     "model": "Modello di test",
-    "platformType": "Piattaforma",
     "prompt": "Prompt",
     "promptPlaceholder": "Inserire il prompt di test...",
     "retest": "Ripeti test",
@@ -96,8 +150,6 @@
     "testingDescription": "Invio della richiesta di test e attesa della risposta",
     "titleAccount": "Test di connettività dell'account",
     "titleApiKey": "Test endpoint della chiave API",
-    "unknownAccount": "Account sconosciuto",
-    "unknownError": "Errore sconosciuto",
     "waiting": "In attesa di risposta..."
   },
   "theme": {
@@ -119,6 +171,10 @@
     },
     "toggle": "Cambia tema",
     "toggleTitle": "Fare clic per cambiare tema - {mode}"
+  },
+  "units": {
+    "days": "Giorni",
+    "minutes": "{minutes} min"
   },
   "yes": "Sì"
 }

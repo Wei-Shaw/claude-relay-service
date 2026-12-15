@@ -2,7 +2,6 @@
   "createCard": "Karte erstellen",
   "createModal": {
     "count": "Anzahl Karten",
-    "creating": "Wird erstellt...",
     "note": "Notiz (optional)",
     "notePlaceholder": "z. B. Neujahrsaktion",
     "quotaAmount": "Kontingentbetrag ($)",
@@ -12,7 +11,7 @@
   },
   "duration": {
     "days": "{count} Tag | {count} Tage",
-    "hours": "{count} Std. | {count} Std.",
+    "hours": "{count} Stunde | {count} Stunden",
     "months": "{count} Monat | {count} Monate"
   },
   "limits": {
@@ -22,10 +21,8 @@
     "protection": "Einlösungslimits"
   },
   "messages": {
-    "bulkDeleteConfirm": "Möchten Sie {count} ausgewählte Karte löschen? | Möchten Sie {count} ausgewählte Karten löschen?",
+    "bulkDeleteConfirm": "Möchten Sie die ausgewählte Karte löschen? | Möchten Sie die {count} ausgewählten Karten löschen?",
     "bulkDeleted": "{count} Karte gelöscht | {count} Karten gelöscht",
-    "configSaved": "Einstellungen gespeichert",
-    "confirmDelete": "Löschen",
     "copiedAll": "Alle Kartennummern kopiert",
     "copyFailed": "Kopieren fehlgeschlagen",
     "createFailed": "Karten konnten nicht erstellt werden",
@@ -37,9 +34,8 @@
     "revoked": "Karteneinlösung widerrufen"
   },
   "pagination": {
-    "after": "Einträge",
-    "before": "Pro Seite",
-    "total": "{count} Eintrag | {count} Einträge"
+    "after": "pro Seite",
+    "before": "Anzeigen"
   },
   "resultModal": {
     "copyAll": "Alle kopieren",
@@ -62,7 +58,7 @@
     "redeemed": "Eingelöst",
     "revoked": "Widerrufen",
     "total": "Gesamt",
-    "unused": "Offen"
+    "unused": "Nicht eingelöst"
   },
   "status": {
     "active": "Gültig",
@@ -72,11 +68,8 @@
   },
   "subtitle": "Kontingent- und Zeitkarten verwalten: Jede eingelöste Karte erhöht das Kontingent des Benutzers",
   "table": {
-    "actions": "Aktionen",
     "added": "Hinzugefügt",
     "amount": "Kontingent/Zeit",
-    "apiKey": "API-Schlüssel",
-    "clickToCopy": "Zum Kopieren klicken",
     "code": "Kartennummer",
     "createdAt": "Erstellt am",
     "noCards": "Keine Karten",
@@ -84,7 +77,6 @@
     "redeemedAt": "Eingelöst am",
     "redeemedBy": "Eingelöst von",
     "revoke": "Karteneinlösung widerrufen",
-    "status": "Status",
     "type": "Typ",
     "user": "Benutzer"
   },
@@ -100,7 +92,6 @@
     "time": "Zeitkarte"
   },
   "units": {
-    "days": "Tage",
     "hours": "Stunden",
     "months": "Monate"
   }

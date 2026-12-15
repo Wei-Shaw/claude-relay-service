@@ -168,7 +168,7 @@
                     allowUserDeleteApiKeys
                   "
                   class="inline-flex items-center rounded border border-transparent p-1 text-red-400 hover:text-red-600"
-                  :title="t('user.apiKeys.delete')"
+                  :title="t('common.actions.deleteApiKey')"
                   @click="deleteApiKey(apiKey)"
                 >
                   <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -242,7 +242,7 @@
       :confirm-text="t('common.actions.delete')"
       :message="t('user.apiKeys.deleteMessage', { name: selectedApiKey?.name })"
       :show="showDeleteModal"
-      :title="t('user.apiKeys.delete')"
+      :title="t('common.actions.deleteApiKey')"
       @cancel="showDeleteModal = false"
       @confirm="handleDeleteConfirm"
     />

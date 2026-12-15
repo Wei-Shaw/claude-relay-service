@@ -78,7 +78,7 @@ export const useTestState = () => {
         break
       case 'error':
         testStatus.value = 'error'
-        errorMessage.value = data.error || t('common.testModal.unknownError')
+        errorMessage.value = data.error || t('common.messages.unknownError')
         testDuration.value = Date.now() - testStartTime.value
         break
     }

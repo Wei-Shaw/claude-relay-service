@@ -221,7 +221,7 @@ test('accounts.components : change de langue sans rechargement', async ({ page }
   await page.getByRole('option', { name: 'Français' }).dispatchEvent('click')
   await expect(scheduled).toContainText('Toutes les 6\u00a0h')
   await expect(scheduled).toContainText('Chaque jour 8:00')
-  await expect(scheduled).toContainText('Test planifié')
+  await expect(scheduled).toContainText('test programmé')
   await scheduled.locator('button:has(i.fa-times)').click()
   // Texts computed in the components (balance, source badge), then a modal opened afterwards
   await expect(balance).toContainText('Coût du jour $1.23')

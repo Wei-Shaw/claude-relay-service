@@ -1,5 +1,4 @@
 {
-  "apiKey": "API-Schlüssel",
   "availableVariables": "Verfügbare Variablen: {variables}",
   "baseUrl": "Anfrage-URL (baseUrl)",
   "editor": {
@@ -12,9 +11,7 @@
   "listSeparator": ", ",
   "messages": {
     "saveFailed": "Speichern fehlgeschlagen",
-    "saved": "Einstellungen gespeichert",
-    "testDone": "Test abgeschlossen",
-    "testFailed": "Test fehlgeschlagen"
+    "testDone": "Test abgeschlossen"
   },
   "reload": "Neu laden",
   "save": "Einstellungen speichern",
@@ -22,7 +19,6 @@
   "test": {
     "accountId": "Konto-ID",
     "accountIdPlaceholder": "Kontokennung, optional",
-    "balance": "Guthaben: {value}",
     "error": "Fehler: {value}",
     "extra": "Zusätzliche Parameter (extra)",
     "optional": "Optional",

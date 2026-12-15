@@ -23,7 +23,7 @@
                 {{ t('accounts.components.scheduled.title') }}
               </h3>
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                {{ account?.name || t('accounts.components.unknownAccount') }}
+                {{ account?.name || t('common.fields.unknownAccount') }}
               </p>
             </div>
           </div>
@@ -265,7 +265,7 @@ onMounted(loadModels)
 
 // 格式化时间戳
 function formatTimestamp(timestamp) {
-  if (!timestamp) return t('accounts.components.unknown')
+  if (!timestamp) return t('common.status.unknown')
   const date = new Date(timestamp)
   if (Number.isNaN(date.getTime())) return date.toLocaleString()
   return d(date, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
@@ -360,7 +360,7 @@ async function saveConfig() {
     })
 
     if (res.ok) {
-      showToast(t('accounts.components.scheduled.saved'), 'success')
+      showToast(t('common.messages.settingsSaved'), 'success')
       emit('saved')
       handleClose()
     } else {

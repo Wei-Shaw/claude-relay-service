@@ -2,7 +2,6 @@
   "createCard": "Crea carta",
   "createModal": {
     "count": "Numero di carte",
-    "creating": "Creazione...",
     "note": "Nota (facoltativo)",
     "notePlaceholder": "es. promozione di Capodanno",
     "quotaAmount": "Importo quota ($)",
@@ -24,8 +23,6 @@
   "messages": {
     "bulkDeleteConfirm": "Eliminare {count} carta selezionata? | Eliminare le {count} carte selezionate?",
     "bulkDeleted": "{count} carta eliminata | {count} carte eliminate",
-    "configSaved": "Impostazioni salvate",
-    "confirmDelete": "Elimina",
     "copiedAll": "Tutti i numeri delle carte copiati",
     "copyFailed": "Copia non riuscita",
     "createFailed": "Impossibile creare le carte",
@@ -38,8 +35,7 @@
   },
   "pagination": {
     "after": "per pagina",
-    "before": "Mostra",
-    "total": "{count} record | {count} record"
+    "before": "Mostra"
   },
   "resultModal": {
     "copyAll": "Copia tutto",
@@ -65,18 +61,15 @@
     "unused": "Non utilizzate"
   },
   "status": {
-    "active": "Valido",
+    "active": "In vigore",
     "redeemed": "Utilizzata",
     "revoked": "Revocata",
     "unused": "Non utilizzata"
   },
   "subtitle": "Gestione di carte quota e carte a tempo: ogni carta utilizzata aumenta la quota dell'utente",
   "table": {
-    "actions": "Azioni",
     "added": "Aggiunto",
     "amount": "Quota/durata",
-    "apiKey": "Chiave API",
-    "clickToCopy": "Fare clic per copiare",
     "code": "Numero carta",
     "createdAt": "Creata il",
     "noCards": "Nessuna carta",
@@ -84,7 +77,6 @@
     "redeemedAt": "Utilizzata il",
     "redeemedBy": "Utilizzata da",
     "revoke": "Revoca dell'utilizzo della carta",
-    "status": "Stato",
     "type": "Tipo",
     "user": "Utente"
   },
@@ -100,7 +92,6 @@
     "time": "Carta a tempo"
   },
   "units": {
-    "days": "Giorni",
     "hours": "Ore",
     "months": "Mesi"
   }

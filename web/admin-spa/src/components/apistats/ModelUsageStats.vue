@@ -31,7 +31,7 @@
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <h4
               class="cursor-pointer text-sm font-bold text-gray-900 hover:text-indigo-600 dark:text-gray-100 dark:hover:text-indigo-400"
-              :title="t('apistats.clickToCopy')"
+              :title="t('common.actions.clickToCopy')"
               @click="copyModelName(model.model)"
             >
               {{ model.model }}

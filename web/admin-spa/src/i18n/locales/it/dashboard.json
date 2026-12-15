@@ -13,18 +13,15 @@
   },
   "apiKeysTrend": {
     "requests": "Richieste",
-    "requestsShort": "Richieste",
     "summary": "{count} chiave API in totale | {count} chiavi API in totale",
     "summaryTop": "{count} chiave API in totale, mostrate le 10 più usate | {count} chiavi API in totale, mostrate le 10 più usate",
     "title": "Andamento di utilizzo delle chiavi API",
     "tokens": "Token",
-    "tokensShort": "Token",
     "tooltipRequests": "{rank}{label}: {value} richiesta | {rank}{label}: {value} richieste",
     "tooltipTokens": "{rank}{label}: {value} token ({cost}) | {rank}{label}: {value} token ({cost})"
   },
   "balance": {
     "allNormal": "Tutto normale",
-    "balance": "Saldo: {value}",
     "count": "{count} account | {count} account",
     "loadFailed": "Impossibile caricare il riepilogo dei saldi",
     "loading": "Caricamento...",
@@ -43,7 +40,7 @@
     "countdown": "{value} s",
     "dayRangeTooLong": "L'intervallo non può superare 31 giorni.",
     "endDate": "Data di fine",
-    "hourRangeSwitched": "Con la granularità oraria l'intervallo non può superare 24 ore. Impostate le ultime 24 ore.",
+    "hourRangeSwitched": "Con la granularità oraria l'intervallo non può superare 24 ore: è stato impostato sulle ultime 24 ore.",
     "hourRangeTooLong": "Con la granularità oraria l'intervallo non può superare 24 ore.",
     "max24h": "Max 24 h",
     "presets": {
@@ -61,10 +58,8 @@
     "title": "Utilizzo per modello e andamento dei token"
   },
   "models": {
-    "cost": "Costo",
     "details": "Statistiche dettagliate",
     "distribution": "Distribuzione dei token",
-    "model": "Modello",
     "noData": "Nessun dato di utilizzo dei modelli",
     "requests": "Rich.",
     "share": "%",
@@ -104,7 +99,6 @@
     "date": "Data",
     "input": "Input",
     "output": "Output",
-    "requests": "Richieste",
     "time": "Ora",
     "title": "Andamento dei token",
     "tokens": "Token",
@@ -113,8 +107,7 @@
   },
   "uptime": {
     "daysHours": "{days} g {hours} h | {days} g {hours} h",
-    "hoursMinutes": "{hours} h {minutes} min",
-    "minutes": "{minutes} min"
+    "hoursMinutes": "{hours} h {minutes} min"
   },
   "widgets": {
     "cumulative": "Cumulativo",

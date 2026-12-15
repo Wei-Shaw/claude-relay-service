@@ -5,18 +5,9 @@
   },
   "columns": {
     "account": "使用アカウント",
-    "actions": "操作",
-    "apiKey": "API キー",
-    "cacheCreate": "キャッシュ書き込み",
     "cacheHitRate": "キャッシュヒット率",
-    "cacheRead": "キャッシュ読み取り",
-    "cost": "コスト",
-    "details": "詳細",
     "duration": "処理時間",
     "endpoint": "エンドポイント",
-    "input": "入力",
-    "model": "モデル",
-    "output": "出力",
     "reasoning": "推論",
     "time": "日時"
   },
@@ -55,7 +46,7 @@
     "time": "日時",
     "tokens": "トークンの内訳",
     "total": "合計",
-    "totalTokens": "合計トークン",
+    "totalTokens": "総トークン数",
     "unspecified": "指定なし"
   },
   "disabled": {
@@ -71,38 +62,29 @@
   },
   "filters": {
     "accountOption": "{name}（{type}）",
-    "allAccounts": "すべてのアカウント",
     "allApiKeys": "すべての API キー",
     "allEndpoints": "すべてのエンドポイント",
-    "allModels": "すべてのモデル",
     "asc": "古い順",
     "desc": "新しい順",
     "end": "終了日時",
-    "export": "CSV をエクスポート",
     "keyword": "リクエスト ID / API キー / アカウント / モデル / エンドポイントで検索",
-    "reset": "フィルターをリセット",
+    "reset": "絞り込み条件をリセット",
     "sort": "時間順",
     "start": "開始日時"
   },
   "messages": {
     "exportFailed": "エクスポートに失敗しました：{error}",
-    "exportLimit": "エクスポート上限を超えています（{total} 件中 {exported} 件をエクスポート）。絞り込み条件を狭めて再試行してください",
-    "exported": "CSV をエクスポートしました",
+    "exportLimit": "エクスポート上限を超えています（{total} 件中 {exported} 件をエクスポート）。絞り込み条件を狭めてもう一度お試しください",
     "loadFailed": "リクエスト詳細の読み込みに失敗しました",
-    "loadFailedWithError": "リクエスト詳細の読み込みに失敗しました：{error}",
-    "noExport": "エクスポートできる記録がありません",
-    "unknownError": "不明なエラー"
+    "loadFailedWithError": "リクエスト詳細の読み込みに失敗しました：{error}"
   },
   "mobile": {
     "account": "アカウント：{value}",
     "apiKey": "API キー：{value}",
     "cacheCreate": "キャッシュ書込：{value}",
     "cacheRead": "キャッシュ読取：{value}",
-    "cost": "コスト：{value}",
     "duration": "処理時間：{value}",
     "hitRate": "ヒット率：{value}",
-    "input": "入力：{value}",
-    "output": "出力：{value}",
     "reasoning": "推論：{value}"
   },
   "purge": {
@@ -125,9 +107,7 @@
     "cacheHitFormula": "読取 / (入力 + 読取 + 書込)：{numerator} / {denominator}",
     "inputOutput": "入力 / 出力",
     "output": "出力 {value}",
-    "totalCost": "総コスト",
     "totalRequests": "総リクエスト数"
   },
-  "title": "リクエスト詳細",
-  "total": "全 {count} 件"
+  "title": "リクエスト詳細"
 }

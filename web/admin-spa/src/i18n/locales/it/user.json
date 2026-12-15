@@ -5,7 +5,6 @@
   },
   "apiKeys": {
     "created": "Creata: {date}",
-    "delete": "Elimina chiave API",
     "deleteFailed": "Impossibile eliminare la chiave API",
     "deleteMessage": "Eliminare «{name}»? L'operazione non può essere annullata.",
     "deleted": "Chiave API eliminata",
@@ -30,7 +29,6 @@
     "copied": "Chiave API copiata negli appunti",
     "copyNow": "{important} Copiare subito la chiave API: non sarà più possibile visualizzarla.",
     "created": "Chiave API creata",
-    "creating": "Creazione...",
     "descriptionPlaceholder": "Descrizione (facoltativo)",
     "failed": "Impossibile creare la chiave API",
     "important": "Importante:",
@@ -65,17 +63,10 @@
     "welcome": "Accesso come {name}"
   },
   "fields": {
-    "apiKey": "Chiave API",
-    "cost": "Costo",
     "description": "Descrizione",
-    "inputTokens": "Token di input",
-    "name": "Nome",
-    "outputTokens": "Token di output",
     "requests": "Richieste",
-    "status": "Stato",
     "totalCost": "Costo totale",
-    "totalRequests": "Richieste totali",
-    "username": "Nome utente"
+    "totalRequests": "Richieste totali"
   },
   "management": {
     "activeUsers": "Utenti attivi",
@@ -125,7 +116,7 @@
   "notAvailable": "N/D",
   "requests": "{count} richiesta | {count} richieste",
   "roles": {
-    "admin": "Admin",
+    "admin": "Amministratore",
     "user": "Utente"
   },
   "status": {

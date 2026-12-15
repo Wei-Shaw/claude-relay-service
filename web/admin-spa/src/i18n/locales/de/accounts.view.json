@@ -1,7 +1,6 @@
 {
   "actions": {
     "deleteTitle": "Konto löschen",
-    "details": "Details",
     "detailsTitle": "Nutzungsdetails anzeigen",
     "disableScheduling": "Klicken, um das Scheduling zu beenden",
     "editTitle": "Konto bearbeiten",
@@ -22,7 +21,6 @@
     "test": "Testen",
     "testTitle": "Kontoverbindung testen"
   },
-  "authApiKey": "API-Schlüssel",
   "badges": {
     "customRelay": "Eigenes Relay",
     "dedicated": "Dediziert",
@@ -33,20 +31,15 @@
   },
   "balance": {
     "noScriptOnPage": "Auf dieser Seite ist kein Guthabenskript eingerichtet, nichts zu aktualisieren",
-    "refreshTooltip": "Guthaben auf dieser Seite aktualisieren (nur Konten mit Guthabenskript)",
-    "refreshing": "Wird aktualisiert..."
+    "refreshTooltip": "Guthaben auf dieser Seite aktualisieren (nur Konten mit Guthabenskript)"
   },
   "columns": {
-    "actions": "Aktionen",
     "balance": "Guthaben/Kontingent",
     "expiresAt": "Ablaufdatum",
-    "lastUsed": "Zuletzt verwendet",
-    "name": "Name",
     "platform": "Plattform/Typ",
     "priority": "Priorität",
     "proxy": "Proxy",
     "sessionWindow": "Sitzungsfenster",
-    "status": "Status",
     "todayUsage": "Nutzung heute"
   },
   "confirm": {
@@ -65,13 +58,11 @@
     "resetButton": "Zurücksetzen",
     "resetTitle": "Kontostatus zurücksetzen"
   },
-  "copyTitle": "Zum Kopieren klicken",
   "duration": {
     "days": "{days} Tag | {days} Tage",
     "daysHours": "{days} Tag {hours} Std. | {days} Tage {hours} Std.",
     "hours": "{hours} Std.",
     "hoursMinutes": "{hours} Std. {minutes} Min.",
-    "minutes": "{minutes} Min.",
     "seconds": "{seconds} Sek."
   },
   "empty": "Keine Konten",
@@ -85,7 +76,6 @@
     "status": "Status wählen"
   },
   "groupFilter": {
-    "all": "Alle Konten",
     "ungrouped": "Konten ohne Gruppe"
   },
   "keyCount": "x{count}",
@@ -130,13 +120,11 @@
     "usageLoadFailed": "Nutzungsdetails des Kontos konnten nicht geladen werden",
     "usageUnsupported": "Für diesen Kontotyp sind keine Nutzungsdetails verfügbar"
   },
-  "neverExpires": "Kein Ablauf",
   "neverUsed": "Nie verwendet",
   "noProxy": "Kein Proxy",
   "pagination": {
     "perPage": "Anzeigen",
-    "perPageUnit": "pro Seite",
-    "total": "{count} Eintrag | {count} Einträge"
+    "perPageUnit": "pro Seite"
   },
   "platforms": {
     "all": "Alle Plattformen",
@@ -180,7 +168,6 @@
   "relative": {
     "daysAgo": "vor {count} Tag | vor {count} Tagen",
     "hoursAgo": "vor {count} Std. | vor {count} Std.",
-    "justNow": "Gerade eben",
     "minutesAgo": "vor {count} Min. | vor {count} Min."
   },
   "sessionHelp": {
@@ -200,7 +187,7 @@
     "openai5h": "5h-Fenster: Nutzung über 5 Std., wird zum Rücksetzzeitpunkt auf null gesetzt.",
     "openaiDesc": "Die Balken zeigen die vom Upstream gemeldeten Kontingentfenster; die Beschriftung richtet sich nach der Fensterlänge, die Farben bedeuten dasselbe wie oben.",
     "openaiPlan": "Die Anzahl der Fenster hängt vom Tarif ab: Pro-Konten haben nur das Wochenfenster, der 5h-Balken entfällt dann.",
-    "openaiReset": "Wenn „Zurücksetzung in“ 0 erreicht, werden Balken und Prozentwert zurückgesetzt.",
+    "openaiReset": "Wenn „Rücksetzung in“ 0 erreicht, werden Balken und Prozentwert zurückgesetzt.",
     "openaiWeekly": "Wochenfenster: Nutzung über 7 Tage, beim Zurücksetzen ebenfalls auf 0 %.",
     "rejected": "Abgelehnt: Ratenlimit erreicht",
     "warning": "Warnung: Limit fast erreicht"
@@ -216,11 +203,10 @@
   "stats": {
     "note": "Hinweis: Die Limit-Spalten zählen die Konten, deren verbleibende Sperrdauer im jeweiligen Bereich liegt",
     "other": "Sonstige",
-    "platform": "Plattform",
-    "rateLimit0to1": "Limit 0-1 Std.",
-    "rateLimit12to24": "Limit 12-24 Std.",
-    "rateLimit1to5": "Limit 1-5 Std.",
-    "rateLimit5to12": "Limit 5-12 Std.",
+    "rateLimit0to1": "Limit 0–1 Std.",
+    "rateLimit12to24": "Limit 12–24 Std.",
+    "rateLimit1to5": "Limit 1–5 Std.",
+    "rateLimit5to12": "Limit 5–12 Std.",
     "rateLimitOver24": "Limit >24 Std.",
     "title": "Kontostatistiken",
     "total": "Gesamt",
@@ -234,7 +220,6 @@
     "notRoutableTitle": "Gründe für den Ausschluss",
     "overloaded": "Überlastschutz",
     "paused": "Pausiert",
-    "rateLimited": "Limitiert",
     "tempError": "Vorübergehender Fehler",
     "tempPaused": "Kurz pausiert",
     "unschedulable": "Ausgeschlossen"
@@ -270,8 +255,8 @@
     "quotaProgress": "Kontingent genutzt",
     "remaining": "Noch {value}",
     "requests": "{count} Anfrage | {count} Anfragen",
-    "resetAt": "Reset um {time}",
-    "resetIn": "Zurücksetzung in {time}",
+    "resetAt": "Rücksetzung um {time}",
+    "resetIn": "Rücksetzung in {time}",
     "unlimitedConcurrency": "Unbegrenzt gleichzeitig",
     "waitingHeaders": "Warten auf Upstream-Kontingent-Header"
   },

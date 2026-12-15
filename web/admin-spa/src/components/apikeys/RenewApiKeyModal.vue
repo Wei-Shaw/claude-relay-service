@@ -41,7 +41,7 @@
                     t('apikeys.components.renew.currentExpiry', {
                       date: apiKey.expiresAt
                         ? formatExpireDate(apiKey.expiresAt)
-                        : t('apikeys.components.form.neverExpires')
+                        : t('common.states.neverExpires')
                     })
                   }}
                 </p>

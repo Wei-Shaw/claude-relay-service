@@ -4,7 +4,7 @@
   "relativeTime": {
     "daysAgo": "{count} giorno fa | {count} giorni fa",
     "hoursAgo": "{count} ora fa | {count} ore fa",
-    "justNow": "Proprio ora",
+    "justNow": "Poco fa",
     "minutesAgo": "{count} minuto fa | {count} minuti fa"
   }
 }

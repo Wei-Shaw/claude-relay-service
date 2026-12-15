@@ -30,7 +30,7 @@
           <div>
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
-              >{{ t('apikeys.components.form.name') }}</label
+              >{{ t('common.fields.name') }}</label
             >
             <div>
               <input
@@ -219,7 +219,7 @@
                     v-model="form.rateLimitWindow"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    :placeholder="t('apikeys.components.limit.unlimited')"
+                    :placeholder="t('common.states.unlimited')"
                     type="number"
                   />
                   <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
@@ -235,7 +235,7 @@
                     v-model="form.rateLimitRequests"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    :placeholder="t('apikeys.components.limit.unlimited')"
+                    :placeholder="t('common.states.unlimited')"
                     type="number"
                   />
                   <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
@@ -251,7 +251,7 @@
                     v-model="form.rateLimitCost"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="0"
-                    :placeholder="t('apikeys.components.limit.unlimited')"
+                    :placeholder="t('common.states.unlimited')"
                     step="0.01"
                     type="number"
                   />
@@ -773,7 +773,7 @@
                 />
                 <span>{{
                   accountsLoading
-                    ? t('apikeys.components.form.refreshing')
+                    ? t('common.states.refreshing')
                     : t('apikeys.components.form.refreshAccounts')
                 }}</span>
               </button>

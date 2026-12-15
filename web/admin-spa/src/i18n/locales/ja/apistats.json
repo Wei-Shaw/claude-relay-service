@@ -4,8 +4,6 @@
     "otherKeys": "その他 {count} 個のキー",
     "title": "使用割合"
   },
-  "allServices": "すべてのサービス",
-  "clickToCopy": "クリックしてコピー",
   "copied": "コピーしました",
   "duration": {
     "days": "{d} 日",
@@ -22,7 +20,7 @@
     "batchStatsFailed": "一括統計の照会に失敗しました",
     "enterKey": "API キーを入力してください",
     "enterOneValidKey": "有効な API キーを 1 つ以上入力してください",
-    "invalidFormat": "API キーの形式が無効です。長さは 10〜512 文字にしてください",
+    "invalidFormat": "API キーの形式が無効です。長さは 10～512 文字にしてください",
     "keyIdFailed": "API キー ID の取得に失敗しました",
     "modelStatsFailed": "モデル統計の読み込みに失敗しました",
     "queryFailed": "照会に失敗しました",
@@ -58,8 +56,8 @@
     "invalidKeys": "無効な API キー {count} 個",
     "keysOverview": "API キーの概要",
     "models": "モデル制限",
-    "orCost": "リクエスト数とコストの制限はどちらか一方に達するとレート制限されます",
-    "orTokens": "リクエスト数とトークン使用量の制限はどちらか一方に達するとレート制限されます",
+    "orCost": "リクエスト数とコストのどちらかが上限に達すると、レート制限がかかります",
+    "orTokens": "リクエスト数とトークン使用量のどちらかが上限に達すると、レート制限がかかります",
     "perKeyNote": "API キーごとに個別の制限があり、集計モードでは表示されません",
     "requestsOnly": "リクエスト数のみ制限",
     "restrictedClients": "{count} 種類のクライアントのみ",
@@ -70,7 +68,7 @@
     "title": "制限設定",
     "titleAggregated": "制限設定（集計モード）",
     "totalCost": "総コスト上限",
-    "totalKeys": "キー合計",
+    "totalKeys": "キー総数",
     "totalTokens": "総トークン数",
     "weekdays": {
       "1": "月曜日",
@@ -89,17 +87,17 @@
     "billed": "課金",
     "copied": "モデル名をコピーしました",
     "empty": {
-      "alltime": "モデル使用データはありません",
+      "alltime": "全期間のモデル使用データはありません",
       "daily": "今日のモデル使用データはありません",
       "monthly": "今月のモデル使用データはありません"
     },
     "loading": "モデル統計を読み込み中...",
     "title": "モデル別の使用状況",
     "value": {
-      "cacheCreate": "キャッシュ書き込み:{value}",
-      "cacheRead": "キャッシュ読み取り:{value}",
-      "input": "入力:{value}",
-      "output": "出力:{value}"
+      "cacheCreate": "キャッシュ書き込み：{value}",
+      "cacheRead": "キャッシュ読み取り：{value}",
+      "input": "入力：{value}",
+      "output": "出力：{value}"
     }
   },
   "officialApi": "公式 API",
@@ -114,10 +112,10 @@
     "expiresAfterHours": "初回使用から {count} 時間で期限切れ",
     "expiresAt": "有効期限",
     "inactive": "無効",
-    "invalidKeys": "無効なキー",
+    "invalidKeys": "無効なキー数",
     "keyCount": "{count} 個",
     "keyInfo": "API キー情報",
-    "liveUpdate": "ライブ",
+    "liveUpdate": "リアルタイム更新",
     "metrics": {
       "cost": {
         "daily": "今日のコスト",
@@ -136,14 +134,12 @@
         "monthly": "今月のトークン数"
       }
     },
-    "name": "名前",
-    "neverExpires": "無期限",
     "noQuotaData": "クォータ使用データはありません",
     "noWindowInfo": "時間枠の情報はありません",
     "notActivated": "未アクティベート",
     "notRateLimited": "レート制限なし",
     "permissions": "権限",
-    "queriedKeys": "照会したキー",
+    "queriedKeys": "照会したキー数",
     "quotaWindow": "クォータ枠",
     "rateLimited": "レート制限中",
     "rateLimitedFor": "レート制限中 · 残り約 {time}",
@@ -152,18 +148,16 @@
     "serviceRate": "{service}: {rate}x",
     "serviceRates": "サービス倍率",
     "sessionWindow": "セッション枠",
-    "status": "ステータス",
     "statusUnknown": "ステータス不明",
     "topContributors": "上位 3 件の割合",
     "totalCost": "総コスト",
     "totalRequests": "総リクエスト数",
     "totalTokens": "総トークン数",
     "usageOverview": "使用状況の概要",
-    "validKeys": "有効なキー",
+    "validKeys": "有効なキー数",
     "weekly": "週間"
   },
   "page": {
-    "adminPanel": "管理画面",
     "notice": {
       "dontShowAgain": "このセッションでは再表示しない",
       "ok": "了解しました",
@@ -177,7 +171,7 @@
       "tutorial": "チュートリアル"
     },
     "test": {
-      "availableServices": "このキーで利用できるサービス: {services}",
+      "availableServices": "このキーで利用できるサービス：{services}",
       "button": "テスト",
       "title": "API をテスト"
     },
@@ -185,7 +179,7 @@
   },
   "perMillion": "{price}/M",
   "period": {
-    "alltime": "全て",
+    "alltime": "すべて",
     "daily": "今日",
     "monthly": "今月"
   },
@@ -197,12 +191,12 @@
   "quota": {
     "cardNumber": "クォータカード番号",
     "cardNumberPlaceholder": "カード番号を入力",
-    "currentKey": "現在の API キー: {name}",
+    "currentKey": "現在の API キー：{name}",
     "failed": "引き換えに失敗しました",
-    "goToKey": "API キーを入力",
+    "goToKey": "API キーの入力へ",
     "history": {
       "cardTypes": {
-        "combo": "複合カード",
+        "combo": "組み合わせカード",
         "quota": "クォータカード",
         "time": "期間カード"
       },
@@ -211,16 +205,16 @@
       "revoked": "取り消し済み",
       "time": "有効期間 +{amount}"
     },
-    "historyTab": "履歴",
+    "historyTab": "引き換え履歴",
     "needKey": "先に「統計」タブで API キーを入力してください",
-    "quotaAdded": "追加クォータ:",
+    "quotaAdded": "追加クォータ：",
     "redeemNow": "今すぐ引き換え",
-    "redeemTab": "引き換え",
+    "redeemTab": "カードを引き換え",
     "redeeming": "引き換え中...",
     "success": "引き換えました",
     "successMessage": "クォータカードを引き換えました。",
     "successPartial": "引き換えました（一部切り捨て）",
-    "timeExtended": "有効期間の延長:",
+    "timeExtended": "有効期間の延長：",
     "units": {
       "days": "{n} 日",
       "hours": "{n} 時間",
@@ -230,7 +224,7 @@
   "requestCount": "{n} 回",
   "services": {
     "billedCost": "課金額",
-    "formula": "課金 = 公式コスト × グローバル倍率 × キー倍率",
+    "formula": "課金額 = 公式コスト × グローバル倍率 × キー倍率",
     "globalRate": "グローバル {rate}x",
     "globalRateTitle": "グローバル倍率",
     "keyRate": "キー {rate}x",
@@ -240,18 +234,10 @@
   "tokens": {
     "cacheCreate": "キャッシュ書き込みトークン",
     "cacheRead": "キャッシュ読み取りトークン",
-    "input": "入力トークン",
-    "output": "出力トークン",
     "title": "トークン使用量の内訳",
     "total": {
       "daily": "今日の合計",
       "monthly": "今月の合計"
     }
-  },
-  "usage": {
-    "cacheCreate": "キャッシュ書き込み",
-    "cacheRead": "キャッシュ読み取り",
-    "input": "入力",
-    "output": "出力"
   }
 }

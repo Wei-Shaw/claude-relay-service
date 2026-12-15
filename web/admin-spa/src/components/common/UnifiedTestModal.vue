@@ -55,7 +55,7 @@
           <!-- [apikey] API Key 显示 -->
           <div v-if="mode === 'apikey'" class="mb-4">
             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-              {{ t('common.testModal.apiKey') }}
+              {{ t('common.fields.apiKey') }}
             </label>
             <div class="relative">
               <input
@@ -75,7 +75,7 @@
             <!-- [account] 平台类型 -->
             <div v-if="mode === 'account'" class="flex items-center justify-between text-sm">
               <span class="text-gray-500 dark:text-gray-400">{{
-                t('common.testModal.platformType')
+                t('common.fields.platform')
               }}</span>
               <span
                 :class="[
@@ -524,7 +524,7 @@ const modalTitle = computed(() =>
   props.mode === 'account' ? t('common.testModal.titleAccount') : t('common.testModal.titleApiKey')
 )
 const modalSubtitle = computed(() => {
-  if (props.mode === 'account') return props.account?.name || t('common.testModal.unknownAccount')
+  if (props.mode === 'account') return props.account?.name || t('common.fields.unknownAccount')
   return props.apiKeyName || t('common.testModal.currentApiKey')
 })
 

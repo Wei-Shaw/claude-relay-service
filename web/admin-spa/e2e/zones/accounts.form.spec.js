@@ -198,5 +198,6 @@ test('accounts.form : même compte envoyé en fr et en zh-CN', async ({
   const fr = await createConsoleAccount(await context.newPage(), 'fr')
   await context.close()
   expect(zh.name).toBe('Console 01')
+  expect(zh.expiresAt).toBeTruthy()
   expect(fr).toStrictEqual(zh)
 })

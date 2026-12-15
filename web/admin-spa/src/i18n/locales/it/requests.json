@@ -5,20 +5,11 @@
   },
   "columns": {
     "account": "Account",
-    "actions": "Azioni",
-    "apiKey": "Chiave API",
-    "cacheCreate": "Scrittura cache",
     "cacheHitRate": "Percentuale di hit della cache",
-    "cacheRead": "Lettura cache",
-    "cost": "Costo",
-    "details": "Dettagli",
     "duration": "Durata",
     "endpoint": "Endpoint",
-    "input": "Input",
-    "model": "Modello",
-    "output": "Output",
     "reasoning": "Ragionamento",
-    "time": "Data"
+    "time": "Data e ora"
   },
   "csv": {
     "accountType": "Tipo di account",
@@ -52,7 +43,7 @@
     "snapshot": "Snapshot del corpo della richiesta",
     "standardContext": "Contesto standard",
     "stream": "Richiesta in streaming",
-    "time": "Data",
+    "time": "Data e ora",
     "tokens": "Dettaglio token",
     "total": "Totale",
     "totalTokens": "Token totali",
@@ -61,7 +52,7 @@
   "disabled": {
     "banner": "La raccolta dei dettagli delle richieste è disabilitata: sono mostrati i record precedenti ancora nel periodo di conservazione; non vengono registrati nuovi dettagli.",
     "goToSettings": "Vai alle impostazioni",
-    "hint": "Abilitare «Raccolta dettagli richieste» nelle impostazioni di sistema: il servizio inizierà a registrare un riepilogo di ogni nuova richiesta. Le richieste precedenti non vengono recuperate.",
+    "hint": "Abilitare «Raccolta dei dettagli delle richieste» nelle impostazioni di sistema: il servizio inizierà a registrare un riepilogo di ogni nuova richiesta. Le richieste precedenti non vengono recuperate.",
     "title": "La raccolta dei dettagli delle richieste non è abilitata"
   },
   "empty": {
@@ -71,38 +62,29 @@
   },
   "filters": {
     "accountOption": "{name} ({type})",
-    "allAccounts": "Tutti gli account",
     "allApiKeys": "Tutte le chiavi API",
     "allEndpoints": "Tutti gli endpoint",
-    "allModels": "Tutti i modelli",
-    "asc": "Meno recenti prima",
-    "desc": "Più recenti prima",
-    "end": "Fine",
-    "export": "Esporta CSV",
+    "asc": "Meno recenti",
+    "desc": "Più recenti",
+    "end": "Data di fine",
     "keyword": "Cerca ID richiesta / chiave API / account / modello / endpoint",
     "reset": "Reimposta filtri",
     "sort": "Ordina per data",
-    "start": "Inizio"
+    "start": "Data di inizio"
   },
   "messages": {
     "exportFailed": "Esportazione non riuscita: {error}",
     "exportLimit": "Troppi record da esportare ({exported} su {total} esportati). Restringere i filtri e riprovare.",
-    "exported": "CSV esportato",
     "loadFailed": "Impossibile caricare i dettagli delle richieste",
-    "loadFailedWithError": "Impossibile caricare i dettagli delle richieste: {error}",
-    "noExport": "Nessun record da esportare",
-    "unknownError": "Errore sconosciuto"
+    "loadFailedWithError": "Impossibile caricare i dettagli delle richieste: {error}"
   },
   "mobile": {
     "account": "Account: {value}",
     "apiKey": "Chiave API: {value}",
     "cacheCreate": "Scrittura cache: {value}",
     "cacheRead": "Lettura cache: {value}",
-    "cost": "Costo: {value}",
     "duration": "Durata: {value}",
     "hitRate": "Percentuale hit: {value}",
-    "input": "Input: {value}",
-    "output": "Output: {value}",
     "reasoning": "Ragionamento: {value}"
   },
   "purge": {
@@ -125,9 +107,7 @@
     "cacheHitFormula": "lettura / (input + lettura + scrittura): {numerator} / {denominator}",
     "inputOutput": "Input / output",
     "output": "Output {value}",
-    "totalCost": "Costo totale",
     "totalRequests": "Richieste totali"
   },
-  "title": "Dettagli richieste",
-  "total": "{count} record | {count} record"
+  "title": "Dettagli richieste"
 }

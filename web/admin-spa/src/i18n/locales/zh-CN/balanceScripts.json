@@ -1,5 +1,4 @@
 {
-  "apiKey": "API Key",
   "availableVariables": "可用变量：{variables}",
   "baseUrl": "请求地址（baseUrl）",
   "editor": {
@@ -12,9 +11,7 @@
   "listSeparator": "、",
   "messages": {
     "saveFailed": "保存失败",
-    "saved": "配置已保存",
-    "testDone": "测试完成",
-    "testFailed": "测试失败"
+    "testDone": "测试完成"
   },
   "reload": "重新加载",
   "save": "保存配置",
@@ -22,7 +19,6 @@
   "test": {
     "accountId": "账号ID",
     "accountIdPlaceholder": "账号标识，可选",
-    "balance": "余额: {value}",
     "error": "错误: {value}",
     "extra": "额外参数 (extra)",
     "optional": "可选",

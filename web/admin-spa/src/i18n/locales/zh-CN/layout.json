@@ -28,7 +28,6 @@
     "logout": "退出登录",
     "newVersion": "新版本",
     "newVersionAvailable": "有新版本可用",
-    "subtitle": "管理后台",
     "upToDate": "当前已是最新版本",
     "updateAvailable": "有新版本",
     "version": "v{version}",

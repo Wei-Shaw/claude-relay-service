@@ -128,7 +128,7 @@
                     icon-color="text-orange-500"
                     :multiple="true"
                     :options="modelOptions"
-                    :placeholder="t('apikeys.view.filters.allModels')"
+                    :placeholder="t('common.filters.allModels')"
                   />
                   <span
                     v-if="selectedModels.length > 0"
@@ -322,7 +322,7 @@
                       :class="shouldShowCheckboxes ? 'left-[50px]' : 'left-0'"
                       @click="sortApiKeys('name')"
                     >
-                      {{ t('apikeys.view.columns.name') }}
+                      {{ t('common.fields.name') }}
                       <i
                         v-if="apiKeysSortBy === 'name'"
                         :class="[
@@ -347,7 +347,7 @@
                       class="min-w-[80px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                       @click="sortApiKeys('status')"
                     >
-                      {{ t('apikeys.view.columns.status') }}
+                      {{ t('common.fields.status') }}
                       <i
                         v-if="apiKeysSortBy === 'status'"
                         :class="[
@@ -367,7 +367,7 @@
                       :title="costSortTooltip"
                       @click="sortApiKeys('cost')"
                     >
-                      {{ t('apikeys.view.columns.cost') }}
+                      {{ t('common.fields.cost') }}
                       <i
                         v-if="apiKeysSortBy === 'cost'"
                         :class="[
@@ -391,18 +391,18 @@
                     <th
                       class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      {{ t('apikeys.view.columns.tokens') }}
+                      {{ t('common.fields.tokens') }}
                     </th>
                     <th
                       class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      {{ t('apikeys.view.columns.requests') }}
+                      {{ t('common.fields.requests') }}
                     </th>
                     <th
                       class="min-w-[100px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                       @click="sortApiKeys('lastUsedAt')"
                     >
-                      {{ t('apikeys.view.columns.lastUsed') }}
+                      {{ t('common.fields.lastUsed') }}
                       <i
                         v-if="apiKeysSortBy === 'lastUsedAt'"
                         :class="[
@@ -446,7 +446,7 @@
                     <th
                       class="operations-column sticky right-0 min-w-[120px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      {{ t('apikeys.view.columns.actions') }}
+                      {{ t('common.fields.actions') }}
                     </th>
                   </tr>
                 </thead>
@@ -482,7 +482,7 @@
                           <!-- 名称 -->
                           <div
                             class="cursor-pointer truncate text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                            :title="t('apikeys.view.table.clickToCopy')"
+                            :title="t('common.actions.clickToCopy')"
                             @click.stop="copyText(key.name)"
                           >
                             {{ key.name }}
@@ -781,7 +781,7 @@
                             >
                               <i class="fas fa-infinity text-base" />
                               <span class="text-xs font-medium">{{
-                                t('apikeys.view.limits.unlimited')
+                                t('common.states.unlimited')
                               }}</span>
                             </div>
                           </template>
@@ -949,7 +949,7 @@
                             @click.stop="startEditExpiry(key)"
                           >
                             <i class="fas fa-infinity mr-1 text-xs" />
-                            {{ t('apikeys.view.table.neverExpires') }}
+                            {{ t('common.states.neverExpires') }}
                           </span>
                         </div>
                       </td>
@@ -965,7 +965,7 @@
                             @click="showUsageDetails(key)"
                           >
                             <i class="fas fa-chart-line" />
-                            <span class="ml-1">{{ t('apikeys.view.actions.details') }}</span>
+                            <span class="ml-1">{{ t('common.actions.details') }}</span>
                           </button>
                           <button
                             v-if="key && key.id"
@@ -1352,7 +1352,7 @@
                   <div>
                     <h4
                       class="cursor-pointer text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                      :title="t('apikeys.view.table.clickToCopy')"
+                      :title="t('common.actions.clickToCopy')"
                       @click.stop="copyText(key.name)"
                     >
                       {{ key.name }}
@@ -1494,7 +1494,7 @@
                       class="text-xs text-blue-600 hover:text-blue-800"
                       @click="showUsageDetails(key)"
                     >
-                      <i class="fas fa-chart-line mr-1" />{{ t('apikeys.view.actions.details') }}
+                      <i class="fas fa-chart-line mr-1" />{{ t('common.actions.details') }}
                     </button>
                   </div>
                   <div class="grid grid-cols-2 gap-3">
@@ -1515,7 +1515,7 @@
                         <p class="text-sm font-semibold text-gray-400">-</p>
                       </template>
                       <p class="text-xs text-gray-500 dark:text-gray-400">
-                        {{ t('apikeys.view.mobile.requests') }}
+                        {{ t('common.fields.requestsShort') }}
                       </p>
                     </div>
                     <div>
@@ -1534,13 +1534,13 @@
                         <p class="text-sm font-semibold text-gray-400">-</p>
                       </template>
                       <p class="text-xs text-gray-500 dark:text-gray-400">
-                        {{ t('apikeys.view.columns.cost') }}
+                        {{ t('common.fields.cost') }}
                       </p>
                     </div>
                   </div>
                   <div class="mt-2 text-xs text-gray-600 dark:text-gray-400">
                     <div class="flex items-center justify-between">
-                      <span>{{ t('apikeys.view.columns.lastUsed') }}</span>
+                      <span>{{ t('common.fields.lastUsed') }}</span>
                       <span class="font-medium text-gray-700 dark:text-gray-300">
                         {{
                           key.lastUsedAt
@@ -1673,9 +1673,7 @@
                       class="flex items-center justify-center gap-1.5 py-2 text-gray-500 dark:text-gray-400"
                     >
                       <i class="fas fa-infinity text-base" />
-                      <span class="text-xs font-medium">{{
-                        t('apikeys.view.limits.unlimited')
-                      }}</span>
+                      <span class="text-xs font-medium">{{ t('common.states.unlimited') }}</span>
                     </div>
                   </template>
                 </div>
@@ -1696,9 +1694,7 @@
                       "
                     >
                       {{
-                        key.expiresAt
-                          ? formatDate(key.expiresAt)
-                          : t('apikeys.view.table.neverExpires')
+                        key.expiresAt ? formatDate(key.expiresAt) : t('common.states.neverExpires')
                       }}
                     </span>
                     <button
@@ -1793,7 +1789,7 @@
           >
             <div class="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
               <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
-                {{ t('apikeys.view.pagination.total', sortedApiKeys.length) }}
+                {{ t('common.pagination.total', sortedApiKeys.length) }}
               </span>
               <div class="flex items-center gap-2">
                 <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{{
@@ -1924,7 +1920,7 @@
                       <th
                         class="name-column sticky left-0 z-20 min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        {{ t('apikeys.view.columns.name') }}
+                        {{ t('common.fields.name') }}
                       </th>
                       <th
                         class="min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
@@ -1955,27 +1951,27 @@
                       <th
                         class="min-w-[70px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        {{ t('apikeys.view.columns.cost') }}
+                        {{ t('common.fields.cost') }}
                       </th>
                       <th
                         class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        {{ t('apikeys.view.columns.tokens') }}
+                        {{ t('common.fields.tokens') }}
                       </th>
                       <th
                         class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        {{ t('apikeys.view.columns.requests') }}
+                        {{ t('common.fields.requests') }}
                       </th>
                       <th
                         class="min-w-[100px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        {{ t('apikeys.view.columns.lastUsed') }}
+                        {{ t('common.fields.lastUsed') }}
                       </th>
                       <th
                         class="operations-column sticky right-0 min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        {{ t('apikeys.view.columns.actions') }}
+                        {{ t('common.fields.actions') }}
                       </th>
                     </tr>
                   </thead>
@@ -1991,7 +1987,7 @@
                           <div class="min-w-0">
                             <div
                               class="cursor-pointer truncate text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                              :title="t('apikeys.view.table.clickToCopy')"
+                              :title="t('common.actions.clickToCopy')"
                               @click.stop="copyText(key.name)"
                             >
                               {{ key.name }}
@@ -2279,6 +2275,7 @@
 import { ref, reactive, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { useWrapsByWord } from '@/i18n/useWrapsByWord'
 import { showToast, copyText, formatNumber, formatDate } from '@/utils/tools'
 
 import * as httpApis from '@/utils/http_apis'
@@ -2306,10 +2303,9 @@ import {
 } from '@/utils/apiKeysExport'
 
 // 响应式数据
-const { t, d, locale } = useI18n()
-// Mobile card buttons go to a second line instead of overflowing the card or breaking their
-// labels one character per line; Chinese keeps its layout of before i18n
-const wrapsByWord = computed(() => !['zh-CN', 'zh-TW'].includes(locale.value))
+const { t, d } = useI18n()
+// Mobile card buttons go to a second line instead of overflowing the card
+const wrapsByWord = useWrapsByWord()
 const router = useRouter()
 const authStore = useAuthStore()
 const apiKeys = ref([])
@@ -3115,7 +3111,7 @@ const formatTokenCount = (count) => {
 
 // 获取绑定账户名称
 const getBoundAccountName = (accountId) => {
-  if (!accountId) return t('apikeys.view.binding.unknownAccount')
+  if (!accountId) return t('common.fields.unknownAccount')
 
   // 检查是否是分组
   if (accountId.startsWith('group:')) {
@@ -4135,9 +4131,9 @@ const toggleApiKeyStatus = async (key) => {
 // 删除API Key
 const deleteApiKey = async (keyId) => {
   const confirmed = await showConfirm(
-    t('apikeys.view.confirm.delete.title'),
+    t('common.actions.deleteApiKey'),
     t('apikeys.view.confirm.delete.message'),
-    t('apikeys.view.confirm.delete.confirm'),
+    t('common.actions.confirmDelete'),
     t('common.actions.cancel'),
     'danger'
   )
@@ -4268,7 +4264,7 @@ const batchDeleteApiKeys = async () => {
   const confirmed = await showConfirm(
     t('apikeys.view.confirm.batchDelete.title'),
     t('apikeys.view.confirm.batchDelete.message', selectedCount),
-    t('apikeys.view.confirm.delete.confirm'),
+    t('common.actions.confirmDelete'),
     t('common.actions.cancel'),
     'danger'
   )
@@ -4524,7 +4520,7 @@ const formatLastUsed = (dateString) => {
   const date = new Date(dateString)
   const now = new Date()
   const diff = now - date
-  if (diff < 60000) return t('apikeys.view.relative.justNow')
+  if (diff < 60000) return t('common.utils.relativeTime.justNow')
   if (diff < 3600000) return t('apikeys.view.relative.minutesAgo', Math.floor(diff / 60000))
   if (diff < 86400000) return t('apikeys.view.relative.hoursAgo', Math.floor(diff / 3600000))
   if (diff < 604800000) return t('apikeys.view.relative.daysAgo', Math.floor(diff / 86400000))

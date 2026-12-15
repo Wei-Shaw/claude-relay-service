@@ -1,6 +1,6 @@
 {
   "branding": {
-    "adminEntry": "Accesso admin",
+    "adminEntry": "Accesso all'amministrazione",
     "apiStats": "API Stats",
     "brandIdentity": "Identità del marchio",
     "currentIcon": "Icona attuale",
@@ -15,9 +15,9 @@
     "loginButtonDisplay": "Pulsante di accesso",
     "mobileAdminEntryDesc": "Mostra o nasconde il pulsante di accesso nella home page",
     "mobileSiteIcon": "Icona del sito",
-    "mobileSiteIconDesc": "Carichi un'icona o inserisca l'URL di un'icona",
+    "mobileSiteIconDesc": "Caricare un'icona o inserire l'URL di un'icona",
     "mobileSiteName": "Nome del sito",
-    "mobileSiteNameDesc": "Personalizzi il nome del marchio del sito",
+    "mobileSiteNameDesc": "Personalizzare il nome del marchio del sito",
     "noticeContent": "Contenuto",
     "noticeContentPlaceholder": "Testo dell'avviso (a capo consentiti)",
     "noticeTitle": "Titolo",
@@ -53,7 +53,6 @@
     "concurrentQueueDesc": "Quando una chiave API supera il limite di richieste simultanee, le richieste in eccesso attendono in coda invece di essere rifiutate",
     "concurrentTimeout": "Timeout di attesa in coda (ms)",
     "concurrentTimeoutHint": "Tempo massimo di attesa in coda, oltre il quale restituisce un errore 429 (5 s-5 min, predefinito 10 s)",
-    "days": "Giorni",
     "delay": "Intervallo tra richieste (ms)",
     "delayHint": "Intervallo minimo tra le richieste di messaggi utente allo stesso account (0-10000 ms)",
     "errors": {
@@ -104,7 +103,7 @@
     "botToken": "Token del bot",
     "botTokenHint": "Il token ottenuto creando un bot con {'@'}BotFather in Telegram",
     "chatId": "Chat ID",
-    "chatIdHint": "La Chat ID di una chat o di un canale si ottiene con {'@'}userinfobot, {'@'}RawDataBot o l'API",
+    "chatIdHint": "Il Chat ID di una chat o di un canale si ottiene con {'@'}userinfobot, {'@'}RawDataBot o l'API",
     "chatIdPlaceholder": "es. 123456789 o -1001234567890",
     "defaultValue": "Predefinito: {value}",
     "deviceKey": "Chiave del dispositivo (Device Key)",
@@ -122,7 +121,6 @@
       "passive": "Passivo",
       "timeSensitive": "Sensibile al tempo"
     },
-    "name": "Nome",
     "namePlaceholder": "es. Avvisi operativi, Gruppo di test",
     "pass": "Password / password per le app",
     "passHint": "Si consiglia una password per le app anziché la password di accesso all'email",
@@ -150,8 +148,8 @@
     },
     "ssl": "SSL/TLS (porta 465)",
     "starttls": "STARTTLS (porta 587)",
-    "subtitleAdd": "Configura un nuovo canale di notifica webhook",
-    "subtitleEdit": "Aggiorna il canale di notifica webhook",
+    "subtitleAdd": "Configurazione di un nuovo canale di notifica webhook",
+    "subtitleEdit": "Aggiornamento del canale di notifica webhook",
     "telegramNote": "Il bot deve prima unirsi al gruppo o al canale e avere il permesso di inviare messaggi. Le notifiche vengono inviate come testo semplice.",
     "testing": "Test in corso...",
     "titleAdd": "Aggiungi piattaforma di notifica",
@@ -160,7 +158,6 @@
     "toHint": "Indirizzo email che riceve le notifiche",
     "type": "Tipo di piattaforma",
     "typeLocked": "Il tipo di piattaforma non è modificabile in modifica",
-    "user": "Nome utente",
     "webhookUrl": "URL del webhook"
   },
   "howItWorks": "Come funziona: ",
@@ -171,10 +168,7 @@
   "loadingConfig": "Caricamento configurazione...",
   "optional": "(facoltativo)",
   "pricing": {
-    "all": "Tutti",
     "columns": {
-      "cacheCreate": "Scrittura cache",
-      "cacheRead": "Lettura cache",
       "context": "Finestra di contesto",
       "input": "Input $/MTok",
       "name": "Nome modello",
@@ -188,7 +182,6 @@
     "refreshFailed": "Aggiornamento non riuscito",
     "refreshNow": "Aggiorna ora",
     "refreshed": "Prezzi aggiornati",
-    "refreshing": "Aggiornamento...",
     "searchPlaceholder": "Cerca nome modello...",
     "showing": "{shown} / {count} modello mostrato | {shown} / {count} modelli mostrati",
     "statusFailed": "Impossibile ottenere lo stato dei prezzi"
@@ -234,7 +227,7 @@
       "feishu": "Recuperare l'URL del webhook nelle impostazioni del bot di gruppo Feishu.",
       "slack": "Recuperare l'URL negli Incoming Webhooks dell'app Slack.",
       "smtp": "Configurare il server SMTP (Gmail, QQ Mail, ecc.).",
-      "telegram": "Creare un bot con {'@'}BotFather e copiarne il token; ottenere la Chat ID con {'@'}userinfobot o uno strumento simile.",
+      "telegram": "Creare un bot con {'@'}BotFather e copiarne il token; ottenere il Chat ID con {'@'}userinfobot o uno strumento simile.",
       "wechat_work": "Recuperare l'URL del webhook nelle impostazioni del bot di gruppo WeCom."
     },
     "loadFailed": "Impossibile caricare la configurazione webhook",
@@ -259,7 +252,6 @@
     "sendTest": "Invia notifica di prova",
     "signEnabled": "Verifica della firma abilitata",
     "testConnection": "Prova connessione",
-    "testFailed": "Test non riuscito",
     "testSent": "Notifica di prova inviata",
     "testSuccess": "Test riuscito",
     "timeout": "Timeout (ms)",
@@ -289,7 +281,7 @@
       "smtpUser": "Inserire il nome utente",
       "telegramApiInvalid": "Inserire un URL di base valido per l'API Telegram",
       "telegramApiProtocol": "L'URL di base dell'API Telegram deve usare http o https",
-      "telegramChatId": "Inserire la Chat ID di Telegram",
+      "telegramChatId": "Inserire il Chat ID di Telegram",
       "telegramProxyInvalid": "Inserire un URL proxy Telegram valido",
       "telegramProxyProtocol": "Il proxy Telegram deve usare http, https o socks",
       "telegramToken": "Inserire il token del bot Telegram",

@@ -1,5 +1,4 @@
 {
-  "apiKey": "Clé d'API",
   "availableVariables": "Variables disponibles : {variables}",
   "baseUrl": "URL de requête (baseUrl)",
   "editor": {
@@ -12,9 +11,7 @@
   "listSeparator": ", ",
   "messages": {
     "saveFailed": "Échec de l'enregistrement",
-    "saved": "Paramètres enregistrés",
-    "testDone": "Test terminé",
-    "testFailed": "Échec du test"
+    "testDone": "Test terminé"
   },
   "reload": "Recharger",
   "save": "Enregistrer",
@@ -22,7 +19,6 @@
   "test": {
     "accountId": "ID du compte",
     "accountIdPlaceholder": "Identifiant du compte, facultatif",
-    "balance": "Solde : {value}",
     "error": "Erreur : {value}",
     "extra": "Paramètres supplémentaires (extra)",
     "optional": "Facultatif",

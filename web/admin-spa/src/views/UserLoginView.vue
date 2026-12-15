@@ -43,7 +43,7 @@
               class="block text-sm font-medium text-gray-700 dark:text-gray-300"
               for="username"
             >
-              {{ t('login.user.username') }}
+              {{ t('common.fields.username') }}
             </label>
             <div class="mt-1">
               <input

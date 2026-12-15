@@ -24,7 +24,7 @@
               <p class="text-sm text-gray-600 dark:text-gray-400">
                 {{
                   t('apikeys.components.expiry.subtitle', {
-                    name: apiKey.name || t('apikeys.components.newKey.apiKey')
+                    name: apiKey.name || t('common.fields.apiKey')
                   })
                 }}
               </p>
@@ -71,7 +71,7 @@
                   <!-- 永不过期 -->
                   <template v-else>
                     <i class="fas fa-infinity mr-1 text-gray-500" />
-                    {{ t('apikeys.components.form.neverExpires') }}
+                    {{ t('common.states.neverExpires') }}
                   </template>
                 </p>
               </div>
@@ -180,7 +180,7 @@
                   </template>
                   <template v-else>
                     <i class="fas fa-infinity mr-1" />
-                    {{ t('apikeys.components.form.neverExpires') }}
+                    {{ t('common.states.neverExpires') }}
                   </template>
                 </p>
               </div>
@@ -290,7 +290,7 @@ const localForm = reactive({
 
 // 快捷选项
 const quickOptions = computed(() => [
-  { value: '', label: t('apikeys.components.form.neverExpires') },
+  { value: '', label: t('common.states.neverExpires') },
   ...[1, 7, 30, 90, 180].map((days) => ({
     value: `${days}d`,
     label: t('apikeys.components.expiry.daysOption', days)

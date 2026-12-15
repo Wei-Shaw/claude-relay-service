@@ -9,7 +9,6 @@
     "usageVisible": "(Nutzung sichtbar)"
   },
   "apiKeyLabel": "API-Schlüssel *",
-  "apiKeyLabelPlain": "API-Schlüssel",
   "azure": {
     "apiKeyHint": "Im Azure-Portal abgerufener API-Schlüssel",
     "apiVersion": "API-Version",
@@ -134,7 +133,6 @@
     "step5": "5. Suchen Sie die Zeile mit dem Schlüssel {v}",
     "step6": "6. Kopieren Sie den Inhalt der Spalte {v} (Wert)"
   },
-  "creating": "Wird erstellt...",
   "customRelay": "Eigenes Relay",
   "droid": {
     "desc": "Geben Sie einen oder mehrere Factory.ai-API-Schlüssel ein. Pro Anfrage wird einer zufällig gewählt und per Sitzungs-Hash an die Sitzung gebunden, damit der Gesprächskontext stabil bleibt.",
@@ -145,7 +143,7 @@
     "strategy1": "Eine neue Sitzung erhält einen zufälligen Schlüssel und behält ihn für ihre gesamte Dauer.",
     "strategy2": "Fällt ein Schlüssel aus, übernehmen automatisch die übrigen, um die Erfolgsquote zu maximieren.",
     "strategy3": "Gibt der Upstream einen 4xx-Fehler zurück, wird der Schlüssel automatisch als fehlerhaft markiert; sind alle Schlüssel fehlerhaft, wird das Konto vom Scheduling pausiert.",
-    "title": "Droid mit API-Schlüsseln einplanen"
+    "title": "Droid-Scheduling mit API-Schlüsseln"
   },
   "droidEdit": {
     "manage": "API-Schlüssel verwalten",
@@ -194,10 +192,9 @@
   "expiry": {
     "accountNever": "Das Konto läuft nie ab",
     "custom": "Eigenes Datum",
-    "days": "{count} Tag | {count} Tage",
+    "days": "{count} Tag | {count} Tage",
     "hint": "Ablaufdatum des Claude-Max/Pro-Abonnements; danach wird das Konto vom Scheduling ausgeschlossen",
     "label": "Ablaufdatum (optional)",
-    "never": "Kein Ablauf",
     "willExpire": "Läuft am {date} ab"
   },
   "gemini": {
@@ -290,8 +287,8 @@
   },
   "previous": "Zurück",
   "priority": {
-    "hint": "Kleinere Zahl = höhere Priorität; empfohlener Bereich: 1-100",
-    "label": "Scheduling-Priorität (1-100)",
+    "hint": "Kleinere Zahl = höhere Priorität; empfohlener Bereich: 1–100",
+    "label": "Scheduling-Priorität (1–100)",
     "placeholder": "Kleinere Zahl = höhere Priorität; Standard 50",
     "placeholderShort": "Kleinere Zahl = höhere Priorität"
   },
@@ -305,15 +302,15 @@
     "daily": "Tägliches Kontingent ($)",
     "dailyHint": "Tägliches Nutzungskontingent; 0 = unbegrenzt",
     "remaining": "Verbleibend: ${amount}",
-    "resetTime": "Zurücksetzungszeit des Kontingents",
+    "resetTime": "Rücksetzzeit des Kontingents",
     "resetTimeHint": "Uhrzeit, zu der das Kontingent täglich zurückgesetzt wird",
     "todayUsage": "Nutzung heute",
-    "usedPercent": "{percent} % genutzt"
+    "usedPercent": "{percent} % verbraucht"
   },
   "rateLimit": {
     "duration": "Dauer des Ratenlimits (Minuten)",
     "durationHint": "Wie lange das Konto nach einem Ratenlimit vom Scheduling ausgeschlossen ist (Minuten)",
-    "durationPlaceholder": "Standard: 60 Minuten",
+    "durationPlaceholder": "Standard: 60 Minuten",
     "enable": "Ratenlimit aktivieren",
     "enableHint": "Wenn aktiviert, wird das Konto nach einem 429-Fehler eine Zeit lang vom Scheduling ausgeschlossen",
     "label": "Ratenlimit"
@@ -402,12 +399,11 @@
     "passOriginal": "Leer lassen, um den ursprünglichen User-Agent unverändert weiterzuleiten"
   },
   "update": "Aktualisieren",
-  "updating": "Wird aktualisiert...",
   "upstreamErrors": {
     "label": "Umgang mit Upstream-Fehlern",
     "noPause": "Scheduling bei Upstream-Fehlern nicht pausieren",
     "noPauseHint": "Wenn aktiviert, werden Upstream-Fehler wie 401/400/429/529 nur protokolliert und weitergeleitet; das Konto wird nicht automatisch deaktiviert oder begrenzt"
   },
-  "verifying": "Wird überprüft...",
+  "verifying": "Wird geprüft...",
   "zeroUnlimited": "0 = unbegrenzt"
 }

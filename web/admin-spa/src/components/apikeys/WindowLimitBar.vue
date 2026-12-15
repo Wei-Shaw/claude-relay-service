@@ -53,7 +53,7 @@
         <!-- 文字 -->
         <div class="relative z-10 flex h-full items-center justify-between px-2">
           <span class="text-[10px] font-medium" :class="getCostTextClass()">{{
-            t('apikeys.components.window.cost')
+            t('common.fields.cost')
           }}</span>
           <span class="text-[10px] font-bold" :class="getCostValueTextClass()">
             ${{ currentCost.toFixed(1) }}/${{ costLimit.toFixed(0) }}
@@ -77,7 +77,7 @@
         <!-- 文字 -->
         <div class="relative z-10 flex h-full items-center justify-between px-2">
           <span class="text-[10px] font-medium" :class="getRequestTextClass()">{{
-            t('apikeys.components.window.requests')
+            t('common.fields.requestsShort')
           }}</span>
           <span class="text-[10px] font-bold" :class="getRequestValueTextClass()">
             {{ currentRequests }}/{{ requestLimit }}

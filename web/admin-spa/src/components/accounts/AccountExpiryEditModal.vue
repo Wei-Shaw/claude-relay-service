@@ -59,7 +59,7 @@
                   <!-- 永不过期 -->
                   <template v-else>
                     <i class="fas fa-infinity mr-1 text-gray-500" />
-                    {{ t('accounts.components.neverExpires') }}
+                    {{ t('common.states.neverExpires') }}
                   </template>
                 </p>
               </div>
@@ -153,7 +153,7 @@
                   </template>
                   <template v-else>
                     <i class="fas fa-infinity mr-1" />
-                    {{ t('accounts.components.neverExpires') }}
+                    {{ t('common.states.neverExpires') }}
                   </template>
                 </p>
               </div>
@@ -219,7 +219,7 @@ const localForm = reactive({
 
 // 快捷选项
 const quickOptions = computed(() => [
-  { value: '', label: t('accounts.components.neverExpires') },
+  { value: '', label: t('common.states.neverExpires') },
   { value: '30d', label: t('accounts.components.expiry.days', 30) },
   { value: '90d', label: t('accounts.components.expiry.days', 90) },
   { value: '180d', label: t('accounts.components.expiry.days', 180) },

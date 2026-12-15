@@ -310,7 +310,7 @@
             </div>
             <div class="mt-1 text-xs text-gray-600 dark:text-gray-400">
               <span v-if="account.balance">{{
-                t('dashboard.balance.balance', { value: account.balance.formattedAmount })
+                t('common.fields.balanceValue', { value: account.balance.formattedAmount })
               }}</span>
               <span v-else>{{
                 t('dashboard.balance.todayCost', {
@@ -648,7 +648,7 @@
                   <th
                     class="px-2 py-2 text-left text-xs font-medium text-gray-700 dark:text-gray-300 sm:px-4"
                   >
-                    {{ t('dashboard.models.model') }}
+                    {{ t('common.fields.model') }}
                   </th>
                   <th
                     class="hidden px-2 py-2 text-right text-xs font-medium text-gray-700 dark:text-gray-300 sm:table-cell sm:px-4"
@@ -663,7 +663,7 @@
                   <th
                     class="px-2 py-2 text-right text-xs font-medium text-gray-700 dark:text-gray-300 sm:px-4"
                   >
-                    {{ t('dashboard.models.cost') }}
+                    {{ t('common.fields.cost') }}
                   </th>
                   <th
                     class="hidden px-2 py-2 text-right text-xs font-medium text-gray-700 dark:text-gray-300 sm:table-cell sm:px-4"
@@ -745,7 +745,7 @@
               <i class="fas fa-exchange-alt mr-1" /><span class="hidden sm:inline">{{
                 t('dashboard.apiKeysTrend.requests')
               }}</span
-              ><span class="sm:hidden">{{ t('dashboard.apiKeysTrend.requestsShort') }}</span>
+              ><span class="sm:hidden">{{ t('common.fields.requestsShort') }}</span>
             </button>
             <button
               :class="[
@@ -759,7 +759,7 @@
               <i class="fas fa-coins mr-1" /><span class="hidden sm:inline">{{
                 t('dashboard.apiKeysTrend.tokens')
               }}</span
-              ><span class="sm:hidden">{{ t('dashboard.apiKeysTrend.tokensShort') }}</span>
+              ><span class="sm:hidden">{{ t('common.fields.tokens') }}</span>
             </button>
           </div>
         </div>
@@ -1194,7 +1194,7 @@ function createUsageTrendChart() {
         yAxisID: 'y2'
       },
       {
-        label: t('dashboard.trend.requests'),
+        label: t('common.fields.requests'),
         data: requestsData,
         borderColor: 'rgb(16, 185, 129)',
         backgroundColor: 'rgba(16, 185, 129, 0.1)',
@@ -1327,7 +1327,7 @@ function createUsageTrendChart() {
           min: 0,
           title: {
             display: true,
-            text: t('dashboard.trend.requests'),
+            text: t('common.fields.requests'),
             color: chartColors.value.text
           },
           grid: {

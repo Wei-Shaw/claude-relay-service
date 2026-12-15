@@ -32,7 +32,7 @@
         <div class="grid gap-4 md:grid-cols-2">
           <div class="space-y-2">
             <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
-              t('balanceScripts.apiKey')
+              t('common.fields.apiKey')
             }}</label>
             <input v-model="form.apiKey" class="input-text" :placeholder="'sk-xxxx'" type="text" />
           </div>
@@ -166,7 +166,7 @@
           <div class="text-xs text-gray-600 dark:text-gray-300">
             <div>
               {{
-                t('balanceScripts.test.balance', {
+                t('common.fields.balanceValue', {
                   value: displayAmount(testResult.mapped?.balance)
                 })
               }}
@@ -312,7 +312,7 @@ const saveConfig = async () => {
   saving.value = true
   const res = await updateDefaultBalanceScriptApi({ ...form })
   if (res?.success) {
-    showToast(t('balanceScripts.messages.saved'), 'success')
+    showToast(t('common.messages.settingsSaved'), 'success')
   } else {
     showToast(res?.message || t('balanceScripts.messages.saveFailed'), 'error')
   }
@@ -328,7 +328,7 @@ const testScript = async () => {
     testResult.value = res.data
     showToast(t('balanceScripts.messages.testDone'), 'success')
   } else {
-    showToast(res?.error || t('balanceScripts.messages.testFailed'), 'error')
+    showToast(res?.error || t('common.messages.testFailed'), 'error')
   }
   testing.value = false
 }

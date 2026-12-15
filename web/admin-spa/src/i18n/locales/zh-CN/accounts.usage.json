@@ -2,43 +2,28 @@
   "back": "← 返回",
   "card": {
     "cache": "缓存创/读：{create} / {read}",
-    "cost": "费用：{value}",
-    "input": "输入：{value}",
     "model": "模型：{value}",
-    "output": "输出：{value}",
     "totalTokens": "总 Token：{value}"
   },
   "channel": "渠道：{name}",
   "claudeOfficial": "Claude官方",
   "columns": {
-    "actions": "操作",
-    "apiKey": "API Key",
     "cache": "缓存(创/读)",
-    "cost": "费用",
-    "input": "输入",
-    "model": "模型",
-    "output": "输出",
     "time": "时间",
     "totalTokens": "总 Token"
   },
   "csv": {
-    "apiKey": "API Key",
     "cacheCreateTokens": "缓存创建Token",
     "cacheReadTokens": "缓存读取Token",
-    "cost": "费用",
     "inputTokens": "输入Token",
-    "model": "模型",
     "outputTokens": "输出Token",
     "time": "时间",
     "totalTokens": "总Token"
   },
-  "details": "详情",
   "empty": "暂无记录",
-  "exportCsv": "导出 CSV",
   "eyebrow": "账户请求详情时间线",
   "filters": {
     "allKeys": "所有 API Key",
-    "allModels": "所有模型",
     "end": "结束时间",
     "newest": "时间降序",
     "oldest": "时间升序",
@@ -49,9 +34,7 @@
   "latestRecords": "显示近 {count} 条记录",
   "messages": {
     "exportFailed": "导出失败：{error}",
-    "exported": "导出 CSV 成功",
-    "loadFailed": "加载请求记录失败：{error}",
-    "nothingToExport": "没有可导出的记录"
+    "loadFailed": "加载请求记录失败：{error}"
   },
   "summary": {
     "avgCost": "平均费用/次",
@@ -59,7 +42,5 @@
     "requests": "总请求",
     "tokens": "总 Token"
   },
-  "total": "共 {count} 条记录",
-  "unknownChannel": "未知渠道",
   "unknownKey": "未知 Key"
 }

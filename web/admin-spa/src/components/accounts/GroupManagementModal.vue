@@ -44,7 +44,7 @@
             ]"
             @click="activeTab = tab.key"
           >
-            {{ tab.label ?? t('accounts.components.groups.all') }}
+            {{ tab.label ?? t('common.filters.all') }}
             <span class="ml-1 text-xs opacity-70">({{ platformCounts[tab.key] }})</span>
           </button>
         </div>
@@ -174,7 +174,7 @@
 
           <div>
             <label class="mb-2 block text-sm font-semibold text-gray-700">{{
-              t('accounts.components.groups.platform')
+              t('common.fields.platform')
             }}</label>
             <div class="rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-600">
               {{ editPlatformLabel(editForm.platform) }}
@@ -203,11 +203,7 @@
               @click="updateGroup"
             >
               <div v-if="updating" class="loading-spinner mr-2" />
-              {{
-                updating
-                  ? t('accounts.components.groups.updating')
-                  : t('accounts.components.groups.update')
-              }}
+              {{ updating ? t('common.states.updating') : t('accounts.components.groups.update') }}
             </button>
             <button class="btn btn-secondary flex-1 px-4 py-2" @click="cancelEdit">
               {{ t('common.actions.cancel') }}
@@ -283,7 +279,7 @@
               @click="createGroup"
             >
               <div v-if="creating" class="loading-spinner mr-2" />
-              {{ creating ? t('accounts.components.groups.creating') : t('common.actions.create') }}
+              {{ creating ? t('common.states.creating') : t('common.actions.create') }}
             </button>
             <button class="btn btn-secondary flex-1 px-4 py-2" @click="cancelCreate">
               {{ t('common.actions.cancel') }}

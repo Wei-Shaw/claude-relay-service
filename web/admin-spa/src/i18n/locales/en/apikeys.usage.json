@@ -3,10 +3,6 @@
   "columns": {
     "account": "Account",
     "cache": "Cache (write/read)",
-    "cost": "Cost",
-    "input": "Input",
-    "model": "Model",
-    "output": "Output",
     "time": "Time"
   },
   "csv": {
@@ -22,10 +18,8 @@
     "totalTokens": "Total tokens"
   },
   "empty": "No records",
-  "exportCsv": "Export CSV",
   "filters": {
     "accountOption": "{name} ({type})",
-    "allAccounts": "All accounts",
     "endTime": "End time",
     "sort": "Sort",
     "startTime": "Start time",
@@ -35,10 +29,7 @@
   "keyId": "ID: {id}",
   "mobile": {
     "cache": "Cache write/read: {create} / {read}",
-    "cost": "Cost: {value}",
-    "input": "Input: {value}",
     "model": "Model: {model}",
-    "output": "Output: {value}",
     "totalTokens": "Total tokens: {value}"
   },
   "recentHint": "Showing the latest {count} records",
@@ -51,11 +42,6 @@
   "title": "API key request timeline",
   "toast": {
     "exportFailed": "Export failed: {error}",
-    "exported": "CSV exported",
-    "loadFailed": "Failed to load request records: {error}",
-    "nothingToExport": "No records to export",
-    "unknownError": "Unknown error"
-  },
-  "unknownAccount": "Unknown account",
-  "unknownChannel": "Unknown channel"
+    "loadFailed": "Failed to load request records: {error}"
+  }
 }

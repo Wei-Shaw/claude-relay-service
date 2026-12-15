@@ -110,7 +110,7 @@
 
   <!-- 删除确认弹窗 -->
   <ConfirmModal
-    :confirm-text="t('apikeys.components.tags.confirmDelete')"
+    :confirm-text="t('common.actions.confirmDelete')"
     :message="t('apikeys.components.tags.deleteMessage', confirmingTag?.count || 0)"
     :show="showDeleteConfirm"
     :title="t('apikeys.components.tags.deleteTitle', { name: confirmingTag?.name || '' })"

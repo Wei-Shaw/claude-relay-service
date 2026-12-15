@@ -22,7 +22,7 @@
     "permissionDeniedDesc": "這通常是權限問題，請嘗試以下解決方法：",
     "projectFolder": "專案目錄",
     "reopenTerminal": "重新開啟終端機視窗",
-    "replaceKeyTip": "💡 記得將「{placeholder}」替換為在上方「{tab}」分頁中建立的實際金鑰。",
+    "replaceKeyTip": "💡 記得將「{placeholder}」替換為在上方「{tab}」分頁中建立的實際 API Key。",
     "restartPowershell": "重新啟動 PowerShell 或 CMD",
     "runCommandUnix": "開啟終端機，執行以下指令：",
     "runCommandWindows": "開啟 PowerShell 或 CMD，執行以下指令：",
@@ -60,19 +60,19 @@
   "cliTool": "CLI 工具",
   "codex": {
     "addAtTop": "在 {path} 檔案開頭新增以下設定：",
-    "adminApiKey": "後台建立的API金鑰",
+    "adminApiKey": "後台建立的API Key",
     "authFileTitle": "2. 驗證檔案 auth.json",
     "configFileTitle": "1. 設定檔 config.toml",
     "configureIn": "在 {path} 檔案中設定：",
     "desc": "設定 Codex 以連線到中繼服務：",
     "oneClickCommand": "一鍵寫入指令：",
-    "replaceKeyTip": "💡 請將範例中的 {key} 替換為您的實際 API 金鑰",
+    "replaceKeyTip": "💡 請將範例中的 {key} 替換為您的實際 API Key",
     "title": "設定 Codex"
   },
   "droid": {
     "configUnix": "Droid CLI 使用 {path} 儲存自訂模型； 在終端機中可使用 {command} 編輯。",
     "configWindows": "Droid CLI 使用 {path} 儲存自訂模型； 在 Windows 中可直接編輯 {file}。",
-    "exampleDesc": "將以下內容附加到設定檔中，並替換範例中的網域和 API 金鑰：",
+    "exampleDesc": "將以下內容附加到設定檔中，並替換範例中的網域和 API Key：",
     "exampleTitle": "設定檔範例",
     "tip": "💡 在 Droid CLI 中選擇自訂模型即可使用新的 Droid 帳戶池；請確保服務位址可從本機存取。",
     "title": "設定 Droid CLI"
@@ -83,7 +83,7 @@
     "permanentTitle": "永久設定（Shell 設定檔）",
     "powershellPermanent": "PowerShell 永久設定（使用者層級）",
     "powershellTitle": "PowerShell 設定方法",
-    "sameKeyTip": "💡 使用與 Claude Code 相同的 API 金鑰即可。",
+    "sameKeyTip": "💡 使用與 Claude Code 相同的 API Key 即可。",
     "tempTitle": "暫時設定（目前工作階段）",
     "verifyTitle": "驗證 Gemini CLI 環境變數"
   },
@@ -145,7 +145,7 @@
     "userEnvComment": "設定使用者層級環境變數（永久生效）",
     "verifyInPowershell": "在 PowerShell 中驗證：",
     "verifyInTerminal": "在終端機中驗證：",
-    "yourApiKey": "您的API金鑰",
+    "yourApiKey": "您的API Key",
     "yourUsername": "您的使用者名稱"
   },
   "verify": {

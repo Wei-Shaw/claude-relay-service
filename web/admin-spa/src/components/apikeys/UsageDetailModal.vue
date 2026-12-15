@@ -75,7 +75,7 @@
             >
               <div class="mb-3 flex items-center justify-between">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{
-                  t('apikeys.components.record.totalCost')
+                  t('common.fields.totalCost')
                 }}</span>
                 <i class="fas fa-dollar-sign text-yellow-600" />
               </div>
@@ -127,7 +127,7 @@
                 <div class="flex items-center">
                   <i class="fas fa-arrow-down mr-2 text-green-500" />
                   <span class="text-sm text-gray-600 dark:text-gray-400">{{
-                    t('apikeys.components.record.inputTokens')
+                    t('common.fields.inputTokens')
                   }}</span>
                 </div>
                 <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">
@@ -138,7 +138,7 @@
                 <div class="flex items-center">
                   <i class="fas fa-arrow-up mr-2 text-blue-500" />
                   <span class="text-sm text-gray-600 dark:text-gray-400">{{
-                    t('apikeys.components.record.outputTokens')
+                    t('common.fields.outputTokens')
                   }}</span>
                 </div>
                 <span class="text-sm font-semibold text-gray-900 dark:text-gray-100">
@@ -434,7 +434,7 @@ const permissions = computed(() => props.apiKey.permissions || [])
 
 const permissionsDisplay = computed(() => {
   if (!Array.isArray(permissions.value) || permissions.value.length === 0) {
-    return t('apikeys.components.usage.allServices')
+    return t('common.filters.all')
   }
   return permissions.value.join(', ')
 })

@@ -4,8 +4,6 @@
     "otherKeys": "其他 {count} 個Keys",
     "title": "使用占比"
   },
-  "allServices": "全部服務",
-  "clickToCopy": "點擊複製",
   "copied": "已複製",
   "duration": {
     "days": "{d}天",
@@ -48,7 +46,7 @@
     "title": "使用統計查詢"
   },
   "limits": {
-    "activeKeys": "開通 Keys",
+    "activeKeys": "啟用中的 Key",
     "allClients": "允許所有用戶端",
     "allModels": "允許所有模型",
     "clients": "用戶端限制",
@@ -58,8 +56,8 @@
     "invalidKeys": "{count} 個無效的 API Key",
     "keysOverview": "API Keys 概況",
     "models": "模型限制",
-    "orCost": "請求次數和費用限制為\"或\"的關係，任一達到限制即觸發限流",
-    "orTokens": "請求次數和Token使用量為\"或\"的關係，任一達到限制即觸發限流",
+    "orCost": "請求次數和費用限制為「或」的關係，任一達到限制即觸發限流",
+    "orTokens": "請求次數和Token使用量為「或」的關係，任一達到限制即觸發限流",
     "perKeyNote": "每個 API Key 有獨立的限制設定，彙整模式下不顯示單個限制設定",
     "requestsOnly": "僅限制請求次數",
     "restrictedClients": "限 {count} 種用戶端使用",
@@ -108,7 +106,7 @@
     "createdAt": "建立時間",
     "dedicatedAccount": "專屬帳戶",
     "dedicatedAccountOf": "{platform} 專屬帳戶",
-    "dedicatedStatus": "專屬帳戶運行狀態",
+    "dedicatedStatus": "專屬帳戶執行狀態",
     "expired": "已過期",
     "expiresAfterDays": "首次使用後 {count} 天過期",
     "expiresAfterHours": "首次使用後 {count} 小時過期",
@@ -136,8 +134,6 @@
         "monthly": "本月Token 數"
       }
     },
-    "name": "名稱",
-    "neverExpires": "永不過期",
     "noQuotaData": "暫無額度使用資料",
     "noWindowInfo": "暫無時間視窗資訊",
     "notActivated": "未開通",
@@ -152,18 +148,16 @@
     "serviceRate": "{service}: {rate}x",
     "serviceRates": "服務倍率",
     "sessionWindow": "工作階段視窗",
-    "status": "狀態",
     "statusUnknown": "狀態未知",
     "topContributors": "Top 3 貢獻占比",
     "totalCost": "總費用",
     "totalRequests": "總請求數",
     "totalTokens": "總 Token 數",
-    "usageOverview": "使用統計概覽",
+    "usageOverview": "使用統計總覽",
     "validKeys": "有效 Keys 數",
     "weekly": "週限"
   },
   "page": {
-    "adminPanel": "管理後台",
     "notice": {
       "dontShowAgain": "本次工作階段不再顯示",
       "ok": "知道了",
@@ -240,18 +234,10 @@
   "tokens": {
     "cacheCreate": "快取寫入 Token",
     "cacheRead": "快取讀取 Token",
-    "input": "輸入 Token",
-    "output": "輸出 Token",
     "title": "Token 使用分布",
     "total": {
       "daily": "今日總計",
       "monthly": "本月總計"
     }
-  },
-  "usage": {
-    "cacheCreate": "快取寫入",
-    "cacheRead": "快取讀取",
-    "input": "輸入",
-    "output": "輸出"
   }
 }

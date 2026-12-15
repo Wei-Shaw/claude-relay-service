@@ -5,18 +5,9 @@
   },
   "columns": {
     "account": "Account",
-    "actions": "Actions",
-    "apiKey": "API key",
-    "cacheCreate": "Cache write",
     "cacheHitRate": "Cache hit rate",
-    "cacheRead": "Cache read",
-    "cost": "Cost",
-    "details": "Details",
     "duration": "Duration",
     "endpoint": "Endpoint",
-    "input": "Input",
-    "model": "Model",
-    "output": "Output",
     "reasoning": "Reasoning",
     "time": "Time"
   },
@@ -71,14 +62,11 @@
   },
   "filters": {
     "accountOption": "{name} ({type})",
-    "allAccounts": "All accounts",
     "allApiKeys": "All API keys",
     "allEndpoints": "All endpoints",
-    "allModels": "All models",
     "asc": "Oldest first",
     "desc": "Newest first",
     "end": "End time",
-    "export": "Export CSV",
     "keyword": "Search request ID / API key / account / model / endpoint",
     "reset": "Reset filters",
     "sort": "Sort by time",
@@ -87,22 +75,16 @@
   "messages": {
     "exportFailed": "Export failed: {error}",
     "exportLimit": "Too many records to export ({exported} of {total} exported). Narrow your filters and try again.",
-    "exported": "CSV exported",
     "loadFailed": "Failed to load request details",
-    "loadFailedWithError": "Failed to load request details: {error}",
-    "noExport": "No records to export",
-    "unknownError": "Unknown error"
+    "loadFailedWithError": "Failed to load request details: {error}"
   },
   "mobile": {
     "account": "Account: {value}",
     "apiKey": "API key: {value}",
     "cacheCreate": "Cache write: {value}",
     "cacheRead": "Cache read: {value}",
-    "cost": "Cost: {value}",
     "duration": "Duration: {value}",
     "hitRate": "Hit rate: {value}",
-    "input": "Input: {value}",
-    "output": "Output: {value}",
     "reasoning": "Reasoning: {value}"
   },
   "purge": {
@@ -125,9 +107,7 @@
     "cacheHitFormula": "read / (input + read + write): {numerator} / {denominator}",
     "inputOutput": "Input / output",
     "output": "Output {value}",
-    "totalCost": "Total cost",
     "totalRequests": "Total requests"
   },
-  "title": "Request details",
-  "total": "{count} record | {count} records"
+  "title": "Request details"
 }

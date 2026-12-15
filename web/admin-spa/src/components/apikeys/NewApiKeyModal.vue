@@ -78,7 +78,7 @@
 
           <div>
             <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
-              t('apikeys.components.newKey.apiKey')
+              t('common.fields.apiKey')
             }}</label>
             <div class="relative">
               <div

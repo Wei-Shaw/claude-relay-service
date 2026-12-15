@@ -1,12 +1,11 @@
 {
   "actions": {
     "deleteTitle": "刪除帳戶",
-    "details": "詳情",
     "detailsTitle": "檢視使用詳情",
-    "disableScheduling": "點擊停用調度",
+    "disableScheduling": "按一下停用調度",
     "editTitle": "編輯帳戶",
     "enable": "啟用",
-    "enableScheduling": "點擊啟用調度",
+    "enableScheduling": "按一下啟用調度",
     "errorHistory": "錯誤歷史",
     "errors": "錯誤",
     "errorsTitle": "檢視錯誤歷史",
@@ -20,9 +19,8 @@
     "scheduling": "調度",
     "stopped": "停用",
     "test": "測試",
-    "testTitle": "測試帳戶連通性"
+    "testTitle": "測試帳戶連線"
   },
-  "authApiKey": "API Key",
   "badges": {
     "customRelay": "自訂中繼",
     "dedicated": "專屬",
@@ -33,20 +31,15 @@
   },
   "balance": {
     "noScriptOnPage": "目前頁面未設定餘額腳本，無法重新整理",
-    "refreshTooltip": "重新整理目前頁面的餘額（僅對已設定餘額腳本的帳戶生效）",
-    "refreshing": "重新整理中..."
+    "refreshTooltip": "重新整理目前頁面的餘額（僅對已設定餘額腳本的帳戶生效）"
   },
   "columns": {
-    "actions": "操作",
     "balance": "餘額/配額",
     "expiresAt": "到期時間",
-    "lastUsed": "最後使用",
-    "name": "名稱",
     "platform": "平台/類型",
     "priority": "優先順序",
     "proxy": "代理",
     "sessionWindow": "工作階段視窗",
-    "status": "狀態",
     "todayUsage": "今日使用"
   },
   "confirm": {
@@ -65,17 +58,15 @@
     "resetButton": "確定重設",
     "resetTitle": "重設帳戶狀態"
   },
-  "copyTitle": "點擊複製",
   "duration": {
     "days": "{days}天",
     "daysHours": "{days}天{hours}小時",
     "hours": "{hours}小時",
     "hoursMinutes": "{hours}小時{minutes}分鐘",
-    "minutes": "{minutes}分鐘",
     "seconds": "{seconds}秒"
   },
   "empty": "暫無帳戶",
-  "emptyHint": "點擊上方按鈕新增您的第一個帳戶",
+  "emptyHint": "按一下上方按鈕新增您的第一個帳戶",
   "expired": "已過期",
   "filters": {
     "group": "選擇群組",
@@ -85,7 +76,6 @@
     "status": "選擇狀態"
   },
   "groupFilter": {
-    "all": "所有帳戶",
     "ungrouped": "未分組帳戶"
   },
   "keyCount": "x{count}",
@@ -130,13 +120,11 @@
     "usageLoadFailed": "載入帳戶使用詳情失敗",
     "usageUnsupported": "此帳戶類型暫不支援檢視詳情"
   },
-  "neverExpires": "永不過期",
   "neverUsed": "從未使用",
   "noProxy": "無代理",
   "pagination": {
     "perPage": "每頁顯示",
-    "perPageUnit": "筆",
-    "total": "共 {count} 筆紀錄"
+    "perPageUnit": "筆"
   },
   "platforms": {
     "all": "所有平台",
@@ -151,8 +139,8 @@
   "reasonSeparator": "；",
   "reasons": {
     "apiKeyInvalid": "API Key無效或已過期（401錯誤）",
-    "authFailed": "認證失敗（401）",
-    "authFailed401": "認證失敗（401錯誤）",
+    "authFailed": "驗證失敗（401）",
+    "authFailed401": "驗證失敗（401錯誤）",
     "blocked403": "帳戶已封鎖（403）",
     "cooldown": "內部冷卻 {time}",
     "disabled": "帳戶已停用",
@@ -180,7 +168,6 @@
   "relative": {
     "daysAgo": "{count} 天前",
     "hoursAgo": "{count} 小時前",
-    "justNow": "剛剛",
     "minutesAgo": "{count} 分鐘前"
   },
   "sessionHelp": {
@@ -190,7 +177,7 @@
     "claudeOAuthTitle": "Claude OAuth 帳戶",
     "claudeTitle": "Claude 系列",
     "grokDaily": "7d / 30d：依天彙總，涵蓋最近一週和一個月。",
-    "grokDesc": "OAuth 訂閱顯示 xAI 額度視窗（tokens / requests）和方案名稱（如 SuperGrok Heavy）。自訂中繼沒有官方工作階段額度，下方的 5h / 1d / 7d / 30d 是 CRS 本地滾動使用量。",
+    "grokDesc": "OAuth 訂閱顯示 xAI 額度視窗（tokens / requests）和方案名稱（如 SuperGrok Heavy）。自訂中繼沒有官方工作階段額度，下方的 5h / 1d / 7d / 30d 是 CRS 本地滾動用量。",
     "grokHourly": "5h / 1d：依小時彙總，費用來自 model_pricing.json。",
     "normal": "正常：請求正常處理",
     "oauth5h": "5h 視窗：5小時滑動視窗的使用率。",
@@ -216,13 +203,12 @@
   "stats": {
     "note": "註：限流時間欄表示剩餘限流時間在指定範圍內的帳戶數量",
     "other": "其他",
-    "platform": "平台類型",
     "rateLimit0to1": "限流0-1h",
     "rateLimit12to24": "限流12-24h",
     "rateLimit1to5": "限流1-5h",
     "rateLimit5to12": "限流5-12h",
     "rateLimitOver24": "限流>24h",
-    "title": "帳戶統計匯總",
+    "title": "帳戶統計彙總",
     "total": "合計",
     "unschedulable": "不可調度"
   },
@@ -234,7 +220,6 @@
     "notRoutableTitle": "不可路由原因",
     "overloaded": "過載保護中",
     "paused": "已暫停",
-    "rateLimited": "限流中",
     "tempError": "暫時異常",
     "tempPaused": "暫時暫停",
     "unschedulable": "不可調度"
@@ -250,14 +235,14 @@
   "toolbar": {
     "add": "新增帳戶",
     "cancelSelect": "取消選擇",
-    "deleteSelected": "刪除所選 ({count})",
+    "deleteSelected": "刪除選取 ({count})",
     "groups": "群組",
     "groupsTooltip": "管理帳戶群組",
     "refreshBalance": "重新整理餘額",
-    "refreshTooltip": "重新整理資料（Ctrl/⌘+點擊強制重新整理所有快取）",
+    "refreshTooltip": "重新整理資料（Ctrl/⌘+按一下強制重新整理所有快取）",
     "select": "選擇",
     "stats": "統計",
-    "statsTooltip": "檢視帳戶統計匯總"
+    "statsTooltip": "檢視帳戶統計彙總"
   },
   "usage": {
     "averageRpm": "平均 {rpm} RPM",

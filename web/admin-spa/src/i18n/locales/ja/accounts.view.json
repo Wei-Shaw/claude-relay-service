@@ -1,12 +1,11 @@
 {
   "actions": {
     "deleteTitle": "アカウントを削除",
-    "details": "詳細",
     "detailsTitle": "使用状況の詳細を表示",
-    "disableScheduling": "クリックしてスケジューリングを停止",
+    "disableScheduling": "クリックしてスケジューリングを無効にする",
     "editTitle": "アカウントを編集",
     "enable": "有効にする",
-    "enableScheduling": "クリックしてスケジューリングを有効化",
+    "enableScheduling": "クリックしてスケジューリングを有効にする",
     "errorHistory": "エラー履歴",
     "errors": "エラー",
     "errorsTitle": "エラー履歴を表示",
@@ -22,31 +21,25 @@
     "test": "テスト",
     "testTitle": "アカウントの接続をテスト"
   },
-  "authApiKey": "API キー",
   "badges": {
     "customRelay": "カスタムリレー",
     "dedicated": "専用",
     "groupScheduling": "グループ",
-    "groupTitle": "グループ: {name}",
+    "groupTitle": "グループ：{name}",
     "officialApi": "公式 API",
     "shared": "共有"
   },
   "balance": {
     "noScriptOnPage": "このページには残高スクリプトが設定されていないため、更新できません",
-    "refreshTooltip": "このページの残高を更新（残高スクリプトを設定したアカウントのみ）",
-    "refreshing": "更新中..."
+    "refreshTooltip": "このページの残高を更新（残高スクリプトを設定したアカウントのみ）"
   },
   "columns": {
-    "actions": "操作",
     "balance": "残高/クォータ",
     "expiresAt": "有効期限",
-    "lastUsed": "最終使用",
-    "name": "名前",
     "platform": "プラットフォーム/種類",
     "priority": "優先度",
     "proxy": "プロキシ",
     "sessionWindow": "セッション枠",
-    "status": "ステータス",
     "todayUsage": "今日の使用量"
   },
   "confirm": {
@@ -65,13 +58,11 @@
     "resetButton": "リセット",
     "resetTitle": "アカウントの状態をリセット"
   },
-  "copyTitle": "クリックしてコピー",
   "duration": {
     "days": "{days} 日",
     "daysHours": "{days} 日 {hours} 時間",
     "hours": "{hours} 時間",
     "hoursMinutes": "{hours} 時間 {minutes} 分",
-    "minutes": "{minutes} 分",
     "seconds": "{seconds} 秒"
   },
   "empty": "アカウントがありません",
@@ -85,7 +76,6 @@
     "status": "ステータスを選択"
   },
   "groupFilter": {
-    "all": "すべてのアカウント",
     "ungrouped": "グループなしのアカウント"
   },
   "keyCount": "x{count}",
@@ -99,7 +89,7 @@
     "balanceRefreshed": "{success} 件のアカウントの残高を更新しました",
     "balanceRefreshedSkipped": "{success} 件のアカウントの残高を更新しました（スクリプト未設定の {skipped} 件をスキップ）",
     "balanceScriptSaved": "残高スクリプトを保存しました",
-    "batchDeleteFailed": "{count} 件のアカウントの削除に失敗しました:\n{details}",
+    "batchDeleteFailed": "{count} 件のアカウントの削除に失敗しました：\n{details}",
     "batchDeleted": "{count} 件のアカウントを削除しました",
     "batchDeletedUnbound": "{count} 件のアカウントを削除し、API キー {unbound} 個を共有プールに切り替えました",
     "created": "アカウントを作成しました",
@@ -119,24 +109,22 @@
     "schedulingEnabled": "スケジューリングを有効にしました",
     "schedulingUnsupported": "このアカウントの種類ではスケジューリングを制御できません",
     "selectFirst": "削除するアカウントを先に選択してください",
-    "selectionGone": "選択したアカウントは存在しません",
+    "selectionGone": "選択したアカウントはもう存在しません",
     "statusReset": "アカウントの状態をリセットしました",
     "statusResetFailed": "状態のリセットに失敗しました",
     "testUnsupported": "このアカウントの種類ではテストできません",
-    "unsupportedPlatform": "サポートされていないプラットフォームです: {platform}",
+    "unsupportedPlatform": "サポートされていないプラットフォームです：{platform}",
     "unsupportedType": "サポートされていないアカウントの種類です",
     "updateFailed": "更新に失敗しました",
     "updated": "アカウントを更新しました",
     "usageLoadFailed": "アカウントの使用状況の読み込みに失敗しました",
     "usageUnsupported": "このアカウントの種類では詳細を表示できません"
   },
-  "neverExpires": "無期限",
-  "neverUsed": "未使用",
+  "neverUsed": "使用履歴なし",
   "noProxy": "プロキシなし",
   "pagination": {
     "perPage": "表示件数",
-    "perPageUnit": "件",
-    "total": "全 {count} 件"
+    "perPageUnit": "件"
   },
   "platforms": {
     "all": "すべてのプラットフォーム",
@@ -180,7 +168,6 @@
   "relative": {
     "daysAgo": "{count} 日前",
     "hoursAgo": "{count} 時間前",
-    "justNow": "たった今",
     "minutesAgo": "{count} 分前"
   },
   "sessionHelp": {
@@ -207,16 +194,15 @@
   },
   "sort": {
     "dailyRequests": "今日のリクエスト数順",
-    "dailyTokens": "今日のトークン順",
+    "dailyTokens": "今日のトークン数順",
     "lastUsed": "最終使用順",
     "name": "名前順",
     "rateLimitTime": "レート制限時間順",
-    "totalTokens": "合計トークン順"
+    "totalTokens": "総トークン数順"
   },
   "stats": {
     "note": "注：レート制限の列は、残りの制限時間がその範囲にあるアカウントの数です",
     "other": "その他",
-    "platform": "プラットフォーム",
     "rateLimit0to1": "レート制限 0-1h",
     "rateLimit12to24": "レート制限 12-24h",
     "rateLimit1to5": "レート制限 1-5h",
@@ -228,13 +214,12 @@
   },
   "status": {
     "blocked": "ブロック済み",
-    "boundKeys": "紐付け: API キー {count} 個",
+    "boundKeys": "紐付け：API キー {count} 個",
     "modelRateLimited": "{model} 制限",
     "notRoutable": "ルーティング不可：{reasons}",
     "notRoutableTitle": "ルーティング不可の理由",
     "overloaded": "過負荷保護中",
     "paused": "停止中",
-    "rateLimited": "制限中",
     "tempError": "一時的なエラー",
     "tempPaused": "一時停止中",
     "unschedulable": "スケジュール不可"
@@ -270,9 +255,9 @@
     "quotaProgress": "クォータ使用状況",
     "remaining": "残り {value}",
     "requests": "{count} 回",
-    "resetAt": "リセット {time}",
+    "resetAt": "{time} にリセット",
     "resetIn": "リセットまで {time}",
-    "unlimitedConcurrency": "同時実行数 無制限",
+    "unlimitedConcurrency": "同時実行数：無制限",
     "waitingHeaders": "アップストリームのクォータヘッダー待ち"
   },
   "window": {

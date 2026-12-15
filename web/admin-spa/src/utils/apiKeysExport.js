@@ -128,7 +128,7 @@ export const exportCellStyle = (id, value, row, { none, neverUsed }) => {
 export const buildExportRow = (key, ctx) => {
   const { t, formatDate, formatTokenCount, period, modelsData } = ctx
   const none = t('apikeys.view.export.none')
-  const unlimited = t('apikeys.view.limits.unlimited')
+  const unlimited = t('common.states.unlimited')
   const yesNo = (value) => (value ? t('common.yes') : t('common.no'))
   // 0 means no limit
   const limitOr = (value, shown = value) => (value === '0' || value === 0 ? unlimited : shown || '')
@@ -162,9 +162,9 @@ export const buildExportRow = (key, ctx) => {
     // 权限配置
     permissions: (() => {
       const p = key.permissions
-      if (!p || p === 'all') return t('apikeys.view.export.allServices')
+      if (!p || p === 'all') return t('common.fields.allServices')
       if (Array.isArray(p)) {
-        return p.length === 0 ? t('apikeys.view.export.allServices') : p.join(', ')
+        return p.length === 0 ? t('common.fields.allServices') : p.join(', ')
       }
       return p
     })(),

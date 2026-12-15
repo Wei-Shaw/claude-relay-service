@@ -1223,7 +1223,7 @@
                       <label
                         class="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
                       >
-                        {{ t('settings.claude.days') }}
+                        {{ t('common.units.days') }}
                       </label>
                       <input
                         v-model.number="requestDetailRetentionInput.days"
@@ -1564,7 +1564,7 @@
               class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               <i class="fas fa-tag mr-2 text-gray-400"></i>
-              {{ t('settings.form.name') }}
+              {{ t('common.fields.name') }}
               <span class="ml-2 text-xs text-gray-500">{{ t('settings.optional') }}</span>
             </label>
             <input
@@ -1892,7 +1892,7 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-user mr-2 text-gray-400"></i>
-                {{ t('settings.form.user') }}
+                {{ t('common.fields.username') }}
                 <span class="ml-1 text-xs text-red-500">*</span>
               </label>
               <input
@@ -3085,7 +3085,7 @@ const testPlatform = async (platform) => {
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast(error.error || error.message || t('settings.webhook.testFailed'), 'error')
+    showToast(error.error || error.message || t('common.messages.testFailed'), 'error')
     console.error(error)
   }
 }
@@ -3108,7 +3108,7 @@ const testPlatformForm = async () => {
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast(error.error || error.message || t('settings.webhook.testFailed'), 'error')
+    showToast(error.error || error.message || t('common.messages.testFailed'), 'error')
     console.error(error)
   } finally {
     if (isMounted.value) {

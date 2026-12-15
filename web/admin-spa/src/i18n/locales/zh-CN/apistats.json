@@ -4,8 +4,6 @@
     "otherKeys": "其他 {count} 个Keys",
     "title": "使用占比"
   },
-  "allServices": "全部服务",
-  "clickToCopy": "点击复制",
   "copied": "已复制",
   "duration": {
     "days": "{d}天",
@@ -136,8 +134,6 @@
         "monthly": "本月Token 数"
       }
     },
-    "name": "名称",
-    "neverExpires": "永不过期",
     "noQuotaData": "暂无额度使用数据",
     "noWindowInfo": "暂无时间窗口信息",
     "notActivated": "未激活",
@@ -152,7 +148,6 @@
     "serviceRate": "{service}: {rate}x",
     "serviceRates": "服务倍率",
     "sessionWindow": "会话窗口",
-    "status": "状态",
     "statusUnknown": "状态未知",
     "topContributors": "Top 3 贡献占比",
     "totalCost": "总费用",
@@ -163,7 +158,6 @@
     "weekly": "周限"
   },
   "page": {
-    "adminPanel": "管理后台",
     "notice": {
       "dontShowAgain": "本次会话不再显示",
       "ok": "知道了",
@@ -240,18 +234,10 @@
   "tokens": {
     "cacheCreate": "缓存创建 Token",
     "cacheRead": "缓存读取 Token",
-    "input": "输入 Token",
-    "output": "输出 Token",
     "title": "Token 使用分布",
     "total": {
       "daily": "今日总计",
       "monthly": "本月总计"
     }
-  },
-  "usage": {
-    "cacheCreate": "缓存创建",
-    "cacheRead": "缓存读取",
-    "input": "输入",
-    "output": "输出"
   }
 }

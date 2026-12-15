@@ -151,7 +151,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     } else if (hours > 0) {
       return t('dashboard.uptime.hoursMinutes', { hours, minutes })
     } else {
-      return t('dashboard.uptime.minutes', { minutes })
+      return t('common.units.minutes', { minutes })
     }
   })
 

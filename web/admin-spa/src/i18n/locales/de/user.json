@@ -5,7 +5,6 @@
   },
   "apiKeys": {
     "created": "Erstellt: {date}",
-    "delete": "API-Schlüssel löschen",
     "deleteFailed": "API-Schlüssel konnte nicht gelöscht werden",
     "deleteMessage": "Möchten Sie „{name}“ löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
     "deleted": "API-Schlüssel gelöscht",
@@ -30,7 +29,6 @@
     "copied": "API-Schlüssel in die Zwischenablage kopiert",
     "copyNow": "{important} Kopieren Sie Ihren API-Schlüssel jetzt. Er wird nicht erneut angezeigt.",
     "created": "API-Schlüssel erstellt",
-    "creating": "Wird erstellt...",
     "descriptionPlaceholder": "Beschreibung (optional)",
     "failed": "API-Schlüssel konnte nicht erstellt werden",
     "important": "Wichtig:",
@@ -65,17 +63,10 @@
     "welcome": "Willkommen, {name}"
   },
   "fields": {
-    "apiKey": "API-Schlüssel",
-    "cost": "Kosten",
     "description": "Beschreibung",
-    "inputTokens": "Eingabetokens",
-    "name": "Name",
-    "outputTokens": "Ausgabetokens",
     "requests": "Anfragen",
-    "status": "Status",
     "totalCost": "Gesamtkosten",
-    "totalRequests": "Anfragen gesamt",
-    "username": "Benutzername"
+    "totalRequests": "Anfragen gesamt"
   },
   "management": {
     "activeUsers": "Aktive Benutzer",
@@ -143,10 +134,10 @@
     "loadFailed": "Nutzungsstatistiken konnten nicht geladen werden",
     "loading": "Nutzungsstatistiken werden geladen...",
     "periods": {
-      "day": "Letzte 24 Stunden",
-      "month": "Letzte 30 Tage",
-      "quarter": "Letzte 90 Tage",
-      "week": "Letzte 7 Tage"
+      "day": "Letzte 24 Stunden",
+      "month": "Letzte 30 Tage",
+      "quarter": "Letzte 90 Tage",
+      "week": "Letzte 7 Tage"
     },
     "subtitle": "Sehen Sie Ihre API-Nutzungsstatistiken und Kosten ein",
     "title": "Nutzungsstatistiken"

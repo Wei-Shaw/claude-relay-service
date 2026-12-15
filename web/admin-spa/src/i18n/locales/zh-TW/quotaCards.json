@@ -2,7 +2,6 @@
   "createCard": "建立卡片",
   "createModal": {
     "count": "批次產生數量",
-    "creating": "建立中...",
     "note": "備註（選填）",
     "notePlaceholder": "例如：新年促銷卡",
     "quotaAmount": "額度數量 (美元)",
@@ -24,8 +23,6 @@
   "messages": {
     "bulkDeleteConfirm": "確定刪除選取的 {count} 張卡片？",
     "bulkDeleted": "已刪除 {count} 張卡片",
-    "configSaved": "設定已儲存",
-    "confirmDelete": "確定刪除",
     "copiedAll": "已複製所有卡號",
     "copyFailed": "複製失敗",
     "createFailed": "建立卡片失敗",
@@ -38,8 +35,7 @@
   },
   "pagination": {
     "after": "筆",
-    "before": "每頁",
-    "total": "共 {count} 筆紀錄"
+    "before": "每頁"
   },
   "resultModal": {
     "copyAll": "複製全部",
@@ -72,11 +68,8 @@
   },
   "subtitle": "管理額度卡和時間卡，使用者可核銷以增加額度",
   "table": {
-    "actions": "操作",
     "added": "增加額度",
     "amount": "額度/時間",
-    "apiKey": "API Key",
-    "clickToCopy": "點擊複製",
     "code": "卡號",
     "createdAt": "建立時間",
     "noCards": "暫無卡片資料",
@@ -84,12 +77,11 @@
     "redeemedAt": "核銷時間",
     "redeemedBy": "核銷使用者",
     "revoke": "撤銷核銷",
-    "status": "狀態",
     "type": "類型",
     "user": "使用者"
   },
   "tabs": {
-    "cards": "卡片列表",
+    "cards": "卡片清單",
     "label": "分頁",
     "redemptions": "核銷紀錄"
   },
@@ -100,7 +92,6 @@
     "time": "時間卡"
   },
   "units": {
-    "days": "天",
     "hours": "小時",
     "months": "個月"
   }

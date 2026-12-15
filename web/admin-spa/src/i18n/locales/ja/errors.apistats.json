@@ -3,7 +3,7 @@
   "STATS_API_KEY_INVALID_FORMAT": "API キーの形式が無効です",
   "STATS_API_KEY_OR_ID_REQUIRED": "API キーまたは API ID を入力してください",
   "STATS_API_ID_REQUIRED": "API ID がありません",
-  "STATS_API_ID_INVALID_FORMAT": "API ID は有効な UUID である必要があります",
+  "STATS_API_ID_INVALID_FORMAT": "API ID の形式が無効です",
   "STATS_API_IDS_INVALID": "無効な API ID：{ids}",
   "STATS_API_IDS_REQUIRED": "API ID のリストが必要です",
   "STATS_TOO_MANY_KEYS": "一度に照会できる API キーは最大 30 個です",

@@ -53,7 +53,7 @@
   "USER_API_KEY_ID_REQUIRED": "API Key ID 為必填項目",
   "USER_API_KEY_NOT_FOUND": "指定的 API Key 不存在",
   "USER_CARD_REDEEM_FORBIDDEN": "您只能將卡片兌換到自己的 API Key",
-  "USER_QUOTA_VIEW_FORBIDDEN": "您只能查看自己 API Key 的額度",
+  "USER_QUOTA_VIEW_FORBIDDEN": "您只能檢視自己 API Key 的額度",
   "USERS_LIST_LOAD_FAILED": "取得使用者清單失敗",
   "USER_NOT_FOUND": "使用者不存在",
   "USER_DETAILS_LOAD_FAILED": "取得使用者詳細資料失敗",

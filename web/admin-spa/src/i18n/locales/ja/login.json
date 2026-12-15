@@ -6,8 +6,6 @@
     "passwordPlaceholder": "パスワードを入力",
     "submit": "ログイン",
     "submitting": "ログイン中...",
-    "subtitle": "管理画面",
-    "username": "ユーザー名",
     "usernamePlaceholder": "ユーザー名を入力"
   },
   "user": {
@@ -21,7 +19,6 @@
     "subtitle": "ログインして API キーを管理します",
     "success": "ログインしました",
     "title": "ユーザーログイン",
-    "username": "ユーザー名",
     "usernamePlaceholder": "ユーザー名を入力"
   }
 }

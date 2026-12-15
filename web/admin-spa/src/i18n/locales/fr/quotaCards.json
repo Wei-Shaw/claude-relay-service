@@ -2,7 +2,6 @@
   "createCard": "Créer une carte",
   "createModal": {
     "count": "Nombre de cartes",
-    "creating": "Création...",
     "note": "Note (facultatif)",
     "notePlaceholder": "ex. : promo du Nouvel An",
     "quotaAmount": "Montant du quota ($)",
@@ -24,8 +23,6 @@
   "messages": {
     "bulkDeleteConfirm": "Supprimer {count} carte sélectionnée ? | Supprimer les {count} cartes sélectionnées ?",
     "bulkDeleted": "{count} carte supprimée | {count} cartes supprimées",
-    "configSaved": "Paramètres enregistrés",
-    "confirmDelete": "Supprimer",
     "copiedAll": "Tous les numéros de carte ont été copiés",
     "copyFailed": "Échec de la copie",
     "createFailed": "Échec de la création des cartes",
@@ -38,8 +35,7 @@
   },
   "pagination": {
     "after": "par page",
-    "before": "Afficher",
-    "total": "{count} enregistrement | {count} enregistrements"
+    "before": "Afficher"
   },
   "resultModal": {
     "copyAll": "Tout copier",
@@ -60,31 +56,27 @@
   },
   "stats": {
     "redeemed": "Utilisées",
-    "revoked": "Révoquées",
+    "revoked": "Annulées",
     "total": "Total des cartes",
     "unused": "Non utilisées"
   },
   "status": {
     "active": "Valide",
     "redeemed": "Utilisée",
-    "revoked": "Révoquée",
+    "revoked": "Annulée",
     "unused": "Non utilisée"
   },
   "subtitle": "Gestion des cartes de quota et de durée : chaque carte utilisée augmente le quota de l'utilisateur",
   "table": {
-    "actions": "Actions",
-    "added": "Ajouté",
+    "added": "Quota ajouté",
     "amount": "Quota/durée",
-    "apiKey": "Clé d'API",
-    "clickToCopy": "Cliquer pour copier",
     "code": "N° de carte",
-    "createdAt": "Créée le",
+    "createdAt": "Date de création",
     "noCards": "Aucune carte",
     "noRedemptions": "Aucune utilisation de carte",
     "redeemedAt": "Utilisée le",
     "redeemedBy": "Utilisée par",
     "revoke": "Annuler l'utilisation de la carte",
-    "status": "Statut",
     "type": "Type",
     "user": "Utilisateur"
   },
@@ -100,7 +92,6 @@
     "time": "Carte de durée"
   },
   "units": {
-    "days": "Jours",
     "hours": "Heures",
     "months": "Mois"
   }

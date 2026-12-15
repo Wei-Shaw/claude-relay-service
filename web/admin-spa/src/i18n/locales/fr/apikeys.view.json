@@ -1,6 +1,5 @@
 {
   "actions": {
-    "details": "Détails",
     "disable": "Désactiver",
     "editExpiry": "Modifier la date d'expiration",
     "enable": "Activer",
@@ -12,30 +11,22 @@
     "viewDetailsTitle": "Voir les statistiques détaillées"
   },
   "binding": {
-    "apiDedicated": "🔒 API dédié-{name}",
+    "apiDedicated": "🔒 Dédié API-{name}",
     "consoleMissing": "⚠️ Compte Console introuvable",
     "dedicated": "🔒 Dédié-{name}",
     "group": "Groupe-{name}",
-    "missing": "⚠️ {name} (compte introuvable)",
-    "unknownAccount": "Compte inconnu"
+    "missing": "⚠️ {name} (compte introuvable)"
   },
   "columns": {
     "account": "Compte",
-    "actions": "Actions",
-    "cost": "Coût",
-    "createdAt": "Création",
+    "createdAt": "Date de création",
     "creator": "Créateur",
-    "deletedAt": "Suppression",
+    "deletedAt": "Date de suppression",
     "deletedBy": "Supprimée par",
     "expiresAt": "Date d'expiration",
     "indexUpdating": "Mise à jour de l'index",
-    "lastUsed": "Dernière utilisation",
     "limits": "Limites",
-    "name": "Nom",
-    "requests": "Requêtes",
-    "status": "Statut",
-    "tags": "Étiquettes",
-    "tokens": "Jetons"
+    "tags": "Étiquettes"
   },
   "confirm": {
     "batchDelete": {
@@ -48,9 +39,7 @@
       "title": "Effacer toutes les clés d'API supprimées"
     },
     "delete": {
-      "confirm": "Supprimer",
-      "message": "Voulez-vous supprimer cette clé d'API ? Cette action est irréversible.",
-      "title": "Supprimer la clé d'API"
+      "message": "Voulez-vous supprimer cette clé d'API ? Cette action est irréversible."
     },
     "disable": {
       "confirm": "Désactiver",
@@ -88,11 +77,10 @@
     "restoreTitle": "Restaurer la clé d'API"
   },
   "export": {
-    "allServices": "Tous les services",
     "columns": {
       "activated": "Activée",
       "activatedAt": "Date d'activation",
-      "activationDays": "Durée d'activation",
+      "activationDays": "Durée après activation",
       "activationUnit": "Unité d'activation",
       "allowedClients": "Clients autorisés",
       "apiKey": "Clé d'API",
@@ -138,7 +126,7 @@
       "activation": "Activation à la première utilisation",
       "fixed": "Date fixe"
     },
-    "failed": "Échec de l'exportation. Réessayez.",
+    "failed": "Échec de l'export. Réessayez.",
     "fileName": "API_Keys_utilisation_{range}_{timestamp}.xlsx",
     "modelColumns": {
       "cost": "Coût ($)",
@@ -156,7 +144,6 @@
     }
   },
   "filters": {
-    "allModels": "Tous les modèles",
     "allTags": "Toutes les étiquettes",
     "endDate": "Date de fin",
     "rangeSeparator": "à",
@@ -179,8 +166,7 @@
   "limits": {
     "daily": "Limite quotidienne",
     "total": "Limite de coût totale",
-    "unlimited": "Illimité",
-    "weeklyClaude": "Limite hebdo. Claude",
+    "weeklyClaude": "Limite hebdo Claude",
     "window": "Coût de la fenêtre",
     "windowMinutes": "Fenêtre de {count} min",
     "windowNotStarted": "Non démarrée"
@@ -193,12 +179,11 @@
   "mobile": {
     "account": "Compte",
     "cumulative": "Utilisation cumulée",
-    "requests": "Requêtes",
     "todayUsage": "Utilisation du jour"
   },
   "modelStats": {
-    "cacheCreate": "Écriture cache :",
-    "cacheRead": "Lecture cache :",
+    "cacheCreate": "Écriture du cache :",
+    "cacheRead": "Lecture du cache :",
     "cost": "Coût :",
     "count": "{count} modèle | {count} modèles",
     "empty": "Aucune donnée d'utilisation par modèle",
@@ -221,20 +206,16 @@
   },
   "pagination": {
     "perPage": "Afficher",
-    "perPageUnit": "par page",
-    "total": "{count} enregistrement | {count} enregistrements"
+    "perPageUnit": "par page"
   },
   "relative": {
     "daysAgo": "il y a {count} jour | il y a {count} jours",
     "hoursAgo": "il y a {count} heure | il y a {count} heures",
-    "justNow": "À l'instant",
     "minutesAgo": "il y a {count} minute | il y a {count} minutes"
   },
   "subtitle": "Gérez et surveillez vos clés d'API",
   "table": {
-    "clickToCopy": "Cliquer pour copier",
     "expired": "Expirée",
-    "neverExpires": "N'expire jamais",
     "neverUsed": "Jamais utilisée",
     "noTags": "Aucune étiquette",
     "noUsageAccount": "Aucun compte utilisé",
@@ -259,7 +240,7 @@
   },
   "title": "Gestion des clés d'API",
   "toast": {
-    "activated": "Activation de la clé d'API effectuée",
+    "activated": "Clé d'API activée",
     "batchAllFailed": "Aucune clé d'API n'a pu être supprimée",
     "batchDeleteFailed": "Échec de la suppression groupée",
     "batchDeleted": "{count} clé d'API supprimée | {count} clés d'API supprimées",

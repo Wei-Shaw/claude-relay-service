@@ -8,7 +8,6 @@
     "title": "Modifier le rôle de l'utilisateur",
     "update": "Mettre à jour le rôle",
     "updated": "Rôle de l'utilisateur mis à jour : {role}",
-    "updating": "Mise à jour...",
     "user": "Utilisateur",
     "userDescription": "Utilisateur standard avec des droits de base",
     "warningGrant": "Accorder les droits d'administrateur donne à cet utilisateur un accès complet au système, y compris la gestion des autres utilisateurs et de leurs clés d'API.",
@@ -19,25 +18,15 @@
     "active": "Activée",
     "apiKeysUsage": "Utilisation des clés d'API",
     "chartNote": "(Un graphique peut être intégré avec Chart.js, D3.js ou une bibliothèque similaire)",
-    "columns": {
-      "apiKey": "Clé d'API",
-      "cost": "Coût",
-      "lastUsed": "Dernière utilisation",
-      "requests": "Requêtes",
-      "status": "Statut",
-      "tokens": "Jetons"
-    },
     "dailyTrends": "Tendances d'utilisation quotidiennes (période : {period})",
     "disabled": "Désactivée",
     "in": "Entrée : {value}",
-    "inputTokens": "Jetons d'entrée",
     "loadFailed": "Échec du chargement des statistiques d'utilisation",
     "loading": "Chargement des statistiques d'utilisation...",
     "never": "Jamais",
     "noData": "Aucune donnée d'utilisation",
     "noDataHint": "Cet utilisateur n'a envoyé aucune requête d'API sur la période choisie.",
     "out": "Sortie : {value}",
-    "outputTokens": "Jetons de sortie",
     "periodWord": {
       "day": "jour",
       "month": "mois",
@@ -50,9 +39,7 @@
       "quarter": "90 derniers jours",
       "week": "7 derniers jours"
     },
-    "requests": "Requêtes",
     "title": "Statistiques d'utilisation - {name}",
-    "totalCost": "Coût total",
     "usageChart": "Graphique d'utilisation",
     "usageTrend": "Tendance d'utilisation"
   }

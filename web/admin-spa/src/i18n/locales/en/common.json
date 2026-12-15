@@ -20,13 +20,18 @@
     "add": "Add",
     "back": "Back",
     "cancel": "Cancel",
+    "clickToCopy": "Click to copy",
     "close": "Close",
     "confirm": "Confirm",
+    "confirmDelete": "Delete",
     "continue": "Continue",
     "copy": "Copy",
     "create": "Create",
     "delete": "Delete",
+    "deleteApiKey": "Delete API key",
+    "details": "Details",
     "edit": "Edit",
+    "exportCsv": "Export CSV",
     "more": "More actions",
     "ok": "OK",
     "refresh": "Refresh",
@@ -41,12 +46,53 @@
     "placeholder": "Select",
     "selectedCount": "{count} selected | {count} selected"
   },
+  "fields": {
+    "actions": "Actions",
+    "adminPanel": "Admin",
+    "allServices": "All services",
+    "apiKey": "API key",
+    "balanceValue": "Balance: {value}",
+    "cacheCreate": "Cache write",
+    "cacheRead": "Cache read",
+    "cost": "Cost",
+    "costValue": "Cost: {value}",
+    "input": "Input",
+    "inputTokens": "Input tokens",
+    "inputValue": "Input: {value}",
+    "lastUsed": "Last used",
+    "model": "Model",
+    "name": "Name",
+    "output": "Output",
+    "outputTokens": "Output tokens",
+    "outputValue": "Output: {value}",
+    "platform": "Platform",
+    "requests": "Requests",
+    "requestsShort": "Requests",
+    "status": "Status",
+    "tokens": "Tokens",
+    "totalCost": "Total cost",
+    "unknownAccount": "Unknown account",
+    "unknownChannel": "Unknown channel",
+    "username": "Username"
+  },
+  "filters": {
+    "all": "All",
+    "allAccounts": "All accounts",
+    "allModels": "All models"
+  },
   "language": {
     "loadFailed": "Failed to load the language",
     "select": "Select language"
   },
   "loading": "Loading...",
   "logo": "Logo",
+  "messages": {
+    "csvExported": "CSV exported",
+    "nothingToExport": "No records to export",
+    "settingsSaved": "Settings saved",
+    "testFailed": "Test failed",
+    "unknownError": "Unknown error"
+  },
   "modelSelector": {
     "backToList": "Back to list",
     "custom": "Custom model...",
@@ -54,7 +100,17 @@
   },
   "no": "No",
   "noData": "No data",
+  "pagination": {
+    "total": "{count} record | {count} records"
+  },
   "saving": "Saving...",
+  "states": {
+    "creating": "Creating...",
+    "neverExpires": "Never expires",
+    "refreshing": "Refreshing...",
+    "unlimited": "Unlimited",
+    "updating": "Updating..."
+  },
   "status": {
     "active": "Active",
     "disabled": "Disabled",
@@ -67,7 +123,6 @@
   "testModal": {
     "accountType": "Account type",
     "aiResponse": "AI response",
-    "apiKey": "API key",
     "chars": "{count} character | {count} characters",
     "connectionFailed": "Connection failed",
     "currentApiKey": "Current API key",
@@ -78,7 +133,6 @@
     "idleApiKey": "Click the button below to test the API key connectivity.",
     "maxTokens": "Max output tokens",
     "model": "Test model",
-    "platformType": "Platform",
     "prompt": "Prompt",
     "promptPlaceholder": "Enter test prompt...",
     "retest": "Test again",
@@ -96,8 +150,6 @@
     "testingDescription": "Sending the test request and waiting for the response",
     "titleAccount": "Account connectivity test",
     "titleApiKey": "API key endpoint test",
-    "unknownAccount": "Unknown account",
-    "unknownError": "Unknown error",
     "waiting": "Waiting for response..."
   },
   "theme": {
@@ -119,6 +171,10 @@
     },
     "toggle": "Toggle theme",
     "toggleTitle": "Click to change theme - {mode}"
+  },
+  "units": {
+    "days": "Days",
+    "minutes": "{minutes} min"
   },
   "yes": "Yes"
 }

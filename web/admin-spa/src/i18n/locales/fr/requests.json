@@ -5,18 +5,9 @@
   },
   "columns": {
     "account": "Compte",
-    "actions": "Actions",
-    "apiKey": "Clé d'API",
-    "cacheCreate": "Écriture du cache",
     "cacheHitRate": "Taux de succès du cache",
-    "cacheRead": "Lecture du cache",
-    "cost": "Coût",
-    "details": "Détails",
     "duration": "Durée",
     "endpoint": "Point de terminaison",
-    "input": "Entrée",
-    "model": "Modèle",
-    "output": "Sortie",
     "reasoning": "Raisonnement",
     "time": "Date"
   },
@@ -71,38 +62,29 @@
   },
   "filters": {
     "accountOption": "{name} ({type})",
-    "allAccounts": "Tous les comptes",
     "allApiKeys": "Toutes les clés d'API",
     "allEndpoints": "Tous les points de terminaison",
-    "allModels": "Tous les modèles",
-    "asc": "Plus anciennes d'abord",
-    "desc": "Plus récentes d'abord",
-    "end": "Fin",
-    "export": "Exporter en CSV",
+    "asc": "Date croissante",
+    "desc": "Date décroissante",
+    "end": "Date de fin",
     "keyword": "Rechercher : ID de requête / clé d'API / compte / modèle / point de terminaison",
     "reset": "Réinitialiser les filtres",
     "sort": "Trier par date",
-    "start": "Début"
+    "start": "Date de début"
   },
   "messages": {
     "exportFailed": "Échec de l'export : {error}",
     "exportLimit": "Trop d'enregistrements à exporter ({exported} sur {total} exportés). Affinez les filtres et réessayez.",
-    "exported": "CSV exporté",
     "loadFailed": "Échec du chargement des détails de requêtes",
-    "loadFailedWithError": "Échec du chargement des détails de requêtes : {error}",
-    "noExport": "Aucun enregistrement à exporter",
-    "unknownError": "Erreur inconnue"
+    "loadFailedWithError": "Échec du chargement des détails de requêtes : {error}"
   },
   "mobile": {
     "account": "Compte : {value}",
     "apiKey": "Clé d'API : {value}",
-    "cacheCreate": "Écriture cache : {value}",
-    "cacheRead": "Lecture cache : {value}",
-    "cost": "Coût : {value}",
+    "cacheCreate": "Écriture du cache : {value}",
+    "cacheRead": "Lecture du cache : {value}",
     "duration": "Durée : {value}",
     "hitRate": "Taux de succès : {value}",
-    "input": "Entrée : {value}",
-    "output": "Sortie : {value}",
     "reasoning": "Raisonnement : {value}"
   },
   "purge": {
@@ -125,9 +107,7 @@
     "cacheHitFormula": "lecture / (entrée + lecture + écriture) : {numerator} / {denominator}",
     "inputOutput": "Entrée / sortie",
     "output": "Sortie {value}",
-    "totalCost": "Coût total",
     "totalRequests": "Total des requêtes"
   },
-  "title": "Détails des requêtes",
-  "total": "{count} enregistrement | {count} enregistrements"
+  "title": "Détails des requêtes"
 }

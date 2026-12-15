@@ -355,9 +355,7 @@
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="all" />
-                <span class="text-sm text-gray-700">{{
-                  t('apikeys.components.form.permission.all')
-                }}</span>
+                <span class="text-sm text-gray-700">{{ t('common.fields.allServices') }}</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="claude" />
@@ -414,7 +412,7 @@
                 />
                 <span>{{
                   accountsLoading
-                    ? t('apikeys.components.form.refreshing')
+                    ? t('common.states.refreshing')
                     : t('apikeys.components.form.refreshAccounts')
                 }}</span>
               </button>
@@ -546,15 +544,15 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useWrapsByWord } from '@/i18n/useWrapsByWord'
 import { showToast } from '@/utils/tools'
 import { useApiKeysStore } from '@/stores/apiKeys'
 import * as httpApis from '@/utils/http_apis'
 import AccountSelector from '@/components/common/AccountSelector.vue'
 
-const { t, locale } = useI18n()
-// The status choices go to a second line instead of overflowing at 360 px; Chinese keeps its
-// layout of before i18n
-const wrapsByWord = computed(() => !['zh-CN', 'zh-TW'].includes(locale.value))
+const { t } = useI18n()
+// The status choices go to a second line instead of overflowing at 360 px
+const wrapsByWord = useWrapsByWord()
 
 const props = defineProps({
   selectedKeys: {

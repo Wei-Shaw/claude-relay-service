@@ -184,13 +184,13 @@
                   class="rounded-xl bg-white/80 p-3 text-sm text-gray-600 shadow-sm ring-1 ring-blue-100 dark:bg-gray-900/80 dark:text-gray-300 dark:ring-blue-500/20"
                 >
                   <div class="flex items-center justify-between">
-                    <span>{{ t('accounts.components.usage.cost') }}</span>
+                    <span>{{ t('common.fields.cost') }}</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       summary?.today?.costFormatted || '$0.000000'
                     }}</span>
                   </div>
                   <div class="mt-2 flex items-center justify-between">
-                    <span>{{ t('accounts.components.usage.requests') }}</span>
+                    <span>{{ t('common.fields.requestsShort') }}</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(summary?.today?.requests || 0)
                     }}</span>
@@ -223,7 +223,7 @@
                     }}</span>
                   </div>
                   <div class="mt-2 flex items-center justify-between">
-                    <span>{{ t('accounts.components.usage.cost') }}</span>
+                    <span>{{ t('common.fields.cost') }}</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       summary?.highestCostDay?.formattedCost || '$0.000000'
                     }}</span>
@@ -231,7 +231,7 @@
                   <div
                     class="mt-2 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
                   >
-                    <span>{{ t('accounts.components.usage.requests') }}</span>
+                    <span>{{ t('common.fields.requestsShort') }}</span>
                     <span>{{
                       formatNumber(findHistoryValue(summary?.highestCostDay?.date, 'requests'))
                     }}</span>
@@ -258,7 +258,7 @@
                     }}</span>
                   </div>
                   <div class="mt-2 flex items-center justify-between">
-                    <span>{{ t('accounts.components.usage.requests') }}</span>
+                    <span>{{ t('common.fields.requestsShort') }}</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(summary?.highestRequestDay?.requests || 0)
                     }}</span>
@@ -266,7 +266,7 @@
                   <div
                     class="mt-2 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
                   >
-                    <span>{{ t('accounts.components.usage.cost') }}</span>
+                    <span>{{ t('common.fields.cost') }}</span>
                     <span>{{
                       formatCost(findHistoryValue(summary?.highestRequestDay?.date, 'cost'))
                     }}</span>

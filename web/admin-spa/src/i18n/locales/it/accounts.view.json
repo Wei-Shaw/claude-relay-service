@@ -1,7 +1,6 @@
 {
   "actions": {
     "deleteTitle": "Elimina account",
-    "details": "Dettagli",
     "detailsTitle": "Visualizza dettagli di utilizzo",
     "disableScheduling": "Fare clic per interrompere la pianificazione",
     "editTitle": "Modifica account",
@@ -22,7 +21,6 @@
     "test": "Prova",
     "testTitle": "Prova la connessione dell'account"
   },
-  "authApiKey": "Chiave API",
   "badges": {
     "customRelay": "Relay personalizzato",
     "dedicated": "Dedicato",
@@ -33,20 +31,15 @@
   },
   "balance": {
     "noScriptOnPage": "Nessuno script del saldo in questa pagina: nulla da aggiornare",
-    "refreshTooltip": "Aggiorna i saldi di questa pagina (solo account con script del saldo)",
-    "refreshing": "Aggiornamento..."
+    "refreshTooltip": "Aggiorna i saldi di questa pagina (solo account con script del saldo)"
   },
   "columns": {
-    "actions": "Azioni",
     "balance": "Saldo/quota",
     "expiresAt": "Scadenza",
-    "lastUsed": "Ultimo utilizzo",
-    "name": "Nome",
     "platform": "Piattaforma/tipo",
     "priority": "Priorità",
     "proxy": "Proxy",
     "sessionWindow": "Finestra di sessione",
-    "status": "Stato",
     "todayUsage": "Utilizzo di oggi"
   },
   "confirm": {
@@ -65,13 +58,11 @@
     "resetButton": "Reimposta",
     "resetTitle": "Reimposta stato dell'account"
   },
-  "copyTitle": "Fare clic per copiare",
   "duration": {
     "days": "{days} g | {days} g",
     "daysHours": "{days} g {hours} h | {days} g {hours} h",
     "hours": "{hours} h",
     "hoursMinutes": "{hours} h {minutes} min",
-    "minutes": "{minutes} min",
     "seconds": "{seconds} s"
   },
   "empty": "Nessun account",
@@ -85,7 +76,6 @@
     "status": "Seleziona stato"
   },
   "groupFilter": {
-    "all": "Tutti gli account",
     "ungrouped": "Account senza gruppo"
   },
   "keyCount": "x{count}",
@@ -130,13 +120,11 @@
     "usageLoadFailed": "Impossibile caricare i dettagli di utilizzo dell'account",
     "usageUnsupported": "I dettagli di utilizzo non sono disponibili per questo tipo di account"
   },
-  "neverExpires": "Nessuna scadenza",
   "neverUsed": "Mai utilizzato",
   "noProxy": "Nessun proxy",
   "pagination": {
     "perPage": "Mostra",
-    "perPageUnit": "per pagina",
-    "total": "{count} record | {count} record"
+    "perPageUnit": "per pagina"
   },
   "platforms": {
     "all": "Tutte le piattaforme",
@@ -180,7 +168,6 @@
   "relative": {
     "daysAgo": "{count} giorno fa | {count} giorni fa",
     "hoursAgo": "{count} ora fa | {count} ore fa",
-    "justNow": "Proprio ora",
     "minutesAgo": "{count} min fa | {count} min fa"
   },
   "sessionHelp": {
@@ -216,12 +203,11 @@
   "stats": {
     "note": "Nota: le colonne «Limitato» contano gli account il cui tempo di limitazione residuo rientra nell'intervallo",
     "other": "Altro",
-    "platform": "Piattaforma",
-    "rateLimit0to1": "Limitato 0-1h",
-    "rateLimit12to24": "Limitato 12-24h",
-    "rateLimit1to5": "Limitato 1-5h",
-    "rateLimit5to12": "Limitato 5-12h",
-    "rateLimitOver24": "Limitato >24h",
+    "rateLimit0to1": "Limitato 0-1 h",
+    "rateLimit12to24": "Limitato 12-24 h",
+    "rateLimit1to5": "Limitato 1-5 h",
+    "rateLimit5to12": "Limitato 5-12 h",
+    "rateLimitOver24": "Limitato >24 h",
     "title": "Statistiche account",
     "total": "Totale",
     "unschedulable": "Non pianificabile"
@@ -234,7 +220,6 @@
     "notRoutableTitle": "Motivi del blocco",
     "overloaded": "Protezione sovraccarico",
     "paused": "In pausa",
-    "rateLimited": "Limitato",
     "tempError": "Errore temporaneo",
     "tempPaused": "Pausa temp.",
     "unschedulable": "Non pianificabile"
@@ -245,7 +230,7 @@
     "rateLimited": "Frequenza limitata",
     "unschedulable": "Non pianificabile"
   },
-  "subtitle": "Gestisca gli account Claude, Gemini, OpenAI e altri e le relative impostazioni proxy",
+  "subtitle": "Gestione degli account Claude, Gemini, OpenAI e altri e delle relative impostazioni proxy",
   "title": "Gestione account",
   "toolbar": {
     "add": "Aggiungi account",

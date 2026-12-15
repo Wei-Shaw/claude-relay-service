@@ -9,7 +9,6 @@
     "usageVisible": "(utilisation visible)"
   },
   "apiKeyLabel": "Clé d'API *",
-  "apiKeyLabelPlain": "Clé d'API",
   "azure": {
     "apiKeyHint": "Clé d'API obtenue depuis le portail Azure",
     "apiVersion": "Version de l'API",
@@ -96,8 +95,8 @@
     "currentVersion": "💡 Version unifiée actuelle : {ua}",
     "proNoOpus": "Les comptes Pro ne prennent pas en charge le modèle Claude Opus 4",
     "regenerate": "Régénérer",
-    "serialQueue": "Activer la file série du compte",
-    "serialQueueHint": "Une fois activée, les messages des utilisateurs de ce compte sont traités un par un, sans tenir compte du réglage global de file série. Utile pour les comptes à faible limite de requêtes simultanées.",
+    "serialQueue": "Activer la file d'attente série du compte",
+    "serialQueueHint": "Une fois activée, les messages des utilisateurs de ce compte sont traités un par un, sans tenir compte du réglage global de file d'attente série. Utile pour les comptes à faible limite de requêtes simultanées.",
     "subscriptionType": "Type d'abonnement",
     "unifiedClientId": "Utiliser un identifiant client unifié",
     "unifiedClientIdHint": "Une fois activé, un identifiant client fixe est utilisé : toutes les requêtes semblent venir du même client, ce qui réduit l'empreinte",
@@ -134,7 +133,6 @@
     "step5": "5. Repérez la ligne dont la clé est {v}",
     "step6": "6. Copiez le contenu de sa colonne {v} (valeur)"
   },
-  "creating": "Création...",
   "customRelay": "Relais personnalisé",
   "droid": {
     "desc": "Saisissez une ou plusieurs clés d'API Factory.ai. À chaque requête, l'une d'elles est choisie au hasard puis conservée pour la session grâce à un hachage de session, pour que le contexte de la conversation reste stable.",
@@ -197,7 +195,6 @@
     "days": "{count} jour | {count} jours",
     "hint": "Définissez la date d'expiration de l'abonnement Claude Max/Pro ; une fois passée, le compte n'est plus planifié",
     "label": "Date d'expiration (facultatif)",
-    "never": "N'expire jamais",
     "willExpire": "Expire le {date}"
   },
   "gemini": {
@@ -302,7 +299,7 @@
     "title": "ID du projet non renseigné"
   },
   "quota": {
-    "daily": "Limite de quota quotidien ($)",
+    "daily": "Limite de quota quotidienne ($)",
     "dailyHint": "Quota d'utilisation quotidien ; 0 = illimité",
     "remaining": "Restant : ${amount}",
     "resetTime": "Heure de réinitialisation du quota",
@@ -353,7 +350,7 @@
   },
   "steps": {
     "authorization": "Autorisation",
-    "basicInfo": "Informations de base"
+    "basicInfo": "Informations générales"
   },
   "tip": "Conseil : ",
   "title": {
@@ -367,7 +364,7 @@
     "clearCacheFailed": "Échec du vidage du cache",
     "clearCacheFailedWith": "Échec du vidage du cache : {error}",
     "clientIdGenerated": "Nouvel identifiant client généré",
-    "codeExtracted": "Code d'autorisation extrait !",
+    "codeExtracted": "Code d'autorisation extrait",
     "codeNotFound": "Aucun paramètre de code d'autorisation dans l'URL ; vérifiez le lien",
     "copyFailed": "Échec de la copie ; copiez-le manuellement",
     "createFailed": "Échec de la création du compte",
@@ -402,7 +399,6 @@
     "passOriginal": "Laissez vide pour transmettre tel quel le User-Agent d'origine"
   },
   "update": "Mettre à jour",
-  "updating": "Mise à jour...",
   "upstreamErrors": {
     "label": "Gestion des erreurs en amont",
     "noPause": "Ne pas suspendre la planification en cas d'erreur en amont",

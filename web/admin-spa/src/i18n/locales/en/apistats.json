@@ -4,14 +4,12 @@
     "otherKeys": "{count} other key | {count} other keys",
     "title": "Usage share"
   },
-  "allServices": "All services",
-  "clickToCopy": "Click to copy",
   "copied": "Copied",
   "duration": {
     "days": "{d}d | {d}d",
     "daysHours": "{d}d {h}h | {d}d {h}h",
     "hours": "{h}h",
-    "hoursMinutes": "{h}h {m}min",
+    "hoursMinutes": "{h}h {m} min",
     "minutes": "{m} min",
     "seconds": "{s}s"
   },
@@ -27,7 +25,7 @@
     "modelStatsFailed": "Failed to load model statistics",
     "queryFailed": "Query failed",
     "statsFailed": "Failed to load statistics",
-    "statsFailedCheckKey": "Failed to load statistics. Check that your API key is correct"
+    "statsFailedCheckKey": "Failed to load statistics. Check that your API key is correct."
   },
   "input": {
     "clear": "Clear input",
@@ -42,7 +40,7 @@
     "query": "Get statistics",
     "querying": "Querying...",
     "securityMulti": "Your API keys are only used to look up statistics and are not stored. In aggregate mode, some per-key details are not shown.",
-    "securitySingle": "Your API key is only used to look up your own statistics. It is not stored or used for anything else",
+    "securitySingle": "Your API key is only used to look up your own statistics. It is not stored or used for anything else.",
     "single": "Single",
     "singleModeTitle": "Single-key mode",
     "title": "Usage statistics"
@@ -81,9 +79,9 @@
       "6": "Saturday",
       "7": "Sunday"
     },
-    "weeklyClaude": "Weekly Claude model cost limit",
+    "weeklyClaude": "Claude weekly cost limit",
     "weeklyReset": "Resets every {day} at {time} (UTC+8)",
-    "window": "Time window limit"
+    "window": "Time window limits"
   },
   "models": {
     "billed": "Billed",
@@ -136,8 +134,6 @@
         "monthly": "Tokens this month"
       }
     },
-    "name": "Name",
-    "neverExpires": "Never expires",
     "noQuotaData": "No quota usage data",
     "noWindowInfo": "No time window information",
     "notActivated": "Not activated",
@@ -150,9 +146,8 @@
     "remaining": "{time} left",
     "resetIn": "Resets in {time}",
     "serviceRate": "{service}: {rate}x",
-    "serviceRates": "Service rates",
+    "serviceRates": "Service multipliers",
     "sessionWindow": "Session window",
-    "status": "Status",
     "statusUnknown": "Status unknown",
     "topContributors": "Top 3 share",
     "totalCost": "Total cost",
@@ -160,10 +155,9 @@
     "totalTokens": "Total tokens",
     "usageOverview": "Usage overview",
     "validKeys": "Valid keys",
-    "weekly": "Week"
+    "weekly": "Weekly"
   },
   "page": {
-    "adminPanel": "Admin",
     "notice": {
       "dontShowAgain": "Don't show again this session",
       "ok": "Got it",
@@ -199,7 +193,7 @@
     "cardNumberPlaceholder": "Enter the card number",
     "currentKey": "Current API key: {name}",
     "failed": "Redemption failed",
-    "goToKey": "Enter API key",
+    "goToKey": "Enter your API key",
     "history": {
       "cardTypes": {
         "combo": "Combo card",
@@ -230,28 +224,20 @@
   "requestCount": "{n} request | {n} requests",
   "services": {
     "billedCost": "Billed cost",
-    "formula": "Billed = official cost × global rate × key rate",
+    "formula": "Billed = official cost × global multiplier × key multiplier",
     "globalRate": "Global {rate}x",
-    "globalRateTitle": "Global rate",
+    "globalRateTitle": "Global multiplier",
     "keyRate": "Key {rate}x",
-    "keyRateTitle": "Key rate",
+    "keyRateTitle": "Key multiplier",
     "title": "Cost by service"
   },
   "tokens": {
     "cacheCreate": "Cache write tokens",
     "cacheRead": "Cache read tokens",
-    "input": "Input tokens",
-    "output": "Output tokens",
     "title": "Token usage breakdown",
     "total": {
       "daily": "Total today",
       "monthly": "Total this month"
     }
-  },
-  "usage": {
-    "cacheCreate": "Cache write",
-    "cacheRead": "Cache read",
-    "input": "Input",
-    "output": "Output"
   }
 }

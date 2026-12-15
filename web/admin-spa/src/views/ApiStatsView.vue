@@ -52,7 +52,7 @@
           >
             <i class="fas fa-shield-alt text-sm md:text-base" />
             <span class="text-xs font-semibold tracking-wide md:text-sm">{{
-              t('apistats.page.adminPanel')
+              t('common.fields.adminPanel')
             }}</span>
           </router-link>
         </div>
@@ -719,7 +719,7 @@ const hasAnyTestPermission = computed(() => {
 // 可用服务文本
 const availableServicesText = computed(() => {
   const permissions = parsePermissions(statsData.value?.permissions)
-  if (permissions.length === 0) return t('apistats.allServices')
+  if (permissions.length === 0) return t('common.fields.allServices')
   const serviceNames = {
     claude: 'Claude',
     gemini: 'Gemini',

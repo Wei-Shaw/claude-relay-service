@@ -5,7 +5,6 @@
   },
   "apiKeys": {
     "created": "Created: {date}",
-    "delete": "Delete API key",
     "deleteFailed": "Failed to delete the API key",
     "deleteMessage": "Delete “{name}”? This action cannot be undone.",
     "deleted": "API key deleted",
@@ -14,12 +13,12 @@
     "emptyHint": "Get started by creating your first API key.",
     "expires": "Expires: {date}",
     "lastUsed": "Last used: {date}",
-    "limitReached": "You have reached the maximum number of API keys ({max}). Please delete an existing key to create a new one.",
+    "limitReached": "You have reached the maximum number of API keys ({max}). Delete an existing key to create a new one.",
     "loadFailed": "Failed to load API keys",
     "loading": "Loading API keys...",
     "neverUsed": "Never used",
     "noDescription": "No description",
-    "subtitle": "Manage your API keys to access Claude Relay services",
+    "subtitle": "Manage the API keys you use to access the Claude Relay service",
     "title": "My API keys",
     "view": "View API key"
   },
@@ -30,7 +29,6 @@
     "copied": "API key copied to clipboard",
     "copyNow": "{important} Copy your API key now. You won't be able to see it again.",
     "created": "API key created",
-    "creating": "Creating...",
     "descriptionPlaceholder": "Optional description",
     "failed": "Failed to create the API key",
     "important": "Important:",
@@ -65,17 +63,10 @@
     "welcome": "Welcome, {name}"
   },
   "fields": {
-    "apiKey": "API key",
-    "cost": "Cost",
     "description": "Description",
-    "inputTokens": "Input tokens",
-    "name": "Name",
-    "outputTokens": "Output tokens",
     "requests": "Requests",
-    "status": "Status",
     "totalCost": "Total cost",
-    "totalRequests": "Total requests",
-    "username": "Username"
+    "totalRequests": "Total requests"
   },
   "management": {
     "activeUsers": "Active users",
@@ -116,7 +107,7 @@
     "searchPlaceholder": "Search users...",
     "subtitle": "Manage users and their API keys, and view usage statistics",
     "title": "User management",
-    "totalCost": "{cost} total cost",
+    "totalCost": "Total cost: {cost}",
     "totalKeys": "Total API keys",
     "totalUsers": "Total users",
     "users": "Users",
@@ -136,7 +127,7 @@
     "byModel": "Usage by model",
     "chart": "Usage chart",
     "chartHint": "Daily usage trends will be shown here",
-    "chartNote": "(Chart integration can be added with Chart.js, D3.js, or a similar library)",
+    "chartNote": "(Chart integration can be added with Chart.js, D3.js or a similar library)",
     "dailyTrend": "Daily usage trend",
     "empty": "No usage data",
     "emptyHint": "You haven't made any API requests yet. Create an API key and start using the service to see usage statistics.",

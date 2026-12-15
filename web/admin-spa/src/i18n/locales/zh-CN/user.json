@@ -5,7 +5,6 @@
   },
   "apiKeys": {
     "created": "创建时间：{date}",
-    "delete": "删除 API Key",
     "deleteFailed": "删除 API Key 失败",
     "deleteMessage": "确定要删除“{name}”吗？此操作无法撤销。",
     "deleted": "已删除 API Key",
@@ -30,7 +29,6 @@
     "copied": "已将 API Key 复制到剪贴板",
     "copyNow": "{important}请立即复制您的 API Key，之后将无法再次查看！",
     "created": "API Key 创建成功！",
-    "creating": "创建中...",
     "descriptionPlaceholder": "描述（可选）",
     "failed": "创建 API Key 失败",
     "important": "重要：",
@@ -65,17 +63,10 @@
     "welcome": "欢迎，{name}"
   },
   "fields": {
-    "apiKey": "API Key",
-    "cost": "费用",
     "description": "描述",
-    "inputTokens": "输入 Token",
-    "name": "名称",
-    "outputTokens": "输出 Token",
     "requests": "请求数",
-    "status": "状态",
     "totalCost": "总费用",
-    "totalRequests": "总请求数",
-    "username": "用户名"
+    "totalRequests": "总请求数"
   },
   "management": {
     "activeUsers": "活跃用户",

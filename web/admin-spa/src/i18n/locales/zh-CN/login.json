@@ -6,8 +6,6 @@
     "passwordPlaceholder": "请输入密码",
     "submit": "登录",
     "submitting": "登录中...",
-    "subtitle": "管理后台",
-    "username": "用户名",
     "usernamePlaceholder": "请输入用户名"
   },
   "user": {
@@ -21,7 +19,6 @@
     "subtitle": "登录以管理您的 API Key",
     "success": "登录成功",
     "title": "用户登录",
-    "username": "用户名",
     "usernamePlaceholder": "请输入用户名"
   }
 }

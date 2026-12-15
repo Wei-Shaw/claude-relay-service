@@ -5,18 +5,9 @@
   },
   "columns": {
     "account": "Konto",
-    "actions": "Aktionen",
-    "apiKey": "API-Schlüssel",
-    "cacheCreate": "Cache-Schreiben",
     "cacheHitRate": "Cache-Trefferquote",
-    "cacheRead": "Cache-Lesen",
-    "cost": "Kosten",
-    "details": "Details",
     "duration": "Dauer",
     "endpoint": "Endpunkt",
-    "input": "Eingabe",
-    "model": "Modell",
-    "output": "Ausgabe",
     "reasoning": "Reasoning",
     "time": "Zeit"
   },
@@ -71,14 +62,11 @@
   },
   "filters": {
     "accountOption": "{name} ({type})",
-    "allAccounts": "Alle Konten",
     "allApiKeys": "Alle API-Schlüssel",
     "allEndpoints": "Alle Endpunkte",
-    "allModels": "Alle Modelle",
     "asc": "Älteste zuerst",
     "desc": "Neueste zuerst",
     "end": "Ende",
-    "export": "CSV exportieren",
     "keyword": "Suche: Anfrage-ID / API-Schlüssel / Konto / Modell / Endpunkt",
     "reset": "Filter zurücksetzen",
     "sort": "Nach Zeit sortieren",
@@ -87,22 +75,16 @@
   "messages": {
     "exportFailed": "Export fehlgeschlagen: {error}",
     "exportLimit": "Zu viele Einträge für den Export ({exported} von {total} exportiert). Grenzen Sie die Filter ein und versuchen Sie es erneut.",
-    "exported": "CSV exportiert",
     "loadFailed": "Anfragedetails konnten nicht geladen werden",
-    "loadFailedWithError": "Anfragedetails konnten nicht geladen werden: {error}",
-    "noExport": "Keine Einträge zum Exportieren",
-    "unknownError": "Unbekannter Fehler"
+    "loadFailedWithError": "Anfragedetails konnten nicht geladen werden: {error}"
   },
   "mobile": {
     "account": "Konto: {value}",
     "apiKey": "API-Schlüssel: {value}",
     "cacheCreate": "Cache-Schreiben: {value}",
     "cacheRead": "Cache-Lesen: {value}",
-    "cost": "Kosten: {value}",
     "duration": "Dauer: {value}",
     "hitRate": "Trefferquote: {value}",
-    "input": "Eingabe: {value}",
-    "output": "Ausgabe: {value}",
     "reasoning": "Reasoning: {value}"
   },
   "purge": {
@@ -117,7 +99,7 @@
   "retention": {
     "days": "{count} Tag | {count} Tage",
     "daysAndHours": "{days} {hours}",
-    "hours": "{count} Std. | {count} Std.",
+    "hours": "{count} Stunde | {count} Stunden",
     "label": "Aufbewahrung: {duration}"
   },
   "summary": {
@@ -125,9 +107,7 @@
     "cacheHitFormula": "Lesen / (Eingabe + Lesen + Schreiben): {numerator} / {denominator}",
     "inputOutput": "Eingabe / Ausgabe",
     "output": "Ausgabe {value}",
-    "totalCost": "Gesamtkosten",
     "totalRequests": "Anfragen gesamt"
   },
-  "title": "Anfragedetails",
-  "total": "{count} Eintrag | {count} Einträge"
+  "title": "Anfragedetails"
 }

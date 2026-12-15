@@ -9,7 +9,6 @@
     "usageVisible": "(用量可視化)"
   },
   "apiKeyLabel": "API Key *",
-  "apiKeyLabelPlain": "API Key",
   "azure": {
     "apiKeyHint": "從 Azure 入口網站取得的 API 金鑰",
     "apiVersion": "API 版本",
@@ -30,7 +29,7 @@
     "descriptionPlaceholder": "帳戶用途說明...",
     "groupScheduling": "群組調度",
     "name": "帳戶名稱",
-    "namePlaceholder": "為帳戶設定一個易識別的名稱",
+    "namePlaceholder": "為帳戶設定一個容易辨識的名稱",
     "shared": "共用帳戶"
   },
   "bedrock": {
@@ -61,7 +60,7 @@
     "keepSecretKey": "💡 編輯模式下，留空則保持原有 Secret Access Key 不變",
     "keepSecretKeyShort": "留空表示不更新 AWS Secret Access Key",
     "keepSessionToken": "留空則保持原有 Session Token 不變",
-    "modelInfo1": "支援 Inference Profile ID（推薦）",
+    "modelInfo1": "支援 Inference Profile ID（建議）",
     "modelInfo2": "支援 Application Inference Profile ARN",
     "modelInfo3": "常用模型：{model}",
     "modelInfo4": "留空將使用系統設定的預設模型",
@@ -96,7 +95,7 @@
     "currentVersion": "💡 目前統一版本：{ua}",
     "proNoOpus": "Pro 帳戶不支援 Claude Opus 4 模型",
     "regenerate": "重新產生",
-    "serialQueue": "啟用帳戶級序列佇列",
+    "serialQueue": "啟用帳戶層級序列佇列",
     "serialQueueHint": "開啟後強制該帳戶的使用者訊息序列處理，忽略全域序列佇列設定。適用於並行限制較低的帳戶。",
     "subscriptionType": "訂閱類型",
     "unifiedClientId": "使用統一的用戶端識別碼",
@@ -134,11 +133,10 @@
     "step5": "5. 找到鍵為 {v} 的那一列",
     "step6": "6. 複製其 {v} (值) 欄的內容"
   },
-  "creating": "建立中...",
   "customRelay": "自訂中繼",
   "droid": {
     "desc": "請填寫一個或多個 Factory.ai API Key，系統會自動在請求時隨機挑選並結合工作階段雜湊維持黏性，確保對話上下文保持穩定。",
-    "keyList": "API Key 列表 *",
+    "keyList": "API Key 清單 *",
     "keyListHint": "建議為每條 Key 提供獨立額度；系統會自動去重並忽略空白行。",
     "keyListPlaceholder": "每行一個 API Key，可貼上多行",
     "strategy": "分配策略說明",
@@ -152,18 +150,18 @@
     "modeHint": "留空表示保留現有 Key 不變；根據所選模式決定是追加、覆蓋還是刪除輸入的 Key。",
     "modes": {
       "append": "追加模式",
-      "appendDesc": "保留現有 Key，並在末尾追加新 Key 列表。",
+      "appendDesc": "保留現有 Key，並在末尾追加新 Key 清單。",
       "delete": "刪除模式",
       "deleteDesc": "輸入要移除的 Key，可精準刪除失效或被封鎖的 Key。",
       "replace": "覆蓋模式",
-      "replaceDesc": "先清空舊 Key，再寫入上方的新 Key 列表。"
+      "replaceDesc": "先清空舊 Key，再寫入上方的新 Key 清單。"
     },
-    "newList": "新的 API Key 列表",
+    "newList": "新的 API Key 清單",
     "newListPlaceholder": "依據模式填寫；每行一個 API Key",
     "saved": "目前已儲存 {count} 條 API Key。您可以追加新的 Key，或透過下方模式快速覆蓋、刪除指定 Key。",
     "tip1": "系統會為新的 Key 自動建立黏性對應，保持同一工作階段命中同一個 Key。",
     "tip2": "追加模式會保留現有 Key 並在末尾追加新的 Key。",
-    "tip3": "覆蓋模式會先清空舊 Key 再寫入上方的新列表。",
+    "tip3": "覆蓋模式會先清空舊 Key 再寫入上方的新清單。",
     "tip4": "刪除模式會根據輸入精準移除指定 Key，適合快速處理失效或被封鎖的 Key。",
     "tips": "小提示",
     "title": "更新 API Key",
@@ -197,7 +195,6 @@
     "days": "{count} 天",
     "hint": "設定 Claude Max/Pro 訂閱的到期時間，到期後將停止調度此帳戶",
     "label": "到期時間 (選填)",
-    "never": "永不過期",
     "willExpire": "將於 {date} 過期"
   },
   "gemini": {
@@ -256,7 +253,7 @@
     "howDroid": "請從已完成授權的 Droid CLI 或 Factory.ai 匯出的憑證中取得 Access Token 與 Refresh Token。",
     "howGemini": "請從已登入 Gemini CLI 的機器上取得 {file} 檔案中的憑證。",
     "howGrok": "請貼上 xAI OAuth Access Token / Refresh Token。OAuth 流量預設傳送至 {url}。",
-    "howOpenai": "請從已登入 OpenAI 帳戶的機器上取得認證憑證， 或透過 OAuth 授權流程取得 Access Token。",
+    "howOpenai": "請從已登入 OpenAI 帳戶的機器上取得驗證憑證， 或透過 OAuth 授權流程取得 Access Token。",
     "howToGet": "取得 Access Token 的方法：",
     "noRefreshHint": "💡 如果未填寫 Refresh Token，Token 過期後需要手動更新。",
     "refreshDroid": "系統將使用 Refresh Token 自動重新整理 Factory.ai 存取權杖，確保帳戶保持可用。",
@@ -331,7 +328,7 @@
     "endpointTypeHint": "指定 Provider 支援的端點類型。Responses 會將所有請求路由到（包括來自 /v1/chat/completions 的請求會自動轉換）；自動則保持用戶端請求的原始路徑",
     "endpointTypeHintEdit": "指定 Provider 支援的端點類型。Responses 會將所有請求路由到（包括來自 /v1/chat/completions 的請求會自動轉換）；自動則保持原始路徑",
     "optionAuto": "自動（保持原始路徑）",
-    "optionResponses": "Responses（推薦）"
+    "optionResponses": "Responses（建議）"
   },
   "setup": {
     "chooseMethod": "選擇授權方式：",
@@ -344,7 +341,7 @@
     "intro": "請依照以下步驟透過 Setup Token 完成 Claude 帳戶的授權：",
     "manual": "手動授權",
     "proxyNote": "{note}如果您設定了代理，請確保瀏覽器也使用相同的代理存取授權頁面。",
-    "step1": "點擊下方按鈕產生授權連結",
+    "step1": "按一下下方按鈕產生授權連結",
     "step2": "在瀏覽器中開啟連結並完成授權",
     "step2Desc": "請在新分頁中開啟授權連結，登入您的 Claude 帳戶並授權 Claude Code。",
     "step3": "輸入 Authorization Code",
@@ -352,7 +349,7 @@
     "title": "Claude Setup Token 授權"
   },
   "steps": {
-    "authorization": "授權認證",
+    "authorization": "授權驗證",
     "basicInfo": "基本資訊"
   },
   "tip": "提示：",
@@ -373,8 +370,8 @@
     "createFailed": "帳戶建立失敗",
     "created": "帳戶建立成功",
     "details": "詳細資訊: {details}",
-    "groupsLoadFailed": "載入群組列表失敗",
-    "groupsRefreshed": "群組列表已重新整理",
+    "groupsLoadFailed": "載入群組清單失敗",
+    "groupsRefreshed": "群組清單已重新整理",
     "linkCopied": "連結已複製",
     "mappingAdded": "已新增對應: {from} → {to}",
     "mappingExists": "模型 {model} 的對應已存在",
@@ -402,7 +399,6 @@
     "passOriginal": "留空則原樣轉送原始請求的 User-Agent"
   },
   "update": "更新",
-  "updating": "更新中...",
   "upstreamErrors": {
     "label": "上游錯誤處理",
     "noPause": "上游錯誤不自動暫停調度",

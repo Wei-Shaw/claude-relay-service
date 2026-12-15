@@ -19,7 +19,6 @@
     "showPreview": "显示预览",
     "subtitle": "成功创建 {count} 个 API Key",
     "title": "批量创建成功",
-    "unknown": "未知",
     "warning": "这是您唯一能看到所有 API Key 的机会。关闭此窗口后，系统将不再显示完整的 API Key。请立即下载并妥善保存。",
     "weeks": "{count}周",
     "years": "{count}年"
@@ -55,7 +54,6 @@
     "continueCreate": "继续创建",
     "count": "创建数量",
     "countPlaceholder": "输入数量 (2-500)",
-    "creating": "创建中...",
     "maxCount": "最大支持 500 个",
     "namePlaceholder": "为您的 API Key 取一个名称",
     "namePlaceholderBatch": "输入基础名称（将自动添加序号）",
@@ -165,14 +163,11 @@
     "hourOption": "{hour}:00",
     "hoursShort": "{count}小时",
     "modelInputPlaceholder": "输入模型名称，按回车添加",
-    "name": "名称",
-    "neverExpires": "永不过期",
     "noRestrictedModels": "暂无限制的模型",
     "notActivated": "未激活",
     "noteOptional": "备注 (可选)",
     "notePlaceholder": "描述此 API Key 的用途...",
     "permission": {
-      "all": "全部服务",
       "claude": "仅 Claude",
       "droid": "仅 Droid",
       "gemini": "仅 Gemini",
@@ -198,7 +193,6 @@
     },
     "refreshAccounts": "刷新账号",
     "refreshAccountsList": "刷新账号列表",
-    "refreshing": "刷新中...",
     "resetDay": "重置日",
     "resetTime": "重置时间 (UTC+8)",
     "restrictedModels": "限制的模型列表",
@@ -212,7 +206,6 @@
     "tagsHint": "用于标记不同团队或用途，方便筛选管理",
     "totalCostHint": "设置此 API Key 的累计总费用限制，达到限制后将拒绝所有后续请求，0 或留空表示无限制",
     "totalCostLimitUsd": "总费用限制 (美元)",
-    "unitDays": "天",
     "unitHours": "小时",
     "weekday1": "周一",
     "weekday2": "周二",
@@ -226,11 +219,7 @@
     "weeklyOpusLimitUsd": "Claude 模型周费用限制 (美元)",
     "zeroUnlimited": "0 表示无限制"
   },
-  "limit": {
-    "unlimited": "无限制"
-  },
   "newKey": {
-    "apiKey": "API Key",
     "backToCopy": "返回复制",
     "closeAnyway": "仍然关闭",
     "closeMessage": "关闭后将无法再次查看完整的API Key，请确保已经妥善保存。\n\n确定要关闭吗？",
@@ -260,22 +249,14 @@
   "record": {
     "account": "账户",
     "basicInfo": "基本信息",
-    "cacheCreate": "缓存创建",
-    "cacheRead": "缓存读取",
     "channel": "渠道",
     "costDetails": "费用详情",
     "inputCost": "输入费用",
-    "inputTokens": "输入 Token",
-    "model": "模型",
     "outputCost": "输出费用",
-    "outputTokens": "输出 Token",
     "time": "时间",
     "title": "请求详情",
     "tokenUsage": "Token 使用",
     "total": "总计",
-    "totalCost": "总费用",
-    "unknownAccount": "未知账户",
-    "unknownChannel": "未知渠道",
     "unknownModel": "未知模型",
     "unknownTime": "未知时间"
   },
@@ -295,7 +276,6 @@
   },
   "tags": {
     "add": "新增",
-    "confirmDelete": "确定删除",
     "createFailed": "创建失败",
     "created": "标签创建成功",
     "delete": "删除标签",
@@ -316,7 +296,6 @@
   },
   "usage": {
     "accessControl": "访问控制",
-    "allServices": "全部",
     "averageRate": "平均速率",
     "cacheCreateTokens": "缓存创建 Token",
     "cacheReadTokens": "缓存读取 Token",
@@ -343,19 +322,15 @@
     "windowStatus": "窗口状态"
   },
   "window": {
-    "cost": "费用",
     "expired": "窗口已过期",
     "hoursMinutes": "{hours}小时{minutes}分钟",
     "limit": "窗口限制",
     "minutes": "{minutes} 分钟",
-    "minutesOnly": "{minutes}分钟",
     "notStarted": "窗口未激活",
     "notStartedShort": "未激活",
-    "requests": "请求",
     "resetIn": "{time}后重置",
     "resetInMinutes": "{minutes} 分钟后重置",
     "resetSoon": "即将重置",
-    "tokens": "Token",
     "windowMinutes": "{minutes}分钟窗口"
   }
 }

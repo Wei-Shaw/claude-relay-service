@@ -123,7 +123,7 @@
               </p>
             </div>
             <div class="summary-card">
-              <p class="summary-label">{{ t('requests.summary.totalCost') }}</p>
+              <p class="summary-label">{{ t('common.fields.totalCost') }}</p>
               <p class="summary-value text-amber-600 dark:text-amber-400">
                 {{ formatCost(summary.totalCost) }}
               </p>
@@ -203,7 +203,7 @@
                       class="toolbar-element w-full"
                       clearable
                       filterable
-                      :placeholder="t('requests.filters.allAccounts')"
+                      :placeholder="t('common.filters.allAccounts')"
                     >
                       <el-option
                         v-for="item in availableAccounts"
@@ -228,7 +228,7 @@
                       class="toolbar-element w-full"
                       clearable
                       filterable
-                      :placeholder="t('requests.filters.allModels')"
+                      :placeholder="t('common.filters.allModels')"
                     >
                       <el-option
                         v-for="item in availableModels"
@@ -318,7 +318,7 @@
                       exporting ? 'fa-spinner fa-spin' : 'fa-file-export'
                     ]"
                   />
-                  <span class="relative">{{ t('requests.filters.export') }}</span>
+                  <span class="relative">{{ t('common.actions.exportCsv') }}</span>
                 </button>
 
                 <el-tooltip placement="top">
@@ -386,7 +386,7 @@
                   <th
                     class="min-w-[170px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.apiKey') }}
+                    {{ t('common.fields.apiKey') }}
                   </th>
                   <th
                     class="min-w-[170px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
@@ -396,7 +396,7 @@
                   <th
                     class="min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.model') }}
+                    {{ t('common.fields.model') }}
                   </th>
                   <th
                     class="min-w-[110px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
@@ -411,22 +411,22 @@
                   <th
                     class="min-w-[96px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.input') }}
+                    {{ t('common.fields.input') }}
                   </th>
                   <th
                     class="min-w-[96px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.output') }}
+                    {{ t('common.fields.output') }}
                   </th>
                   <th
                     class="min-w-[110px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.cacheRead') }}
+                    {{ t('common.fields.cacheRead') }}
                   </th>
                   <th
                     class="min-w-[110px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.cacheCreate') }}
+                    {{ t('common.fields.cacheCreate') }}
                   </th>
                   <th
                     class="min-w-[110px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
@@ -436,7 +436,7 @@
                   <th
                     class="min-w-[100px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.cost') }}
+                    {{ t('common.fields.cost') }}
                   </th>
                   <th
                     class="min-w-[100px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
@@ -446,7 +446,7 @@
                   <th
                     class="min-w-[96px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   >
-                    {{ t('requests.columns.actions') }}
+                    {{ t('common.fields.actions') }}
                   </th>
                 </tr>
               </thead>
@@ -512,7 +512,7 @@
                       class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 shadow-sm transition-all duration-200 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700"
                       @click="openDetail(record.requestId)"
                     >
-                      {{ t('requests.columns.details') }}
+                      {{ t('common.actions.details') }}
                     </button>
                   </td>
                 </tr>
@@ -542,7 +542,7 @@
                   class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 shadow-sm transition-all duration-200 hover:border-gray-300 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-500 dark:hover:bg-gray-700"
                   @click="openDetail(record.requestId)"
                 >
-                  {{ t('requests.columns.details') }}
+                  {{ t('common.actions.details') }}
                 </button>
               </div>
               <div class="mt-3 grid grid-cols-2 gap-2 text-sm text-gray-700 dark:text-gray-300">
@@ -556,10 +556,10 @@
                   }}
                 </div>
                 <div>
-                  {{ t('requests.mobile.input', { value: formatNumber(record.inputTokens) }) }}
+                  {{ t('common.fields.inputValue', { value: formatNumber(record.inputTokens) }) }}
                 </div>
                 <div>
-                  {{ t('requests.mobile.output', { value: formatNumber(record.outputTokens) }) }}
+                  {{ t('common.fields.outputValue', { value: formatNumber(record.outputTokens) }) }}
                 </div>
                 <div>
                   {{
@@ -583,7 +583,7 @@
                   {{ t('requests.mobile.duration', { value: formatDuration(record.durationMs) }) }}
                 </div>
                 <div class="text-amber-600 dark:text-amber-400">
-                  {{ t('requests.mobile.cost', { value: formatCost(record.cost) }) }}
+                  {{ t('common.fields.costValue', { value: formatCost(record.cost) }) }}
                 </div>
                 <div class="text-xs text-gray-500 dark:text-gray-400">{{ record.requestId }}</div>
               </div>
@@ -594,7 +594,7 @@
             class="flex flex-col gap-3 border-t border-gray-200 px-4 pb-4 pt-4 dark:border-gray-700 sm:flex-row sm:items-center sm:justify-between"
           >
             <div class="text-sm text-gray-500 dark:text-gray-400">
-              {{ t('requests.total', pagination.totalRecords) }}
+              {{ t('common.pagination.total', pagination.totalRecords) }}
             </div>
             <el-pagination
               background
@@ -838,7 +838,7 @@ const fetchRecords = async (page = pagination.currentPage) => {
     if (version !== fetchVersion) return
     showToast(
       t('requests.messages.loadFailedWithError', {
-        error: error.message || t('requests.messages.unknownError')
+        error: error.message || t('common.messages.unknownError')
       }),
       'error'
     )
@@ -962,25 +962,25 @@ const exportCsv = async () => {
     }
 
     if (aggregated.length === 0) {
-      showToast(t('requests.messages.noExport'), 'info')
+      showToast(t('common.messages.nothingToExport'), 'info')
       return
     }
 
     const headers = [
       t('requests.columns.time'),
       t('requests.csv.requestId'),
-      t('requests.columns.apiKey'),
+      t('common.fields.apiKey'),
       t('requests.columns.account'),
       t('requests.csv.accountType'),
-      t('requests.columns.model'),
+      t('common.fields.model'),
       t('requests.columns.reasoning'),
       t('requests.columns.endpoint'),
-      t('requests.columns.input'),
-      t('requests.columns.output'),
-      t('requests.columns.cacheRead'),
-      t('requests.columns.cacheCreate'),
+      t('common.fields.input'),
+      t('common.fields.output'),
+      t('common.fields.cacheRead'),
+      t('common.fields.cacheCreate'),
       t('requests.columns.cacheHitRate'),
-      t('requests.columns.cost'),
+      t('common.fields.cost'),
       t('requests.csv.durationMs')
     ]
 
@@ -1013,11 +1013,11 @@ const exportCsv = async () => {
     link.download = 'request-details.csv'
     link.click()
     URL.revokeObjectURL(url)
-    showToast(t('requests.messages.exported'), 'success')
+    showToast(t('common.messages.csvExported'), 'success')
   } catch (error) {
     showToast(
       t('requests.messages.exportFailed', {
-        error: error.message || t('requests.messages.unknownError')
+        error: error.message || t('common.messages.unknownError')
       }),
       'error'
     )

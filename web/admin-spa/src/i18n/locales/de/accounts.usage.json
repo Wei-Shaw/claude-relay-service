@@ -2,46 +2,31 @@
   "back": "← Zurück",
   "card": {
     "cache": "Cache Schr./Les.: {create} / {read}",
-    "cost": "Kosten: {value}",
-    "input": "Eingabe: {value}",
     "model": "Modell: {value}",
-    "output": "Ausgabe: {value}",
     "totalTokens": "Tokens gesamt: {value}"
   },
   "channel": "Kanal: {name}",
   "claudeOfficial": "Claude (offiziell)",
   "columns": {
-    "actions": "Aktionen",
-    "apiKey": "API-Schlüssel",
     "cache": "Cache (Schr./Les.)",
-    "cost": "Kosten",
-    "input": "Eingabe",
-    "model": "Modell",
-    "output": "Ausgabe",
     "time": "Zeit",
     "totalTokens": "Tokens gesamt"
   },
   "csv": {
-    "apiKey": "API-Schlüssel",
     "cacheCreateTokens": "Cache-Schreib-Tokens",
     "cacheReadTokens": "Cache-Lese-Tokens",
-    "cost": "Kosten",
     "inputTokens": "Eingabetokens",
-    "model": "Modell",
     "outputTokens": "Ausgabetokens",
     "time": "Zeit",
     "totalTokens": "Tokens gesamt"
   },
-  "details": "Details",
   "empty": "Keine Einträge",
-  "exportCsv": "CSV exportieren",
   "eyebrow": "Anfrageverlauf des Kontos",
   "filters": {
     "allKeys": "Alle API-Schlüssel",
-    "allModels": "Alle Modelle",
     "end": "Ende",
-    "newest": "Neueste",
-    "oldest": "Älteste",
+    "newest": "Neueste zuerst",
+    "oldest": "Älteste zuerst",
     "sort": "Sortierung",
     "start": "Beginn"
   },
@@ -49,17 +34,13 @@
   "latestRecords": "Die letzten {count} Einträge",
   "messages": {
     "exportFailed": "Export fehlgeschlagen: {error}",
-    "exported": "CSV exportiert",
-    "loadFailed": "Anfrageeinträge konnten nicht geladen werden: {error}",
-    "nothingToExport": "Keine Einträge zum Exportieren"
+    "loadFailed": "Anfrageeinträge konnten nicht geladen werden: {error}"
   },
   "summary": {
-    "avgCost": "Ø Kosten/Anfrage",
-    "cost": "Kosten gesamt",
+    "avgCost": "Ø Kosten pro Anfrage",
+    "cost": "Gesamtkosten",
     "requests": "Anfragen gesamt",
     "tokens": "Tokens gesamt"
   },
-  "total": "{count} Eintrag | {count} Einträge",
-  "unknownChannel": "Unbekannter Kanal",
   "unknownKey": "Unbekannter Schlüssel"
 }

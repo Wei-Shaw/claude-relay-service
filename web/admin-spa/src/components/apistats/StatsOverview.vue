@@ -72,17 +72,17 @@
         <div v-else class="info-grid">
           <div
             class="info-item cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50"
-            :title="t('apistats.clickToCopy')"
+            :title="t('common.actions.clickToCopy')"
             @click="copyText(statsData.name, t('apistats.copied'))"
           >
-            <p class="info-label">{{ t('apistats.overview.name') }}</p>
+            <p class="info-label">{{ t('common.fields.name') }}</p>
             <p class="info-value flex items-center gap-1 break-all">
               {{ statsData.name }}
               <i class="fas fa-copy text-xs text-gray-400" />
             </p>
           </div>
           <div class="info-item">
-            <p class="info-label">{{ t('apistats.overview.status') }}</p>
+            <p class="info-label">{{ t('common.fields.status') }}</p>
             <p
               class="info-value font-semibold"
               :class="
@@ -155,7 +155,7 @@
               </template>
               <template v-else>
                 <span class="text-gray-400 dark:text-gray-500">
-                  <i class="fas fa-infinity mr-1" />{{ t('apistats.overview.neverExpires') }}
+                  <i class="fas fa-infinity mr-1" />{{ t('common.states.neverExpires') }}
                 </span>
               </template>
             </div>
@@ -399,11 +399,11 @@ const formatPermissions = (permissions) => {
     ccr: 'CCR'
   }
   // 空值 = 全部服务
-  if (!permissions) return t('apistats.allServices')
+  if (!permissions) return t('common.fields.allServices')
   // 尝试解析字符串格式的数组
   let parsed = permissions
   if (typeof permissions === 'string') {
-    if (permissions === 'all' || permissions === '[]') return t('apistats.allServices')
+    if (permissions === 'all' || permissions === '[]') return t('common.fields.allServices')
     try {
       parsed = JSON.parse(permissions)
     } catch {
@@ -411,7 +411,7 @@ const formatPermissions = (permissions) => {
     }
   }
   // 空数组 = 全部服务
-  if (Array.isArray(parsed) && parsed.length === 0) return t('apistats.allServices')
+  if (Array.isArray(parsed) && parsed.length === 0) return t('common.fields.allServices')
   // 数组格式
   if (Array.isArray(parsed)) {
     return parsed.map((p) => map[p] || p).join(', ')

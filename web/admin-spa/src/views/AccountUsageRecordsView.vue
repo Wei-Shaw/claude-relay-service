@@ -94,7 +94,7 @@
           class="w-[180px]"
           clearable
           filterable
-          :placeholder="t('accounts.usage.filters.allModels')"
+          :placeholder="t('common.filters.allModels')"
         >
           <el-option
             v-for="modelOption in availableModels"
@@ -132,7 +132,7 @@
           <i class="fas fa-undo mr-2" /> {{ t('common.actions.reset') }}
         </el-button>
         <el-button :loading="exporting" type="primary" @click="exportCsv">
-          <i class="fas fa-file-export mr-2" /> {{ t('accounts.usage.exportCsv') }}
+          <i class="fas fa-file-export mr-2" /> {{ t('common.actions.exportCsv') }}
         </el-button>
       </div>
     </div>
@@ -167,22 +167,22 @@
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    {{ t('accounts.usage.columns.apiKey') }}
+                    {{ t('common.fields.apiKey') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    {{ t('accounts.usage.columns.model') }}
+                    {{ t('common.fields.model') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    {{ t('accounts.usage.columns.input') }}
+                    {{ t('common.fields.input') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    {{ t('accounts.usage.columns.output') }}
+                    {{ t('common.fields.output') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
@@ -197,12 +197,12 @@
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    {{ t('accounts.usage.columns.cost') }}
+                    {{ t('common.fields.cost') }}
                   </th>
                   <th
                     class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    {{ t('accounts.usage.columns.actions') }}
+                    {{ t('common.fields.actions') }}
                   </th>
                 </tr>
               </thead>
@@ -250,7 +250,7 @@
                   </td>
                   <td class="whitespace-nowrap px-4 py-3 text-right text-sm">
                     <el-button size="small" @click="openDetail(record)">{{
-                      t('accounts.usage.details')
+                      t('common.actions.details')
                     }}</el-button>
                   </td>
                 </tr>
@@ -278,7 +278,7 @@
                   </p>
                 </div>
                 <el-button size="small" @click="openDetail(record)">{{
-                  t('accounts.usage.details')
+                  t('common.actions.details')
                 }}</el-button>
               </div>
               <div class="mt-3 grid grid-cols-2 gap-2 text-sm text-gray-700 dark:text-gray-300">
@@ -291,12 +291,10 @@
                   }}
                 </div>
                 <div>
-                  {{ t('accounts.usage.card.input', { value: formatNumber(record.inputTokens) }) }}
+                  {{ t('common.fields.inputValue', { value: formatNumber(record.inputTokens) }) }}
                 </div>
                 <div>
-                  {{
-                    t('accounts.usage.card.output', { value: formatNumber(record.outputTokens) })
-                  }}
+                  {{ t('common.fields.outputValue', { value: formatNumber(record.outputTokens) }) }}
                 </div>
                 <div>
                   {{
@@ -308,7 +306,7 @@
                 </div>
                 <div class="text-yellow-600 dark:text-yellow-400">
                   {{
-                    t('accounts.usage.card.cost', {
+                    t('common.fields.costValue', {
                       value: record.costFormatted || formatCost(record.cost)
                     })
                   }}
@@ -319,7 +317,7 @@
 
           <div class="flex items-center justify-between px-4 pb-4">
             <div class="text-sm text-gray-500 dark:text-gray-400">
-              {{ t('accounts.usage.total', pagination.totalRecords) }}
+              {{ t('common.pagination.total', pagination.totalRecords) }}
             </div>
             <el-pagination
               background
@@ -406,7 +404,7 @@ const accountDisplayName = computed(() => accountInfo.name || accountInfo.id || 
 const platformDisplayName = computed(() => {
   const key = accountInfo.platform || platform.value || 'unknown'
   if (key === 'claude') return t('accounts.usage.claudeOfficial')
-  return PLATFORM_NAMES[key] || t('accounts.usage.unknownChannel')
+  return PLATFORM_NAMES[key] || t('common.fields.unknownChannel')
 })
 
 const dateRangeHint = computed(() => {
@@ -483,7 +481,7 @@ const fetchRecords = async (page = pagination.currentPage) => {
   } catch (error) {
     showToast(
       t('accounts.usage.messages.loadFailed', {
-        error: error.message || t('common.testModal.unknownError')
+        error: error.message || t('common.messages.unknownError')
       }),
       'error'
     )
@@ -547,20 +545,20 @@ const exportCsv = async () => {
     }
 
     if (aggregated.length === 0) {
-      showToast(t('accounts.usage.messages.nothingToExport'), 'info')
+      showToast(t('common.messages.nothingToExport'), 'info')
       return
     }
 
     const headers = [
       t('accounts.usage.csv.time'),
-      t('accounts.usage.csv.apiKey'),
-      t('accounts.usage.csv.model'),
+      t('common.fields.apiKey'),
+      t('common.fields.model'),
       t('accounts.usage.csv.inputTokens'),
       t('accounts.usage.csv.outputTokens'),
       t('accounts.usage.csv.cacheCreateTokens'),
       t('accounts.usage.csv.cacheReadTokens'),
       t('accounts.usage.csv.totalTokens'),
-      t('accounts.usage.csv.cost')
+      t('common.fields.cost')
     ]
 
     const csvRows = [headers.join(',')]
@@ -588,11 +586,11 @@ const exportCsv = async () => {
     link.download = `account-${accountId.value}-usage-records.csv`
     link.click()
     URL.revokeObjectURL(url)
-    showToast(t('accounts.usage.messages.exported'), 'success')
+    showToast(t('common.messages.csvExported'), 'success')
   } catch (error) {
     showToast(
       t('accounts.usage.messages.exportFailed', {
-        error: error.message || t('common.testModal.unknownError')
+        error: error.message || t('common.messages.unknownError')
       }),
       'error'
     )
