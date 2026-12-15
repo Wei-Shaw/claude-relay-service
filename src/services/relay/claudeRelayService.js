@@ -443,6 +443,55 @@ class ClaudeRelayService {
     }
   }
 
+  // 流式请求在上游返回错误时写回客户端
+  _writeStreamUpstreamError(
+    responseStream,
+    statusCode,
+    errorBody,
+    streamTransformer,
+    toolNameStreamTransformer
+  ) {
+    if (!isStreamWritable(responseStream)) {
+      return
+    }
+
+    let parsedError = null
+    try {
+      parsedError = JSON.parse(errorBody)
+    } catch {
+      // 上游返回的不是 JSON
+    }
+    const errorMessage =
+      parsedError?.error?.message || parsedError?.message || `Claude API error: ${statusCode}`
+
+    // 响应头尚未发出：透传上游的真实状态码和 JSON，客户端（如 Anthropic SDK）才能识别错误，
+    // 否则会收到 200 + event: error 而误判重试。带转换器的请求（OpenAI 格式、测试）保持原格式
+    if (!responseStream.headersSent && !streamTransformer) {
+      responseStream.writeHead(statusCode, { 'Content-Type': 'application/json' })
+      responseStream.end(
+        parsedError
+          ? errorBody
+          : JSON.stringify({ type: 'error', error: { type: 'api_error', message: errorMessage } })
+      )
+      return
+    }
+
+    if (toolNameStreamTransformer) {
+      responseStream.write(`data: ${JSON.stringify({ type: 'error', error: errorMessage })}\n\n`)
+    } else {
+      responseStream.write('event: error\n')
+      responseStream.write(
+        `data: ${JSON.stringify({
+          error: 'Claude API error',
+          status: statusCode,
+          details: errorBody,
+          timestamp: new Date().toISOString()
+        })}\n\n`
+      )
+    }
+    responseStream.end()
+  }
+
   _createToolNameStripperStreamTransformer(streamTransformer, toolNameMap) {
     if (!toolNameMap || toolNameMap.size === 0) {
       return streamTransformer
@@ -2240,35 +2289,13 @@ class ClaudeRelayService {
                 `❌ Claude API error response (Account: ${account?.name || accountId}):`,
                 errorBody429
               )
-              if (isStreamWritable(responseStream)) {
-                let errorMessage = `Claude API error: 429`
-                try {
-                  const parsedError = JSON.parse(errorBody429)
-                  if (parsedError.error?.message) {
-                    errorMessage = parsedError.error.message
-                  } else if (parsedError.message) {
-                    errorMessage = parsedError.message
-                  }
-                } catch {
-                  // 使用默认错误消息
-                }
-                if (toolNameStreamTransformer) {
-                  responseStream.write(
-                    `data: ${JSON.stringify({ type: 'error', error: errorMessage })}\n\n`
-                  )
-                } else {
-                  responseStream.write('event: error\n')
-                  responseStream.write(
-                    `data: ${JSON.stringify({
-                      error: 'Claude API error',
-                      status: 429,
-                      details: errorBody429,
-                      timestamp: new Date().toISOString()
-                    })}\n\n`
-                  )
-                }
-                responseStream.end()
-              }
+              this._writeStreamUpstreamError(
+                responseStream,
+                429,
+                errorBody429,
+                streamTransformer,
+                toolNameStreamTransformer
+              )
               reject(new Error(`Claude API error: 429`))
               return
             }
@@ -2379,35 +2406,13 @@ class ClaudeRelayService {
               `❌ Claude API error response (Account: ${account?.name || accountId}):`,
               errorBody429
             )
-            if (isStreamWritable(responseStream)) {
-              let errorMessage = `Claude API error: 429`
-              try {
-                const parsedError = JSON.parse(errorBody429)
-                if (parsedError.error?.message) {
-                  errorMessage = parsedError.error.message
-                } else if (parsedError.message) {
-                  errorMessage = parsedError.message
-                }
-              } catch {
-                // 使用默认错误消息
-              }
-              if (toolNameStreamTransformer) {
-                responseStream.write(
-                  `data: ${JSON.stringify({ type: 'error', error: errorMessage })}\n\n`
-                )
-              } else {
-                responseStream.write('event: error\n')
-                responseStream.write(
-                  `data: ${JSON.stringify({
-                    error: 'Claude API error',
-                    status: 429,
-                    details: errorBody429,
-                    timestamp: new Date().toISOString()
-                  })}\n\n`
-                )
-              }
-              responseStream.end()
-            }
+            this._writeStreamUpstreamError(
+              responseStream,
+              429,
+              errorBody429,
+              streamTransformer,
+              toolNameStreamTransformer
+            )
             reject(new Error(`Claude API error: 429`))
             return
           }
@@ -2629,39 +2634,13 @@ class ClaudeRelayService {
                 }
               })()
             }
-            if (isStreamWritable(responseStream)) {
-              // 解析 Claude API 返回的错误详情
-              let errorMessage = `Claude API error: ${res.statusCode}`
-              try {
-                const parsedError = JSON.parse(errorData)
-                if (parsedError.error?.message) {
-                  errorMessage = parsedError.error.message
-                } else if (parsedError.message) {
-                  errorMessage = parsedError.message
-                }
-              } catch {
-                // 使用默认错误消息
-              }
-
-              // 如果有 streamTransformer（如测试请求），使用前端期望的格式
-              if (toolNameStreamTransformer) {
-                responseStream.write(
-                  `data: ${JSON.stringify({ type: 'error', error: errorMessage })}\n\n`
-                )
-              } else {
-                // 标准错误格式
-                responseStream.write('event: error\n')
-                responseStream.write(
-                  `data: ${JSON.stringify({
-                    error: 'Claude API error',
-                    status: res.statusCode,
-                    details: errorData,
-                    timestamp: new Date().toISOString()
-                  })}\n\n`
-                )
-              }
-              responseStream.end()
-            }
+            this._writeStreamUpstreamError(
+              responseStream,
+              res.statusCode,
+              errorData,
+              streamTransformer,
+              toolNameStreamTransformer
+            )
             reject(new Error(`Claude API error: ${res.statusCode}`))
           })
           return
