@@ -5,6 +5,7 @@ const accountGroupService = require('../../services/accountGroupService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 
 const router = express.Router()
@@ -148,18 +149,28 @@ router.post('/gemini-api-accounts', authenticateAdmin, async (req, res) => {
 
     // 验证accountType的有效性
     if (accountType && !['shared', 'dedicated', 'group'].includes(accountType)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Invalid account type. Must be "shared", "dedicated" or "group"'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'Invalid account type. Must be "shared", "dedicated" or "group"'
+          },
+          'ACCOUNT_TYPE_INVALID'
+        )
+      )
     }
 
     // 如果是分组类型，验证groupId或groupIds
     if (accountType === 'group' && !groupId && (!groupIds || groupIds.length === 0)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Group ID or Group IDs are required for group type accounts'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'Group ID or Group IDs are required for group type accounts'
+          },
+          'ACCOUNT_GROUP_REQUIRED'
+        )
+      )
     }
 
     const account = await geminiApiAccountService.createAccount(req.body)
@@ -182,10 +193,15 @@ router.post('/gemini-api-accounts', authenticateAdmin, async (req, res) => {
     res.json({ success: true, data: account })
   } catch (error) {
     logger.error('Failed to create Gemini-API account:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          error: error.message
+        },
+        error
+      )
+    )
   }
 })
 
@@ -196,10 +212,15 @@ router.get('/gemini-api-accounts/:id', authenticateAdmin, async (req, res) => {
     const account = await geminiApiAccountService.getAccount(id)
 
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // 隐藏敏感信息
@@ -225,19 +246,29 @@ router.put('/gemini-api-accounts/:id', authenticateAdmin, async (req, res) => {
     if (updates.priority !== undefined) {
       const priority = parseInt(updates.priority)
       if (isNaN(priority) || priority < 1 || priority > 100) {
-        return res.status(400).json({
-          success: false,
-          message: 'Priority must be a number between 1 and 100'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              success: false,
+              message: 'Priority must be a number between 1 and 100'
+            },
+            'ACCOUNT_PRIORITY_INVALID'
+          )
+        )
       }
     }
 
     // 验证accountType的有效性
     if (updates.accountType && !['shared', 'dedicated', 'group'].includes(updates.accountType)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Invalid account type. Must be "shared", "dedicated" or "group"'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'Invalid account type. Must be "shared", "dedicated" or "group"'
+          },
+          'ACCOUNT_TYPE_INVALID'
+        )
+      )
     }
 
     // 如果更新为分组类型，验证groupId或groupIds
@@ -246,19 +277,29 @@ router.put('/gemini-api-accounts/:id', authenticateAdmin, async (req, res) => {
       !updates.groupId &&
       (!updates.groupIds || updates.groupIds.length === 0)
     ) {
-      return res.status(400).json({
-        success: false,
-        error: 'Group ID or Group IDs are required for group type accounts'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'Group ID or Group IDs are required for group type accounts'
+          },
+          'ACCOUNT_GROUP_REQUIRED'
+        )
+      )
     }
 
     // 获取账户当前信息以处理分组变更
     const currentAccount = await geminiApiAccountService.getAccount(id)
     if (!currentAccount) {
-      return res.status(404).json({
-        success: false,
-        error: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            error: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // 处理分组的变更
@@ -294,10 +335,15 @@ router.put('/gemini-api-accounts/:id', authenticateAdmin, async (req, res) => {
     res.json({ success: true, ...result })
   } catch (error) {
     logger.error('Failed to update Gemini-API account:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          error: error.message
+        },
+        error
+      )
+    )
   }
 })
 
@@ -308,10 +354,15 @@ router.delete('/gemini-api-accounts/:id', authenticateAdmin, async (req, res) =>
 
     const account = await geminiApiAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // 自动解绑所有绑定的 API Keys（支持 api: 前缀）
@@ -386,10 +437,15 @@ router.put('/gemini-api-accounts/:id/toggle', authenticateAdmin, async (req, res
 
     const account = await geminiApiAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     const newActiveStatus = account.isActive === 'true' ? 'false' : 'true'
@@ -483,10 +539,17 @@ router.post('/gemini-api-accounts/:accountId/test', authenticateAdmin, async (re
   try {
     const account = await geminiApiAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
     if (!account.apiKey) {
-      return res.status(401).json({ error: 'API Key not found or decryption failed' })
+      return res
+        .status(401)
+        .json(
+          withCode(
+            { error: 'API Key not found or decryption failed' },
+            'ACCOUNT_API_KEY_DECRYPT_FAILED'
+          )
+        )
     }
 
     const baseUrl = account.baseUrl || 'https://generativelanguage.googleapis.com'

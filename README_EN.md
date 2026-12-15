@@ -213,6 +213,25 @@ Browser visit: `http://your-server-IP:3000/web`
 
 Default admin account: Look in data/init.json
 
+### 1.1 Languages
+
+The admin interface is available in 7 languages: 简体中文, 繁體中文, English, 日本語, Deutsch, Français, Italiano.
+
+- On first visit the language follows the browser; a browser language that is not in this list gets English
+- The language switcher at the top of the page (admin, login, API stats and user pages) changes it at any time; the choice is saved in the browser (localStorage)
+- Simplified Chinese texts are unchanged; the user pages (user login, user dashboard), English-only until now, are now also in Chinese
+- Server errors carry a stable `code` field that the interface shows in the selected language; the existing Chinese `message` is unchanged and relay API routes are not affected
+
+To add a language:
+
+1. Copy `web/admin-spa/src/i18n/locales/en/` to `locales/<code>/` and translate the JSON files
+2. Add the language to `LOCALES` in `web/admin-spa/src/i18n/locales.js`
+3. Add its dayjs and Element Plus locale loaders in `web/admin-spa/src/i18n/index.js`
+4. Add the code to `CODES` in `web/admin-spa/scripts/i18n-check.mjs`
+5. Run `cd web/admin-spa && npm run i18n:check`: it checks that every language has the same keys, parameters and plural forms
+
+Terms are listed in `web/admin-spa/src/i18n/glossary.md`.
+
 ### 2. Add Claude Account
 
 This step is quite important, requires OAuth authorization:
@@ -251,6 +270,19 @@ Priority order (high to low):
 4. Global env default TTL
 
 In Accounts view, "Routing blocked reason" shows error type, HTTP status, total cooldown, remaining time, and recovery time. Use `Reset Status` to clear abnormal state and restore routing eligibility.
+
+### 2.2 Switch Accounts at a Usage Percentage (optional)
+
+For **Claude official (OAuth) and Claude Console accounts**, the account form has a "Switch at usage" field: off (default), 80 %, 90 %, 100 % or a custom value from 1 to 100.
+
+- When one quota window of the account reaches the threshold, new requests go to the other accounts until that window resets (+30 s). Windows: 5h and week (per-model weekly limits only for that model family) for OAuth accounts, the daily quota for Console accounts (reset at midnight in the configured time zone).
+- The week is judged against its pace: from day 2, an account on pace to use more than 100 % before its reset is tried after the others, but stays usable.
+- The threshold is a ceiling, not a preference: when every account has reached it, requests fail with the usual "no available account" error instead of using an account above its threshold.
+- Sticky sessions on a paused account move to another account (a session on a deprioritized account stays). An API key bound to a dedicated account, and a forced session binding, keep their account.
+- The Accounts view gets a "Usage switch" column (state, reason, gauges) as soon as one account has a threshold.
+- The quota of OAuth accounts with a threshold is read every 5 minutes (`api/oauth/usage`, one account at a time).
+
+With no threshold set, nothing changes: the scheduler orders accounts as before and the quota refresh does not run.
 
 ### 3. Create API Key
 

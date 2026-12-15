@@ -4,6 +4,7 @@ import checker from 'vite-plugin-checker'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig(({ mode }) => {
@@ -38,6 +39,10 @@ export default defineConfig(({ mode }) => {
     base: basePath,
     plugins: [
       vue(),
+      // Precompile locale messages at build time (runtime-only vue-i18n, no eval, CSP-safe)
+      VueI18nPlugin({
+        include: fileURLToPath(new URL('./src/i18n/locales/**', import.meta.url))
+      }),
       checker({
         eslint: {
           lintCommand: 'eslint "./src/**/*.{js,vue}" --cache=false',
@@ -108,6 +113,10 @@ export default defineConfig(({ mode }) => {
           manualChunks(id) {
             // 将 vue 相关的库打包到一起
             if (id.includes('node_modules')) {
+              // i18n: Element Plus / dayjs language files stay lazy, one chunk each (Element Plus
+              // imports lang/en statically: it stays in the element-plus chunk)
+              if (/element-plus\/es\/locale\/lang\/(?!en\.)|dayjs\/(esm\/)?locale\//.test(id))
+                return
               if (id.includes('element-plus')) {
                 return 'element-plus'
               }

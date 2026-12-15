@@ -1,0 +1,46 @@
+{
+  "back": "← 返回",
+  "card": {
+    "cache": "快取寫/讀：{create} / {read}",
+    "model": "模型：{value}",
+    "totalTokens": "總 Token：{value}"
+  },
+  "channel": "管道：{name}",
+  "claudeOfficial": "Claude官方",
+  "columns": {
+    "cache": "快取(寫/讀)",
+    "time": "時間",
+    "totalTokens": "總 Token"
+  },
+  "csv": {
+    "cacheCreateTokens": "快取寫入Token",
+    "cacheReadTokens": "快取讀取Token",
+    "inputTokens": "輸入Token",
+    "outputTokens": "輸出Token",
+    "time": "時間",
+    "totalTokens": "總Token"
+  },
+  "empty": "暫無紀錄",
+  "eyebrow": "帳戶請求詳情時間軸",
+  "filters": {
+    "allKeys": "所有 API Key",
+    "end": "結束時間",
+    "newest": "時間降冪",
+    "oldest": "時間升冪",
+    "sort": "排序",
+    "start": "開始時間"
+  },
+  "id": "ID: {id}",
+  "latestRecords": "顯示最近 {count} 筆紀錄",
+  "messages": {
+    "exportFailed": "匯出失敗：{error}",
+    "loadFailed": "載入請求紀錄失敗：{error}"
+  },
+  "summary": {
+    "avgCost": "平均費用/次",
+    "cost": "總費用",
+    "requests": "總請求",
+    "tokens": "總 Token"
+  },
+  "unknownKey": "未知 Key"
+}

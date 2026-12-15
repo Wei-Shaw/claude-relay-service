@@ -1,0 +1,47 @@
+{
+  "back": "← 戻る",
+  "columns": {
+    "account": "アカウント",
+    "cache": "キャッシュ（書込/読取）",
+    "time": "日時"
+  },
+  "csv": {
+    "account": "アカウント",
+    "cacheCreateTokens": "キャッシュ書き込みトークン",
+    "cacheReadTokens": "キャッシュ読み取りトークン",
+    "channel": "チャネル",
+    "cost": "コスト",
+    "inputTokens": "入力トークン",
+    "model": "モデル",
+    "outputTokens": "出力トークン",
+    "time": "日時",
+    "totalTokens": "総トークン数"
+  },
+  "empty": "記録がありません",
+  "filters": {
+    "accountOption": "{name}（{type}）",
+    "endTime": "終了日時",
+    "sort": "並べ替え",
+    "startTime": "開始日時",
+    "timeAsc": "古い順",
+    "timeDesc": "新しい順"
+  },
+  "keyId": "ID: {id}",
+  "mobile": {
+    "cache": "キャッシュ書込/読取：{create} / {read}",
+    "model": "モデル：{model}",
+    "totalTokens": "総トークン数：{value}"
+  },
+  "recentHint": "直近 {count} 件の記録を表示",
+  "summary": {
+    "avgCost": "リクエストあたりの平均コスト",
+    "totalCost": "総コスト",
+    "totalRequests": "総リクエスト数",
+    "totalTokens": "総トークン数"
+  },
+  "title": "API キーのリクエストのタイムライン",
+  "toast": {
+    "exportFailed": "エクスポートに失敗しました：{error}",
+    "loadFailed": "リクエスト記録の読み込みに失敗しました：{error}"
+  }
+}

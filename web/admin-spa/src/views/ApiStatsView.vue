@@ -5,7 +5,7 @@
   >
     <!-- 顶部导航 -->
     <div
-      class="glass-strong mb-4 rounded-2xl p-3 shadow-xl sm:mb-6 sm:rounded-3xl sm:p-4 md:mb-8 md:p-6"
+      class="glass-strong top-nav mb-4 rounded-2xl p-3 shadow-xl sm:mb-6 sm:rounded-3xl sm:p-4 md:mb-8 md:p-6"
     >
       <div class="flex flex-col items-center justify-between gap-3 sm:gap-4 md:flex-row">
         <LogoTitle
@@ -13,16 +13,17 @@
           :logo-src="oemSettings.siteIconData || oemSettings.siteIcon"
           :subtitle="
             currentTab === 'stats'
-              ? 'API Key 使用统计'
+              ? t('apistats.page.subtitle')
               : currentTab === 'quota'
-                ? '额度卡'
-                : '使用教程'
+                ? t('apistats.page.tabs.quota')
+                : t('apistats.page.tabs.tutorial')
           "
           :title="oemSettings.siteName"
         />
         <div class="flex items-center gap-2 md:gap-4">
           <!-- 主题切换按钮 -->
-          <div class="flex items-center">
+          <div class="flex items-center gap-2">
+            <LanguageSwitcher />
             <ThemeToggle mode="dropdown" />
           </div>
 
@@ -39,7 +40,9 @@
             to="/user-login"
           >
             <i class="fas fa-user text-sm md:text-base" />
-            <span class="text-xs font-semibold tracking-wide md:text-sm">用户登录</span>
+            <span class="text-xs font-semibold tracking-wide md:text-sm">{{
+              t('apistats.page.userLogin')
+            }}</span>
           </router-link>
           <!-- 管理后台按钮 -->
           <router-link
@@ -48,7 +51,9 @@
             to="/dashboard"
           >
             <i class="fas fa-shield-alt text-sm md:text-base" />
-            <span class="text-xs font-semibold tracking-wide md:text-sm">管理后台</span>
+            <span class="text-xs font-semibold tracking-wide md:text-sm">{{
+              t('common.fields.adminPanel')
+            }}</span>
           </router-link>
         </div>
       </div>
@@ -65,21 +70,21 @@
             @click="currentTab = 'stats'"
           >
             <i class="fas fa-chart-line mr-1 md:mr-2" />
-            <span class="text-sm md:text-base">统计查询</span>
+            <span class="text-sm md:text-base">{{ t('apistats.page.tabs.stats') }}</span>
           </button>
           <button
             :class="['tab-pill-button', currentTab === 'quota' ? 'active' : '']"
             @click="switchToQuota"
           >
             <i class="fas fa-ticket-alt mr-1 md:mr-2" />
-            <span class="text-sm md:text-base">额度卡</span>
+            <span class="text-sm md:text-base">{{ t('apistats.page.tabs.quota') }}</span>
           </button>
           <button
             :class="['tab-pill-button', currentTab === 'tutorial' ? 'active' : '']"
             @click="currentTab = 'tutorial'"
           >
             <i class="fas fa-graduation-cap mr-1 md:mr-2" />
-            <span class="text-sm md:text-base">使用教程</span>
+            <span class="text-sm md:text-base">{{ t('apistats.page.tabs.tutorial') }}</span>
           </button>
         </div>
       </div>
@@ -112,9 +117,9 @@
             >
               <div class="flex items-center gap-2 md:gap-3">
                 <i class="fas fa-clock text-base text-blue-500 md:text-lg" />
-                <span class="text-base font-medium text-gray-700 dark:text-gray-200 md:text-lg"
-                  >统计时间范围</span
-                >
+                <span class="text-base font-medium text-gray-700 dark:text-gray-200 md:text-lg">{{
+                  t('apistats.page.periodTitle')
+                }}</span>
               </div>
               <div class="flex w-full items-center gap-2 md:w-auto">
                 <button
@@ -124,7 +129,7 @@
                   @click="switchPeriod('daily')"
                 >
                   <i class="fas fa-calendar-day text-xs md:text-sm" />
-                  今日
+                  {{ t('apistats.period.daily') }}
                 </button>
                 <button
                   class="flex flex-1 items-center justify-center gap-1 px-4 py-2 text-xs font-medium md:flex-none md:gap-2 md:px-6 md:text-sm"
@@ -133,7 +138,7 @@
                   @click="switchPeriod('monthly')"
                 >
                   <i class="fas fa-calendar-alt text-xs md:text-sm" />
-                  本月
+                  {{ t('apistats.period.monthly') }}
                 </button>
                 <button
                   class="flex flex-1 items-center justify-center gap-1 px-4 py-2 text-xs font-medium md:flex-none md:gap-2 md:px-6 md:text-sm"
@@ -142,7 +147,7 @@
                   @click="switchPeriod('alltime')"
                 >
                   <i class="fas fa-infinity text-xs md:text-sm" />
-                  全部
+                  {{ t('apistats.period.alltime') }}
                 </button>
                 <!-- 测试按钮下拉菜单 - 仅在单Key模式下显示 -->
                 <div v-if="!multiKeyMode" class="relative">
@@ -154,13 +159,15 @@
                     :disabled="loading || !hasAnyTestPermission"
                     :title="
                       hasAnyTestPermission
-                        ? '测试 API'
-                        : `当前 Key 可用服务: ${availableServicesText}`
+                        ? t('apistats.page.test.title')
+                        : t('apistats.page.test.availableServices', {
+                            services: availableServicesText
+                          })
                     "
                     @click="toggleTestMenu"
                   >
                     <i class="fas fa-vial text-xs md:text-sm" />
-                    测试
+                    {{ t('apistats.page.test.button') }}
                     <i class="fas fa-chevron-down ml-1 text-xs" />
                   </button>
                   <!-- 下拉菜单 -->
@@ -174,7 +181,7 @@
                       @click="openTestModal('claude')"
                     >
                       <i class="fas fa-robot text-orange-500" />
-                      Claude
+                      {{ TEST_SERVICES.claude }}
                     </button>
                     <button
                       v-if="canTestGemini"
@@ -182,7 +189,7 @@
                       @click="openTestModal('gemini')"
                     >
                       <i class="fas fa-gem text-blue-500" />
-                      Gemini
+                      {{ TEST_SERVICES.gemini }}
                     </button>
                     <button
                       v-if="canTestOpenAI"
@@ -190,7 +197,7 @@
                       @click="openTestModal('openai')"
                     >
                       <i class="fas fa-code text-green-500" />
-                      Codex
+                      {{ TEST_SERVICES.openai }}
                     </button>
                   </div>
                 </div>
@@ -251,7 +258,7 @@
             @click="quotaSubTab = 'redeem'"
           >
             <i class="fas fa-ticket-alt mr-2" />
-            兑换额度卡
+            {{ t('apistats.quota.redeemTab') }}
           </button>
           <button
             :class="[
@@ -263,7 +270,7 @@
             @click="switchToHistorySubTab"
           >
             <i class="fas fa-history mr-2" />
-            兑换记录
+            {{ t('apistats.quota.historyTab') }}
           </button>
         </div>
 
@@ -273,13 +280,13 @@
           <div v-if="!apiId" class="py-8 text-center">
             <div class="mb-4 text-gray-500 dark:text-gray-400">
               <i class="fas fa-key mb-4 block text-4xl opacity-50" />
-              <p>请先在「统计查询」页面输入您的 API Key</p>
+              <p>{{ t('apistats.quota.needKey') }}</p>
             </div>
             <button
               class="rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 font-medium text-white transition-all hover:from-blue-600 hover:to-cyan-600"
               @click="currentTab = 'stats'"
             >
-              前往输入 API Key
+              {{ t('apistats.quota.goToKey') }}
             </button>
           </div>
 
@@ -287,20 +294,25 @@
           <div v-else>
             <div class="mb-6 rounded-xl bg-blue-50 p-4 dark:bg-blue-900/20">
               <p class="text-sm text-blue-700 dark:text-blue-300">
-                <i class="fas fa-info-circle mr-2" />
-                当前 API Key: <span class="font-medium">{{ statsData?.name || apiId }}</span>
+                <!-- The space before the sentence, as in the original text -->
+                <i class="fas fa-info-circle mr-2" />{{ ' ' }}
+                <i18n-t keypath="apistats.quota.currentKey" scope="global">
+                  <template #name>
+                    <span class="font-medium">{{ statsData?.name || apiId }}</span>
+                  </template>
+                </i18n-t>
               </p>
             </div>
 
             <div class="space-y-4">
               <div>
                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  额度卡卡号
+                  {{ t('apistats.quota.cardNumber') }}
                 </label>
                 <input
                   v-model="redeemCode"
                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-500"
-                  placeholder="请输入额度卡卡号"
+                  :placeholder="t('apistats.quota.cardNumberPlaceholder')"
                   type="text"
                   @keyup.enter="handleRedeem"
                 />
@@ -313,7 +325,7 @@
               >
                 <i v-if="redeemLoading" class="fas fa-spinner fa-spin mr-2" />
                 <i v-else class="fas fa-check-circle mr-2" />
-                {{ redeemLoading ? '兑换中...' : '立即兑换' }}
+                {{ redeemLoading ? t('apistats.quota.redeeming') : t('apistats.quota.redeemNow') }}
               </button>
             </div>
 
@@ -345,29 +357,22 @@
                       {{
                         redeemResult.success
                           ? redeemResult.hasWarnings
-                            ? '兑换成功（部分截断）'
-                            : '兑换成功'
-                          : '兑换失败'
+                            ? t('apistats.quota.successPartial')
+                            : t('apistats.quota.success')
+                          : t('apistats.quota.failed')
                       }}
                     </p>
                     <p class="mt-1 text-sm opacity-90">{{ redeemResult.message }}</p>
                     <div v-if="redeemResult.success && redeemResult.data" class="mt-2 text-sm">
                       <p v-if="redeemResult.data.quotaAdded">
-                        额度增加:
+                        {{ t('apistats.quota.quotaAdded') }}
                         <span class="font-medium">${{ redeemResult.data.quotaAdded }}</span>
                       </p>
                       <p v-if="redeemResult.data.timeAdded">
-                        有效期延长:
-                        <span class="font-medium"
-                          >{{ redeemResult.data.timeAdded
-                          }}{{
-                            redeemResult.data.timeUnit === 'days'
-                              ? '天'
-                              : redeemResult.data.timeUnit === 'hours'
-                                ? '小时'
-                                : '月'
-                          }}</span
-                        >
+                        {{ t('apistats.quota.timeExtended') }}
+                        <span class="font-medium">{{
+                          timeAmount(redeemResult.data.timeAdded, redeemResult.data.timeUnit)
+                        }}</span>
                       </p>
                     </div>
                   </div>
@@ -383,13 +388,13 @@
           <div v-if="!apiId" class="py-8 text-center">
             <div class="mb-4 text-gray-500 dark:text-gray-400">
               <i class="fas fa-key mb-4 block text-4xl opacity-50" />
-              <p>请先在「统计查询」页面输入您的 API Key</p>
+              <p>{{ t('apistats.quota.needKey') }}</p>
             </div>
             <button
               class="rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 font-medium text-white transition-all hover:from-blue-600 hover:to-cyan-600"
               @click="currentTab = 'stats'"
             >
-              前往输入 API Key
+              {{ t('apistats.quota.goToKey') }}
             </button>
           </div>
 
@@ -397,12 +402,14 @@
           <div v-else>
             <div v-if="historyLoading" class="py-8 text-center">
               <i class="fas fa-spinner fa-spin text-2xl text-gray-400" />
-              <p class="mt-2 text-gray-500 dark:text-gray-400">加载中...</p>
+              <p class="mt-2 text-gray-500 dark:text-gray-400">{{ t('common.loading') }}</p>
             </div>
 
             <div v-else-if="redemptionHistory.length === 0" class="py-8 text-center">
               <i class="fas fa-inbox text-4xl text-gray-300 dark:text-gray-600" />
-              <p class="mt-2 text-gray-500 dark:text-gray-400">暂无兑换记录</p>
+              <p class="mt-2 text-gray-500 dark:text-gray-400">
+                {{ t('apistats.quota.history.empty') }}
+              </p>
             </div>
 
             <div v-else class="space-y-3">
@@ -426,38 +433,35 @@
                       >
                         {{
                           record.cardType === 'quota'
-                            ? '额度卡'
+                            ? t('apistats.quota.history.cardTypes.quota')
                             : record.cardType === 'time'
-                              ? '时间卡'
-                              : '组合卡'
+                              ? t('apistats.quota.history.cardTypes.time')
+                              : t('apistats.quota.history.cardTypes.combo')
                         }}
                       </span>
                       <span
                         v-if="record.status === 'revoked'"
                         class="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/30 dark:text-red-300"
                       >
-                        已撤销
+                        {{ t('apistats.quota.history.revoked') }}
                       </span>
                     </div>
                     <p class="text-sm text-gray-600 dark:text-gray-300">
-                      <span v-if="record.quotaAdded">额度 +${{ record.quotaAdded }}</span>
+                      <span v-if="record.quotaAdded">{{
+                        t('apistats.quota.history.quota', { amount: `$${record.quotaAdded}` })
+                      }}</span>
                       <span v-if="record.quotaAdded && record.timeAdded"> · </span>
-                      <span v-if="record.timeAdded"
-                        >有效期 +{{ record.timeAmount
-                        }}{{
-                          record.timeUnit === 'days'
-                            ? '天'
-                            : record.timeUnit === 'hours'
-                              ? '小时'
-                              : '月'
-                        }}</span
-                      >
+                      <span v-if="record.timeAdded">{{
+                        t('apistats.quota.history.time', {
+                          amount: timeAmount(record.timeAmount, record.timeUnit)
+                        })
+                      }}</span>
                     </p>
                   </div>
                   <div
                     class="whitespace-nowrap text-right text-xs text-gray-500 dark:text-gray-400"
                   >
-                    {{ formatDateTime(record.redeemedAt) }}
+                    {{ formatRedeemedAt(record.redeemedAt) }}
                   </div>
                 </div>
               </div>
@@ -496,7 +500,7 @@
                 <i class="fas fa-bell" />
               </div>
               <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                {{ oemSettings.apiStatsNotice?.title || '通知' }}
+                {{ oemSettings.apiStatsNotice?.title || t('apistats.page.notice.title') }}
               </h3>
             </div>
             <p
@@ -510,13 +514,15 @@
                 class="h-4 w-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500"
                 type="checkbox"
               />
-              <span class="text-sm text-gray-600 dark:text-gray-400">本次会话不再显示</span>
+              <span class="text-sm text-gray-600 dark:text-gray-400">{{
+                t('apistats.page.notice.dontShowAgain')
+              }}</span>
             </label>
             <button
               class="w-full rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-4 py-2.5 font-medium text-white transition-all hover:from-blue-600 hover:to-cyan-600"
               @click="dismissNotice"
             >
-              知道了
+              {{ t('apistats.page.notice.ok') }}
             </button>
           </div>
         </div>
@@ -532,9 +538,11 @@ import { storeToRefs } from 'pinia'
 import { useApiStatsStore } from '@/stores/apistats'
 import { useThemeStore } from '@/stores/theme'
 import { redeemCardByApiIdApi, getRedemptionHistoryByApiIdApi } from '@/utils/http_apis'
-import { formatDateTime, showToast } from '@/utils/tools'
+import { useI18n } from 'vue-i18n'
+import { showToast } from '@/utils/tools'
 import LogoTitle from '@/components/common/LogoTitle.vue'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
+import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 import ApiKeyInput from '@/components/apistats/ApiKeyInput.vue'
 import StatsOverview from '@/components/apistats/StatsOverview.vue'
 import TokenDistribution from '@/components/apistats/TokenDistribution.vue'
@@ -545,6 +553,7 @@ import ServiceCostCards from '@/components/apistats/ServiceCostCards.vue'
 import TutorialView from './TutorialView.vue'
 import UnifiedTestModal from '@/components/common/UnifiedTestModal.vue'
 
+const { t, d } = useI18n()
 const route = useRoute()
 const apiStatsStore = useApiStatsStore()
 const themeStore = useThemeStore()
@@ -576,6 +585,9 @@ const {
   loadApiKeyFromStorage,
   reset
 } = apiStatsStore
+
+// Product names shown in the test menu (not translated)
+const TEST_SERVICES = { claude: 'Claude', gemini: 'Gemini', openai: 'Codex' }
 
 // 测试弹窗状态
 const showTestModal = ref(false)
@@ -614,13 +626,13 @@ const handleRedeem = async () => {
     const hasWarnings = warnings.length > 0
     redeemResult.value = {
       success: true,
-      message: hasWarnings ? warnings.join('；') : '额度卡兑换成功！',
+      message: hasWarnings ? warnings.join('；') : t('apistats.quota.successMessage'),
       data: res.data,
       hasWarnings
     }
     redeemCode.value = ''
     showToast(
-      hasWarnings ? '兑换成功（部分截断）' : '兑换成功',
+      hasWarnings ? t('apistats.quota.successPartial') : t('apistats.quota.success'),
       hasWarnings ? 'warning' : 'success'
     )
     // 刷新统计数据
@@ -628,9 +640,9 @@ const handleRedeem = async () => {
   } else {
     redeemResult.value = {
       success: false,
-      message: res.error || res.message || '兑换失败'
+      message: res.message || res.error || t('apistats.quota.failed')
     }
-    showToast(res.error || res.message || '兑换失败', 'error')
+    showToast(res.message || res.error || t('apistats.quota.failed'), 'error')
   }
 }
 
@@ -707,7 +719,7 @@ const hasAnyTestPermission = computed(() => {
 // 可用服务文本
 const availableServicesText = computed(() => {
   const permissions = parsePermissions(statsData.value?.permissions)
-  if (permissions.length === 0) return '全部服务'
+  if (permissions.length === 0) return t('common.fields.allServices')
   const serviceNames = {
     claude: 'Claude',
     gemini: 'Gemini',
@@ -716,6 +728,21 @@ const availableServicesText = computed(() => {
   }
   return permissions.map((s) => serviceNames[s] || s).join(', ')
 })
+
+// Time added by a card (30 days, 12 hours), months otherwise
+const timeAmount = (n, unit) =>
+  t(
+    `apistats.quota.units.${unit === 'days' ? 'days' : unit === 'hours' ? 'hours' : 'months'}`,
+    { n },
+    n
+  )
+
+// Redemption date; invalid input keeps the former text (toLocaleString gives "Invalid Date")
+const formatRedeemedAt = (value) => {
+  if (!value) return ''
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? date.toLocaleString() : d(date, 'long')
+}
 
 // 切换测试菜单
 const toggleTestMenu = () => {
@@ -901,6 +928,11 @@ watch(apiKey, (newValue) => {
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   position: relative;
   z-index: 1;
+}
+
+/* 顶部导航须高于下方卡片，语言下拉菜单才不会被遮住 */
+.glass-strong.top-nav {
+  z-index: 20;
 }
 
 /* 暗色模式的玻璃态效果 */

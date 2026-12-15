@@ -117,6 +117,8 @@ export const getApiKeyUsageRecordsApi = (id, params) =>
 
 // Claude 账户
 export const getClaudeAccountsApi = () => request({ url: '/admin/claude-accounts', method: 'GET' })
+export const getClaudeAccountRotationApi = () =>
+  request({ url: '/admin/claude-accounts/rotation', method: 'GET' })
 export const createClaudeAccountApi = (data) =>
   request({ url: '/admin/claude-accounts', method: 'POST', data })
 export const updateClaudeAccountApi = (id, data) =>

@@ -1,0 +1,122 @@
+{
+  "accountTrend": {
+    "costAxis": "Costo (USD)",
+    "currentGroup": "Gruppo attuale: {group}",
+    "fallbackName": "Account {id}",
+    "groupLabel": "account {platform}",
+    "noData": "Nessun dato di utilizzo degli account",
+    "notSelected": "Nessuno",
+    "title": "Andamento di utilizzo degli account",
+    "tooltip": "{rank}{label}: {cost} / {value} richiesta | {rank}{label}: {cost} / {value} richieste",
+    "top": "Mostrato l'account con il costo più alto | Mostrati i {count} account con il costo più alto",
+    "total": "{count} account in totale | {count} account in totale"
+  },
+  "apiKeysTrend": {
+    "requests": "Richieste",
+    "summary": "{count} chiave API in totale | {count} chiavi API in totale",
+    "summaryTop": "{count} chiave API in totale, mostrate le 10 più usate | {count} chiavi API in totale, mostrate le 10 più usate",
+    "title": "Andamento di utilizzo delle chiavi API",
+    "tokens": "Token",
+    "tooltipRequests": "{rank}{label}: {value} richiesta | {rank}{label}: {value} richieste",
+    "tooltipTokens": "{rank}{label}: {value} token ({cost}) | {rank}{label}: {value} token ({cost})"
+  },
+  "balance": {
+    "allNormal": "Tutto normale",
+    "count": "{count} account | {count} account",
+    "loadFailed": "Impossibile caricare il riepilogo dei saldi",
+    "loading": "Caricamento...",
+    "lowAccounts": "Account con saldo basso",
+    "lowCount": "Saldo basso: {value}",
+    "quotaUsage": "Quota utilizzata",
+    "title": "Saldo/quota degli account",
+    "todayCost": "Costo di oggi: {value}",
+    "totalCost": "Costo totale:",
+    "updatedAt": "Aggiornato: {time}"
+  },
+  "filter": {
+    "autoRefresh": "Aggiornamento auto",
+    "byDay": "Per giorno",
+    "byHour": "Per ora",
+    "countdown": "{value} s",
+    "dayRangeTooLong": "L'intervallo non può superare 31 giorni.",
+    "endDate": "Data di fine",
+    "hourRangeSwitched": "Con la granularità oraria l'intervallo non può superare 24 ore: è stato impostato sulle ultime 24 ore.",
+    "hourRangeTooLong": "Con la granularità oraria l'intervallo non può superare 24 ore.",
+    "max24h": "Max 24 h",
+    "presets": {
+      "dayBefore": "L'altro ieri",
+      "days30": "30 g",
+      "days7": "7 g",
+      "last24h": "Ultime 24 h",
+      "today": "Oggi",
+      "yesterday": "Ieri"
+    },
+    "rangeSeparator": "a",
+    "refreshNow": "Aggiorna subito i dati",
+    "refreshing": "Aggiornamento",
+    "startDate": "Data di inizio",
+    "title": "Utilizzo per modello e andamento dei token"
+  },
+  "models": {
+    "details": "Statistiche dettagliate",
+    "distribution": "Distribuzione dei token",
+    "noData": "Nessun dato di utilizzo dei modelli",
+    "requests": "Rich.",
+    "share": "%",
+    "totalTokens": "Token"
+  },
+  "stats": {
+    "abnormal": "In errore: {value}",
+    "active": "Attive: {value}",
+    "cacheCreate": "Scrittura cache:",
+    "cacheRead": "Lettura cache:",
+    "historical": "Dati storici",
+    "input": "Input:",
+    "normal": "Normali: {value}",
+    "output": "Output:",
+    "paused": "Pianificazione interrotta: {value}",
+    "platformTitle": "{platform}: {count} account (normali: {normal}) | {platform}: {count} account (normali: {normal})",
+    "rateLimited": "Frequenza limitata: {value}",
+    "realtimeRpm": "RPM in tempo reale",
+    "realtimeTpm": "TPM in tempo reale",
+    "rpmHint": "Richieste al minuto",
+    "serviceAccounts": "Account di servizio",
+    "systemError": "Errore",
+    "systemStatus": "Stato del sistema",
+    "todayRequests": "Richieste di oggi",
+    "todayTokens": "Token di oggi",
+    "totalApiKeys": "Chiavi API totali",
+    "totalRequests": "Richieste totali: {value}",
+    "totalTokens": "Token totali consumati",
+    "tpmHint": "Token al minuto",
+    "uptime": "Tempo di attività: {value}",
+    "window": "({value} min)"
+  },
+  "trend": {
+    "cacheCreate": "Scrittura cache",
+    "cacheRead": "Lettura cache",
+    "cost": "Costo (USD)",
+    "date": "Data",
+    "input": "Input",
+    "output": "Output",
+    "time": "Ora",
+    "title": "Andamento dei token",
+    "tokens": "Token",
+    "tooltipRequests": "{label}: {value} richiesta | {label}: {value} richieste",
+    "tooltipTokens": "{label}: {value} token | {label}: {value} token"
+  },
+  "uptime": {
+    "daysHours": "{days} g {hours} h | {days} g {hours} h",
+    "hoursMinutes": "{hours} h {minutes} min"
+  },
+  "widgets": {
+    "cumulative": "Cumulativo",
+    "lastDays": "Ultimo giorno | Ultimi {count} giorni",
+    "modelDistribution": "Utilizzo per modello",
+    "requestsCount": "{value} richiesta | {value} richieste",
+    "requestsLabel": "Richieste: {value}",
+    "tokenUsage": "Utilizzo dei token",
+    "tokensCount": "{value} token | {value} token",
+    "usageTrend": "Andamento di utilizzo"
+  }
+}

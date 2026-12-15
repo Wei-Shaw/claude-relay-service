@@ -4,6 +4,7 @@
  */
 const redis = require('../models/redis')
 const logger = require('../utils/logger')
+const { CodedError } = require('../utils/errorCodes')
 const { v4: uuidv4 } = require('uuid')
 const crypto = require('crypto')
 
@@ -99,15 +100,21 @@ class QuotaCardService {
 
       // 验证
       if (!['quota', 'time', 'combo'].includes(type)) {
-        throw new Error('Invalid card type')
+        throw new CodedError('QUOTA_CARD_TYPE_INVALID', 'Invalid card type')
       }
 
       if ((type === 'quota' || type === 'combo') && (!quotaAmount || quotaAmount <= 0)) {
-        throw new Error('quotaAmount is required for quota/combo cards')
+        throw new CodedError(
+          'QUOTA_CARD_QUOTA_REQUIRED',
+          'quotaAmount is required for quota/combo cards'
+        )
       }
 
       if ((type === 'time' || type === 'combo') && (!timeAmount || timeAmount <= 0)) {
-        throw new Error('timeAmount is required for time/combo cards')
+        throw new CodedError(
+          'QUOTA_CARD_TIME_REQUIRED',
+          'timeAmount is required for time/combo cards'
+        )
       }
 
       const cardId = uuidv4()
@@ -295,27 +302,33 @@ class QuotaCardService {
       // 获取卡信息
       const card = await this.getCardByCode(code)
       if (!card) {
-        throw new Error('卡号不存在')
+        throw new CodedError('STATS_CARD_NOT_FOUND', '卡号不存在')
       }
 
       // 检查卡状态
       if (card.status !== 'unused') {
         const statusMap = { used: '已使用', expired: '已过期', revoked: '已撤销' }
-        throw new Error(`卡片${statusMap[card.status] || card.status}，无法兑换`)
+        const message = `卡片${statusMap[card.status] || card.status}，无法兑换`
+        const errorCode = {
+          used: 'STATS_CARD_USED',
+          expired: 'STATS_CARD_STATUS_EXPIRED',
+          revoked: 'STATS_CARD_REVOKED'
+        }[card.status]
+        throw errorCode ? new CodedError(errorCode, message) : new Error(message)
       }
 
       // 检查卡是否过期
       if (card.expiresAt && new Date(card.expiresAt) < new Date()) {
         // 更新卡状态为过期
         await this._updateCardStatus(card.id, 'expired')
-        throw new Error('卡片已过期')
+        throw new CodedError('STATS_CARD_EXPIRED', '卡片已过期')
       }
 
       // 获取 API Key 信息
       const apiKeyService = require('./apiKeyService')
       const keyData = await redis.getApiKey(apiKeyId)
       if (!keyData || Object.keys(keyData).length === 0) {
-        throw new Error('API Key 不存在')
+        throw new CodedError('STATS_API_KEY_NOT_FOUND', 'API Key 不存在')
       }
 
       // 获取上限配置
@@ -491,11 +504,11 @@ class QuotaCardService {
       // 获取核销记录
       const redemptionData = await redis.client.hgetall(`${this.REDEMPTION_PREFIX}${redemptionId}`)
       if (!redemptionData || Object.keys(redemptionData).length === 0) {
-        throw new Error('Redemption record not found')
+        throw new CodedError('REDEMPTION_NOT_FOUND', 'Redemption record not found')
       }
 
       if (redemptionData.status !== 'active') {
-        throw new Error('Redemption is already revoked')
+        throw new CodedError('REDEMPTION_ALREADY_REVOKED', 'Redemption is already revoked')
       }
 
       const apiKeyService = require('./apiKeyService')
@@ -628,11 +641,11 @@ class QuotaCardService {
     try {
       const card = await this.getCardById(cardId)
       if (!card) {
-        throw new Error('Card not found')
+        throw new CodedError('QUOTA_CARD_NOT_FOUND', 'Card not found')
       }
 
       if (card.status !== 'unused') {
-        throw new Error('Only unused cards can be deleted')
+        throw new CodedError('QUOTA_CARD_NOT_UNUSED', 'Only unused cards can be deleted')
       }
 
       // 删除卡数据

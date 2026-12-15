@@ -1,0 +1,165 @@
+{
+  "accountDisabled": "L'account è stato disabilitato",
+  "actions": {
+    "done": "Fatto"
+  },
+  "apiKeys": {
+    "created": "Creata: {date}",
+    "deleteFailed": "Impossibile eliminare la chiave API",
+    "deleteMessage": "Eliminare «{name}»? L'operazione non può essere annullata.",
+    "deleted": "Chiave API eliminata",
+    "deletedAt": "Eliminata: {date}",
+    "empty": "Nessuna chiave API",
+    "emptyHint": "Iniziare creando la prima chiave API.",
+    "expires": "Scadenza: {date}",
+    "lastUsed": "Ultimo utilizzo: {date}",
+    "limitReached": "È stato raggiunto il numero massimo di chiavi API ({max}). Eliminare una chiave esistente per crearne una nuova.",
+    "loadFailed": "Impossibile caricare le chiavi API",
+    "loading": "Caricamento chiavi API...",
+    "neverUsed": "Mai utilizzata",
+    "noDescription": "Nessuna descrizione",
+    "subtitle": "Gestire le chiavi API per accedere ai servizi Claude Relay",
+    "title": "Le mie chiavi API",
+    "view": "Visualizza chiave API"
+  },
+  "brand": "Claude Relay",
+  "copied": "Copiato negli appunti",
+  "copyFailed": "Impossibile copiare negli appunti",
+  "createKey": {
+    "copied": "Chiave API copiata negli appunti",
+    "copyNow": "{important} Copiare subito la chiave API: non sarà più possibile visualizzarla.",
+    "created": "Chiave API creata",
+    "descriptionPlaceholder": "Descrizione (facoltativo)",
+    "failed": "Impossibile creare la chiave API",
+    "important": "Importante:",
+    "nameMissing": "Il nome della chiave API è obbligatorio",
+    "namePlaceholder": "Nome della chiave API",
+    "nameRequired": "Nome *",
+    "submit": "Crea chiave API",
+    "success": "Chiave API creata",
+    "title": "Crea nuova chiave API"
+  },
+  "dashboard": {
+    "accountInfo": "Informazioni sull'account",
+    "activeKeys": "Chiavi attive",
+    "deletedKeys": "Chiavi eliminate",
+    "displayName": "Nome visualizzato",
+    "email": "Email",
+    "lastLogin": "Ultimo accesso",
+    "loggedOut": "Disconnessione effettuata",
+    "logout": "Esci",
+    "logoutFailed": "Disconnessione non riuscita",
+    "memberSince": "Membro dal",
+    "profileFailed": "Impossibile caricare il profilo utente",
+    "role": "Ruolo",
+    "subtitle": "Dashboard di Claude Relay",
+    "tabs": {
+      "apiKeys": "Chiavi API",
+      "overview": "Panoramica",
+      "tutorial": "Tutorial",
+      "usage": "Statistiche"
+    },
+    "title": "Panoramica della dashboard",
+    "welcome": "Accesso come {name}"
+  },
+  "fields": {
+    "description": "Descrizione",
+    "requests": "Richieste",
+    "totalCost": "Costo totale",
+    "totalRequests": "Richieste totali"
+  },
+  "management": {
+    "activeUsers": "Utenti attivi",
+    "allRoles": "Tutti i ruoli",
+    "allStatus": "Tutti gli stati",
+    "changeRole": "Modifica ruolo",
+    "countOf": "({shown} di {total})",
+    "disable": {
+      "confirm": "Disabilita",
+      "message": "Disabilitare l'utente «{name}»? L'utente non potrà più accedere.",
+      "title": "Disabilita utente"
+    },
+    "disableKeys": {
+      "confirm": "Disabilita chiavi",
+      "message": "Disabilitare {count} chiave API dell'utente «{name}»? L'utente non potrà più usare il servizio. | Disabilitare tutte le {count} chiavi API dell'utente «{name}»? L'utente non potrà più usare il servizio.",
+      "title": "Disabilita tutte le chiavi API"
+    },
+    "disabled": "Utente disabilitato",
+    "empty": "Nessun utente trovato",
+    "enable": {
+      "confirm": "Abilita",
+      "message": "Abilitare l'utente «{name}»?",
+      "title": "Abilita utente"
+    },
+    "enabled": "Utente abilitato",
+    "failed": {
+      "disableKeys": "Impossibile disabilitare le chiavi API",
+      "toggleStatus": "Impossibile modificare lo stato dell'utente"
+    },
+    "keyCount": "{count} chiave API | {count} chiavi API",
+    "keysDisabled": "{count} chiave API disabilitata | {count} chiavi API disabilitate",
+    "lastLogin": "Ultimo accesso: {date}",
+    "loadFailed": "Impossibile caricare gli utenti",
+    "loading": "Caricamento utenti...",
+    "neverLoggedIn": "Mai effettuato l'accesso",
+    "noMatch": "Nessun utente corrisponde ai criteri di ricerca.",
+    "noUsers": "Non è stato ancora creato alcun utente.",
+    "searchPlaceholder": "Cerca utenti...",
+    "subtitle": "Gestire gli utenti e le loro chiavi API e consultare le statistiche di utilizzo",
+    "title": "Gestione utenti",
+    "totalCost": "Costo totale: {cost}",
+    "totalKeys": "Chiavi API totali",
+    "totalUsers": "Utenti totali",
+    "users": "Utenti",
+    "viewStats": "Visualizza statistiche di utilizzo"
+  },
+  "notAvailable": "N/D",
+  "requests": "{count} richiesta | {count} richieste",
+  "roles": {
+    "admin": "Amministratore",
+    "user": "Utente"
+  },
+  "status": {
+    "deleted": "Eliminata"
+  },
+  "usage": {
+    "byKey": "Utilizzo per chiave API",
+    "byModel": "Utilizzo per modello",
+    "chart": "Grafico di utilizzo",
+    "chartHint": "Qui verrà mostrato l'andamento giornaliero dell'utilizzo",
+    "chartNote": "(Il grafico può essere integrato con Chart.js, D3.js o una libreria simile)",
+    "dailyTrend": "Andamento giornaliero dell'utilizzo",
+    "empty": "Nessun dato di utilizzo",
+    "emptyHint": "Non è stata ancora effettuata alcuna richiesta API. Creare una chiave API e iniziare a usare il servizio per vedere le statistiche di utilizzo.",
+    "loadFailed": "Impossibile caricare le statistiche di utilizzo",
+    "loading": "Caricamento statistiche di utilizzo...",
+    "periods": {
+      "day": "Ultime 24 ore",
+      "month": "Ultimi 30 giorni",
+      "quarter": "Ultimi 90 giorni",
+      "week": "Ultimi 7 giorni"
+    },
+    "status": {
+      "enabled": "Abilitata",
+      "disabled": "Disabilitata",
+      "deleted": "Eliminata"
+    },
+    "subtitle": "Consultare le statistiche di utilizzo e i costi dell'API",
+    "title": "Statistiche di utilizzo"
+  },
+  "viewKey": {
+    "created": "Creata:",
+    "expires": "Scadenza:",
+    "fullKeyHint": "La chiave API completa viene mostrata solo alla creazione o alla rigenerazione",
+    "hide": "Nascondi",
+    "inputTokens": "Token di input:",
+    "lastUsed": "Ultimo utilizzo:",
+    "notAvailable": "Non disponibile",
+    "outputTokens": "Token di output:",
+    "requests": "Richieste:",
+    "show": "Mostra",
+    "title": "Dettagli della chiave API",
+    "totalCost": "Costo totale:",
+    "usage": "Statistiche di utilizzo"
+  }
+}

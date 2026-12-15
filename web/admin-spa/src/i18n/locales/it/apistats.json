@@ -1,0 +1,243 @@
+{
+  "aggregated": {
+    "multiOnly": "La quota di utilizzo è mostrata solo cercando più chiavi",
+    "otherKeys": "{count} altra chiave | {count} altre chiavi",
+    "title": "Quota di utilizzo"
+  },
+  "copied": "Copiato",
+  "duration": {
+    "days": "{d} g | {d} g",
+    "daysHours": "{d} g {h} h | {d} g {h} h",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m} min",
+    "minutes": "{m} min",
+    "seconds": "{s} s"
+  },
+  "errors": {
+    "allKeysInvalid": "Nessuna chiave API è valida",
+    "batchFailed": "Ricerca multipla non riuscita",
+    "batchModelStatsFailed": "Impossibile caricare le statistiche in blocco per modello",
+    "batchStatsFailed": "Impossibile caricare le statistiche in blocco",
+    "enterKey": "Inserire una chiave API",
+    "enterOneValidKey": "Inserire almeno una chiave API valida",
+    "invalidFormat": "Formato della chiave API non valido: la lunghezza deve essere tra 10 e 512 caratteri",
+    "keyIdFailed": "Impossibile ottenere l'ID della chiave API",
+    "modelStatsFailed": "Impossibile caricare le statistiche per modello",
+    "queryFailed": "Ricerca non riuscita",
+    "statsFailed": "Impossibile caricare le statistiche",
+    "statsFailedCheckKey": "Impossibile caricare le statistiche. Verificare la chiave API"
+  },
+  "input": {
+    "clear": "Cancella input",
+    "description": "Consultare utilizzo e statistiche della propria chiave API",
+    "labelMulti": "Inserire le chiavi API (una per riga o separate da virgole)",
+    "labelSingle": "Inserire la chiave API",
+    "multi": "Aggregata",
+    "multiModeTitle": "Modalità aggregata",
+    "multiTip": "Suggerimento: fino a 30 chiavi API alla volta. Premere Ctrl+Invio per cercare.",
+    "placeholderMulti": "Inserire le chiavi API nei formati:\ncr_xxx\ncr_yyy\noppure\ncr_xxx, cr_yyy",
+    "placeholderSingle": "Inserire la chiave API (cr_...)",
+    "query": "Mostra statistiche",
+    "querying": "Ricerca...",
+    "securityMulti": "Le chiavi API servono solo a consultare le statistiche e non vengono salvate. In modalità aggregata alcune informazioni delle singole chiavi non sono mostrate.",
+    "securitySingle": "La chiave API serve solo a consultare le proprie statistiche e non viene salvata né usata per altri scopi",
+    "single": "Singola",
+    "singleModeTitle": "Modalità singola",
+    "title": "Statistiche di utilizzo"
+  },
+  "limits": {
+    "activeKeys": "Chiavi attive",
+    "allClients": "Tutti i client consentiti",
+    "allModels": "Tutti i modelli consentiti",
+    "clients": "Restrizioni client",
+    "concurrency": "Limite di richieste simultanee",
+    "dailyCost": "Limite di costo giornaliero",
+    "details": "Dettagli delle restrizioni",
+    "invalidKeys": "{count} chiave API non valida | {count} chiavi API non valide",
+    "keysOverview": "Panoramica chiavi API",
+    "models": "Restrizioni sui modelli",
+    "orCost": "I limiti di richieste e di costo valgono separatamente: al raggiungimento di uno dei due scatta il limite di frequenza",
+    "orTokens": "I limiti di richieste e di token valgono separatamente: al raggiungimento di uno dei due scatta il limite di frequenza",
+    "perKeyNote": "Ogni chiave API ha limiti propri, non mostrati in modalità aggregata",
+    "requestsOnly": "È limitato solo il numero di richieste",
+    "restrictedClients": "{count} client consentito | {count} client consentiti",
+    "restrictedList": "Modelli bloccati",
+    "restrictedModels": "{count} modello bloccato | {count} modelli bloccati",
+    "restrictedNote": "Questa chiave API non può accedere ai modelli elencati sopra",
+    "summary": "Riepilogo aggregato",
+    "title": "Limiti",
+    "titleAggregated": "Limiti (modalità aggregata)",
+    "totalCost": "Limite di costo totale",
+    "totalKeys": "Chiavi totali",
+    "totalTokens": "Token totali",
+    "weekdays": {
+      "1": "lunedì",
+      "2": "martedì",
+      "3": "mercoledì",
+      "4": "giovedì",
+      "5": "venerdì",
+      "6": "sabato",
+      "7": "domenica"
+    },
+    "weeklyClaude": "Limite di costo settimanale modelli Claude",
+    "weeklyReset": "Reimpostazione ogni {day} alle {time} (UTC+8)",
+    "window": "Limite per finestra temporale"
+  },
+  "models": {
+    "billed": "Fatturato",
+    "copied": "Nome del modello copiato",
+    "empty": {
+      "alltime": "Nessun utilizzo di modelli",
+      "daily": "Nessun utilizzo di modelli oggi",
+      "monthly": "Nessun utilizzo di modelli questo mese"
+    },
+    "loading": "Caricamento statistiche per modello...",
+    "title": "Utilizzo per modello",
+    "value": {
+      "cacheCreate": "Scrittura cache: {value}",
+      "cacheRead": "Lettura cache: {value}",
+      "input": "Input: {value}",
+      "output": "Output: {value}"
+    }
+  },
+  "officialApi": "API ufficiale",
+  "overview": {
+    "batchSummary": "Riepilogo ricerca multipla",
+    "createdAt": "Creata il",
+    "dedicatedAccount": "Account dedicato",
+    "dedicatedAccountOf": "Account dedicato {platform}",
+    "dedicatedStatus": "Stato degli account dedicati",
+    "expired": "Scaduta",
+    "expiresAfterDays": "Scade {count} giorno dopo il primo utilizzo | Scade {count} giorni dopo il primo utilizzo",
+    "expiresAfterHours": "Scade {count} ora dopo il primo utilizzo | Scade {count} ore dopo il primo utilizzo",
+    "expiresAt": "Data di scadenza",
+    "inactive": "Disabilitata",
+    "invalidKeys": "Chiavi non valide",
+    "keyCount": "{count} chiave | {count} chiavi",
+    "keyInfo": "Chiave API",
+    "liveUpdate": "In tempo reale",
+    "metrics": {
+      "cost": {
+        "daily": "Costo di oggi",
+        "monthly": "Costo del mese"
+      },
+      "inputTokens": {
+        "daily": "Token di input di oggi",
+        "monthly": "Token di input del mese"
+      },
+      "requests": {
+        "daily": "Richieste di oggi",
+        "monthly": "Richieste del mese"
+      },
+      "tokens": {
+        "daily": "Token di oggi",
+        "monthly": "Token del mese"
+      }
+    },
+    "noQuotaData": "Nessun dato di utilizzo della quota",
+    "noWindowInfo": "Nessuna finestra temporale",
+    "notActivated": "In attesa di attivazione",
+    "notRateLimited": "Nessun limite attivo",
+    "permissions": "Permessi",
+    "queriedKeys": "Chiavi cercate",
+    "quotaWindow": "Finestra di quota",
+    "rateLimited": "Frequenza limitata",
+    "rateLimitedFor": "Frequenza limitata · ancora circa {time}",
+    "remaining": "Ancora {time}",
+    "resetIn": "Reimpostazione tra {time}",
+    "serviceRate": "{service}: {rate}x",
+    "serviceRates": "Moltiplicatori per servizio",
+    "sessionWindow": "Finestra di sessione",
+    "statusUnknown": "Stato sconosciuto",
+    "topContributors": "Quota dei primi 3",
+    "totalCost": "Costo totale",
+    "totalRequests": "Richieste totali",
+    "totalTokens": "Token totali",
+    "usageOverview": "Panoramica utilizzo",
+    "validKeys": "Chiavi valide",
+    "weekly": "Settimana"
+  },
+  "page": {
+    "notice": {
+      "dontShowAgain": "Non mostrare più in questa sessione",
+      "ok": "Ho capito",
+      "title": "Avviso"
+    },
+    "periodTitle": "Periodo",
+    "subtitle": "Statistiche di utilizzo della chiave API",
+    "tabs": {
+      "quota": "Carte quota",
+      "stats": "Statistiche",
+      "tutorial": "Tutorial"
+    },
+    "test": {
+      "availableServices": "Servizi disponibili per questa chiave: {services}",
+      "button": "Test",
+      "title": "Testa l'API"
+    },
+    "userLogin": "Accedi"
+  },
+  "perMillion": "{price}/M",
+  "period": {
+    "alltime": "Tutto",
+    "daily": "Oggi",
+    "monthly": "Mese"
+  },
+  "periodLabels": {
+    "alltime": "Da sempre",
+    "daily": "Oggi",
+    "monthly": "Questo mese"
+  },
+  "quota": {
+    "cardNumber": "Numero della carta quota",
+    "cardNumberPlaceholder": "Inserire il numero della carta",
+    "currentKey": "Chiave API attuale: {name}",
+    "failed": "Riscatto non riuscito",
+    "goToKey": "Inserisci chiave API",
+    "history": {
+      "cardTypes": {
+        "combo": "Carta combinata",
+        "quota": "Carta quota",
+        "time": "Carta a tempo"
+      },
+      "empty": "Nessun riscatto",
+      "quota": "Quota +{amount}",
+      "revoked": "Revocata",
+      "time": "Validità +{amount}"
+    },
+    "historyTab": "Cronologia riscatti",
+    "needKey": "Inserire prima la chiave API nella scheda «Statistiche»",
+    "quotaAdded": "Quota aggiunta:",
+    "redeemNow": "Riscatta ora",
+    "redeemTab": "Riscatta una carta",
+    "redeeming": "Riscatto in corso...",
+    "success": "Carta riscattata",
+    "successMessage": "La carta quota è stata riscattata.",
+    "successPartial": "Carta riscattata (in parte troncata)",
+    "timeExtended": "Validità estesa:",
+    "units": {
+      "days": "{n} giorno | {n} giorni",
+      "hours": "{n} ora | {n} ore",
+      "months": "{n} mese | {n} mesi"
+    }
+  },
+  "requestCount": "{n} richiesta | {n} richieste",
+  "services": {
+    "billedCost": "Costo fatturato",
+    "formula": "Fatturato = costo ufficiale × moltiplicatore globale × moltiplicatore chiave",
+    "globalRate": "Globale {rate}x",
+    "globalRateTitle": "Moltiplicatore globale",
+    "keyRate": "Chiave {rate}x",
+    "keyRateTitle": "Moltiplicatore chiave",
+    "title": "Costi per servizio"
+  },
+  "tokens": {
+    "cacheCreate": "Token scrittura cache",
+    "cacheRead": "Token lettura cache",
+    "title": "Ripartizione dei token",
+    "total": {
+      "daily": "Totale di oggi",
+      "monthly": "Totale del mese"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "actions": {
+    "disable": "Disable",
+    "editExpiry": "Change expiration date",
+    "enable": "Enable",
+    "models": "Models",
+    "permanentDelete": "Delete permanently",
+    "renew": "Renew",
+    "restore": "Restore",
+    "viewDetails": "View details",
+    "viewDetailsTitle": "View detailed statistics"
+  },
+  "binding": {
+    "apiDedicated": "🔒 Dedicated (API): {name}",
+    "consoleMissing": "⚠️ Console account not found",
+    "dedicated": "🔒 Dedicated: {name}",
+    "group": "Group: {name}",
+    "missing": "⚠️ {name} (account not found)"
+  },
+  "columns": {
+    "account": "Account",
+    "createdAt": "Created",
+    "creator": "Creator",
+    "deletedAt": "Deleted at",
+    "deletedBy": "Deleted by",
+    "expiresAt": "Expiration date",
+    "indexUpdating": "Index updating",
+    "limits": "Limits",
+    "tags": "Tags"
+  },
+  "confirm": {
+    "batchDelete": {
+      "message": "Delete the {count} selected API key? This action cannot be undone. | Delete the {count} selected API keys? This action cannot be undone.",
+      "title": "Delete selected API keys"
+    },
+    "clearAll": {
+      "confirm": "Clear all",
+      "message": "Permanently delete {count} deleted API key? This action cannot be undone and all related data will be permanently deleted. | Permanently delete all {count} deleted API keys? This action cannot be undone and all related data will be permanently deleted.",
+      "title": "Clear all deleted API keys"
+    },
+    "delete": {
+      "message": "Delete this API key? This action cannot be undone."
+    },
+    "disable": {
+      "confirm": "Disable",
+      "message": "Disable the API key “{name}”? All requests using this key will then return a 401 error.",
+      "title": "Disable API key"
+    },
+    "permanentDelete": {
+      "confirm": "Delete permanently",
+      "message": "Permanently delete this API key? This action cannot be undone and all related data will be permanently deleted.",
+      "title": "Permanently delete API key"
+    },
+    "restore": {
+      "confirm": "Restore",
+      "message": "Restore this API key? It can then be used again.",
+      "title": "Restore API key"
+    }
+  },
+  "costSort": {
+    "calculating": "Sorting by cost. This may take a few seconds...",
+    "customHint": "Click to sort by cost (computed live, may take a few seconds)",
+    "fallback": "The cost sort index for this time range is not ready. Switched to the default sort.",
+    "notInitialized": "Cost sort index not initialized",
+    "ready": "Click to sort by cost (index updated at {time})",
+    "unknown": "Cost sort index status unknown",
+    "updating": "Cost sort index updating...",
+    "updatingRetry": "The cost sort index is being updated. Try again later."
+  },
+  "deleted": {
+    "admin": "Admin",
+    "clearAll": "Clear all deleted ({count})",
+    "empty": "No deleted API keys",
+    "emptyHint": "Deleted API keys appear here.",
+    "loading": "Loading deleted API keys...",
+    "permanentDeleteTitle": "Permanently delete API key",
+    "restoreTitle": "Restore API key"
+  },
+  "export": {
+    "columns": {
+      "activated": "Activated",
+      "activatedAt": "Activated at",
+      "activationDays": "Activation period",
+      "activationUnit": "Activation unit",
+      "allowedClients": "Allowed clients",
+      "apiKey": "API key",
+      "azureOpenaiAccount": "Azure OpenAI dedicated account",
+      "bedrockAccount": "Bedrock dedicated account",
+      "claudeAccount": "Claude dedicated account",
+      "claudeConsoleAccount": "Claude Console account",
+      "clientRestriction": "Client restrictions enabled",
+      "concurrencyLimit": "Concurrency limit",
+      "cost": "Total cost ($)",
+      "createdAt": "Created at",
+      "createdBy": "Creator",
+      "dailyCostLimit": "Daily cost limit ($)",
+      "description": "Description",
+      "droidAccount": "Droid dedicated account",
+      "expirationMode": "Expiration mode",
+      "expiresAt": "Expiration date",
+      "geminiAccount": "Gemini dedicated account",
+      "grokAccount": "Grok dedicated account",
+      "inputTokens": "Input tokens",
+      "lastUsedAccount": "Last used account",
+      "lastUsedAt": "Last used at",
+      "lastUsedType": "Last used account type",
+      "modelRestriction": "Model restrictions enabled",
+      "name": "Name",
+      "openaiAccount": "OpenAI dedicated account",
+      "outputTokens": "Output tokens",
+      "permissions": "Service permissions",
+      "rateLimitRequests": "Requests per window",
+      "rateLimitWindow": "Rate limit window (minutes)",
+      "requests": "Total requests",
+      "restrictedModels": "Restricted models",
+      "status": "Status",
+      "tags": "Tags",
+      "tokenLimit": "Token limit",
+      "tokens": "Tokens",
+      "totalCostLimit": "Total cost limit ($)",
+      "userId": "User ID",
+      "username": "Username"
+    },
+    "customRange": "Custom range",
+    "expirationModes": {
+      "activation": "Activated on first use",
+      "fixed": "Fixed date"
+    },
+    "failed": "Export failed. Try again.",
+    "fileName": "API_Keys_usage_{range}_{timestamp}.xlsx",
+    "modelColumns": {
+      "cost": "Cost ($)",
+      "inputTokens": "Input tokens",
+      "outputTokens": "Output tokens",
+      "requests": "Requests",
+      "tokens": "Tokens"
+    },
+    "none": "None",
+    "sheetName": "Usage statistics",
+    "success": "Usage data exported for {count} API key | Usage data exported for {count} API keys",
+    "units": {
+      "days": "days",
+      "hours": "hours"
+    }
+  },
+  "filters": {
+    "allTags": "All tags",
+    "endDate": "End date",
+    "rangeSeparator": "to",
+    "searchAccount": "Search account...",
+    "searchModes": {
+      "apiKey": "Key name",
+      "bindingAccount": "Bound account"
+    },
+    "searchName": "Search name...",
+    "searchNameOrOwner": "Name or owner...",
+    "searchType": "Select search type",
+    "startDate": "Start date",
+    "timeRange": "Select time range"
+  },
+  "lastUsage": {
+    "deleted": "Deleted",
+    "other": "Other",
+    "unknown": "Unknown account"
+  },
+  "limits": {
+    "daily": "Daily limit",
+    "total": "Total cost limit",
+    "weeklyClaude": "Claude weekly limit",
+    "window": "Window cost",
+    "windowMinutes": "{count}-min window",
+    "windowNotStarted": "Not started"
+  },
+  "list": {
+    "empty": "No API keys",
+    "emptyHint": "Click the button above to create your first API key.",
+    "loading": "Loading API keys..."
+  },
+  "mobile": {
+    "account": "Account",
+    "cumulative": "Cumulative usage",
+    "todayUsage": "Usage today"
+  },
+  "modelStats": {
+    "cacheCreate": "Cache write:",
+    "cacheRead": "Cache read:",
+    "cost": "Cost:",
+    "count": "{count} model | {count} models",
+    "empty": "No model usage data",
+    "emptyHint": "Try another time range or click Refresh to reload the data.",
+    "input": "Input:",
+    "loading": "Loading model statistics...",
+    "output": "Output:",
+    "presets": {
+      "30days": "30 days",
+      "7days": "7 days",
+      "custom": "Custom",
+      "today": "Today"
+    },
+    "requests": "{count} request | {count} requests",
+    "resetTitle": "Reset filters and refresh",
+    "summary": "Totals",
+    "title": "Usage by model",
+    "totalRequests": "Total requests:",
+    "totalTokens": "Total tokens:"
+  },
+  "pagination": {
+    "perPage": "Show",
+    "perPageUnit": "per page"
+  },
+  "relative": {
+    "daysAgo": "{count} day ago | {count} days ago",
+    "hoursAgo": "{count} hour ago | {count} hours ago",
+    "minutesAgo": "{count} minute ago | {count} minutes ago"
+  },
+  "subtitle": "Manage and monitor your API keys",
+  "table": {
+    "expired": "Expired",
+    "neverUsed": "Never used",
+    "noTags": "No tags",
+    "noUsageAccount": "No account used yet",
+    "notActivatedDays": "Not activated ({count} day) | Not activated ({count} days)",
+    "notActivatedHours": "Not activated ({count} hour) | Not activated ({count} hours)",
+    "requestsUnit": "req.",
+    "sharedPool": "Shared pool",
+    "stopped": "Disabled",
+    "useSharedPool": "Uses the shared pool"
+  },
+  "tabs": {
+    "active": "Active",
+    "deleted": "Deleted",
+    "label": "Tabs"
+  },
+  "timeRange": {
+    "30days": "Last 30 days",
+    "7days": "Last 7 days",
+    "all": "All time",
+    "custom": "Custom range",
+    "today": "Today"
+  },
+  "title": "API key management",
+  "toast": {
+    "activated": "API key activated",
+    "batchAllFailed": "None of the API keys could be deleted",
+    "batchDeleteFailed": "Bulk delete failed",
+    "batchDeleted": "{count} API key deleted | {count} API keys deleted",
+    "batchPartialFailed": "{count} key could not be deleted:\n{errors} | {count} keys could not be deleted:\n{errors}",
+    "clearFailed": "Clear failed",
+    "clearPartialFailed": "{count} key could not be cleared | {count} keys could not be cleared",
+    "cleared": "All deleted API keys cleared",
+    "deleteFailed": "Delete failed",
+    "deleted": "API key deleted",
+    "disabled": "API key disabled",
+    "enabled": "API key enabled",
+    "expiryUpdated": "Expiration date updated",
+    "filtersReset": "Filters reset and data refreshed",
+    "loadDeletedFailed": "Failed to load deleted API keys",
+    "loadFailed": "Failed to load API keys",
+    "modelStatsFailed": "Failed to load model statistics",
+    "nothingToClear": "No API keys to clear",
+    "operationFailed": "Operation failed",
+    "permanentDeleteFailed": "Permanent deletion failed",
+    "permanentlyDeleted": "API key permanently deleted",
+    "renewed": "API key renewed",
+    "restoreFailed": "Restore failed",
+    "restored": "API key restored",
+    "selectToDelete": "Select the API keys to delete first",
+    "selectToEdit": "Select the API keys to edit first",
+    "updateFailed": "Update failed",
+    "updated": "API key updated"
+  },
+  "toolbar": {
+    "cancelSelect": "Cancel selection",
+    "create": "Create key",
+    "deleteSelected": "Delete selected ({count})",
+    "editSelected": "Edit selected ({count})",
+    "export": "Export data",
+    "manageTags": "Manage tags",
+    "select": "Select"
+  }
+}

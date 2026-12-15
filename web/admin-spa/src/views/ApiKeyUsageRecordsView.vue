@@ -6,22 +6,24 @@
           class="rounded-full border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
           @click="goBack"
         >
-          ← 返回
+          {{ t('apikeys.usage.back') }}
         </button>
         <div>
           <p class="text-xs font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-400">
-            API Key 请求详情时间线
+            {{ t('apikeys.usage.title') }}
           </p>
           <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">
             {{ apiKeyDisplayName }}
           </h2>
-          <p class="text-xs text-gray-500 dark:text-gray-400">ID: {{ keyId }}</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            {{ t('apikeys.usage.keyId', { id: keyId }) }}
+          </p>
         </div>
       </div>
       <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
         <i class="fas fa-clock text-blue-500" />
         <span v-if="dateRangeHint">{{ dateRangeHint }}</span>
-        <span v-else>显示近 5000 条记录</span>
+        <span v-else>{{ t('apikeys.usage.recentHint', { count: 5000 }) }}</span>
       </div>
     </div>
 
@@ -29,7 +31,9 @@
       <div
         class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
       >
-        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">总请求</p>
+        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">
+          {{ t('apikeys.usage.summary.totalRequests') }}
+        </p>
         <p class="mt-1 text-2xl font-bold text-gray-900 dark:text-gray-100">
           {{ formatNumber(summary.totalRequests) }}
         </p>
@@ -37,7 +41,9 @@
       <div
         class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
       >
-        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">总 Token</p>
+        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">
+          {{ t('apikeys.usage.summary.totalTokens') }}
+        </p>
         <p class="mt-1 text-2xl font-bold text-gray-900 dark:text-gray-100">
           {{ formatNumber(summary.totalTokens) }}
         </p>
@@ -45,7 +51,9 @@
       <div
         class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
       >
-        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">总费用</p>
+        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">
+          {{ t('apikeys.usage.summary.totalCost') }}
+        </p>
         <p class="mt-1 text-2xl font-bold text-yellow-600 dark:text-yellow-400">
           {{ formatCost(summary.totalCost) }}
         </p>
@@ -53,7 +61,9 @@
       <div
         class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900"
       >
-        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">平均费用/次</p>
+        <p class="text-xs uppercase text-gray-500 dark:text-gray-400">
+          {{ t('apikeys.usage.summary.avgCost') }}
+        </p>
         <p class="mt-1 text-2xl font-bold text-gray-900 dark:text-gray-100">
           {{ formatCost(summary.avgCost) }}
         </p>
@@ -68,9 +78,9 @@
           v-model="filters.dateRange"
           class="max-w-[320px]"
           clearable
-          end-placeholder="结束时间"
+          :end-placeholder="t('apikeys.usage.filters.endTime')"
           format="YYYY-MM-DD HH:mm:ss"
-          start-placeholder="开始时间"
+          :start-placeholder="t('apikeys.usage.filters.startTime')"
           type="datetimerange"
           unlink-panels
           value-format="YYYY-MM-DDTHH:mm:ss[Z]"
@@ -81,7 +91,7 @@
           class="w-[180px]"
           clearable
           filterable
-          placeholder="所有模型"
+          :placeholder="t('common.filters.allModels')"
         >
           <el-option
             v-for="modelOption in availableModels"
@@ -96,24 +106,35 @@
           class="w-[220px]"
           clearable
           filterable
-          placeholder="所有账户"
+          :placeholder="t('common.filters.allAccounts')"
         >
           <el-option
             v-for="account in availableAccounts"
             :key="account.id"
-            :label="`${account.name}（${account.accountTypeName}）`"
+            :label="
+              t('apikeys.usage.filters.accountOption', {
+                name: account.name,
+                type: account.accountTypeName
+              })
+            "
             :value="account.id"
           />
         </el-select>
 
-        <el-select v-model="filters.sortOrder" class="w-[140px]" placeholder="排序">
-          <el-option label="时间降序" value="desc" />
-          <el-option label="时间升序" value="asc" />
+        <el-select
+          v-model="filters.sortOrder"
+          class="w-[140px]"
+          :placeholder="t('apikeys.usage.filters.sort')"
+        >
+          <el-option :label="t('apikeys.usage.filters.timeDesc')" value="desc" />
+          <el-option :label="t('apikeys.usage.filters.timeAsc')" value="asc" />
         </el-select>
 
-        <el-button @click="resetFilters"> <i class="fas fa-undo mr-2" /> 重置 </el-button>
+        <el-button @click="resetFilters">
+          <i class="fas fa-undo mr-2" /> {{ t('common.actions.reset') }}
+        </el-button>
         <el-button :loading="exporting" type="primary" @click="exportCsv">
-          <i class="fas fa-file-export mr-2" /> 导出 CSV
+          <i class="fas fa-file-export mr-2" /> {{ t('common.actions.exportCsv') }}
         </el-button>
       </div>
     </div>
@@ -125,7 +146,7 @@
         v-if="loading"
         class="flex items-center justify-center p-10 text-gray-500 dark:text-gray-400"
       >
-        <i class="fas fa-spinner fa-spin mr-2" /> 加载中...
+        <i class="fas fa-spinner fa-spin mr-2" /> {{ t('common.loading') }}
       </div>
       <div v-else>
         <div
@@ -133,7 +154,7 @@
           class="flex flex-col items-center gap-2 p-10 text-gray-500 dark:text-gray-400"
         >
           <i class="fas fa-inbox text-2xl" />
-          <p>暂无记录</p>
+          <p>{{ t('apikeys.usage.empty') }}</p>
         </div>
         <div v-else class="space-y-4">
           <div class="hidden overflow-x-auto md:block">
@@ -143,47 +164,47 @@
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    时间
+                    {{ t('apikeys.usage.columns.time') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    账户
+                    {{ t('apikeys.usage.columns.account') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    模型
+                    {{ t('common.fields.model') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    输入
+                    {{ t('common.fields.input') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    输出
+                    {{ t('common.fields.output') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    缓存(创/读)
+                    {{ t('apikeys.usage.columns.cache') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    总 Token
+                    {{ t('apikeys.usage.summary.totalTokens') }}
                   </th>
                   <th
                     class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    费用
+                    {{ t('common.fields.cost') }}
                   </th>
                   <th
                     class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
                   >
-                    操作
+                    {{ t('common.fields.actions') }}
                   </th>
                 </tr>
               </thead>
@@ -196,9 +217,11 @@
                   </td>
                   <td class="px-4 py-3 text-sm text-gray-800 dark:text-gray-100">
                     <div class="flex flex-col">
-                      <span class="font-semibold">{{ record.accountName || '未知账户' }}</span>
+                      <span class="font-semibold">{{
+                        record.accountName || t('common.fields.unknownAccount')
+                      }}</span>
                       <span class="text-xs text-gray-500 dark:text-gray-400">
-                        {{ record.accountTypeName || '未知渠道' }}
+                        {{ record.accountTypeName || t('common.fields.unknownChannel') }}
                       </span>
                     </div>
                   </td>
@@ -228,7 +251,9 @@
                     {{ record.costFormatted || formatCost(record.cost) }}
                   </td>
                   <td class="whitespace-nowrap px-4 py-3 text-right text-sm">
-                    <el-button size="small" @click="openDetail(record)">详情</el-button>
+                    <el-button size="small" @click="openDetail(record)">{{
+                      t('common.actions.details')
+                    }}</el-button>
                   </td>
                 </tr>
               </tbody>
@@ -244,25 +269,45 @@
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                    {{ record.accountName || '未知账户' }}
+                    {{ record.accountName || t('common.fields.unknownAccount') }}
                   </p>
                   <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ formatDate(record.timestamp) }}
                   </p>
                 </div>
-                <el-button size="small" @click="openDetail(record)">详情</el-button>
+                <el-button size="small" @click="openDetail(record)">{{
+                  t('common.actions.details')
+                }}</el-button>
               </div>
               <div class="mt-3 grid grid-cols-2 gap-2 text-sm text-gray-700 dark:text-gray-300">
-                <div>模型：{{ record.model }}</div>
-                <div>总 Token：{{ formatNumber(record.totalTokens) }}</div>
-                <div>输入：{{ formatNumber(record.inputTokens) }}</div>
-                <div>输出：{{ formatNumber(record.outputTokens) }}</div>
+                <div>{{ t('apikeys.usage.mobile.model', { model: record.model }) }}</div>
                 <div>
-                  缓存创/读：{{ formatNumber(record.cacheCreateTokens) }} /
-                  {{ formatNumber(record.cacheReadTokens) }}
+                  {{
+                    t('apikeys.usage.mobile.totalTokens', {
+                      value: formatNumber(record.totalTokens)
+                    })
+                  }}
+                </div>
+                <div>
+                  {{ t('common.fields.inputValue', { value: formatNumber(record.inputTokens) }) }}
+                </div>
+                <div>
+                  {{ t('common.fields.outputValue', { value: formatNumber(record.outputTokens) }) }}
+                </div>
+                <div>
+                  {{
+                    t('apikeys.usage.mobile.cache', {
+                      create: formatNumber(record.cacheCreateTokens),
+                      read: formatNumber(record.cacheReadTokens)
+                    })
+                  }}
                 </div>
                 <div class="text-yellow-600 dark:text-yellow-400">
-                  费用：{{ record.costFormatted || formatCost(record.cost) }}
+                  {{
+                    t('common.fields.costValue', {
+                      value: record.costFormatted || formatCost(record.cost)
+                    })
+                  }}
                 </div>
               </div>
             </div>
@@ -270,7 +315,7 @@
 
           <div class="flex items-center justify-between px-4 pb-4">
             <div class="text-sm text-gray-500 dark:text-gray-400">
-              共 {{ pagination.totalRecords }} 条记录
+              {{ t('common.pagination.total', pagination.totalRecords) }}
             </div>
             <el-pagination
               background
@@ -295,10 +340,12 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import dayjs from 'dayjs'
 import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { getApiKeyUsageRecordsApi } from '@/utils/http_apis'
 import { showToast, formatNumber, formatDate } from '@/utils/tools'
 import RecordDetailModal from '@/components/apikeys/RecordDetailModal.vue'
 
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 
@@ -407,7 +454,12 @@ const fetchRecords = async (page = pagination.currentPage) => {
     const response = await getApiKeyUsageRecordsApi(keyId.value, buildParams(page))
     syncResponseState(response.data || {})
   } catch (error) {
-    showToast(`加载请求记录失败：${error.message || '未知错误'}`, 'error')
+    showToast(
+      t('apikeys.usage.toast.loadFailed', {
+        error: error.message || t('common.messages.unknownError')
+      }),
+      'error'
+    )
   } finally {
     loading.value = false
   }
@@ -468,22 +520,22 @@ const exportCsv = async () => {
     }
 
     if (aggregated.length === 0) {
-      showToast('没有可导出的记录', 'info')
+      showToast(t('common.messages.nothingToExport'), 'info')
       return
     }
 
     const headers = [
-      '时间',
-      '账户',
-      '渠道',
-      '模型',
-      '输入Token',
-      '输出Token',
-      '缓存创建Token',
-      '缓存读取Token',
-      '总Token',
-      '费用'
-    ]
+      'time',
+      'account',
+      'channel',
+      'model',
+      'inputTokens',
+      'outputTokens',
+      'cacheCreateTokens',
+      'cacheReadTokens',
+      'totalTokens',
+      'cost'
+    ].map((column) => t(`apikeys.usage.csv.${column}`))
 
     const csvRows = [headers.join(',')]
     aggregated.forEach((record) => {
@@ -511,9 +563,14 @@ const exportCsv = async () => {
     link.download = `api-key-${keyId.value}-usage-records.csv`
     link.click()
     URL.revokeObjectURL(url)
-    showToast('导出 CSV 成功', 'success')
+    showToast(t('common.messages.csvExported'), 'success')
   } catch (error) {
-    showToast(`导出失败：${error.message || '未知错误'}`, 'error')
+    showToast(
+      t('apikeys.usage.toast.exportFailed', {
+        error: error.message || t('common.messages.unknownError')
+      }),
+      'error'
+    )
   } finally {
     exporting.value = false
   }

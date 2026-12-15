@@ -1,0 +1,122 @@
+{
+  "accountTrend": {
+    "costAxis": "消耗金額 (USD)",
+    "currentGroup": "目前群組：{group}",
+    "fallbackName": "帳戶 {id}",
+    "groupLabel": "{platform}帳戶",
+    "noData": "暫無帳戶使用資料",
+    "notSelected": "未選擇",
+    "title": "帳戶使用趨勢",
+    "tooltip": "{rank}{label}: {cost} / {value} 次",
+    "top": "顯示消耗排名前 {count} 個帳戶",
+    "total": "共 {count} 個帳戶"
+  },
+  "apiKeysTrend": {
+    "requests": "請求次數",
+    "summary": "共 {count} 個 API Key",
+    "summaryTop": "共 {count} 個 API Key，顯示使用量前 10 個",
+    "title": "API Keys 使用趨勢",
+    "tokens": "Token 數量",
+    "tooltipRequests": "{rank}{label}: {value} 次",
+    "tooltipTokens": "{rank}{label}: {value} tokens ({cost})"
+  },
+  "balance": {
+    "allNormal": "全部正常",
+    "count": "{count} 個",
+    "loadFailed": "載入餘額彙總失敗",
+    "loading": "正在載入...",
+    "lowAccounts": "低餘額帳戶",
+    "lowCount": "低餘額: {value}",
+    "quotaUsage": "配額使用",
+    "title": "帳戶餘額/配額",
+    "todayCost": "今日成本: {value}",
+    "totalCost": "總成本:",
+    "updatedAt": "更新時間: {time}"
+  },
+  "filter": {
+    "autoRefresh": "自動重新整理",
+    "byDay": "按日",
+    "byHour": "按小時",
+    "countdown": "{value}s",
+    "dayRangeTooLong": "日期範圍不能超過 31 天",
+    "endDate": "結束日期",
+    "hourRangeSwitched": "小時粒度下日期範圍不能超過24小時，已切換到近24小時",
+    "hourRangeTooLong": "小時粒度下日期範圍不能超過24小時",
+    "max24h": "最多24小時",
+    "presets": {
+      "dayBefore": "前天",
+      "days30": "30天",
+      "days7": "7天",
+      "last24h": "近24小時",
+      "today": "今日",
+      "yesterday": "昨天"
+    },
+    "rangeSeparator": "至",
+    "refreshNow": "立即重新整理資料",
+    "refreshing": "重新整理中",
+    "startDate": "開始日期",
+    "title": "模型使用分佈與Token使用趨勢"
+  },
+  "models": {
+    "details": "詳細統計資料",
+    "distribution": "Token使用分佈",
+    "noData": "暫無模型使用資料",
+    "requests": "請求數",
+    "share": "占比",
+    "totalTokens": "總Token"
+  },
+  "stats": {
+    "abnormal": "異常: {value}",
+    "active": "活躍: {value}",
+    "cacheCreate": "快取寫入:",
+    "cacheRead": "快取讀取:",
+    "historical": "歷史資料",
+    "input": "輸入:",
+    "normal": "正常: {value}",
+    "output": "輸出:",
+    "paused": "停止調度: {value}",
+    "platformTitle": "{platform}: {count} 個 (正常: {normal})",
+    "rateLimited": "限流: {value}",
+    "realtimeRpm": "即時RPM",
+    "realtimeTpm": "即時TPM",
+    "rpmHint": "每分鐘請求數",
+    "serviceAccounts": "服務帳戶",
+    "systemError": "異常",
+    "systemStatus": "系統狀態",
+    "todayRequests": "今日請求",
+    "todayTokens": "今日Token",
+    "totalApiKeys": "總API Keys",
+    "totalRequests": "總請求: {value}",
+    "totalTokens": "總Token消耗",
+    "tpmHint": "每分鐘Token數",
+    "uptime": "執行時間: {value}",
+    "window": "({value}分鐘)"
+  },
+  "trend": {
+    "cacheCreate": "快取寫入Token",
+    "cacheRead": "快取讀取Token",
+    "cost": "費用 (USD)",
+    "date": "日期",
+    "input": "輸入Token",
+    "output": "輸出Token",
+    "time": "時間",
+    "title": "Token使用趨勢",
+    "tokens": "Token數量",
+    "tooltipRequests": "{label}: {value} 次",
+    "tooltipTokens": "{label}: {value} tokens"
+  },
+  "uptime": {
+    "daysHours": "{days}天 {hours}小時",
+    "hoursMinutes": "{hours}小時 {minutes}分鐘"
+  },
+  "widgets": {
+    "cumulative": "累計",
+    "lastDays": "最近{count}天",
+    "modelDistribution": "模型使用分佈",
+    "requestsCount": "{value} 請求",
+    "requestsLabel": "請求: {value}",
+    "tokenUsage": "Token使用量",
+    "tokensCount": "{value} tokens",
+    "usageTrend": "使用趨勢"
+  }
+}

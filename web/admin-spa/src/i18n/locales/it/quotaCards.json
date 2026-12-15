@@ -1,0 +1,98 @@
+{
+  "createCard": "Crea carta",
+  "createModal": {
+    "count": "Numero di carte",
+    "note": "Nota (facoltativo)",
+    "notePlaceholder": "es. promozione di Capodanno",
+    "quotaAmount": "Importo quota ($)",
+    "timeAmount": "Durata",
+    "title": "Crea carte quota",
+    "type": "Tipo di carta"
+  },
+  "duration": {
+    "days": "{count} g | {count} g",
+    "hours": "{count} h | {count} h",
+    "months": "{count} mese | {count} mesi"
+  },
+  "limits": {
+    "days": "giorni",
+    "maxExpiry": "Validità massima",
+    "maxQuota": "Quota massima",
+    "protection": "Limiti di riscatto"
+  },
+  "messages": {
+    "bulkDeleteConfirm": "Eliminare {count} carta selezionata? | Eliminare le {count} carte selezionate?",
+    "bulkDeleted": "{count} carta eliminata | {count} carte eliminate",
+    "copiedAll": "Tutti i numeri delle carte copiati",
+    "copyFailed": "Copia non riuscita",
+    "createFailed": "Impossibile creare le carte",
+    "created": "{count} carta creata | {count} carte create",
+    "deleteConfirm": "Eliminare la carta {code}?",
+    "deleteTitle": "Elimina carta",
+    "deleted": "Carta eliminata",
+    "downloaded": "File delle carte scaricato",
+    "revoked": "Utilizzo della carta revocato"
+  },
+  "pagination": {
+    "after": "per pagina",
+    "before": "Mostra"
+  },
+  "resultModal": {
+    "copyAll": "Copia tutto",
+    "created": "{count} carta creata | {count} carte create",
+    "download": "Scarica TXT",
+    "title": "Carte create",
+    "warning": "Scaricare o copiare subito i numeri delle carte: dopo la chiusura l'elenco completo non sarà più visibile."
+  },
+  "revokeModal": {
+    "confirm": "Conferma revoca",
+    "reason": "Motivo (facoltativo)",
+    "reasonPlaceholder": "Inserire un motivo"
+  },
+  "selection": {
+    "bulkDelete": "Elimina in blocco",
+    "clear": "Deseleziona",
+    "selected": "{count} carta selezionata | {count} carte selezionate"
+  },
+  "stats": {
+    "redeemed": "Utilizzate",
+    "revoked": "Revocate",
+    "total": "Carte totali",
+    "unused": "Non utilizzate"
+  },
+  "status": {
+    "active": "In vigore",
+    "redeemed": "Utilizzata",
+    "revoked": "Revocata",
+    "unused": "Non utilizzata"
+  },
+  "subtitle": "Gestione di carte quota e carte a tempo: ogni carta utilizzata aumenta la quota dell'utente",
+  "table": {
+    "added": "Aggiunto",
+    "amount": "Quota/durata",
+    "code": "Numero carta",
+    "createdAt": "Creata il",
+    "noCards": "Nessuna carta",
+    "noRedemptions": "Nessun utilizzo di carte",
+    "redeemedAt": "Utilizzata il",
+    "redeemedBy": "Utilizzata da",
+    "revoke": "Revoca dell'utilizzo della carta",
+    "type": "Tipo",
+    "user": "Utente"
+  },
+  "tabs": {
+    "cards": "Carte",
+    "label": "Schede",
+    "redemptions": "Utilizzi delle carte"
+  },
+  "title": "Gestione carte quota",
+  "types": {
+    "combo": "Carta combinata",
+    "quota": "Carta quota",
+    "time": "Carta a tempo"
+  },
+  "units": {
+    "hours": "Ore",
+    "months": "Mesi"
+  }
+}

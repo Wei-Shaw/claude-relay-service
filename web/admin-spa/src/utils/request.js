@@ -1,6 +1,7 @@
 import axios from 'axios'
 
 import { APP_CONFIG, getLoginUrl } from '@/utils/tools'
+import { i18n } from '@/i18n'
 
 const axiosInstance = axios.create({
   baseURL: APP_CONFIG.apiPrefix,
@@ -30,27 +31,44 @@ axiosInstance.interceptors.response.use(
   }
 )
 
+// errors.<code>, or errors.<group>.<code> from a file errors.<group>.json; undefined if unknown
+function codeKey(code) {
+  const { te, tm } = i18n.global
+  if (!code) return undefined
+  const groups = Object.keys(tm('errors')).map((g) => `errors.${g}.${code}`)
+  return [`errors.${code}`, ...groups].find((key) => te(key))
+}
+
+/**
+ * Text to show for a failed request: a known backend code, else the server's message, else the
+ * HTTP status text (errors.http.<status>), else fallback.
+ */
+export function errorMessage(data, status, fallback) {
+  const { t, te } = i18n.global
+  const key = codeKey(data?.code)
+  if (key) return t(key, data.params || {})
+  if (data?.message || data?.error) return data.message || data.error
+  if (status && te(`errors.http.${status}`)) return t(`errors.http.${status}`)
+  return fallback
+}
+
+// A { success: false, code } body gets its message translated; any other body is left as is
+function translated(data) {
+  const key = data?.success === false && codeKey(data.code)
+  return key ? { ...data, message: i18n.global.t(key, data.params || {}) } : data
+}
+
 // 通用请求函数 - 只会 resolve，调用方无需 try-catch
 const request = async (config) => {
   try {
-    return await axiosInstance(config)
+    return translated(await axiosInstance(config))
   } catch (error) {
     console.error('Request failed:', error)
     const data = error.response?.data
-    // 如果后端返回了数据，直接返回（可能是 { success, message } 或 { error, message } 格式）
-    if (data) {
-      if (typeof data.success !== 'undefined') return data
-      // 处理 { error, message } 格式的响应
-      if (data.error || data.message) return { success: false, message: data.message || data.error }
-    }
-    const status = error.response?.status
-    const messages = {
-      401: '未授权，请重新登录',
-      403: '无权限访问',
-      404: '请求的资源不存在',
-      500: '服务器内部错误'
-    }
-    return { success: false, message: messages[status] || error.message || '请求失败' }
+    // 如果后端返回了 { success, message } 格式的数据，直接返回
+    if (data && typeof data.success !== 'undefined') return translated(data)
+    const fallback = error.message || i18n.global.t('errors.requestFailed')
+    return { success: false, message: errorMessage(data, error.response?.status, fallback) }
   }
 }
 

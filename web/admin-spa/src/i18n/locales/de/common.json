@@ -1,0 +1,180 @@
+{
+  "accountSelector": {
+    "dedicated": "Dedizierte Konten ({platform})",
+    "groupLabel": "{name} ({count} Mitglied) | {name} ({count} Mitglieder)",
+    "groups": "Scheduling-Gruppen",
+    "memberCount": "{count} Mitglied | {count} Mitglieder",
+    "noMatch": "Keine passenden Konten gefunden",
+    "searchPlaceholder": "Kontoname suchen...",
+    "sharedPool": "Gemeinsamen Kontopool verwenden"
+  },
+  "accountStatus": {
+    "error": "Fehler",
+    "pending": "Prüfung ausstehend",
+    "quotaExceeded": "Kontingent überschritten",
+    "rateLimited": "Limitiert",
+    "tokenError": "Token-Fehler",
+    "unauthorized": "Nicht autorisiert"
+  },
+  "actions": {
+    "add": "Hinzufügen",
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "clickToCopy": "Zum Kopieren klicken",
+    "close": "Schließen",
+    "confirm": "Bestätigen",
+    "confirmDelete": "Löschen",
+    "continue": "Weiter",
+    "copy": "Kopieren",
+    "create": "Erstellen",
+    "delete": "Löschen",
+    "deleteApiKey": "API-Schlüssel löschen",
+    "details": "Details",
+    "edit": "Bearbeiten",
+    "exportCsv": "CSV exportieren",
+    "more": "Weitere Aktionen",
+    "ok": "OK",
+    "refresh": "Aktualisieren",
+    "reset": "Zurücksetzen",
+    "retry": "Erneut versuchen",
+    "save": "Speichern",
+    "search": "Suchen",
+    "submit": "Senden"
+  },
+  "appTitle": "{siteName} - Verwaltung",
+  "dropdown": {
+    "placeholder": "Auswählen",
+    "selectedCount": "{count} ausgewählt | {count} ausgewählt"
+  },
+  "fields": {
+    "actions": "Aktionen",
+    "adminPanel": "Verwaltung",
+    "allServices": "Alle Dienste",
+    "apiKey": "API-Schlüssel",
+    "balanceValue": "Guthaben: {value}",
+    "cacheCreate": "Cache-Schreiben",
+    "cacheRead": "Cache-Lesen",
+    "cost": "Kosten",
+    "costValue": "Kosten: {value}",
+    "input": "Eingabe",
+    "inputTokens": "Eingabetokens",
+    "inputValue": "Eingabe: {value}",
+    "lastUsed": "Zuletzt verwendet",
+    "model": "Modell",
+    "name": "Name",
+    "output": "Ausgabe",
+    "outputTokens": "Ausgabetokens",
+    "outputValue": "Ausgabe: {value}",
+    "platform": "Plattform",
+    "requests": "Anfragen",
+    "requestsShort": "Anfragen",
+    "status": "Status",
+    "tokens": "Tokens",
+    "totalCost": "Gesamtkosten",
+    "unknownAccount": "Unbekanntes Konto",
+    "unknownChannel": "Unbekannter Kanal",
+    "username": "Benutzername"
+  },
+  "filters": {
+    "all": "Alle",
+    "allAccounts": "Alle Konten",
+    "allModels": "Alle Modelle"
+  },
+  "language": {
+    "loadFailed": "Sprache konnte nicht geladen werden",
+    "select": "Sprache wählen"
+  },
+  "loading": "Wird geladen...",
+  "logo": "Logo",
+  "messages": {
+    "csvExported": "CSV exportiert",
+    "nothingToExport": "Keine Einträge zum Exportieren",
+    "settingsSaved": "Einstellungen gespeichert",
+    "testFailed": "Test fehlgeschlagen",
+    "unknownError": "Unbekannter Fehler"
+  },
+  "modelSelector": {
+    "backToList": "Zurück zur Liste",
+    "custom": "Eigenes Modell...",
+    "placeholder": "Modell-ID eingeben..."
+  },
+  "no": "Nein",
+  "noData": "Keine Daten",
+  "pagination": {
+    "total": "{count} Eintrag | {count} Einträge"
+  },
+  "saving": "Wird gespeichert...",
+  "states": {
+    "creating": "Wird erstellt...",
+    "neverExpires": "Kein Ablauf",
+    "refreshing": "Wird aktualisiert...",
+    "unlimited": "Unbegrenzt",
+    "updating": "Wird aktualisiert..."
+  },
+  "status": {
+    "active": "Aktiv",
+    "disabled": "Deaktiviert",
+    "enabled": "Aktiviert",
+    "error": "Fehler",
+    "normal": "Normal",
+    "success": "Erfolgreich",
+    "unknown": "Unbekannt"
+  },
+  "testModal": {
+    "accountType": "Kontotyp",
+    "aiResponse": "KI-Antwort",
+    "chars": "{count} Zeichen | {count} Zeichen",
+    "connectionFailed": "Verbindung fehlgeschlagen",
+    "currentApiKey": "Aktueller API-Schlüssel",
+    "duration": "Dauer: {seconds} Sek.",
+    "endpoint": "Testendpunkt",
+    "errorDescription": "Keine Verbindung zu {api}",
+    "idleAccount": "Klicken Sie unten auf die Schaltfläche, um die Kontoverbindung zu testen.",
+    "idleApiKey": "Klicken Sie unten auf die Schaltfläche, um die Verbindung des API-Schlüssels zu testen.",
+    "maxTokens": "Max. Ausgabetokens",
+    "model": "Testmodell",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Testprompt eingeben...",
+    "retest": "Erneut testen",
+    "service": "Testdienst",
+    "start": "Test starten",
+    "status": {
+      "error": "Test fehlgeschlagen",
+      "idle": "Bereit",
+      "success": "Test erfolgreich",
+      "testing": "Wird getestet..."
+    },
+    "successAccount": "Das Konto kann {api} erreichen.",
+    "successApiKey": "Der API-Schlüssel kann den Dienst erreichen.",
+    "testing": "Wird getestet...",
+    "testingDescription": "Testanfrage wird gesendet, Antwort wird erwartet",
+    "titleAccount": "Konto-Verbindungstest",
+    "titleApiKey": "API-Schlüssel-Endpunkttest",
+    "waiting": "Warten auf Antwort..."
+  },
+  "theme": {
+    "auto": "Systemstandard",
+    "autoShort": "Auto",
+    "colorScheme": "Farbschema: {name}",
+    "dark": "Dunkler Modus",
+    "darkShort": "Dunkel",
+    "light": "Heller Modus",
+    "lightShort": "Hell",
+    "schemes": {
+      "amber": "Bernstein",
+      "celadon": "Seladon",
+      "cinnabar": "Zinnober",
+      "indigo": "Marineblau",
+      "jade": "Jade",
+      "purple": "Standard",
+      "rouge": "Karmin"
+    },
+    "toggle": "Design wechseln",
+    "toggleTitle": "Design wechseln – {mode}"
+  },
+  "units": {
+    "days": "Tage",
+    "minutes": "{minutes} Min."
+  },
+  "yes": "Ja"
+}

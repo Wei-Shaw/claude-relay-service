@@ -1,0 +1,124 @@
+{
+  "path": "settings",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service",
+        "siteIcon": "",
+        "siteIconData": "",
+        "showAdminButton": true,
+        "apiStatsNotice": { "enabled": true, "title": "", "content": "" },
+        "updatedAt": "2026-12-01T08:30:00.000Z"
+      }
+    },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } },
+    "/admin/check-updates": { "success": true, "data": { "current": "1.1.260", "hasUpdate": false } },
+    "/admin/webhook/config": {
+      "success": true,
+      "config": {
+        "enabled": true,
+        "platforms": [
+          {
+            "id": "p1",
+            "type": "dingtalk",
+            "name": "",
+            "url": "https://oapi-dingtalk.example/robot/send?access_token=abc",
+            "enabled": true,
+            "enableSign": true,
+            "secret": "SEC123"
+          },
+          {
+            "id": "p2",
+            "type": "telegram",
+            "name": "Ops",
+            "enabled": false,
+            "botToken": "123456789:ABCDEFghijk-xyz",
+            "chatId": "",
+            "apiBaseUrl": "https://tg-proxy.example",
+            "proxyUrl": "socks5://127.0.0.1:1080"
+          },
+          {
+            "id": "p3",
+            "type": "smtp",
+            "name": "",
+            "enabled": true,
+            "host": "smtp.example.com",
+            "to": ["admin@example.com"]
+          }
+        ],
+        "notificationTypes": {
+          "accountAnomaly": true,
+          "quotaWarning": false,
+          "systemError": true,
+          "securityAlert": true,
+          "rateLimitRecovery": false,
+          "test": true
+        },
+        "retrySettings": { "maxRetries": 3, "retryDelay": 1000, "timeout": 10000 }
+      }
+    },
+    "/admin/claude-relay-config": {
+      "success": true,
+      "config": {
+        "claudeCodeOnlyEnabled": true,
+        "globalSessionBindingEnabled": true,
+        "sessionBindingErrorMessage": "",
+        "sessionBindingTtlDays": 30,
+        "userMessageQueueEnabled": true,
+        "userMessageQueueDelayMs": 200,
+        "userMessageQueueTimeoutMs": 5000,
+        "concurrentRequestQueueEnabled": true,
+        "concurrentRequestQueueMaxSize": 3,
+        "concurrentRequestQueueMaxSizeMultiplier": 1,
+        "concurrentRequestQueueTimeoutMs": 10000,
+        "requestDetailCaptureEnabled": true,
+        "requestDetailRetentionHours": 96,
+        "requestDetailBodyPreviewEnabled": true,
+        "updatedAt": "2026-12-01T08:30:00.000Z",
+        "updatedBy": "admin"
+      }
+    },
+    "/admin/service-rates": {
+      "success": true,
+      "data": {
+        "baseService": "claude",
+        "rates": { "claude": 1, "codex": 1, "gemini": 0.5, "bedrock": 1, "ccr": 1 },
+        "updatedAt": "2026-12-01T08:30:00.000Z",
+        "updatedBy": "admin"
+      }
+    },
+    "/admin/models/pricing": {
+      "success": true,
+      "data": {
+        "claude-sonnet-4-20250514": {
+          "input_cost_per_token": 0.000003,
+          "output_cost_per_token": 0.000015,
+          "cache_creation_input_token_cost": 0.00000375,
+          "cache_read_input_token_cost": 0.0000003,
+          "max_tokens": 200000
+        },
+        "gemini-2.5-pro": {
+          "input_cost_per_token": 0.00000125,
+          "output_cost_per_token": 0.00001,
+          "max_tokens": 1048576
+        },
+        "gpt-4o-mini": {
+          "input_cost_per_token": 0.00000015,
+          "output_cost_per_token": 0.0000006,
+          "max_tokens": 128000
+        },
+        "deepseek-chat": {
+          "input_cost_per_token": 0.000000005,
+          "output_cost_per_token": 0.0000011,
+          "max_tokens": 64000
+        }
+      }
+    },
+    "/admin/models/pricing/status": {
+      "success": true,
+      "data": { "lastUpdated": "2026-12-01T08:30:00.000Z" }
+    }
+  }
+}

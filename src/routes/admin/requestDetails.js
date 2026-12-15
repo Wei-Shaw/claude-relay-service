@@ -2,6 +2,7 @@ const express = require('express')
 const { authenticateAdmin } = require('../../middleware/auth')
 const requestDetailService = require('../../services/requestDetailService')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 
 const router = express.Router()
 
@@ -71,10 +72,14 @@ router.get('/request-details/:requestId', authenticateAdmin, async (req, res) =>
     const data = await requestDetailService.getRequestDetail(requestId)
 
     if (!data.record) {
-      return res.status(404).json({
-        success: false,
-        error: 'Request detail not found'
-      })
+      return res
+        .status(404)
+        .json(
+          withCode(
+            { success: false, error: 'Request detail not found' },
+            'REQUEST_DETAIL_NOT_FOUND'
+          )
+        )
     }
 
     return res.json({

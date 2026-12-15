@@ -1,0 +1,41 @@
+{
+  "availableVariables": "Verfügbare Variablen: {variables}",
+  "baseUrl": "Anfrage-URL (baseUrl)",
+  "editor": {
+    "fields": "Rückgabefelder des Extractors (optional): {fields}",
+    "subtitle": "Das zurückgegebene Objekt muss request und extractor enthalten; Vorlagenvariablen werden ersetzt",
+    "title": "Extractor-Code",
+    "usePreset": "Beispielvorlage verwenden"
+  },
+  "interval": "Abfrageintervall (Min.)",
+  "listSeparator": ", ",
+  "messages": {
+    "saveFailed": "Speichern fehlgeschlagen",
+    "testDone": "Test abgeschlossen"
+  },
+  "reload": "Neu laden",
+  "save": "Einstellungen speichern",
+  "subtitle": "Mit einem eigenen Skript und Vorlagenvariablen lässt sich jede Guthaben-API anbinden",
+  "test": {
+    "accountId": "Konto-ID",
+    "accountIdPlaceholder": "Kontokennung, optional",
+    "error": "Fehler: {value}",
+    "extra": "Zusätzliche Parameter (extra)",
+    "optional": "Optional",
+    "plan": "Tarif: {value}",
+    "platform": "Plattform",
+    "platformPlaceholder": "z. B. claude",
+    "quota": "Kontingent: {value}",
+    "result": "Testergebnis",
+    "showExtractor": "Extractor-Ausgabe anzeigen",
+    "showResponse": "Rohantwort anzeigen",
+    "subtitle": "Kontokontext angeben (optional), um die Ausgabe des Extractors zu debuggen",
+    "testing": "Wird getestet...",
+    "title": "Skript testen",
+    "unit": "Einheit: {value}"
+  },
+  "timeout": "Zeitüberschreitung (s)",
+  "title": "Guthabenskript-Einstellungen",
+  "token": "Token (optional)",
+  "variables": "Vorlagenvariablen"
+}

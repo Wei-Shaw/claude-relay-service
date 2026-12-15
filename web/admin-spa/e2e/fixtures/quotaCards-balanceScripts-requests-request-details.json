@@ -1,0 +1,120 @@
+{
+  "path": "request-details",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } },
+    "/admin/request-details": {
+      "success": true,
+      "data": {
+        "captureEnabled": true,
+        "retentionHours": 30,
+        "bodyPreviewEnabled": true,
+        "snapshotId": "snap-1",
+        "records": [
+          {
+            "requestId": "req-1",
+            "timestamp": "2026-12-10T08:30:00.000Z",
+            "apiKeyId": "key-1",
+            "apiKeyName": "alice-key",
+            "accountId": "acc-1",
+            "accountName": "claude-main",
+            "accountTypeName": "Claude Official",
+            "model": "claude-sonnet-4-5",
+            "reasoningDisplay": "high",
+            "endpoint": "/v1/messages",
+            "method": "POST",
+            "inputTokens": 1200,
+            "outputTokens": 340,
+            "cacheReadTokens": 5000,
+            "cacheCreateTokens": 800,
+            "cacheHitRate": 71.43,
+            "cost": 0.0421,
+            "durationMs": 2350
+          },
+          {
+            "requestId": "req-2",
+            "timestamp": "2026-12-10T08:31:00.000Z",
+            "apiKeyId": "key-2",
+            "apiKeyName": "bob-key",
+            "accountId": "acc-2",
+            "accountName": "openai-1",
+            "accountTypeName": "OpenAI",
+            "model": "gpt-5",
+            "endpoint": "/v1/responses",
+            "method": "POST",
+            "inputTokens": 900,
+            "outputTokens": 1200,
+            "cacheReadTokens": 0,
+            "cacheCreateTokens": 0,
+            "cacheCreateNotApplicable": true,
+            "cacheHitRate": 0,
+            "cost": 1.5,
+            "durationMs": 5120
+          }
+        ],
+        "pagination": { "currentPage": 1, "pageSize": 50, "totalRecords": 2, "totalPages": 1 },
+        "filters": { "sortOrder": "desc" },
+        "availableFilters": {
+          "apiKeys": [{ "id": "key-1", "name": "alice-key" }],
+          "accounts": [{ "id": "acc-1", "name": "claude-main", "accountTypeName": "Claude" }],
+          "models": ["claude-sonnet-4-5", "gpt-5"],
+          "endpoints": ["/v1/messages", "/v1/responses"]
+        },
+        "summary": {
+          "totalRequests": 2,
+          "inputTokens": 2100,
+          "outputTokens": 1540,
+          "cacheReadTokens": 5000,
+          "cacheCreateTokens": 800,
+          "totalCost": 1.5421,
+          "avgDurationMs": 3735,
+          "cacheHitRate": 63.29,
+          "cacheHitNumerator": 5000,
+          "cacheHitDenominator": 7900
+        }
+      }
+    },
+    "/admin/request-details/req-1": {
+      "success": true,
+      "data": {
+        "bodyPreviewEnabled": true,
+        "record": {
+          "requestId": "req-1",
+          "timestamp": "2026-12-10T08:30:00.000Z",
+          "statusCode": 200,
+          "apiKeyId": "key-1",
+          "apiKeyName": "alice-key",
+          "accountId": "acc-1",
+          "accountName": "claude-main",
+          "accountTypeName": "Claude Official",
+          "model": "claude-sonnet-4-5",
+          "isLongContextRequest": false,
+          "reasoningDisplay": "high",
+          "reasoningSource": "thinking.budget_tokens",
+          "endpoint": "/v1/messages",
+          "method": "POST",
+          "stream": true,
+          "inputTokens": 1200,
+          "outputTokens": 340,
+          "cacheReadTokens": 5000,
+          "cacheCreateTokens": 800,
+          "totalTokens": 7340,
+          "cacheHitRate": 71.43,
+          "cost": 0.0421,
+          "realCost": 0.0421,
+          "costRecomputed": false,
+          "durationMs": 2350,
+          "realCostBreakdown": {
+            "input": 0.0036,
+            "output": 0.0051,
+            "cacheCreate": 0.003,
+            "cacheRead": 0.0015,
+            "total": 0.0132
+          },
+          "requestBodySnapshot": { "preview": "{\"model\":\"claude-sonnet-4-5\",\"max_tokens\":1024}" }
+        }
+      }
+    }
+  }
+}

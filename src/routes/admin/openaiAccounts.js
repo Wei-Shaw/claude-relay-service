@@ -12,6 +12,7 @@ const apiKeyService = require('../../services/apiKeyService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const ProxyHelper = require('../../utils/proxyHelper')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
@@ -98,11 +99,16 @@ router.post('/generate-auth-url', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('生成 OpenAI OAuth URL 失败:', error)
-    return res.status(500).json({
-      success: false,
-      message: '生成授权链接失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '生成授权链接失败',
+          error: error.message
+        },
+        'OAUTH_URL_GENERATE_FAILED'
+      )
+    )
   }
 })
 
@@ -112,19 +118,29 @@ router.post('/exchange-code', authenticateAdmin, async (req, res) => {
     const { code, sessionId } = req.body
 
     if (!code || !sessionId) {
-      return res.status(400).json({
-        success: false,
-        message: '缺少必要参数'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: '缺少必要参数'
+          },
+          'OAUTH_PARAMS_MISSING'
+        )
+      )
     }
 
     // 从 Redis 获取会话数据
     const sessionData = await redis.getOAuthSession(sessionId)
     if (!sessionData) {
-      return res.status(400).json({
-        success: false,
-        message: '会话已过期或无效'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: '会话已过期或无效'
+          },
+          'OAUTH_SESSION_INVALID'
+        )
+      )
     }
 
     // 准备 token 交换请求
@@ -218,11 +234,16 @@ router.post('/exchange-code', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('OpenAI OAuth token exchange failed:', error)
-    return res.status(500).json({
-      success: false,
-      message: '交换授权码失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '交换授权码失败',
+          error: error.message
+        },
+        'OAUTH_CODE_EXCHANGE_FAILED'
+      )
+    )
   }
 })
 
@@ -308,11 +329,16 @@ router.get('/', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('获取 OpenAI 账户列表失败:', error)
-    return res.status(500).json({
-      success: false,
-      message: '获取账户列表失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '获取账户列表失败',
+          error: error.message
+        },
+        'ACCOUNT_LIST_FAILED'
+      )
+    )
   }
 })
 
@@ -335,10 +361,15 @@ router.post('/', authenticateAdmin, async (req, res) => {
     } = req.body
 
     if (!name) {
-      return res.status(400).json({
-        success: false,
-        message: '账户名称不能为空'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: '账户名称不能为空'
+          },
+          'ACCOUNT_NAME_REQUIRED'
+        )
+      )
     }
 
     // 准备账户数据
@@ -432,7 +463,7 @@ router.post('/', authenticateAdmin, async (req, res) => {
           errorResponse.suggestion = '请检查网络连接和代理设置'
         }
 
-        return res.status(400).json(errorResponse)
+        return res.status(400).json(withCode(errorResponse, 'ACCOUNT_CREATE_REFRESH_FAILED'))
       }
     }
 
@@ -467,11 +498,16 @@ router.post('/', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('创建 OpenAI 账户失败:', error)
-    return res.status(500).json({
-      success: false,
-      message: '创建账户失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '创建账户失败',
+          error: error.message
+        },
+        'ACCOUNT_CREATE_FAILED'
+      )
+    )
   }
 })
 
@@ -493,7 +529,12 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
     ) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果更新为分组类型，验证groupId或groupIds
@@ -504,13 +545,18 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
     ) {
       return res
         .status(400)
-        .json({ error: 'Group ID or Group IDs are required for group type accounts' })
+        .json(
+          withCode(
+            { error: 'Group ID or Group IDs are required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     // 获取账户当前信息以处理分组变更
     const currentAccount = await openaiAccountService.getAccount(id)
     if (!currentAccount) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 如果更新了 Refresh Token，需要验证其有效性
@@ -549,11 +595,16 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
             idToken: currentAccount.idToken
           })
 
-          return res.status(400).json({
-            success: false,
-            message: '无法获取 ID Token，请检查 Refresh Token 是否有效',
-            error: 'Invalid refresh token'
-          })
+          return res.status(400).json(
+            withCode(
+              {
+                success: false,
+                message: '无法获取 ID Token，请检查 Refresh Token 是否有效',
+                error: 'Invalid refresh token'
+              },
+              'OPENAI_ID_TOKEN_UNAVAILABLE'
+            )
+          )
         }
 
         logger.success(`Token 验证成功，继续更新账户信息`)
@@ -596,7 +647,7 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
           errorResponse.suggestion = '请检查网络连接和代理设置'
         }
 
-        return res.status(400).json(errorResponse)
+        return res.status(400).json(withCode(errorResponse, 'ACCOUNT_UPDATE_FAILED'))
       }
     }
 
@@ -680,7 +731,9 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: updatedAccount })
   } catch (error) {
     logger.error('❌ Failed to update OpenAI account:', error)
-    return res.status(500).json({ error: 'Failed to update account', message: error.message })
+    return res
+      .status(500)
+      .json(withCode({ error: 'Failed to update account', message: error.message }, error))
   }
 })
 
@@ -691,10 +744,15 @@ router.delete('/:id', authenticateAdmin, async (req, res) => {
 
     const account = await openaiAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: '账户不存在'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: '账户不存在'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // 自动解绑所有绑定的 API Keys
@@ -726,11 +784,16 @@ router.delete('/:id', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('删除 OpenAI 账户失败:', error)
-    return res.status(500).json({
-      success: false,
-      message: '删除账户失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '删除账户失败',
+          error: error.message
+        },
+        'ACCOUNT_DELETE_FAILED'
+      )
+    )
   }
 })
 
@@ -741,10 +804,15 @@ router.put('/:id/toggle', authenticateAdmin, async (req, res) => {
 
     const account = await redis.getOpenAiAccount(id)
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: '账户不存在'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: '账户不存在'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // 切换启用状态
@@ -764,11 +832,16 @@ router.put('/:id/toggle', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('切换 OpenAI 账户状态失败:', error)
-    return res.status(500).json({
-      success: false,
-      message: '切换账户状态失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '切换账户状态失败',
+          error: error.message
+        },
+        'ACCOUNT_STATUS_TOGGLE_FAILED'
+      )
+    )
   }
 })
 
@@ -818,11 +891,16 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
     })
   } catch (error) {
     logger.error('切换 OpenAI 账户调度状态失败:', error)
-    return res.status(500).json({
-      success: false,
-      message: '切换调度状态失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '切换调度状态失败',
+          error: error.message
+        },
+        'ACCOUNT_SCHEDULABLE_TOGGLE_FAILED'
+      )
+    )
   }
 })
 

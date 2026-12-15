@@ -16,6 +16,7 @@ const {
 } = require('../../utils/tokenRefreshLogger')
 const tokenRefreshService = require('../tokenRefreshService')
 const LRUCache = require('../../utils/lruCache')
+const { formatSwitchAt, parseSwitchAt } = require('../../utils/switchAtHelper')
 const { formatDateWithTimezone, getISOStringWithTimezone } = require('../../utils/dateHelper')
 const { isOpus45OrNewer, RATE_LIMITED_MODEL_FAMILIES } = require('../../utils/modelHelper')
 const {
@@ -103,7 +104,8 @@ class ClaudeAccountService {
       interceptWarmup = false, // 拦截预热请求（标题生成、Warmup等）
       disableTempUnavailable = false, // 是否禁用账号级临时冷却（temp_unavailable）
       tempUnavailable503TtlSeconds = null, // 账号级 503 冷却秒数（null 跟随全局）
-      tempUnavailable5xxTtlSeconds = null // 账号级 5xx 冷却秒数（null 跟随全局）
+      tempUnavailable5xxTtlSeconds = null, // 账号级 5xx 冷却秒数（null 跟随全局）
+      switchAt = '' // 用量切换阈值（1-100），空字符串表示关闭
     } = options
 
     const accountId = uuidv4()
@@ -206,6 +208,7 @@ class ClaudeAccountService {
         tempUnavailable5xxTtlSeconds: normalized5xxTtl !== null ? normalized5xxTtl.toString() : ''
       }
     }
+    accountData.switchAt = formatSwitchAt(switchAt)
 
     await redis.setClaudeAccount(accountId, accountData)
 
@@ -600,6 +603,7 @@ class ClaudeAccountService {
             accountType: account.accountType || 'shared', // 兼容旧数据，默认为共享
             priority: parseInt(account.priority) || 50, // 兼容旧数据，默认优先级50
             platform: account.platform || 'claude', // 添加平台标识，用于前端区分
+            switchAt: parseSwitchAt(account.switchAt), // 用量切换阈值，null 表示关闭
             authType, // OAuth 或 Setup Token
             createdAt: account.createdAt,
             lastUsedAt: account.lastUsedAt,
@@ -768,7 +772,8 @@ class ClaudeAccountService {
         'interceptWarmup',
         'disableTempUnavailable',
         'tempUnavailable503TtlSeconds',
-        'tempUnavailable5xxTtlSeconds'
+        'tempUnavailable5xxTtlSeconds',
+        'switchAt'
       ]
       const updatedData = { ...accountData }
       let shouldClearAutoStopFields = false
@@ -793,6 +798,8 @@ class ClaudeAccountService {
           ) {
             const normalizedTtl = normalizeOptionalNonNegativeInteger(value)
             updatedData[field] = normalizedTtl !== null ? normalizedTtl.toString() : ''
+          } else if (field === 'switchAt') {
+            updatedData[field] = formatSwitchAt(value)
           } else if (field === 'subscriptionInfo') {
             // 处理订阅信息更新
             updatedData[field] = typeof value === 'string' ? value : JSON.stringify(value)
@@ -2316,8 +2323,8 @@ class ClaudeAccountService {
 
     const accountData = await redis.getClaudeAccount(accountId)
     if (accountData && Object.keys(accountData).length > 0) {
-      Object.assign(accountData, updates)
-      await redis.setClaudeAccount(accountId, accountData)
+      // 只写入用量字段（hset 合并），避免覆盖期间被其他流程更新的字段（如刷新后的 token）
+      await redis.setClaudeAccount(accountId, updates)
       logger.debug(
         `📊 Updated Claude usage snapshot for account ${accountId}:`,
         Object.keys(updates)

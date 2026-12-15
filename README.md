@@ -346,6 +346,25 @@ docker-compose.yml 已包含：
 - 环境变量预设：通过 ADMIN_USERNAME 和 ADMIN_PASSWORD 设置
 - Docker 部署：查看容器日志 `docker logs claude-relay-service`
 
+### 1.1 多语言 / Languages
+
+管理界面支持 7 种语言：简体中文、繁體中文、English、日本語、Deutsch、Français、Italiano。
+
+- 首次打开时按浏览器语言自动选择；浏览器语言不在上述列表中时显示英文
+- 页面顶部（管理后台、登录页、API 统计页、用户页面）的语言选择器可随时切换，选择保存在浏览器中（localStorage）
+- 简体中文界面的文字与之前一致；原本为英文的用户页面（用户登录、用户面板）现已提供中文
+- 服务端错误返回稳定的 `code` 字段，界面按所选语言显示；原有的中文 `message` 不变，API 中转路由不受影响
+
+添加一种语言：
+
+1. 复制 `web/admin-spa/src/i18n/locales/en/` 为 `locales/<语言代码>/` 并翻译其中的 JSON 文件
+2. 在 `web/admin-spa/src/i18n/locales.js` 的 `LOCALES` 中添加该语言
+3. 在 `web/admin-spa/src/i18n/index.js` 中添加对应的 dayjs 与 Element Plus 语言包
+4. 在 `web/admin-spa/scripts/i18n-check.mjs` 的 `CODES` 中添加语言代码
+5. 运行 `cd web/admin-spa && npm run i18n:check`，检查每种语言的键、参数和复数形式是否一致
+
+术语表见 `web/admin-spa/src/i18n/glossary.md`。
+
 ### 2. 添加Claude账户
 
 这一步比较关键，需要OAuth授权：
@@ -384,6 +403,19 @@ docker-compose.yml 已包含：
 4. 全局环境变量默认值
 
 账户列表会显示“不可路由原因”，包含错误类型、HTTP 状态码、内部冷却总时长、剩余时间和预计恢复时间；点击 `重置状态` 可清除异常状态并恢复参与路由。
+
+### 2.2 按用量百分比切换账号（可选）
+
+**Claude 官方（OAuth）与 Claude Console 账号**的表单中有“用量切换阈值”：关闭（默认）、80 %、90 %、100 % 或 1-100 的自定义值。
+
+- 账号任一配额窗口达到阈值时，新请求改用其他账号，直到该窗口重置（+30 秒）。窗口：OAuth 账号为 5 小时与每周（按模型的周限额只影响对应模型家族），Console 账号为每日额度（按配置时区的零点重置）。
+- 每周窗口按进度判断：从第 2 天起，若按当前速度会在重置前用超 100 %，该账号排在其他账号之后，但仍可使用。
+- 阈值是上限而不是偏好：所有账号都达到阈值时，请求按“无可用账号”报错，不会继续使用超过阈值的账号。
+- 已暂停账号上的粘性会话会切换到其他账号（降级账号上的会话保持不变）；绑定专属账号的 API Key 与强制会话绑定不受影响。
+- 只要有账号设置了阈值，账号列表会显示“用量切换”列（状态、原因、用量条）。
+- 设置了阈值的 OAuth 账号每 5 分钟读取一次配额（`api/oauth/usage`，逐个读取）。
+
+未设置任何阈值时一切不变：调度顺序与原来相同，也不会读取配额。
 
 ### 3. 创建API Key
 

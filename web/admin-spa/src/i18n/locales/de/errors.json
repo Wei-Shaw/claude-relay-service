@@ -1,0 +1,9 @@
+{
+  "requestFailed": "Anfrage fehlgeschlagen",
+  "http": {
+    "401": "Nicht autorisiert, bitte melden Sie sich erneut an",
+    "403": "Zugriff verweigert",
+    "404": "Die angeforderte Ressource existiert nicht",
+    "500": "Interner Serverfehler"
+  }
+}

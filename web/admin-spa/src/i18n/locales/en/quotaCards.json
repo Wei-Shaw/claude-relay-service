@@ -1,0 +1,98 @@
+{
+  "createCard": "Create card",
+  "createModal": {
+    "count": "Number of cards",
+    "note": "Note (optional)",
+    "notePlaceholder": "e.g. New Year promotion",
+    "quotaAmount": "Quota amount ($)",
+    "timeAmount": "Duration",
+    "title": "Create quota cards",
+    "type": "Card type"
+  },
+  "duration": {
+    "days": "{count} day | {count} days",
+    "hours": "{count} hour | {count} hours",
+    "months": "{count} month | {count} months"
+  },
+  "limits": {
+    "days": "days",
+    "maxExpiry": "Max validity",
+    "maxQuota": "Max quota",
+    "protection": "Redemption limits"
+  },
+  "messages": {
+    "bulkDeleteConfirm": "Delete the {count} selected card? | Delete the {count} selected cards?",
+    "bulkDeleted": "{count} card deleted | {count} cards deleted",
+    "copiedAll": "All card numbers copied",
+    "copyFailed": "Copy failed",
+    "createFailed": "Failed to create cards",
+    "created": "{count} card created | {count} cards created",
+    "deleteConfirm": "Delete card {code}?",
+    "deleteTitle": "Delete card",
+    "deleted": "Card deleted",
+    "downloaded": "Card file downloaded",
+    "revoked": "Card use revoked"
+  },
+  "pagination": {
+    "after": "per page",
+    "before": "Show"
+  },
+  "resultModal": {
+    "copyAll": "Copy all",
+    "created": "{count} card created | {count} cards created",
+    "download": "Download TXT",
+    "title": "Cards created",
+    "warning": "Download or copy the card numbers now: once this window is closed, the full list cannot be shown again."
+  },
+  "revokeModal": {
+    "confirm": "Revoke",
+    "reason": "Reason (optional)",
+    "reasonPlaceholder": "Enter a reason"
+  },
+  "selection": {
+    "bulkDelete": "Delete selected",
+    "clear": "Clear selection",
+    "selected": "{count} card selected | {count} cards selected"
+  },
+  "stats": {
+    "redeemed": "Used",
+    "revoked": "Revoked",
+    "total": "Total cards",
+    "unused": "Unused"
+  },
+  "status": {
+    "active": "Valid",
+    "redeemed": "Used",
+    "revoked": "Revoked",
+    "unused": "Unused"
+  },
+  "subtitle": "Manage quota cards and time cards, which users can use to add quota",
+  "table": {
+    "added": "Added",
+    "amount": "Quota/time",
+    "code": "Card number",
+    "createdAt": "Created",
+    "noCards": "No cards",
+    "noRedemptions": "No card use records",
+    "redeemedAt": "Used at",
+    "redeemedBy": "Used by",
+    "revoke": "Revoke card use",
+    "type": "Type",
+    "user": "User"
+  },
+  "tabs": {
+    "cards": "Cards",
+    "label": "Tabs",
+    "redemptions": "Card use history"
+  },
+  "title": "Quota card management",
+  "types": {
+    "combo": "Combo card",
+    "quota": "Quota card",
+    "time": "Time card"
+  },
+  "units": {
+    "hours": "Hours",
+    "months": "Months"
+  }
+}

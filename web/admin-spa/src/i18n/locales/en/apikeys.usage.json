@@ -1,0 +1,47 @@
+{
+  "back": "← Back",
+  "columns": {
+    "account": "Account",
+    "cache": "Cache (write/read)",
+    "time": "Time"
+  },
+  "csv": {
+    "account": "Account",
+    "cacheCreateTokens": "Cache write tokens",
+    "cacheReadTokens": "Cache read tokens",
+    "channel": "Channel",
+    "cost": "Cost",
+    "inputTokens": "Input tokens",
+    "model": "Model",
+    "outputTokens": "Output tokens",
+    "time": "Time",
+    "totalTokens": "Total tokens"
+  },
+  "empty": "No records",
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "endTime": "End time",
+    "sort": "Sort",
+    "startTime": "Start time",
+    "timeAsc": "Oldest first",
+    "timeDesc": "Newest first"
+  },
+  "keyId": "ID: {id}",
+  "mobile": {
+    "cache": "Cache write/read: {create} / {read}",
+    "model": "Model: {model}",
+    "totalTokens": "Total tokens: {value}"
+  },
+  "recentHint": "Showing the latest {count} records",
+  "summary": {
+    "avgCost": "Average cost per request",
+    "totalCost": "Total cost",
+    "totalRequests": "Total requests",
+    "totalTokens": "Total tokens"
+  },
+  "title": "API key request timeline",
+  "toast": {
+    "exportFailed": "Export failed: {error}",
+    "loadFailed": "Failed to load request records: {error}"
+  }
+}

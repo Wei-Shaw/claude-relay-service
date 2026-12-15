@@ -1,0 +1,19 @@
+{
+  "path": "request-details",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } },
+    "/admin/request-details": {
+      "success": true,
+      "data": {
+        "captureEnabled": false,
+        "retentionHours": 6,
+        "bodyPreviewEnabled": false,
+        "records": [],
+        "pagination": { "currentPage": 1, "pageSize": 50, "totalRecords": 0 },
+        "summary": {}
+      }
+    }
+  }
+}

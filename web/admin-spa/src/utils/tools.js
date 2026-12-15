@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n'
+
 // App 配置
 export const APP_CONFIG = {
   basePath: import.meta.env.VITE_APP_BASE_URL || (import.meta.env.DEV ? '/admin/' : '/web/admin/'),
@@ -73,7 +75,7 @@ export const showToast = (message, type = 'info', title = '', duration = 3000) =
 }
 
 // 复制文本到剪贴板
-export const copyText = async (text, successMsg = '已复制') => {
+export const copyText = async (text, successMsg = i18n.global.t('common.utils.copied')) => {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text)
@@ -89,7 +91,7 @@ export const copyText = async (text, successMsg = '已复制') => {
     return true
   } catch (error) {
     console.error('Failed to copy:', error)
-    showToast('复制失败', 'error')
+    showToast(i18n.global.t('common.utils.copyFailed'), 'error')
     return false
   }
 }
@@ -101,7 +103,8 @@ export const formatNumber = (num) => {
   if (absNum >= 1e9) return (num / 1e9).toFixed(2) + 'B'
   if (absNum >= 1e6) return (num / 1e6).toFixed(2) + 'M'
   if (absNum >= 1e3) return (num / 1e3).toFixed(1) + 'K'
-  return num.toLocaleString()
+  // vue-i18n n() takes finite numbers only (NaN gives ''): the rest keeps its toLocaleString()
+  return Number.isFinite(num) ? i18n.global.n(num, 'decimal') : num.toLocaleString()
 }
 
 // 日期格式化
@@ -126,11 +129,12 @@ export const formatRelativeTime = (date) => {
   const diffMins = Math.floor(diffMs / 60000)
   const diffHours = Math.floor(diffMins / 60)
   const diffDays = Math.floor(diffHours / 24)
-  if (diffDays >= 7) return d.toLocaleDateString('zh-CN')
-  if (diffDays > 0) return `${diffDays}天前`
-  if (diffHours > 0) return `${diffHours}小时前`
-  if (diffMins > 0) return `${diffMins}分钟前`
-  return '刚刚'
+  const { t } = i18n.global
+  if (diffDays >= 7) return i18n.global.d(d, 'short')
+  if (diffDays > 0) return t('common.utils.relativeTime.daysAgo', diffDays)
+  if (diffHours > 0) return t('common.utils.relativeTime.hoursAgo', diffHours)
+  if (diffMins > 0) return t('common.utils.relativeTime.minutesAgo', diffMins)
+  return t('common.utils.relativeTime.justNow')
 }
 
 // 字节格式化
@@ -145,14 +149,9 @@ export const formatBytes = (bytes, decimals = 2) => {
 // 日期时间格式化 (简化版)
 export const formatDateTime = (date) => {
   if (!date) return ''
-  return new Date(date).toLocaleString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit'
-  })
+  const d = new Date(date)
+  // Invalid date: d() throws, the old toLocaleString() printed "Invalid Date"
+  return Number.isNaN(d.getTime()) ? String(d) : i18n.global.d(d, 'long')
 }
 
 // 金额格式化

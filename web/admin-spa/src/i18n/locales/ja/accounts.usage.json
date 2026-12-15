@@ -1,0 +1,46 @@
+{
+  "back": "← 戻る",
+  "card": {
+    "cache": "キャッシュ書込/読取：{create} / {read}",
+    "model": "モデル：{value}",
+    "totalTokens": "総トークン数：{value}"
+  },
+  "channel": "チャネル：{name}",
+  "claudeOfficial": "Claude 公式",
+  "columns": {
+    "cache": "キャッシュ（書込/読取）",
+    "time": "日時",
+    "totalTokens": "総トークン数"
+  },
+  "csv": {
+    "cacheCreateTokens": "キャッシュ書き込みトークン",
+    "cacheReadTokens": "キャッシュ読み取りトークン",
+    "inputTokens": "入力トークン",
+    "outputTokens": "出力トークン",
+    "time": "日時",
+    "totalTokens": "総トークン数"
+  },
+  "empty": "記録がありません",
+  "eyebrow": "アカウントのリクエストのタイムライン",
+  "filters": {
+    "allKeys": "すべての API キー",
+    "end": "終了日時",
+    "newest": "新しい順",
+    "oldest": "古い順",
+    "sort": "並べ替え",
+    "start": "開始日時"
+  },
+  "id": "ID: {id}",
+  "latestRecords": "直近 {count} 件の記録を表示",
+  "messages": {
+    "exportFailed": "エクスポートに失敗しました：{error}",
+    "loadFailed": "リクエスト記録の読み込みに失敗しました：{error}"
+  },
+  "summary": {
+    "avgCost": "リクエストあたりの平均コスト",
+    "cost": "総コスト",
+    "requests": "総リクエスト数",
+    "tokens": "総トークン数"
+  },
+  "unknownKey": "不明なキー"
+}

@@ -4,16 +4,16 @@
       <div class="mb-4 flex flex-col gap-4 sm:mb-6">
         <div>
           <h3 class="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100 sm:mb-2 sm:text-xl">
-            API Keys 管理
+            {{ t('apikeys.view.title') }}
           </h3>
           <p class="text-sm text-gray-600 dark:text-gray-400 sm:text-base">
-            管理和监控您的 API 密钥
+            {{ t('apikeys.view.subtitle') }}
           </p>
         </div>
 
         <!-- Tab Navigation -->
         <div class="border-b border-gray-200 dark:border-gray-700">
-          <nav aria-label="Tabs" class="-mb-px flex space-x-8">
+          <nav :aria-label="t('apikeys.view.tabs.label')" class="-mb-px flex space-x-8">
             <button
               :class="[
                 'whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium',
@@ -23,7 +23,7 @@
               ]"
               @click="activeTab = 'active'"
             >
-              活跃 API Keys
+              {{ t('apikeys.view.tabs.active') }}
               <span
                 v-if="apiKeys.length > 0"
                 class="ml-2 rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-900 dark:bg-gray-700 dark:text-gray-100"
@@ -40,7 +40,7 @@
               ]"
               @click="loadDeletedApiKeys"
             >
-              已删除 API Keys
+              {{ t('apikeys.view.tabs.deleted') }}
               <span
                 v-if="deletedApiKeys.length > 0"
                 class="ml-2 rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-900 dark:bg-gray-700 dark:text-gray-100"
@@ -68,7 +68,7 @@
                   icon="fa-calendar-alt"
                   icon-color="text-blue-500"
                   :options="timeRangeDropdownOptions"
-                  placeholder="选择时间范围"
+                  :placeholder="t('apikeys.view.filters.timeRange')"
                   @change="handleTimeRangeChange"
                 />
               </div>
@@ -80,12 +80,12 @@
                   :clearable="true"
                   :default-time="defaultTime"
                   :disabled-date="disabledDate"
-                  end-placeholder="结束日期"
+                  :end-placeholder="t('apikeys.view.filters.endDate')"
                   format="YYYY-MM-DD HH:mm:ss"
                   :model-value="globalDateFilter.customRange"
-                  range-separator="至"
+                  :range-separator="t('apikeys.view.filters.rangeSeparator')"
                   size="small"
-                  start-placeholder="开始日期"
+                  :start-placeholder="t('apikeys.view.filters.startDate')"
                   style="width: 320px; height: 38px"
                   type="datetimerange"
                   :unlink-panels="false"
@@ -105,7 +105,7 @@
                     icon="fa-tags"
                     icon-color="text-purple-500"
                     :options="tagOptions"
-                    placeholder="所有标签"
+                    :placeholder="t('apikeys.view.filters.allTags')"
                   />
                   <span
                     v-if="selectedTagFilter"
@@ -128,7 +128,7 @@
                     icon-color="text-orange-500"
                     :multiple="true"
                     :options="modelOptions"
-                    placeholder="所有模型"
+                    :placeholder="t('common.filters.allModels')"
                   />
                   <span
                     v-if="selectedModels.length > 0"
@@ -147,7 +147,7 @@
                     icon="fa-filter"
                     icon-color="text-cyan-500"
                     :options="searchModeOptions"
-                    placeholder="选择搜索类型"
+                    :placeholder="t('apikeys.view.filters.searchType')"
                   />
                 </div>
                 <div class="group relative flex-1">
@@ -160,10 +160,10 @@
                       class="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 pl-9 text-sm text-gray-700 placeholder-gray-400 shadow-sm transition-all duration-200 hover:border-gray-300 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:placeholder-gray-500 dark:hover:border-gray-500"
                       :placeholder="
                         searchMode === 'bindingAccount'
-                          ? '搜索所属账号...'
+                          ? t('apikeys.view.filters.searchAccount')
                           : isLdapEnabled
-                            ? '搜索名称或所有者...'
-                            : '搜索名称...'
+                            ? t('apikeys.view.filters.searchNameOrOwner')
+                            : t('apikeys.view.filters.searchName')
                       "
                       type="text"
                     />
@@ -197,7 +197,7 @@
                     apiKeysLoading ? 'fa-spinner fa-spin' : 'fa-sync-alt'
                   ]"
                 />
-                <span class="relative">刷新</span>
+                <span class="relative">{{ t('common.actions.refresh') }}</span>
               </button>
 
               <!-- 选择/取消选择按钮 -->
@@ -206,7 +206,11 @@
                 @click="toggleSelectionMode"
               >
                 <i :class="showCheckboxes ? 'fas fa-times' : 'fas fa-check-square'"></i>
-                <span>{{ showCheckboxes ? '取消选择' : '选择' }}</span>
+                <span>{{
+                  showCheckboxes
+                    ? t('apikeys.view.toolbar.cancelSelect')
+                    : t('apikeys.view.toolbar.select')
+                }}</span>
               </button>
 
               <!-- 导出数据按钮 -->
@@ -218,7 +222,7 @@
                   class="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-emerald-500 to-green-500 opacity-0 blur transition duration-300 group-hover:opacity-20"
                 ></div>
                 <i class="fas fa-file-excel relative text-emerald-500" />
-                <span class="relative">导出数据</span>
+                <span class="relative">{{ t('apikeys.view.toolbar.export') }}</span>
               </button>
 
               <!-- 管理标签按钮 -->
@@ -230,7 +234,7 @@
                   class="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 blur transition duration-300 group-hover:opacity-20"
                 ></div>
                 <i class="fas fa-tags relative text-purple-500" />
-                <span class="relative">管理标签</span>
+                <span class="relative">{{ t('apikeys.view.toolbar.manageTags') }}</span>
               </button>
 
               <!-- 批量编辑按钮 - 移到刷新按钮旁边 -->
@@ -243,7 +247,9 @@
                   class="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-500 opacity-0 blur transition duration-300 group-hover:opacity-20"
                 ></div>
                 <i class="fas fa-edit relative text-blue-600 dark:text-blue-400" />
-                <span class="relative">编辑选中 ({{ selectedApiKeys.length }})</span>
+                <span class="relative">{{
+                  t('apikeys.view.toolbar.editSelected', { count: selectedApiKeys.length })
+                }}</span>
               </button>
 
               <!-- 批量删除按钮 - 移到刷新按钮旁边 -->
@@ -256,7 +262,9 @@
                   class="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-red-500 to-pink-500 opacity-0 blur transition duration-300 group-hover:opacity-20"
                 ></div>
                 <i class="fas fa-trash relative text-red-600 dark:text-red-400" />
-                <span class="relative">删除选中 ({{ selectedApiKeys.length }})</span>
+                <span class="relative">{{
+                  t('apikeys.view.toolbar.deleteSelected', { count: selectedApiKeys.length })
+                }}</span>
               </button>
 
               <!-- 创建按钮 -->
@@ -265,14 +273,14 @@
                 @click.stop="openCreateApiKeyModal"
               >
                 <i class="fas fa-plus"></i>
-                <span>创建新 Key</span>
+                <span>{{ t('apikeys.view.toolbar.create') }}</span>
               </button>
             </div>
           </div>
 
           <div v-if="apiKeysLoading" class="py-12 text-center">
             <div class="loading-spinner mx-auto mb-4" />
-            <p class="text-gray-500 dark:text-gray-400">正在加载 API Keys...</p>
+            <p class="text-gray-500 dark:text-gray-400">{{ t('apikeys.view.list.loading') }}</p>
           </div>
 
           <div v-else-if="apiKeys.length === 0" class="py-12 text-center">
@@ -281,8 +289,10 @@
             >
               <i class="fas fa-key text-xl text-gray-400" />
             </div>
-            <p class="text-lg text-gray-500 dark:text-gray-400">暂无 API Keys</p>
-            <p class="mt-2 text-sm text-gray-400">点击上方按钮创建您的第一个 API Key</p>
+            <p class="text-lg text-gray-500 dark:text-gray-400">
+              {{ t('apikeys.view.list.empty') }}
+            </p>
+            <p class="mt-2 text-sm text-gray-400">{{ t('apikeys.view.list.emptyHint') }}</p>
           </div>
 
           <!-- 桌面端表格视图 -->
@@ -312,7 +322,7 @@
                       :class="shouldShowCheckboxes ? 'left-[50px]' : 'left-0'"
                       @click="sortApiKeys('name')"
                     >
-                      名称
+                      {{ t('common.fields.name') }}
                       <i
                         v-if="apiKeysSortBy === 'name'"
                         :class="[
@@ -326,18 +336,18 @@
                     <th
                       class="min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      所属账号
+                      {{ t('apikeys.view.columns.account') }}
                     </th>
                     <th
                       class="min-w-[100px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      标签
+                      {{ t('apikeys.view.columns.tags') }}
                     </th>
                     <th
                       class="min-w-[80px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                       @click="sortApiKeys('status')"
                     >
-                      状态
+                      {{ t('common.fields.status') }}
                       <i
                         v-if="apiKeysSortBy === 'status'"
                         :class="[
@@ -357,7 +367,7 @@
                       :title="costSortTooltip"
                       @click="sortApiKeys('cost')"
                     >
-                      费用
+                      {{ t('common.fields.cost') }}
                       <i
                         v-if="apiKeysSortBy === 'cost'"
                         :class="[
@@ -367,28 +377,32 @@
                         ]"
                       />
                       <i v-else-if="canSortByCost" class="fas fa-sort ml-1 text-gray-400" />
-                      <i v-else class="fas fa-clock ml-1 text-gray-400" title="索引更新中" />
+                      <i
+                        v-else
+                        class="fas fa-clock ml-1 text-gray-400"
+                        :title="t('apikeys.view.columns.indexUpdating')"
+                      />
                     </th>
                     <th
                       class="min-w-[180px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      限制
+                      {{ t('apikeys.view.columns.limits') }}
                     </th>
                     <th
                       class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      Token
+                      {{ t('common.fields.tokens') }}
                     </th>
                     <th
                       class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      请求数
+                      {{ t('common.fields.requests') }}
                     </th>
                     <th
                       class="min-w-[100px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                       @click="sortApiKeys('lastUsedAt')"
                     >
-                      最后使用
+                      {{ t('common.fields.lastUsed') }}
                       <i
                         v-if="apiKeysSortBy === 'lastUsedAt'"
                         :class="[
@@ -403,7 +417,7 @@
                       class="min-w-[100px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                       @click="sortApiKeys('createdAt')"
                     >
-                      创建时间
+                      {{ t('apikeys.view.columns.createdAt') }}
                       <i
                         v-if="apiKeysSortBy === 'createdAt'"
                         :class="[
@@ -418,7 +432,7 @@
                       class="min-w-[100px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                       @click="sortApiKeys('expiresAt')"
                     >
-                      过期时间
+                      {{ t('apikeys.view.columns.expiresAt') }}
                       <i
                         v-if="apiKeysSortBy === 'expiresAt'"
                         :class="[
@@ -432,7 +446,7 @@
                     <th
                       class="operations-column sticky right-0 min-w-[120px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                     >
-                      操作
+                      {{ t('common.fields.actions') }}
                     </th>
                   </tr>
                 </thead>
@@ -468,7 +482,7 @@
                           <!-- 名称 -->
                           <div
                             class="cursor-pointer truncate text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                            title="点击复制"
+                            :title="t('common.actions.clickToCopy')"
                             @click.stop="copyText(key.name)"
                           >
                             {{ key.name }}
@@ -492,7 +506,7 @@
                             class="flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500"
                           >
                             <i class="fas fa-spinner fa-spin mr-1"></i>
-                            加载中...
+                            {{ t('common.loading') }}
                           </div>
                           <!-- 账号数据已加载或无绑定 -->
                           <template v-else>
@@ -505,7 +519,7 @@
                                 class="inline-flex items-center rounded bg-indigo-100 px-1.5 py-0.5 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300"
                               >
                                 <i class="fas fa-brain mr-1 text-[10px]" />
-                                Claude
+                                {{ PLATFORM_NAMES.claude }}
                               </span>
                               <span class="truncate text-gray-600 dark:text-gray-400">
                                 {{ getClaudeBindingInfo(key) }}
@@ -517,7 +531,7 @@
                                 class="inline-flex items-center rounded bg-yellow-100 px-1.5 py-0.5 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300"
                               >
                                 <i class="fas fa-robot mr-1 text-[10px]" />
-                                Gemini
+                                {{ PLATFORM_NAMES.gemini }}
                               </span>
                               <span class="truncate text-gray-600 dark:text-gray-400">
                                 {{ getGeminiBindingInfo(key) }}
@@ -529,7 +543,7 @@
                                 class="inline-flex items-center rounded bg-gray-100 px-1.5 py-0.5 text-gray-700 dark:bg-gray-700 dark:text-gray-300"
                               >
                                 <i class="fa-openai mr-1 text-[10px]" />
-                                OpenAI
+                                {{ PLATFORM_NAMES.openai }}
                               </span>
                               <span class="truncate text-gray-600 dark:text-gray-400">
                                 {{ getOpenAIBindingInfo(key) }}
@@ -544,7 +558,7 @@
                                 class="inline-flex items-center rounded bg-orange-100 px-1.5 py-0.5 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300"
                               >
                                 <i class="fas fa-cloud mr-1 text-[10px]" />
-                                Bedrock
+                                {{ PLATFORM_NAMES.bedrock }}
                               </span>
                               <span class="truncate text-gray-600 dark:text-gray-400">
                                 {{ getBedrockBindingInfo(key) }}
@@ -556,7 +570,7 @@
                                 class="inline-flex items-center rounded bg-cyan-100 px-1.5 py-0.5 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300"
                               >
                                 <i class="fas fa-robot mr-1 text-[10px]" />
-                                Droid
+                                {{ PLATFORM_NAMES.droid }}
                               </span>
                               <span class="truncate text-gray-600 dark:text-gray-400">
                                 {{ getDroidBindingInfo(key) }}
@@ -568,7 +582,7 @@
                                 class="inline-flex items-center rounded bg-zinc-200 px-1.5 py-0.5 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
                               >
                                 <i class="fas fa-bolt mr-1 text-[10px]" />
-                                Grok
+                                {{ PLATFORM_NAMES.grok }}
                               </span>
                               <span class="truncate text-gray-600 dark:text-gray-400">
                                 {{ getGrokBindingInfo(key) }}
@@ -588,7 +602,7 @@
                               class="text-xs text-gray-500 dark:text-gray-400"
                             >
                               <i class="fas fa-share-alt mr-1" />
-                              共享池
+                              {{ t('apikeys.view.table.sharedPool') }}
                             </div>
                           </template>
                         </div>
@@ -606,7 +620,7 @@
                           <span
                             v-if="!key.tags || key.tags.length === 0"
                             class="text-xs text-gray-400"
-                            >无标签</span
+                            >{{ t('apikeys.view.table.noTags') }}</span
                           >
                         </div>
                       </td>
@@ -625,7 +639,9 @@
                               key.isActive ? 'bg-green-500' : 'bg-red-500'
                             ]"
                           />
-                          {{ key.isActive ? '活跃' : '禁用' }}
+                          {{
+                            key.isActive ? t('common.status.active') : t('common.status.disabled')
+                          }}
                         </span>
                       </td>
                       <!-- 费用 -->
@@ -680,7 +696,7 @@
                             <LimitProgressBar
                               v-if="key.weeklyOpusCostLimit > 0"
                               :current="getCachedStats(key.id)?.weeklyOpusCost || 0"
-                              label="Claude 周限制"
+                              :label="t('apikeys.view.limits.weeklyClaude')"
                               :limit="key.weeklyOpusCostLimit"
                               type="opus"
                               variant="compact"
@@ -690,7 +706,7 @@
                             <LimitProgressBar
                               v-if="key.dailyCostLimit > 0"
                               :current="getCachedStats(key.id)?.dailyCost || 0"
-                              label="每日限制"
+                              :label="t('apikeys.view.limits.daily')"
                               :limit="key.dailyCostLimit"
                               type="daily"
                               variant="compact"
@@ -700,7 +716,7 @@
                             <LimitProgressBar
                               v-else-if="key.totalCostLimit > 0"
                               :current="getCachedStats(key.id)?.allTimeCost || 0"
-                              label="总费用限制"
+                              :label="t('apikeys.view.limits.total')"
                               :limit="key.totalCostLimit"
                               type="total"
                               variant="compact"
@@ -719,7 +735,7 @@
                               <!-- 费用进度条 -->
                               <LimitProgressBar
                                 :current="getCachedStats(key.id)?.currentWindowCost || 0"
-                                label="窗口费用"
+                                :label="t('apikeys.view.limits.window')"
                                 :limit="key.rateLimitCost"
                                 type="window"
                                 variant="compact"
@@ -728,7 +744,11 @@
                               <div class="flex items-center justify-between text-[10px]">
                                 <div class="flex items-center gap-1 text-sky-600 dark:text-sky-300">
                                   <i class="fas fa-clock text-[10px]" />
-                                  <span class="font-medium">{{ key.rateLimitWindow }}分钟窗口</span>
+                                  <span class="font-medium">{{
+                                    t('apikeys.view.limits.windowMinutes', {
+                                      count: key.rateLimitWindow
+                                    })
+                                  }}</span>
                                 </div>
                                 <span
                                   class="font-bold"
@@ -743,7 +763,7 @@
                                       ? formatWindowTime(
                                           getCachedStats(key.id)?.windowRemainingSeconds || 0
                                         )
-                                      : '未激活'
+                                      : t('apikeys.view.limits.windowNotStarted')
                                   }}
                                 </span>
                               </div>
@@ -760,7 +780,9 @@
                               class="flex items-center justify-center gap-1.5 py-2 text-gray-500 dark:text-gray-400"
                             >
                               <i class="fas fa-infinity text-base" />
-                              <span class="text-xs font-medium">无限制</span>
+                              <span class="text-xs font-medium">{{
+                                t('common.states.unlimited')
+                              }}</span>
                             </div>
                           </template>
                         </div>
@@ -810,7 +832,9 @@
                             >
                               {{ formatNumber(getCachedStats(key.id).requests || 0) }}
                             </span>
-                            <span class="text-xs text-gray-500">次</span>
+                            <span class="text-xs text-gray-500">{{
+                              t('apikeys.view.table.requestsUnit')
+                            }}</span>
                           </div>
                         </template>
                         <!-- 未加载状态 -->
@@ -828,18 +852,20 @@
                             v-if="key.lastUsedAt"
                             class="cursor-help"
                             style="font-size: 13px"
-                            :title="new Date(key.lastUsedAt).toLocaleString('zh-CN')"
+                            :title="formatLocaleDate(key.lastUsedAt, 'medium')"
                           >
                             {{ formatLastUsed(key.lastUsedAt) }}
                           </span>
-                          <span v-else class="text-gray-400" style="font-size: 13px">从未使用</span>
+                          <span v-else class="text-gray-400" style="font-size: 13px">{{
+                            t('apikeys.view.table.neverUsed')
+                          }}</span>
                           <!-- 最后使用账号 loading 状态 -->
                           <span
                             v-if="key.lastUsedAt && isLastUsageLoading(key.id)"
                             class="mt-1 text-xs text-gray-400 dark:text-gray-500"
                           >
                             <i class="fas fa-spinner fa-spin mr-1"></i>
-                            加载中...
+                            {{ t('common.loading') }}
                           </span>
                           <span
                             v-else-if="hasLastUsageAccount(key)"
@@ -855,7 +881,7 @@
                             </span>
                           </span>
                           <span v-else class="mt-1 text-xs text-gray-400 dark:text-gray-500">
-                            暂无使用账号
+                            {{ t('apikeys.view.table.noUsageAccount') }}
                           </span>
                         </div>
                       </td>
@@ -864,7 +890,7 @@
                         class="whitespace-nowrap px-3 py-3 text-gray-700 dark:text-gray-300"
                         style="font-size: 13px"
                       >
-                        {{ new Date(key.createdAt).toLocaleDateString() }}
+                        {{ formatLocaleDate(key.createdAt, 'short') }}
                       </td>
                       <td
                         class="whitespace-nowrap px-3 py-3 text-sm text-gray-700 dark:text-gray-300"
@@ -877,9 +903,14 @@
                             style="font-size: 13px"
                           >
                             <i class="fas fa-pause-circle mr-1 text-xs" />
-                            未激活 (
-                            {{ key.activationDays || (key.activationUnit === 'hours' ? 24 : 30)
-                            }}{{ key.activationUnit === 'hours' ? '小时' : '天' }})
+                            {{
+                              t(
+                                key.activationUnit === 'hours'
+                                  ? 'apikeys.view.table.notActivatedHours'
+                                  : 'apikeys.view.table.notActivatedDays',
+                                key.activationDays || (key.activationUnit === 'hours' ? 24 : 30)
+                              )
+                            }}
                           </span>
                           <!-- 已设置过期时间 -->
                           <span v-else-if="key.expiresAt">
@@ -890,7 +921,7 @@
                               @click.stop="startEditExpiry(key)"
                             >
                               <i class="fas fa-exclamation-circle mr-1 text-xs" />
-                              已过期
+                              {{ t('apikeys.view.table.expired') }}
                             </span>
                             <span
                               v-else-if="isApiKeyExpiringSoon(key.expiresAt)"
@@ -918,7 +949,7 @@
                             @click.stop="startEditExpiry(key)"
                           >
                             <i class="fas fa-infinity mr-1 text-xs" />
-                            永不过期
+                            {{ t('common.states.neverExpires') }}
                           </span>
                         </div>
                       </td>
@@ -930,16 +961,16 @@
                         <div class="hidden gap-1 2xl:flex">
                           <button
                             class="rounded px-2 py-1 text-xs font-medium text-purple-600 transition-colors hover:bg-purple-50 hover:text-purple-900 dark:hover:bg-purple-900/20"
-                            title="查看详细统计"
+                            :title="t('apikeys.view.actions.viewDetailsTitle')"
                             @click="showUsageDetails(key)"
                           >
                             <i class="fas fa-chart-line" />
-                            <span class="ml-1">详情</span>
+                            <span class="ml-1">{{ t('common.actions.details') }}</span>
                           </button>
                           <button
                             v-if="key && key.id"
                             class="rounded px-2 py-1 text-xs font-medium text-indigo-600 transition-colors hover:bg-indigo-50 hover:text-indigo-900 dark:hover:bg-indigo-900/20"
-                            title="模型使用分布"
+                            :title="t('apikeys.view.modelStats.title')"
                             @click="toggleApiKeyModelStats(key.id)"
                           >
                             <i
@@ -948,15 +979,15 @@
                                 expandedApiKeys[key.id] ? 'fa-chevron-up' : 'fa-chevron-down'
                               ]"
                             />
-                            <span class="ml-1">模型</span>
+                            <span class="ml-1">{{ t('apikeys.view.actions.models') }}</span>
                           </button>
                           <button
                             class="rounded px-2 py-1 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-900 dark:hover:bg-blue-900/20"
-                            title="编辑"
+                            :title="t('common.actions.edit')"
                             @click="openEditApiKeyModal(key)"
                           >
                             <i class="fas fa-edit" />
-                            <span class="ml-1">编辑</span>
+                            <span class="ml-1">{{ t('common.actions.edit') }}</span>
                           </button>
                           <button
                             v-if="
@@ -965,11 +996,11 @@
                                 isApiKeyExpiringSoon(key.expiresAt))
                             "
                             class="rounded px-2 py-1 text-xs font-medium text-green-600 transition-colors hover:bg-green-50 hover:text-green-900 dark:hover:bg-green-900/20"
-                            title="续期"
+                            :title="t('apikeys.view.actions.renew')"
                             @click="openRenewApiKeyModal(key)"
                           >
                             <i class="fas fa-clock" />
-                            <span class="ml-1">续期</span>
+                            <span class="ml-1">{{ t('apikeys.view.actions.renew') }}</span>
                           </button>
                           <button
                             :class="[
@@ -978,19 +1009,27 @@
                                 : 'text-green-600 hover:bg-green-50 hover:text-green-900 dark:hover:bg-green-900/20',
                               'rounded px-2 py-1 text-xs font-medium transition-colors'
                             ]"
-                            :title="key.isActive ? '禁用' : '激活'"
+                            :title="
+                              key.isActive
+                                ? t('apikeys.view.actions.disable')
+                                : t('apikeys.view.actions.enable')
+                            "
                             @click="toggleApiKeyStatus(key)"
                           >
                             <i :class="['fas', key.isActive ? 'fa-ban' : 'fa-check-circle']" />
-                            <span class="ml-1">{{ key.isActive ? '禁用' : '激活' }}</span>
+                            <span class="ml-1">{{
+                              key.isActive
+                                ? t('apikeys.view.actions.disable')
+                                : t('apikeys.view.actions.enable')
+                            }}</span>
                           </button>
                           <button
                             class="rounded px-2 py-1 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-900 dark:hover:bg-red-900/20"
-                            title="删除"
+                            :title="t('common.actions.delete')"
                             @click="deleteApiKey(key.id)"
                           >
                             <i class="fas fa-trash" />
-                            <span class="ml-1">删除</span>
+                            <span class="ml-1">{{ t('common.actions.delete') }}</span>
                           </button>
                         </div>
                         <!-- 小屏幕：常用按钮 + 下拉菜单 -->
@@ -998,7 +1037,7 @@
                           <!-- 始终显示的快捷按钮 -->
                           <button
                             class="rounded px-2 py-1 text-xs font-medium text-purple-600 transition-colors hover:bg-purple-50 hover:text-purple-900 dark:hover:bg-purple-900/20"
-                            title="查看详细统计"
+                            :title="t('apikeys.view.actions.viewDetailsTitle')"
                             @click="showUsageDetails(key)"
                           >
                             <i class="fas fa-chart-line" />
@@ -1006,7 +1045,7 @@
                           <button
                             v-if="key && key.id"
                             class="rounded px-2 py-1 text-xs font-medium text-indigo-600 transition-colors hover:bg-indigo-50 hover:text-indigo-900 dark:hover:bg-indigo-900/20"
-                            title="模型使用分布"
+                            :title="t('apikeys.view.modelStats.title')"
                             @click="toggleApiKeyModelStats(key.id)"
                           >
                             <i
@@ -1028,7 +1067,7 @@
                         <div v-if="!apiKeyModelStats[key.id]" class="py-4 text-center">
                           <div class="loading-spinner mx-auto" />
                           <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                            加载模型统计...
+                            {{ t('apikeys.view.modelStats.loading') }}
                           </p>
                         </div>
                         <div class="space-y-4">
@@ -1038,7 +1077,7 @@
                               class="flex items-center text-sm font-semibold text-gray-700 dark:text-gray-300"
                             >
                               <i class="fas fa-chart-pie mr-2 text-indigo-500" />
-                              模型使用分布
+                              {{ t('apikeys.view.modelStats.title') }}
                             </h5>
                             <div class="flex items-center gap-2">
                               <span
@@ -1047,7 +1086,12 @@
                                 "
                                 class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-500 dark:bg-gray-700 dark:text-gray-400"
                               >
-                                {{ apiKeyModelStats[key.id].length }} 个模型
+                                {{
+                                  t(
+                                    'apikeys.view.modelStats.count',
+                                    apiKeyModelStats[key.id].length
+                                  )
+                                }}
                               </span>
 
                               <!-- API Keys日期筛选器 -->
@@ -1066,7 +1110,7 @@
                                     ]"
                                     @click="setApiKeyDateFilterPreset(option.value, key.id)"
                                   >
-                                    {{ option.label }}
+                                    {{ t(`apikeys.view.modelStats.presets.${option.value}`) }}
                                   </button>
                                 </div>
 
@@ -1076,12 +1120,12 @@
                                   :clearable="true"
                                   :default-time="defaultTime"
                                   :disabled-date="disabledDate"
-                                  end-placeholder="结束日期"
+                                  :end-placeholder="t('apikeys.view.filters.endDate')"
                                   format="YYYY-MM-DD HH:mm:ss"
                                   :model-value="getApiKeyDateFilter(key.id).customRange"
-                                  range-separator="至"
+                                  :range-separator="t('apikeys.view.filters.rangeSeparator')"
                                   size="small"
-                                  start-placeholder="开始日期"
+                                  :start-placeholder="t('apikeys.view.filters.startDate')"
                                   style="width: 280px"
                                   type="datetimerange"
                                   :unlink-panels="false"
@@ -1102,19 +1146,19 @@
                             <div class="mb-3 flex items-center justify-center gap-2">
                               <i class="fas fa-chart-line text-lg text-gray-400" />
                               <p class="text-sm text-gray-500 dark:text-gray-400">
-                                暂无模型使用数据
+                                {{ t('apikeys.view.modelStats.empty') }}
                               </p>
                               <button
                                 class="ml-2 flex items-center gap-1 text-sm text-blue-500 transition-colors hover:text-blue-700"
-                                title="重置筛选条件并刷新"
+                                :title="t('apikeys.view.modelStats.resetTitle')"
                                 @click="resetApiKeyDateFilter(key.id)"
                               >
                                 <i class="fas fa-sync-alt text-xs" />
-                                <span class="text-xs">刷新</span>
+                                <span class="text-xs">{{ t('common.actions.refresh') }}</span>
                               </button>
                             </div>
                             <p class="text-xs text-gray-400">
-                              尝试调整时间范围或点击刷新重新加载数据
+                              {{ t('apikeys.view.modelStats.emptyHint') }}
                             </p>
                           </div>
                           <div
@@ -1136,7 +1180,9 @@
                                   >
                                   <span
                                     class="rounded-full bg-blue-50 px-2 py-1 text-xs text-gray-500 dark:bg-blue-900/30 dark:text-gray-400"
-                                    >{{ stat.requests }} 次请求</span
+                                    >{{
+                                      t('apikeys.view.modelStats.requests', stat.requests)
+                                    }}</span
                                   >
                                 </div>
                               </div>
@@ -1145,7 +1191,7 @@
                                 <div class="flex items-center justify-between text-sm">
                                   <span class="flex items-center text-gray-600 dark:text-gray-400">
                                     <i class="fas fa-coins mr-1 text-xs text-yellow-500" />
-                                    总Token:
+                                    {{ t('apikeys.view.modelStats.totalTokens') }}
                                   </span>
                                   <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                                     formatTokenCount(stat.allTokens)
@@ -1154,7 +1200,7 @@
                                 <div class="flex items-center justify-between text-sm">
                                   <span class="flex items-center text-gray-600 dark:text-gray-400">
                                     <i class="fas fa-dollar-sign mr-1 text-xs text-green-500" />
-                                    费用:
+                                    {{ t('apikeys.view.modelStats.cost') }}
                                   </span>
                                   <span class="font-semibold text-green-600">{{
                                     calculateModelCost(stat)
@@ -1168,7 +1214,7 @@
                                   >
                                     <span class="flex items-center">
                                       <i class="fas fa-arrow-down mr-1 text-green-500" />
-                                      输入:
+                                      {{ t('apikeys.view.modelStats.input') }}
                                     </span>
                                     <span class="font-medium">{{
                                       formatTokenCount(stat.inputTokens)
@@ -1179,7 +1225,7 @@
                                   >
                                     <span class="flex items-center">
                                       <i class="fas fa-arrow-up mr-1 text-blue-500" />
-                                      输出:
+                                      {{ t('apikeys.view.modelStats.output') }}
                                     </span>
                                     <span class="font-medium">{{
                                       formatTokenCount(stat.outputTokens)
@@ -1191,7 +1237,7 @@
                                   >
                                     <span class="flex items-center">
                                       <i class="fas fa-save mr-1" />
-                                      缓存创建:
+                                      {{ t('apikeys.view.modelStats.cacheCreate') }}
                                     </span>
                                     <span class="font-medium">{{
                                       formatTokenCount(stat.cacheCreateTokens)
@@ -1203,7 +1249,7 @@
                                   >
                                     <span class="flex items-center">
                                       <i class="fas fa-download mr-1" />
-                                      缓存读取:
+                                      {{ t('apikeys.view.modelStats.cacheRead') }}
                                     </span>
                                     <span class="font-medium">{{
                                       formatTokenCount(stat.cacheReadTokens)
@@ -1250,11 +1296,11 @@
                                 class="flex items-center font-semibold text-gray-700 dark:text-gray-300"
                               >
                                 <i class="fas fa-calculator mr-2 text-indigo-500" />
-                                总计统计
+                                {{ t('apikeys.view.modelStats.summary') }}
                               </span>
                               <div class="flex gap-4 text-xs">
                                 <span class="text-gray-600 dark:text-gray-400">
-                                  总请求:
+                                  {{ t('apikeys.view.modelStats.totalRequests') }}
                                   <span class="font-semibold text-gray-800 dark:text-gray-200">{{
                                     apiKeyModelStats[key.id].reduce(
                                       (sum, stat) => sum + stat.requests,
@@ -1263,7 +1309,7 @@
                                   }}</span>
                                 </span>
                                 <span class="text-gray-600 dark:text-gray-400">
-                                  总Token:
+                                  {{ t('apikeys.view.modelStats.totalTokens') }}
                                   <span class="font-semibold text-gray-800 dark:text-gray-200">{{
                                     formatTokenCount(
                                       apiKeyModelStats[key.id].reduce(
@@ -1306,7 +1352,7 @@
                   <div>
                     <h4
                       class="cursor-pointer text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                      title="点击复制"
+                      :title="t('common.actions.clickToCopy')"
                       @click.stop="copyText(key.name)"
                     >
                       {{ key.name }}
@@ -1330,7 +1376,7 @@
                       key.isActive ? 'bg-green-500' : 'bg-red-500'
                     ]"
                   />
-                  {{ key.isActive ? '活跃' : '已停用' }}
+                  {{ key.isActive ? t('common.status.active') : t('apikeys.view.table.stopped') }}
                 </span>
               </div>
 
@@ -1345,7 +1391,7 @@
                     class="inline-flex items-center rounded bg-indigo-100 px-2 py-0.5 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300"
                   >
                     <i class="fas fa-brain mr-1" />
-                    Claude
+                    {{ PLATFORM_NAMES.claude }}
                   </span>
                   <span class="text-gray-600 dark:text-gray-400">
                     {{ getClaudeBindingInfo(key) }}
@@ -1357,7 +1403,7 @@
                     class="inline-flex items-center rounded bg-yellow-100 px-2 py-0.5 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300"
                   >
                     <i class="fas fa-robot mr-1" />
-                    Gemini
+                    {{ PLATFORM_NAMES.gemini }}
                   </span>
                   <span class="text-gray-600 dark:text-gray-400">
                     {{ getGeminiBindingInfo(key) }}
@@ -1369,7 +1415,7 @@
                     class="inline-flex items-center rounded bg-gray-100 px-2 py-0.5 text-gray-700 dark:bg-gray-700 dark:text-gray-300"
                   >
                     <i class="fa-openai mr-1" />
-                    OpenAI
+                    {{ PLATFORM_NAMES.openai }}
                   </span>
                   <span class="text-gray-600 dark:text-gray-400">
                     {{ getOpenAIBindingInfo(key) }}
@@ -1381,7 +1427,7 @@
                     class="inline-flex items-center rounded bg-orange-100 px-2 py-0.5 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300"
                   >
                     <i class="fas fa-cloud mr-1" />
-                    Bedrock
+                    {{ PLATFORM_NAMES.bedrock }}
                   </span>
                   <span class="text-gray-600 dark:text-gray-400">
                     {{ getBedrockBindingInfo(key) }}
@@ -1393,7 +1439,7 @@
                     class="inline-flex items-center rounded bg-cyan-100 px-2 py-0.5 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300"
                   >
                     <i class="fas fa-robot mr-1" />
-                    Droid
+                    {{ PLATFORM_NAMES.droid }}
                   </span>
                   <span class="text-gray-600 dark:text-gray-400">
                     {{ getDroidBindingInfo(key) }}
@@ -1405,7 +1451,7 @@
                     class="inline-flex items-center rounded bg-zinc-200 px-2 py-0.5 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200"
                   >
                     <i class="fas fa-bolt mr-1" />
-                    Grok
+                    {{ PLATFORM_NAMES.grok }}
                   </span>
                   <span class="text-gray-600 dark:text-gray-400">
                     {{ getGrokBindingInfo(key) }}
@@ -1425,7 +1471,7 @@
                   class="text-xs text-gray-500 dark:text-gray-400"
                 >
                   <i class="fas fa-share-alt mr-1" />
-                  使用共享池
+                  {{ t('apikeys.view.table.useSharedPool') }}
                 </div>
                 <!-- 显示所有者信息 -->
                 <div v-if="isLdapEnabled && key.ownerDisplayName" class="text-xs text-red-600">
@@ -1440,13 +1486,15 @@
                 <div class="rounded-lg bg-gray-50 p-3 dark:bg-gray-700">
                   <div class="mb-2 flex items-center justify-between">
                     <span class="text-xs text-gray-600 dark:text-gray-400">{{
-                      globalDateFilter.type === 'custom' ? '累计统计' : '今日使用'
+                      globalDateFilter.type === 'custom'
+                        ? t('apikeys.view.mobile.cumulative')
+                        : t('apikeys.view.mobile.todayUsage')
                     }}</span>
                     <button
                       class="text-xs text-blue-600 hover:text-blue-800"
                       @click="showUsageDetails(key)"
                     >
-                      <i class="fas fa-chart-line mr-1" />详情
+                      <i class="fas fa-chart-line mr-1" />{{ t('common.actions.details') }}
                     </button>
                   </div>
                   <div class="grid grid-cols-2 gap-3">
@@ -1459,13 +1507,16 @@
                       </template>
                       <template v-else-if="getCachedStats(key.id)">
                         <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                          {{ formatNumber(getCachedStats(key.id).requests || 0) }} 次
+                          {{ formatNumber(getCachedStats(key.id).requests || 0) }}
+                          {{ t('apikeys.view.table.requestsUnit') }}
                         </p>
                       </template>
                       <template v-else>
                         <p class="text-sm font-semibold text-gray-400">-</p>
                       </template>
-                      <p class="text-xs text-gray-500 dark:text-gray-400">请求</p>
+                      <p class="text-xs text-gray-500 dark:text-gray-400">
+                        {{ t('common.fields.requestsShort') }}
+                      </p>
                     </div>
                     <div>
                       <!-- 费用 - 使用缓存统计 -->
@@ -1482,25 +1533,31 @@
                       <template v-else>
                         <p class="text-sm font-semibold text-gray-400">-</p>
                       </template>
-                      <p class="text-xs text-gray-500 dark:text-gray-400">费用</p>
+                      <p class="text-xs text-gray-500 dark:text-gray-400">
+                        {{ t('common.fields.cost') }}
+                      </p>
                     </div>
                   </div>
                   <div class="mt-2 text-xs text-gray-600 dark:text-gray-400">
                     <div class="flex items-center justify-between">
-                      <span>最后使用</span>
+                      <span>{{ t('common.fields.lastUsed') }}</span>
                       <span class="font-medium text-gray-700 dark:text-gray-300">
-                        {{ key.lastUsedAt ? formatLastUsed(key.lastUsedAt) : '从未使用' }}
+                        {{
+                          key.lastUsedAt
+                            ? formatLastUsed(key.lastUsedAt)
+                            : t('apikeys.view.table.neverUsed')
+                        }}
                       </span>
                     </div>
                     <div class="mt-1 flex items-center justify-between">
-                      <span>账号</span>
+                      <span>{{ t('apikeys.view.mobile.account') }}</span>
                       <!-- 最后使用账号 loading 状态 -->
                       <span
                         v-if="key.lastUsedAt && isLastUsageLoading(key.id)"
                         class="text-gray-400 dark:text-gray-500"
                       >
                         <i class="fas fa-spinner fa-spin mr-1"></i>
-                        加载中...
+                        {{ t('common.loading') }}
                       </span>
                       <span
                         v-else-if="hasLastUsageAccount(key)"
@@ -1516,7 +1573,9 @@
                           ({{ getLastUsageTypeLabel(key) }})
                         </span>
                       </span>
-                      <span v-else class="text-gray-400 dark:text-gray-500">暂无使用账号</span>
+                      <span v-else class="text-gray-400 dark:text-gray-500">{{
+                        t('apikeys.view.table.noUsageAccount')
+                      }}</span>
                     </div>
                   </div>
                 </div>
@@ -1547,7 +1606,7 @@
                     <LimitProgressBar
                       v-if="key.dailyCostLimit > 0"
                       :current="getCachedStats(key.id)?.dailyCost || 0"
-                      label="每日限制"
+                      :label="t('apikeys.view.limits.daily')"
                       :limit="key.dailyCostLimit"
                       type="daily"
                       variant="compact"
@@ -1557,7 +1616,7 @@
                     <LimitProgressBar
                       v-else-if="key.totalCostLimit > 0"
                       :current="getCachedStats(key.id)?.allTimeCost || 0"
-                      label="总费用限制"
+                      :label="t('apikeys.view.limits.total')"
                       :limit="key.totalCostLimit"
                       type="total"
                       variant="compact"
@@ -1576,7 +1635,7 @@
                       <!-- 费用进度条 -->
                       <LimitProgressBar
                         :current="getCachedStats(key.id)?.currentWindowCost || 0"
-                        label="窗口费用"
+                        :label="t('apikeys.view.limits.window')"
                         :limit="key.rateLimitCost"
                         type="window"
                         variant="compact"
@@ -1585,7 +1644,9 @@
                       <div class="flex items-center justify-between text-xs">
                         <div class="flex items-center gap-1.5 text-sky-600 dark:text-sky-300">
                           <i class="fas fa-clock text-xs" />
-                          <span class="font-medium">{{ key.rateLimitWindow }}分钟窗口</span>
+                          <span class="font-medium">{{
+                            t('apikeys.view.limits.windowMinutes', { count: key.rateLimitWindow })
+                          }}</span>
                         </div>
                         <span
                           class="font-bold"
@@ -1600,7 +1661,7 @@
                               ? formatWindowTime(
                                   getCachedStats(key.id)?.windowRemainingSeconds || 0
                                 )
-                              : '未激活'
+                              : t('apikeys.view.limits.windowNotStarted')
                           }}
                         </span>
                       </div>
@@ -1612,7 +1673,7 @@
                       class="flex items-center justify-center gap-1.5 py-2 text-gray-500 dark:text-gray-400"
                     >
                       <i class="fas fa-infinity text-base" />
-                      <span class="text-xs font-medium">无限制</span>
+                      <span class="text-xs font-medium">{{ t('common.states.unlimited') }}</span>
                     </div>
                   </template>
                 </div>
@@ -1621,22 +1682,24 @@
               <!-- 时间信息 -->
               <div class="mb-3 text-xs text-gray-500 dark:text-gray-400">
                 <div class="mb-1 flex justify-between">
-                  <span>创建时间</span>
+                  <span>{{ t('apikeys.view.columns.createdAt') }}</span>
                   <span>{{ formatDate(key.createdAt) }}</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span>过期时间</span>
+                  <span>{{ t('apikeys.view.columns.expiresAt') }}</span>
                   <div class="flex items-center gap-1">
                     <span
                       :class="
                         isApiKeyExpiringSoon(key.expiresAt) ? 'font-semibold text-orange-600' : ''
                       "
                     >
-                      {{ key.expiresAt ? formatDate(key.expiresAt) : '永不过期' }}
+                      {{
+                        key.expiresAt ? formatDate(key.expiresAt) : t('common.states.neverExpires')
+                      }}
                     </span>
                     <button
                       class="inline-flex h-5 w-5 items-center justify-center rounded text-gray-300 transition-all duration-200 hover:bg-blue-50 hover:text-blue-500 dark:hover:bg-blue-900/20"
-                      title="编辑过期时间"
+                      :title="t('apikeys.view.actions.editExpiry')"
                       @click.stop="startEditExpiry(key)"
                     >
                       <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1664,20 +1727,23 @@
               </div>
 
               <!-- 操作按钮 -->
-              <div class="mt-3 flex gap-2 border-t border-gray-100 pt-3 dark:border-gray-600">
+              <div
+                class="mt-3 flex gap-2 border-t border-gray-100 pt-3 dark:border-gray-600"
+                :class="{ 'flex-wrap': wrapsByWord }"
+              >
                 <button
                   class="flex flex-1 items-center justify-center gap-1 rounded-lg bg-blue-50 px-3 py-1.5 text-xs text-blue-600 transition-colors hover:bg-blue-100 dark:bg-blue-900/30 dark:hover:bg-blue-900/50"
                   @click="showUsageDetails(key)"
                 >
                   <i class="fas fa-chart-line" />
-                  查看详情
+                  {{ t('apikeys.view.actions.viewDetails') }}
                 </button>
                 <button
                   class="flex-1 rounded-lg bg-gray-50 px-3 py-1.5 text-xs text-gray-600 transition-colors hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="openEditApiKeyModal(key)"
                 >
                   <i class="fas fa-edit mr-1" />
-                  编辑
+                  {{ t('common.actions.edit') }}
                 </button>
                 <button
                   v-if="
@@ -1688,7 +1754,7 @@
                   @click="openRenewApiKeyModal(key)"
                 >
                   <i class="fas fa-clock mr-1" />
-                  续期
+                  {{ t('apikeys.view.actions.renew') }}
                 </button>
                 <button
                   :class="[
@@ -1700,7 +1766,11 @@
                   @click="toggleApiKeyStatus(key)"
                 >
                   <i :class="['fas', key.isActive ? 'fa-ban' : 'fa-check-circle', 'mr-1']" />
-                  {{ key.isActive ? '禁用' : '激活' }}
+                  {{
+                    key.isActive
+                      ? t('apikeys.view.actions.disable')
+                      : t('apikeys.view.actions.enable')
+                  }}
                 </button>
                 <button
                   class="rounded-lg bg-red-50 px-3 py-1.5 text-xs text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/30 dark:hover:bg-red-900/50"
@@ -1719,10 +1789,12 @@
           >
             <div class="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
               <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
-                共 {{ sortedApiKeys.length }} 条记录
+                {{ t('common.pagination.total', sortedApiKeys.length) }}
               </span>
               <div class="flex items-center gap-2">
-                <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">每页显示</span>
+                <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{{
+                  t('apikeys.view.pagination.perPage')
+                }}</span>
                 <select
                   v-model="pageSize"
                   class="rounded-md border border-gray-200 bg-white px-2 py-1 text-xs text-gray-700 transition-colors hover:border-gray-300 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-500 sm:text-sm"
@@ -1731,7 +1803,9 @@
                     {{ size }}
                   </option>
                 </select>
-                <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">条</span>
+                <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{{
+                  t('apikeys.view.pagination.perPageUnit')
+                }}</span>
               </div>
             </div>
 
@@ -1807,7 +1881,7 @@
         <div v-else-if="activeTab === 'deleted'" class="tab-panel">
           <div v-if="deletedApiKeysLoading" class="py-12 text-center">
             <div class="loading-spinner mx-auto mb-4" />
-            <p class="text-gray-500 dark:text-gray-400">正在加载已删除的 API Keys...</p>
+            <p class="text-gray-500 dark:text-gray-400">{{ t('apikeys.view.deleted.loading') }}</p>
           </div>
 
           <div v-else-if="deletedApiKeys.length === 0" class="py-12 text-center">
@@ -1816,8 +1890,10 @@
             >
               <i class="fas fa-trash text-xl text-gray-400" />
             </div>
-            <p class="text-lg text-gray-500 dark:text-gray-400">暂无已删除的 API Keys</p>
-            <p class="mt-2 text-sm text-gray-400">已删除的 API Keys 会出现在这里</p>
+            <p class="text-lg text-gray-500 dark:text-gray-400">
+              {{ t('apikeys.view.deleted.empty') }}
+            </p>
+            <p class="mt-2 text-sm text-gray-400">{{ t('apikeys.view.deleted.emptyHint') }}</p>
           </div>
 
           <!-- 已删除的 API Keys 表格 -->
@@ -1830,7 +1906,7 @@
                 @click="clearAllDeletedApiKeys"
               >
                 <i class="fas fa-trash-alt mr-2" />
-                清空所有已删除 ({{ deletedApiKeys.length }})
+                {{ t('apikeys.view.deleted.clearAll', { count: deletedApiKeys.length }) }}
               </button>
             </div>
 
@@ -1844,58 +1920,58 @@
                       <th
                         class="name-column sticky left-0 z-20 min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        名称
+                        {{ t('common.fields.name') }}
                       </th>
                       <th
                         class="min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        所属账号
+                        {{ t('apikeys.view.columns.account') }}
                       </th>
                       <th
                         v-if="isLdapEnabled"
                         class="min-w-[120px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        创建者
+                        {{ t('apikeys.view.columns.creator') }}
                       </th>
                       <th
                         class="min-w-[120px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        创建时间
+                        {{ t('apikeys.view.columns.createdAt') }}
                       </th>
                       <th
                         class="min-w-[100px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        删除者
+                        {{ t('apikeys.view.columns.deletedBy') }}
                       </th>
                       <th
                         class="min-w-[100px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        删除时间
+                        {{ t('apikeys.view.columns.deletedAt') }}
                       </th>
                       <th
                         class="min-w-[70px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        费用
+                        {{ t('common.fields.cost') }}
                       </th>
                       <th
                         class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        Token
+                        {{ t('common.fields.tokens') }}
                       </th>
                       <th
                         class="min-w-[80px] px-3 py-4 text-right text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        请求数
+                        {{ t('common.fields.requests') }}
                       </th>
                       <th
                         class="min-w-[100px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        最后使用
+                        {{ t('common.fields.lastUsed') }}
                       </th>
                       <th
                         class="operations-column sticky right-0 min-w-[140px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                       >
-                        操作
+                        {{ t('common.fields.actions') }}
                       </th>
                     </tr>
                   </thead>
@@ -1911,7 +1987,7 @@
                           <div class="min-w-0">
                             <div
                               class="cursor-pointer truncate text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                              title="点击复制"
+                              :title="t('common.actions.clickToCopy')"
                               @click.stop="copyText(key.name)"
                             >
                               {{ key.name }}
@@ -1928,7 +2004,7 @@
                               class="inline-flex items-center rounded bg-blue-100 px-1.5 py-0.5 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
                             >
                               <i class="fas fa-robot mr-1 text-[10px]" />
-                              Claude OAuth
+                              {{ PLATFORM_NAMES.claudeOauth }}
                             </span>
                           </div>
                           <!-- Claude Console 绑定 -->
@@ -1940,7 +2016,7 @@
                               class="inline-flex items-center rounded bg-green-100 px-1.5 py-0.5 text-green-700 dark:bg-green-900/30 dark:text-green-300"
                             >
                               <i class="fas fa-terminal mr-1 text-[10px]" />
-                              Claude Console
+                              {{ PLATFORM_NAMES.claudeConsole }}
                             </span>
                           </div>
                           <!-- Gemini 绑定 -->
@@ -1952,13 +2028,13 @@
                               class="inline-flex items-center rounded bg-purple-100 px-1.5 py-0.5 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
                             >
                               <i class="fa-google mr-1 text-[10px]" />
-                              Gemini
+                              {{ PLATFORM_NAMES.gemini }}
                             </span>
                           </div>
                           <!-- 共享池 -->
                           <div v-else class="text-xs text-gray-500 dark:text-gray-400">
                             <i class="fas fa-share-alt mr-1" />
-                            共享池
+                            {{ t('apikeys.view.table.sharedPool') }}
                           </div>
                         </div>
                       </td>
@@ -1967,7 +2043,7 @@
                         <div class="text-xs">
                           <span v-if="key.createdBy === 'admin'" class="text-blue-600">
                             <i class="fas fa-user-shield mr-1 text-xs" />
-                            管理员
+                            {{ t('apikeys.view.deleted.admin') }}
                           </span>
                           <span v-else-if="key.userUsername" class="text-green-600">
                             <i class="fas fa-user mr-1 text-xs" />
@@ -1975,7 +2051,7 @@
                           </span>
                           <span v-else class="text-gray-500 dark:text-gray-400">
                             <i class="fas fa-question-circle mr-1 text-xs" />
-                            未知
+                            {{ t('common.status.unknown') }}
                           </span>
                         </div>
                       </td>
@@ -2037,7 +2113,9 @@
                           >
                             {{ formatNumber(key.usage?.total?.requests || 0) }}
                           </span>
-                          <span class="text-xs text-gray-500">次</span>
+                          <span class="text-xs text-gray-500">{{
+                            t('apikeys.view.table.requestsUnit')
+                          }}</span>
                         </div>
                       </td>
                       <!-- 最后使用 -->
@@ -2050,18 +2128,20 @@
                             v-if="key.lastUsedAt"
                             class="cursor-help"
                             style="font-size: 13px"
-                            :title="new Date(key.lastUsedAt).toLocaleString('zh-CN')"
+                            :title="formatLocaleDate(key.lastUsedAt, 'medium')"
                           >
                             {{ formatLastUsed(key.lastUsedAt) }}
                           </span>
-                          <span v-else class="text-gray-400" style="font-size: 13px">从未使用</span>
+                          <span v-else class="text-gray-400" style="font-size: 13px">{{
+                            t('apikeys.view.table.neverUsed')
+                          }}</span>
                           <!-- 最后使用账号 loading 状态 -->
                           <span
                             v-if="key.lastUsedAt && isLastUsageLoading(key.id)"
                             class="mt-1 text-xs text-gray-400 dark:text-gray-500"
                           >
                             <i class="fas fa-spinner fa-spin mr-1"></i>
-                            加载中...
+                            {{ t('common.loading') }}
                           </span>
                           <span
                             v-else-if="hasLastUsageAccount(key)"
@@ -2077,7 +2157,7 @@
                             </span>
                           </span>
                           <span v-else class="mt-1 text-xs text-gray-400 dark:text-gray-500">
-                            暂无使用账号
+                            {{ t('apikeys.view.table.noUsageAccount') }}
                           </span>
                         </div>
                       </td>
@@ -2086,19 +2166,19 @@
                           <button
                             v-if="key.canRestore"
                             class="rounded-lg bg-green-50 px-3 py-1.5 text-xs font-medium text-green-600 transition-colors hover:bg-green-100 dark:bg-green-900/30 dark:text-green-400 dark:hover:bg-green-900/50"
-                            title="恢复 API Key"
+                            :title="t('apikeys.view.deleted.restoreTitle')"
                             @click="restoreApiKey(key.id)"
                           >
                             <i class="fas fa-undo mr-1" />
-                            恢复
+                            {{ t('apikeys.view.actions.restore') }}
                           </button>
                           <button
                             class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/30 dark:text-red-400 dark:hover:bg-red-900/50"
-                            title="彻底删除 API Key"
+                            :title="t('apikeys.view.deleted.permanentDeleteTitle')"
                             @click="permanentDeleteApiKey(key.id)"
                           >
                             <i class="fas fa-times mr-1" />
-                            彻底删除
+                            {{ t('apikeys.view.actions.permanentDelete') }}
                           </button>
                         </div>
                       </td>
@@ -2194,6 +2274,8 @@
 <script setup>
 import { ref, reactive, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { useWrapsByWord } from '@/i18n/useWrapsByWord'
 import { showToast, copyText, formatNumber, formatDate } from '@/utils/tools'
 
 import * as httpApis from '@/utils/http_apis'
@@ -2212,8 +2294,18 @@ import LimitProgressBar from '@/components/apikeys/LimitProgressBar.vue'
 import CustomDropdown from '@/components/common/CustomDropdown.vue'
 import ActionDropdown from '@/components/common/ActionDropdown.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
+import {
+  buildExportRow,
+  exportCellStyle,
+  exportColumnWidth,
+  exportHeader,
+  exportHeaderStyle
+} from '@/utils/apiKeysExport'
 
 // 响应式数据
+const { t, d } = useI18n()
+// Mobile card buttons go to a second line instead of overflowing the card
+const wrapsByWord = useWrapsByWord()
 const router = useRouter()
 const authStore = useAuthStore()
 const apiKeys = ref([])
@@ -2256,11 +2348,11 @@ const toggleSelectionMode = () => {
 
 // 时间范围下拉选项
 const timeRangeDropdownOptions = computed(() => [
-  { value: 'today', label: '今日', icon: 'fa-calendar-day' },
-  { value: '7days', label: '最近7天', icon: 'fa-calendar-week' },
-  { value: '30days', label: '最近30天', icon: 'fa-calendar-alt' },
-  { value: 'all', label: '全部时间', icon: 'fa-infinity' },
-  { value: 'custom', label: '自定义范围', icon: 'fa-calendar-check' }
+  { value: 'today', label: t('apikeys.view.timeRange.today'), icon: 'fa-calendar-day' },
+  { value: '7days', label: t('apikeys.view.timeRange.7days'), icon: 'fa-calendar-week' },
+  { value: '30days', label: t('apikeys.view.timeRange.30days'), icon: 'fa-calendar-alt' },
+  { value: 'all', label: t('apikeys.view.timeRange.all'), icon: 'fa-infinity' },
+  { value: 'custom', label: t('apikeys.view.timeRange.custom'), icon: 'fa-calendar-check' }
 ])
 
 // Tab management
@@ -2328,12 +2420,16 @@ const availableModels = ref([])
 const searchKeyword = ref('')
 const searchMode = ref('apiKey')
 const searchModeOptions = computed(() => [
-  { value: 'apiKey', label: '按Key名称', icon: 'fa-key' },
-  { value: 'bindingAccount', label: '按所属账号', icon: 'fa-id-badge' }
+  { value: 'apiKey', label: t('apikeys.view.filters.searchModes.apiKey'), icon: 'fa-key' },
+  {
+    value: 'bindingAccount',
+    label: t('apikeys.view.filters.searchModes.bindingAccount'),
+    icon: 'fa-id-badge'
+  }
 ])
 
 const tagOptions = computed(() => {
-  const options = [{ value: '', label: '所有标签', icon: 'fa-asterisk' }]
+  const options = [{ value: '', label: t('apikeys.view.filters.allTags'), icon: 'fa-asterisk' }]
   availableTags.value.forEach((tag) => {
     options.push({ value: tag, label: tag, icon: 'fa-tag' })
   })
@@ -2390,16 +2486,16 @@ const confirmModalConfig = ref({
   title: '',
   message: '',
   type: 'primary',
-  confirmText: '确认',
-  cancelText: '取消'
+  confirmText: '',
+  cancelText: ''
 })
 const confirmResolve = ref(null)
 
 const showConfirm = (
   title,
   message,
-  confirmText = '确认',
-  cancelText = '取消',
+  confirmText = t('common.actions.confirm'),
+  cancelText = t('common.actions.cancel'),
   type = 'primary'
 ) => {
   return new Promise((resolve) => {
@@ -2751,7 +2847,7 @@ const loadApiKeys = async (clearStatsCache = true) => {
       loadPageLastUsage()
     }
   } catch {
-    showToast('加载 API Keys 失败', 'error')
+    showToast(t('apikeys.view.toast.loadFailed'), 'error')
   } finally {
     apiKeysLoading.value = false
   }
@@ -2819,7 +2915,7 @@ const loadPageStats = async () => {
       }
     }
   } catch (error) {
-    console.error('加载统计数据失败:', error)
+    console.error('Failed to load stats:', error)
     // 不显示 toast，避免打扰用户
   } finally {
     keyIds.forEach((id) => statsLoading.value.delete(id))
@@ -2867,7 +2963,7 @@ const loadPageLastUsage = async () => {
       }
     }
   } catch (error) {
-    console.error('加载最后使用账号数据失败:', error)
+    console.error('Failed to load last usage:', error)
     // 不显示 toast，避免打扰用户
   } finally {
     keyIds.forEach((id) => lastUsageLoading.value.delete(id))
@@ -2894,7 +2990,7 @@ const loadDeletedApiKeys = async () => {
       deletedApiKeys.value = data.apiKeys || []
     }
   } catch (error) {
-    showToast('加载已删除的 API Keys 失败', 'error')
+    showToast(t('apikeys.view.toast.loadDeletedFailed'), 'error')
   } finally {
     deletedApiKeysLoading.value = false
   }
@@ -2905,13 +3001,13 @@ const sortApiKeys = (field) => {
   // 费用排序特殊处理
   if (field === 'cost') {
     if (!canSortByCost.value) {
-      showToast('费用排序索引正在更新中，请稍后重试', 'warning')
+      showToast(t('apikeys.view.costSort.updatingRetry'), 'warning')
       return
     }
 
     // 如果是 custom 时间范围，提示可能需要等待
     if (globalDateFilter.type === 'custom') {
-      showToast('正在计算费用排序，可能需要几秒钟...', 'info')
+      showToast(t('apikeys.view.costSort.calculating'), 'info')
     }
   }
 
@@ -2940,26 +3036,28 @@ const canSortByCost = computed(() => {
 // 费用排序提示文字
 const costSortTooltip = computed(() => {
   if (globalDateFilter.type === 'custom') {
-    return '点击按费用排序（实时计算，可能需要几秒钟）'
+    return t('apikeys.view.costSort.customHint')
   }
 
   const timeRange = globalDateFilter.preset
   const status = costSortStatus.value[timeRange]
 
   if (!status) {
-    return '费用排序索引未初始化'
+    return t('apikeys.view.costSort.notInitialized')
   }
 
   if (status.status === 'updating') {
-    return '费用排序索引正在更新中...'
+    return t('apikeys.view.costSort.updating')
   }
 
   if (status.status === 'ready') {
-    const lastUpdate = status.lastUpdate ? new Date(status.lastUpdate).toLocaleString() : '未知'
-    return `点击按费用排序（索引更新于: ${lastUpdate}）`
+    const lastUpdate = status.lastUpdate
+      ? formatLocaleDate(status.lastUpdate, 'medium')
+      : t('common.status.unknown')
+    return t('apikeys.view.costSort.ready', { time: lastUpdate })
   }
 
-  return '费用排序索引状态未知'
+  return t('apikeys.view.costSort.unknown')
 })
 
 // 费用排序索引状态刷新定时器
@@ -3013,7 +3111,7 @@ const formatTokenCount = (count) => {
 
 // 获取绑定账户名称
 const getBoundAccountName = (accountId) => {
-  if (!accountId) return '未知账户'
+  if (!accountId) return t('common.fields.unknownAccount')
 
   // 检查是否是分组
   if (accountId.startsWith('group:')) {
@@ -3022,33 +3120,33 @@ const getBoundAccountName = (accountId) => {
     // 从Claude分组中查找
     const claudeGroup = accounts.value.claudeGroups.find((g) => g.id === groupId)
     if (claudeGroup) {
-      return `分组-${claudeGroup.name}`
+      return t('apikeys.view.binding.group', { name: claudeGroup.name })
     }
 
     // 从Gemini分组中查找
     const geminiGroup = accounts.value.geminiGroups.find((g) => g.id === groupId)
     if (geminiGroup) {
-      return `分组-${geminiGroup.name}`
+      return t('apikeys.view.binding.group', { name: geminiGroup.name })
     }
 
     // 从OpenAI分组中查找
     const openaiGroup = accounts.value.openaiGroups.find((g) => g.id === groupId)
     if (openaiGroup) {
-      return `分组-${openaiGroup.name}`
+      return t('apikeys.view.binding.group', { name: openaiGroup.name })
     }
 
     const droidGroup = accounts.value.droidGroups.find((g) => g.id === groupId)
     if (droidGroup) {
-      return `分组-${droidGroup.name}`
+      return t('apikeys.view.binding.group', { name: droidGroup.name })
     }
 
     const grokGroup = accounts.value.grokGroups.find((g) => g.id === groupId)
     if (grokGroup) {
-      return `分组-${grokGroup.name}`
+      return t('apikeys.view.binding.group', { name: grokGroup.name })
     }
 
     // 如果找不到分组，返回分组ID的前8位
-    return `分组-${groupId.substring(0, 8)}`
+    return t('apikeys.view.binding.group', { name: groupId.substring(0, 8) })
   }
 
   // 从Claude账户列表中查找
@@ -3144,10 +3242,10 @@ const getClaudeBindingInfo = (key) => {
     // 检查账户是否存在
     const account = accounts.value.claude.find((acc) => acc.id === key.claudeAccountId)
     if (!account) {
-      return `⚠️ ${info} (账户不存在)`
+      return t('apikeys.view.binding.missing', { name: info })
     }
     if (account.accountType === 'dedicated') {
-      return `🔒 专属-${info}`
+      return t('apikeys.view.binding.dedicated', { name: info })
     }
     return info
   }
@@ -3156,7 +3254,7 @@ const getClaudeBindingInfo = (key) => {
       (acc) => acc.id === key.claudeConsoleAccountId && acc.platform === 'claude-console'
     )
     if (!account) {
-      return `⚠️ Console账户不存在`
+      return t('apikeys.view.binding.consoleMissing')
     }
     return `Console-${account.name}`
   }
@@ -3178,10 +3276,10 @@ const getGeminiBindingInfo = (key) => {
         (acc) => acc.id === realAccountId && acc.platform === 'gemini-api'
       )
       if (!account) {
-        return `⚠️ ${info} (账户不存在)`
+        return t('apikeys.view.binding.missing', { name: info })
       }
       if (account.accountType === 'dedicated') {
-        return `🔒 API专属-${info}`
+        return t('apikeys.view.binding.apiDedicated', { name: info })
       }
       return `API-${info}`
     }
@@ -3189,10 +3287,10 @@ const getGeminiBindingInfo = (key) => {
     // 检查 Gemini OAuth 账户是否存在
     const account = accounts.value.gemini.find((acc) => acc.id === key.geminiAccountId)
     if (!account) {
-      return `⚠️ ${info} (账户不存在)`
+      return t('apikeys.view.binding.missing', { name: info })
     }
     if (account.accountType === 'dedicated') {
-      return `🔒 专属-${info}`
+      return t('apikeys.view.binding.dedicated', { name: info })
     }
     return info
   }
@@ -3218,10 +3316,10 @@ const getOpenAIBindingInfo = (key) => {
     }
 
     if (!account) {
-      return `⚠️ ${info} (账户不存在)`
+      return t('apikeys.view.binding.missing', { name: info })
     }
     if (account.accountType === 'dedicated') {
-      return `🔒 专属-${info}`
+      return t('apikeys.view.binding.dedicated', { name: info })
     }
     return info
   }
@@ -3238,10 +3336,10 @@ const getBedrockBindingInfo = (key) => {
     // 检查账户是否存在
     const account = accounts.value.bedrock.find((acc) => acc.id === key.bedrockAccountId)
     if (!account) {
-      return `⚠️ ${info} (账户不存在)`
+      return t('apikeys.view.binding.missing', { name: info })
     }
     if (account.accountType === 'dedicated') {
-      return `🔒 专属-${info}`
+      return t('apikeys.view.binding.dedicated', { name: info })
     }
     return info
   }
@@ -3256,10 +3354,10 @@ const getDroidBindingInfo = (key) => {
     }
     const account = accounts.value.droid.find((acc) => acc.id === key.droidAccountId)
     if (!account) {
-      return `⚠️ ${info} (账户不存在)`
+      return t('apikeys.view.binding.missing', { name: info })
     }
     if (account.accountType === 'dedicated') {
-      return `🔒 专属-${info}`
+      return t('apikeys.view.binding.dedicated', { name: info })
     }
     return info
   }
@@ -3274,10 +3372,10 @@ const getGrokBindingInfo = (key) => {
     }
     const account = accounts.value.grok.find((acc) => acc.id === key.grokAccountId)
     if (!account) {
-      return `⚠️ ${info} (账户不存在)`
+      return t('apikeys.view.binding.missing', { name: info })
     }
     if (account.accountType === 'dedicated') {
-      return `🔒 专属-${info}`
+      return t('apikeys.view.binding.dedicated', { name: info })
     }
     return info
   }
@@ -3300,7 +3398,13 @@ const isApiKeyExpiringSoon = (expiresAt) => {
 // 格式化过期日期
 const formatExpireDate = (dateString) => {
   if (!dateString) return ''
-  return new Date(dateString).toLocaleDateString('zh-CN')
+  return formatLocaleDate(dateString, 'short')
+}
+
+// Date in the current language; an unparsable value keeps the pre-i18n output ("Invalid Date")
+const formatLocaleDate = (value, format) => {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? date.toLocaleString() : d(date, format)
 }
 
 // 切换模型统计展开状态
@@ -3343,7 +3447,7 @@ const loadApiKeyModelStats = async (keyId, forceReload = false) => {
       apiKeyModelStats.value[keyId] = data.data || []
     }
   } catch (error) {
-    showToast('加载模型统计失败', 'error')
+    showToast(t('apikeys.view.toast.modelStatsFailed'), 'error')
     apiKeyModelStats.value[keyId] = []
   }
 }
@@ -3652,7 +3756,7 @@ const handleTimeRangeChange = (value) => {
       // 索引未就绪，回退到默认排序
       apiKeysSortBy.value = 'createdAt'
       apiKeysSortOrder.value = 'desc'
-      showToast('当前时间范围的费用排序索引未就绪，已切换到默认排序', 'info')
+      showToast(t('apikeys.view.costSort.fallback'), 'info')
     }
   }
 }
@@ -3739,11 +3843,12 @@ const initApiKeyDateFilter = (keyId) => {
     customStart: today.toISOString().split('T')[0],
     customEnd: today.toISOString().split('T')[0],
     customRange: null,
+    // Labels come from apikeys.view.modelStats.presets.<value> in the template
     presetOptions: [
-      { value: 'today', label: '今日', days: 1 },
-      { value: '7days', label: '7天', days: 7 },
-      { value: '30days', label: '30天', days: 30 },
-      { value: 'custom', label: '自定义', days: -1 }
+      { value: 'today', days: 1 },
+      { value: '7days', days: 7 },
+      { value: '30days', days: 30 },
+      { value: 'custom', days: -1 }
     ]
   }
 }
@@ -3856,7 +3961,7 @@ const resetApiKeyDateFilter = (keyId) => {
 
   // 重新加载数据
   loadApiKeyModelStats(keyId, true)
-  showToast('已重置筛选条件并刷新数据', 'info')
+  showToast(t('apikeys.view.toast.filtersReset'), 'info')
 }
 
 // 打开创建模态框
@@ -3905,7 +4010,7 @@ const handleBatchCreateSuccess = (data) => {
 // 打开批量编辑模态框
 const openBatchEditModal = () => {
   if (selectedApiKeys.value.length === 0) {
-    showToast('请先选择要编辑的 API Keys', 'warning')
+    showToast(t('apikeys.view.toast.selectToEdit'), 'warning')
     return
   }
 
@@ -3929,14 +4034,14 @@ const handleBatchEditSuccess = () => {
 // 处理编辑成功
 const handleEditSuccess = () => {
   showEditApiKeyModal.value = false
-  showToast('API Key 更新成功', 'success')
+  showToast(t('apikeys.view.toast.updated'), 'success')
   loadApiKeys()
 }
 
 // 处理续期成功
 const handleRenewSuccess = () => {
   showRenewApiKeyModal.value = false
-  showToast('API Key 续期成功', 'success')
+  showToast(t('apikeys.view.toast.renewed'), 'success')
   loadApiKeys()
 }
 
@@ -3945,7 +4050,7 @@ const getApiKeyActions = (key) => {
   const actions = [
     {
       key: 'edit',
-      label: '编辑',
+      label: t('common.actions.edit'),
       icon: 'fa-edit',
       color: 'blue',
       handler: () => openEditApiKeyModal(key)
@@ -3956,7 +4061,7 @@ const getApiKeyActions = (key) => {
   if (key.expiresAt && (isApiKeyExpired(key.expiresAt) || isApiKeyExpiringSoon(key.expiresAt))) {
     actions.push({
       key: 'renew',
-      label: '续期',
+      label: t('apikeys.view.actions.renew'),
       icon: 'fa-clock',
       color: 'green',
       handler: () => openRenewApiKeyModal(key)
@@ -3966,7 +4071,7 @@ const getApiKeyActions = (key) => {
   // 激活/禁用
   actions.push({
     key: 'toggle',
-    label: key.isActive ? '禁用' : '激活',
+    label: key.isActive ? t('apikeys.view.actions.disable') : t('apikeys.view.actions.enable'),
     icon: key.isActive ? 'fa-ban' : 'fa-check-circle',
     color: key.isActive ? 'orange' : 'green',
     handler: () => toggleApiKeyStatus(key)
@@ -3975,7 +4080,7 @@ const getApiKeyActions = (key) => {
   // 删除
   actions.push({
     key: 'delete',
-    label: '删除',
+    label: t('common.actions.delete'),
     icon: 'fa-trash',
     color: 'red',
     handler: () => deleteApiKey(key.id)
@@ -3991,10 +4096,10 @@ const toggleApiKeyStatus = async (key) => {
   // 禁用时需要二次确认
   if (key.isActive) {
     confirmed = await showConfirm(
-      '禁用 API Key',
-      `确定要禁用 API Key "${key.name}" 吗？禁用后所有使用此 Key 的请求将返回 401 错误。`,
-      '确定禁用',
-      '取消',
+      t('apikeys.view.confirm.disable.title'),
+      t('apikeys.view.confirm.disable.message', { name: key.name }),
+      t('apikeys.view.confirm.disable.confirm'),
+      t('common.actions.cancel'),
       'warning'
     )
   }
@@ -4005,17 +4110,20 @@ const toggleApiKeyStatus = async (key) => {
     const data = await httpApis.updateApiKeyApi(key.id, { isActive: !key.isActive })
 
     if (data.success) {
-      showToast(`API Key 已${key.isActive ? '禁用' : '激活'}`, 'success')
+      showToast(
+        key.isActive ? t('apikeys.view.toast.disabled') : t('apikeys.view.toast.enabled'),
+        'success'
+      )
       // 更新本地数据
       const localKey = apiKeys.value.find((k) => k.id === key.id)
       if (localKey) {
         localKey.isActive = !key.isActive
       }
     } else {
-      showToast(data.message || '操作失败', 'error')
+      showToast(data.message || t('apikeys.view.toast.operationFailed'), 'error')
     }
   } catch (error) {
-    showToast('操作失败', 'error')
+    showToast(t('apikeys.view.toast.operationFailed'), 'error')
   }
 }
 
@@ -4023,10 +4131,10 @@ const toggleApiKeyStatus = async (key) => {
 // 删除API Key
 const deleteApiKey = async (keyId) => {
   const confirmed = await showConfirm(
-    '删除 API Key',
-    '确定要删除这个 API Key 吗？此操作不可恢复。',
-    '确定删除',
-    '取消',
+    t('common.actions.deleteApiKey'),
+    t('apikeys.view.confirm.delete.message'),
+    t('common.actions.confirmDelete'),
+    t('common.actions.cancel'),
     'danger'
   )
 
@@ -4035,7 +4143,7 @@ const deleteApiKey = async (keyId) => {
   try {
     const data = await httpApis.deleteApiKeyApi(keyId)
     if (data.success) {
-      showToast('API Key 已删除', 'success')
+      showToast(t('apikeys.view.toast.deleted'), 'success')
       // 从选中列表中移除
       const index = selectedApiKeys.value.indexOf(keyId)
       if (index > -1) {
@@ -4044,20 +4152,20 @@ const deleteApiKey = async (keyId) => {
       updateSelectAllState()
       loadApiKeys()
     } else {
-      showToast(data.message || '删除失败', 'error')
+      showToast(data.message || t('apikeys.view.toast.deleteFailed'), 'error')
     }
   } catch (error) {
-    showToast('删除失败', 'error')
+    showToast(t('apikeys.view.toast.deleteFailed'), 'error')
   }
 }
 
 // 恢复API Key
 const restoreApiKey = async (keyId) => {
   const confirmed = await showConfirm(
-    '恢复 API Key',
-    '确定要恢复这个 API Key 吗？恢复后可以重新使用。',
-    '确定恢复',
-    '取消',
+    t('apikeys.view.confirm.restore.title'),
+    t('apikeys.view.confirm.restore.message'),
+    t('apikeys.view.confirm.restore.confirm'),
+    t('common.actions.cancel'),
     'primary'
   )
 
@@ -4066,26 +4174,26 @@ const restoreApiKey = async (keyId) => {
   try {
     const data = await httpApis.restoreApiKeyApi(keyId)
     if (data.success) {
-      showToast('API Key 已成功恢复', 'success')
+      showToast(t('apikeys.view.toast.restored'), 'success')
       // 刷新已删除列表
       await loadDeletedApiKeys()
       // 同时刷新活跃列表
       await loadApiKeys()
     } else {
-      showToast(data.error || '恢复失败', 'error')
+      showToast(data.error || t('apikeys.view.toast.restoreFailed'), 'error')
     }
   } catch (error) {
-    showToast(error.response?.data?.error || '恢复失败', 'error')
+    showToast(error.response?.data?.error || t('apikeys.view.toast.restoreFailed'), 'error')
   }
 }
 
 // 彻底删除API Key
 const permanentDeleteApiKey = async (keyId) => {
   const confirmed = await showConfirm(
-    '彻底删除 API Key',
-    '确定要彻底删除这个 API Key 吗？此操作不可恢复，所有相关数据将被永久删除。',
-    '确定彻底删除',
-    '取消',
+    t('apikeys.view.confirm.permanentDelete.title'),
+    t('apikeys.view.confirm.permanentDelete.message'),
+    t('apikeys.view.confirm.permanentDelete.confirm'),
+    t('common.actions.cancel'),
     'danger'
   )
 
@@ -4094,14 +4202,14 @@ const permanentDeleteApiKey = async (keyId) => {
   try {
     const data = await httpApis.permanentDeleteApiKeyApi(keyId)
     if (data.success) {
-      showToast('API Key 已彻底删除', 'success')
+      showToast(t('apikeys.view.toast.permanentlyDeleted'), 'success')
       // 刷新已删除列表
       loadDeletedApiKeys()
     } else {
-      showToast(data.error || '彻底删除失败', 'error')
+      showToast(data.error || t('apikeys.view.toast.permanentDeleteFailed'), 'error')
     }
   } catch (error) {
-    showToast(error.response?.data?.error || '彻底删除失败', 'error')
+    showToast(error.response?.data?.error || t('apikeys.view.toast.permanentDeleteFailed'), 'error')
   }
 }
 
@@ -4109,15 +4217,15 @@ const permanentDeleteApiKey = async (keyId) => {
 const clearAllDeletedApiKeys = async () => {
   const count = deletedApiKeys.value.length
   if (count === 0) {
-    showToast('没有需要清空的 API Keys', 'info')
+    showToast(t('apikeys.view.toast.nothingToClear'), 'info')
     return
   }
 
   const confirmed = await showConfirm(
-    '清空所有已删除的 API Keys',
-    `确定要彻底删除全部 ${count} 个已删除的 API Keys 吗？此操作不可恢复，所有相关数据将被永久删除。`,
-    '确定清空全部',
-    '取消',
+    t('apikeys.view.confirm.clearAll.title'),
+    t('apikeys.view.confirm.clearAll.message', count),
+    t('apikeys.view.confirm.clearAll.confirm'),
+    t('common.actions.cancel'),
     'danger'
   )
 
@@ -4126,22 +4234,22 @@ const clearAllDeletedApiKeys = async () => {
   try {
     const data = await httpApis.clearAllDeletedApiKeysApi()
     if (data.success) {
-      showToast(data.message || '已清空所有已删除的 API Keys', 'success')
+      showToast(data.message || t('apikeys.view.toast.cleared'), 'success')
 
       // 如果有失败的，显示详细信息
       if (data.details && data.details.failedCount > 0) {
         // const errors = data.details.errors
         // console.error('部分API Keys清空失败:', errors)
-        showToast(`${data.details.failedCount} 个清空失败`, 'warning')
+        showToast(t('apikeys.view.toast.clearPartialFailed', data.details.failedCount), 'warning')
       }
 
       // 刷新已删除列表
       loadDeletedApiKeys()
     } else {
-      showToast(data.error || '清空失败', 'error')
+      showToast(data.error || t('apikeys.view.toast.clearFailed'), 'error')
     }
   } catch (error) {
-    showToast(error.response?.data?.error || '清空失败', 'error')
+    showToast(error.response?.data?.error || t('apikeys.view.toast.clearFailed'), 'error')
   }
 }
 
@@ -4149,15 +4257,15 @@ const clearAllDeletedApiKeys = async () => {
 const batchDeleteApiKeys = async () => {
   const selectedCount = selectedApiKeys.value.length
   if (selectedCount === 0) {
-    showToast('请先选择要删除的 API Keys', 'warning')
+    showToast(t('apikeys.view.toast.selectToDelete'), 'warning')
     return
   }
 
   const confirmed = await showConfirm(
-    '批量删除 API Keys',
-    `确定要删除选中的 ${selectedCount} 个 API Key 吗？此操作不可恢复。`,
-    '确定删除',
-    '取消',
+    t('apikeys.view.confirm.batchDelete.title'),
+    t('apikeys.view.confirm.batchDelete.message', selectedCount),
+    t('common.actions.confirmDelete'),
+    t('common.actions.cancel'),
     'danger'
   )
 
@@ -4172,15 +4280,22 @@ const batchDeleteApiKeys = async () => {
       const { successCount, failedCount, errors } = data.data
 
       if (successCount > 0) {
-        showToast(`成功删除 ${successCount} 个 API Keys`, 'success')
+        showToast(t('apikeys.view.toast.batchDeleted', successCount), 'success')
 
         // 如果有失败的，显示详细信息
         if (failedCount > 0) {
           const errorMessages = errors.map((e) => `${e.keyId}: ${e.error}`).join('\n')
-          showToast(`${failedCount} 个删除失败:\n${errorMessages}`, 'warning')
+          showToast(
+            t(
+              'apikeys.view.toast.batchPartialFailed',
+              { count: failedCount, errors: errorMessages },
+              failedCount
+            ),
+            'warning'
+          )
         }
       } else {
-        showToast('所有 API Keys 删除失败', 'error')
+        showToast(t('apikeys.view.toast.batchAllFailed'), 'error')
       }
 
       // 清空选中状态
@@ -4188,10 +4303,10 @@ const batchDeleteApiKeys = async () => {
       updateSelectAllState()
       loadApiKeys()
     } else {
-      showToast(data.message || '批量删除失败', 'error')
+      showToast(data.message || t('apikeys.view.toast.batchDeleteFailed'), 'error')
     }
   } catch (error) {
-    showToast('批量删除失败', 'error')
+    showToast(t('apikeys.view.toast.batchDeleteFailed'), 'error')
     // console.error('批量删除 API Keys 失败:', error)
   }
 }
@@ -4252,7 +4367,10 @@ const handleSaveExpiry = async ({ keyId, expiresAt, activateNow }) => {
     })
 
     if (data.success) {
-      showToast(activateNow ? 'API Key已激活' : '过期时间已更新', 'success')
+      showToast(
+        activateNow ? t('apikeys.view.toast.activated') : t('apikeys.view.toast.expiryUpdated'),
+        'success'
+      )
       // 更新本地数据
       const key = apiKeys.value.find((k) => k.id === keyId)
       if (key) {
@@ -4269,14 +4387,14 @@ const handleSaveExpiry = async ({ keyId, expiresAt, activateNow }) => {
       }
       closeExpiryEdit()
     } else {
-      showToast(data.message || '更新失败', 'error')
+      showToast(data.message || t('apikeys.view.toast.updateFailed'), 'error')
       // 重置保存状态
       if (expiryEditModalRef.value) {
         expiryEditModalRef.value.resetSaving()
       }
     }
   } catch (error) {
-    showToast('更新失败', 'error')
+    showToast(t('apikeys.view.toast.updateFailed'), 'error')
     // 重置保存状态
     if (expiryEditModalRef.value) {
       expiryEditModalRef.value.resetSaving()
@@ -4398,25 +4516,36 @@ const openTimeline = (keyId) => {
 
 // 格式化最后使用时间
 const formatLastUsed = (dateString) => {
-  if (!dateString) return '从未使用'
+  if (!dateString) return t('apikeys.view.table.neverUsed')
   const date = new Date(dateString)
   const now = new Date()
   const diff = now - date
-  if (diff < 60000) return '刚刚'
-  if (diff < 3600000) return `${Math.floor(diff / 60000)} 分钟前`
-  if (diff < 86400000) return `${Math.floor(diff / 3600000)} 小时前`
-  if (diff < 604800000) return `${Math.floor(diff / 86400000)} 天前`
-  return date.toLocaleDateString('zh-CN')
+  if (diff < 60000) return t('common.utils.relativeTime.justNow')
+  if (diff < 3600000) return t('apikeys.view.relative.minutesAgo', Math.floor(diff / 60000))
+  if (diff < 86400000) return t('apikeys.view.relative.hoursAgo', Math.floor(diff / 3600000))
+  if (diff < 604800000) return t('apikeys.view.relative.daysAgo', Math.floor(diff / 86400000))
+  return formatLocaleDate(dateString, 'short')
 }
 
-const ACCOUNT_TYPE_LABELS = {
+// Platform names are not translated
+const PLATFORM_NAMES = {
   claude: 'Claude',
-  openai: 'OpenAI',
+  claudeOauth: 'Claude OAuth',
+  claudeConsole: 'Claude Console',
   gemini: 'Gemini',
+  openai: 'OpenAI',
+  bedrock: 'Bedrock',
   droid: 'Droid',
-  grok: 'Grok',
-  deleted: '已删除',
-  other: '其他'
+  grok: 'Grok'
+}
+
+// Type shown after the last used account; undefined for an unlisted category
+const accountTypeLabel = (category) => {
+  if (['claude', 'openai', 'gemini', 'droid', 'grok'].includes(category)) {
+    return PLATFORM_NAMES[category]
+  }
+  if (['deleted', 'other'].includes(category)) return t(`apikeys.view.lastUsage.${category}`)
+  return undefined
 }
 
 const MAX_LAST_USAGE_NAME_LENGTH = 16
@@ -4487,11 +4616,13 @@ const isLikelyDeletedUsage = (info) => {
 }
 
 const getLastUsageBaseName = (info) => {
-  if (!info) return '未知账号'
+  if (!info) return t('apikeys.view.lastUsage.unknown')
   if (isLikelyDeletedUsage(info)) {
-    return '已删除'
+    return t('apikeys.view.lastUsage.deleted')
   }
-  return info.accountName || info.accountId || info.rawAccountId || '未知账号'
+  return (
+    info.accountName || info.accountId || info.rawAccountId || t('apikeys.view.lastUsage.unknown')
+  )
 }
 
 const getLastUsageFullName = (apiKey) => getLastUsageBaseName(getLastUsageInfo(apiKey))
@@ -4506,10 +4637,10 @@ const getLastUsageDisplayName = (apiKey) => {
 const getLastUsageTypeLabel = (apiKey) => {
   const info = getLastUsageInfo(apiKey)
   if (isLikelyDeletedUsage(info)) {
-    return ACCOUNT_TYPE_LABELS.deleted
+    return accountTypeLabel('deleted')
   }
   const category = info?.accountCategory || normalizeFrontendAccountCategory(info?.accountType)
-  return ACCOUNT_TYPE_LABELS[category] || ACCOUNT_TYPE_LABELS.other
+  return accountTypeLabel(category) || accountTypeLabel('other')
 }
 
 const isLastUsageDeleted = (apiKey) => {
@@ -4526,112 +4657,13 @@ const clearSearch = () => {
 // 导出数据到Excel
 const exportToExcel = () => {
   try {
-    // 准备导出的数据 - 简化版本
-    const exportData = sortedApiKeys.value.map((key) => {
-      // 获取当前时间段的数据
-      const periodRequests = getPeriodRequests(key)
-      const periodCost = calculatePeriodCost(key)
-      const periodTokens = getPeriodTokens(key)
-      const periodInputTokens = getPeriodInputTokens(key)
-      const periodOutputTokens = getPeriodOutputTokens(key)
+    const none = t('apikeys.view.export.none')
+    const neverUsed = t('apikeys.view.table.neverUsed')
 
-      // 基础数据
-      const baseData = {
-        ID: key.id || '',
-        名称: key.name || '',
-        描述: key.description || '',
-        状态: key.isActive ? '启用' : '禁用',
-        API密钥: key.apiKey || '',
-
-        // 过期配置
-        过期模式:
-          key.expirationMode === 'activation'
-            ? '首次使用后激活'
-            : key.expirationMode === 'fixed'
-              ? '固定时间'
-              : '无',
-        激活期限: key.activationDays || '',
-        激活单位:
-          key.activationUnit === 'hours' ? '小时' : key.activationUnit === 'days' ? '天' : '',
-        已激活: key.isActivated ? '是' : '否',
-        激活时间: key.activatedAt ? formatDate(key.activatedAt) : '',
-        过期时间: key.expiresAt ? formatDate(key.expiresAt) : '',
-
-        // 权限配置
-        服务权限: (() => {
-          const p = key.permissions
-          if (!p || p === 'all') return '全部服务'
-          if (Array.isArray(p)) return p.length === 0 ? '全部服务' : p.join(', ')
-          return p
-        })(),
-
-        // 限制配置
-        令牌限制: key.tokenLimit === '0' || key.tokenLimit === 0 ? '无限制' : key.tokenLimit || '',
-        并发限制:
-          key.concurrencyLimit === '0' || key.concurrencyLimit === 0
-            ? '无限制'
-            : key.concurrencyLimit || '',
-        '速率窗口(分钟)':
-          key.rateLimitWindow === '0' || key.rateLimitWindow === 0
-            ? '无限制'
-            : key.rateLimitWindow || '',
-        速率请求限制:
-          key.rateLimitRequests === '0' || key.rateLimitRequests === 0
-            ? '无限制'
-            : key.rateLimitRequests || '',
-        '日费用限制($)':
-          key.dailyCostLimit === '0' || key.dailyCostLimit === 0
-            ? '无限制'
-            : `$${key.dailyCostLimit}` || '',
-        '总费用限制($)':
-          key.totalCostLimit === '0' || key.totalCostLimit === 0
-            ? '无限制'
-            : `$${key.totalCostLimit}` || '',
-
-        // 账户绑定
-        Claude专属账户: key.claudeAccountId || '',
-        Claude控制台账户: key.claudeConsoleAccountId || '',
-        Gemini专属账户: key.geminiAccountId || '',
-        OpenAI专属账户: key.openaiAccountId || '',
-        'Azure OpenAI专属账户': key.azureOpenaiAccountId || '',
-        Bedrock专属账户: key.bedrockAccountId || '',
-        Droid专属账户: key.droidAccountId || '',
-        Grok专属账户: key.grokAccountId || '',
-
-        // 模型和客户端限制
-        启用模型限制: key.enableModelRestriction ? '是' : '否',
-        限制的模型:
-          key.restrictedModels && key.restrictedModels.length > 0
-            ? key.restrictedModels.join('; ')
-            : '',
-        启用客户端限制: key.enableClientRestriction ? '是' : '否',
-        允许的客户端:
-          key.allowedClients && key.allowedClients.length > 0 ? key.allowedClients.join('; ') : '',
-
-        // 创建信息
-        创建时间: key.createdAt ? formatDate(key.createdAt) : '',
-        创建者: key.createdBy || '',
-        用户ID: key.userId || '',
-        用户名: key.userUsername || '',
-
-        // 使用统计
-        标签: key.tags && key.tags.length > 0 ? key.tags.join(', ') : '无',
-        请求总数: periodRequests,
-        '总费用($)': periodCost.toFixed(2),
-        Token数: formatTokenCount(periodTokens),
-        输入Token: formatTokenCount(periodInputTokens),
-        输出Token: formatTokenCount(periodOutputTokens),
-        最后使用时间: key.lastUsedAt ? formatDate(key.lastUsedAt) : '从未使用',
-        最后使用账号: getLastUsageFullName(key),
-        最后使用类型: getLastUsageTypeLabel(key)
-      }
-
-      // 添加分模型统计
-      const modelStats = {}
-
+    // 准备导出的数据 - 简化版本（列 id 作为键，表头在生成表格前翻译）
+    const rows = sortedApiKeys.value.map((key) => {
       // 根据当前时间筛选条件获取对应的模型统计
       let modelsData = null
-
       if (globalDateFilter.preset === 'today') {
         modelsData = key.usage?.daily?.models
       } else if (globalDateFilter.preset === '7days') {
@@ -4642,26 +4674,29 @@ const exportToExcel = () => {
         modelsData = key.usage?.total?.models
       }
 
-      // 处理模型统计
-      if (modelsData) {
-        Object.entries(modelsData).forEach(([model, stats]) => {
-          // 简化模型名称，去掉前缀
-          let modelName = model
-          if (model.includes(':')) {
-            modelName = model.split(':').pop() // 取最后一部分
-          }
-          modelName = modelName.replace(/[:/]/g, '_')
-
-          modelStats[`${modelName}_请求数`] = stats.requests || 0
-          modelStats[`${modelName}_费用($)`] = (stats.cost || 0).toFixed(2)
-          modelStats[`${modelName}_Token`] = formatTokenCount(stats.totalTokens || 0)
-          modelStats[`${modelName}_输入Token`] = formatTokenCount(stats.inputTokens || 0)
-          modelStats[`${modelName}_输出Token`] = formatTokenCount(stats.outputTokens || 0)
-        })
-      }
-
-      return { ...baseData, ...modelStats }
+      return buildExportRow(key, {
+        t,
+        formatDate,
+        formatTokenCount,
+        // 获取当前时间段的数据
+        period: {
+          requests: getPeriodRequests(key),
+          cost: calculatePeriodCost(key),
+          tokens: getPeriodTokens(key),
+          inputTokens: getPeriodInputTokens(key),
+          outputTokens: getPeriodOutputTokens(key)
+        },
+        lastUsedAccount: getLastUsageFullName(key),
+        lastUsedType: getLastUsageTypeLabel(key),
+        modelsData
+      })
     })
+
+    // 列 id（样式依据）与翻译后的表头
+    const ids = Object.keys(rows[0] || {})
+    const exportData = rows.map((row) =>
+      Object.fromEntries(Object.entries(row).map(([id, value]) => [exportHeader(id, t), value]))
+    )
 
     // 创建工作簿
     const wb = XLSX.utils.book_new()
@@ -4671,67 +4706,13 @@ const exportToExcel = () => {
     const range = XLSX.utils.decode_range(ws['!ref'])
 
     // 设置列宽
-    const headers = Object.keys(exportData[0] || {})
-    const columnWidths = headers.map((header) => {
-      // 基本信息字段
-      if (header === 'ID') return { wch: 40 }
-      if (header === '名称') return { wch: 25 }
-      if (header === '描述') return { wch: 30 }
-      if (header === 'API密钥') return { wch: 45 }
-      if (header === '标签') return { wch: 20 }
-
-      // 时间字段
-      if (header.includes('时间')) return { wch: 20 }
-
-      // 限制字段
-      if (header.includes('限制')) return { wch: 15 }
-      if (header.includes('费用')) return { wch: 15 }
-      if (header.includes('Token')) return { wch: 15 }
-      if (header.includes('请求')) return { wch: 12 }
-
-      // 账户绑定字段
-      if (header.includes('账户')) return { wch: 30 }
-
-      // 权限配置字段
-      if (header.includes('权限') || header.includes('模型') || header.includes('客户端'))
-        return { wch: 20 }
-
-      // 激活配置字段
-      if (header.includes('激活') || header.includes('过期')) return { wch: 18 }
-
-      // 默认宽度
-      return { wch: 15 }
-    })
-    ws['!cols'] = columnWidths
+    ws['!cols'] = ids.map(exportColumnWidth)
 
     // 应用样式到标题行
     for (let C = range.s.c; C <= range.e.c; ++C) {
       const cellAddress = XLSX.utils.encode_cell({ r: 0, c: C })
       if (!ws[cellAddress]) continue
-
-      const header = headers[C]
-      const isModelColumn = header && header.includes('_')
-
-      ws[cellAddress].s = {
-        fill: {
-          fgColor: { rgb: isModelColumn ? '70AD47' : '4472C4' }
-        },
-        font: {
-          color: { rgb: 'FFFFFF' },
-          bold: true,
-          sz: 12
-        },
-        alignment: {
-          horizontal: 'center',
-          vertical: 'center'
-        },
-        border: {
-          top: { style: 'thin', color: { rgb: '2F5597' } },
-          bottom: { style: 'thin', color: { rgb: '2F5597' } },
-          left: { style: 'thin', color: { rgb: '2F5597' } },
-          right: { style: 'thin', color: { rgb: '2F5597' } }
-        }
-      }
+      ws[cellAddress].s = exportHeaderStyle(ids[C] || '')
     }
 
     // 应用样式到数据行
@@ -4739,51 +4720,14 @@ const exportToExcel = () => {
       for (let C = range.s.c; C <= range.e.c; ++C) {
         const cellAddress = XLSX.utils.encode_cell({ r: R, c: C })
         if (!ws[cellAddress]) continue
-
-        const header = headers[C]
-        const value = ws[cellAddress].v
-
-        // 基础样式
-        const cellStyle = {
-          font: { sz: 11 },
-          border: {
-            top: { style: 'thin', color: { rgb: 'D3D3D3' } },
-            bottom: { style: 'thin', color: { rgb: 'D3D3D3' } },
-            left: { style: 'thin', color: { rgb: 'D3D3D3' } },
-            right: { style: 'thin', color: { rgb: 'D3D3D3' } }
-          }
-        }
-
-        // 偶数行背景色
-        if (R % 2 === 0) {
-          cellStyle.fill = { fgColor: { rgb: 'F2F2F2' } }
-        }
-
-        // 根据列类型设置对齐和特殊样式
-        if (header === '名称') {
-          cellStyle.alignment = { horizontal: 'left', vertical: 'center' }
-        } else if (header === '标签') {
-          cellStyle.alignment = { horizontal: 'left', vertical: 'center' }
-          if (value === '无') {
-            cellStyle.font = { ...cellStyle.font, color: { rgb: '999999' }, italic: true }
-          }
-        } else if (header === '最后使用时间') {
-          cellStyle.alignment = { horizontal: 'right', vertical: 'center' }
-          if (value === '从未使用') {
-            cellStyle.font = { ...cellStyle.font, color: { rgb: '999999' }, italic: true }
-          }
-        } else if (header && header.includes('费用')) {
-          cellStyle.alignment = { horizontal: 'right', vertical: 'center' }
-          cellStyle.font = { ...cellStyle.font, color: { rgb: '0066CC' }, bold: true }
-        } else if (header && (header.includes('Token') || header.includes('请求'))) {
-          cellStyle.alignment = { horizontal: 'right', vertical: 'center' }
-        }
-
-        ws[cellAddress].s = cellStyle
+        ws[cellAddress].s = exportCellStyle(ids[C] || '', ws[cellAddress].v, R, {
+          none,
+          neverUsed
+        })
       }
     }
 
-    XLSX.utils.book_append_sheet(wb, ws, '用量统计')
+    XLSX.utils.book_append_sheet(wb, ws, t('apikeys.view.export.sheetName'))
 
     // 生成文件名（包含时间戳和筛选条件）
     const now = new Date()
@@ -4798,26 +4742,22 @@ const exportToExcel = () => {
 
     let timeRangeLabel = ''
     if (globalDateFilter.type === 'preset') {
-      const presetLabels = {
-        today: '今日',
-        '7days': '最近7天',
-        '30days': '最近30天',
-        all: '全部时间'
-      }
-      timeRangeLabel = presetLabels[globalDateFilter.preset] || globalDateFilter.preset
+      timeRangeLabel = ['today', '7days', '30days', 'all'].includes(globalDateFilter.preset)
+        ? t(`apikeys.view.timeRange.${globalDateFilter.preset}`)
+        : globalDateFilter.preset
     } else {
-      timeRangeLabel = '自定义时间'
+      timeRangeLabel = t('apikeys.view.export.customRange')
     }
 
-    const filename = `API_Keys_用量统计_${timeRangeLabel}_${timestamp}.xlsx`
+    const filename = t('apikeys.view.export.fileName', { range: timeRangeLabel, timestamp })
 
     // 导出文件
     XLSX.writeFile(wb, filename)
 
-    showToast(`成功导出 ${exportData.length} 条API Key用量数据`, 'success')
+    showToast(t('apikeys.view.export.success', exportData.length), 'success')
   } catch (error) {
     // console.error('导出失败:', error)
-    showToast('导出失败，请重试', 'error')
+    showToast(t('apikeys.view.export.failed'), 'error')
   }
 }
 

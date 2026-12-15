@@ -1,0 +1,399 @@
+{
+  "path": "accounts",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service"
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/accounts/binding-counts": {
+      "success": true,
+      "data": {
+        "claudeAccountId": {
+          "acc-01": 2
+        }
+      }
+    },
+    "/admin/account-groups": {
+      "success": true,
+      "data": [
+        {
+          "id": "grp-1",
+          "name": "Team A",
+          "platform": "claude",
+          "memberCount": 1
+        }
+      ]
+    },
+    "/admin/temp-unavailable": {
+      "success": true,
+      "data": {
+        "claude-console:acc-03": {
+          "errorType": "upstream_5xx",
+          "statusCode": 503,
+          "remainingSeconds": 125,
+          "cooldownSeconds": 300
+        }
+      }
+    },
+    "/admin/claude-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-01",
+          "name": "A01 Claude Max",
+          "authType": "oauth",
+          "lastRefreshAt": "2026-12-12T01:00:00.000Z",
+          "subscriptionInfo": {
+            "hasClaudeMax": true
+          },
+          "accountType": "dedicated",
+          "isActive": true,
+          "status": "active",
+          "schedulable": true,
+          "priority": 10,
+          "groupInfos": [
+            {
+              "id": "grp-1",
+              "name": "Team A"
+            }
+          ],
+          "rateLimitStatus": {
+            "isRateLimited": true,
+            "minutesRemaining": 95
+          },
+          "modelRateLimitStatus": {
+            "opus": {
+              "isRateLimited": true,
+              "minutesRemaining": 1500
+            }
+          },
+          "lastUsedAt": "2026-12-12T01:30:00.000Z",
+          "usage": {
+            "daily": {
+              "requests": 128,
+              "allTokens": 1534000,
+              "cost": 12.3456
+            },
+            "averages": {
+              "rpm": 1.25
+            }
+          },
+          "proxy": {
+            "type": "socks5",
+            "host": "127.0.0.1",
+            "port": 1080
+          },
+          "switchAt": 80
+        },
+        {
+          "id": "acc-02",
+          "name": "A02 Claude Setup",
+          "authType": "setup-token",
+          "accountType": "shared",
+          "isActive": true,
+          "status": "active",
+          "schedulable": false,
+          "fiveHourAutoStopped": true,
+          "priority": 50,
+          "lastUsedAt": "2026-12-09T02:00:00.000Z",
+          "sessionWindow": {
+            "hasActiveWindow": true,
+            "progress": 40,
+            "remainingTime": 185,
+            "windowStart": "2026-12-12T00:00:00.000Z",
+            "windowEnd": "2026-12-12T05:00:00.000Z",
+            "sessionWindowStatus": "allowed_warning"
+          },
+          "usage": {
+            "daily": {
+              "requests": 3,
+              "allTokens": 45000,
+              "cost": 0.42
+            },
+            "sessionWindow": {
+              "totalTokens": 45000,
+              "totalCost": 0.42
+            }
+          },
+          "switchAt": 90
+        }
+      ]
+    },
+    "/admin/claude-accounts/usage": {
+      "success": true,
+      "data": {
+        "acc-01": {
+          "fiveHour": {
+            "utilization": 42,
+            "remainingSeconds": 7380
+          },
+          "sevenDay": {
+            "utilization": 71,
+            "remainingSeconds": 190800
+          },
+          "sevenDayScopedModels": [
+            {
+              "modelName": "Fable",
+              "utilization": 95,
+              "remainingSeconds": 45
+            }
+          ]
+        }
+      }
+    },
+    "/admin/claude-console-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-03",
+          "name": "A03 Console",
+          "accountType": "group",
+          "isActive": true,
+          "status": "active",
+          "schedulable": true,
+          "priority": 20,
+          "dailyQuota": 50,
+          "quotaResetTime": "08:00",
+          "maxConcurrentTasks": 5,
+          "activeTaskCount": 4,
+          "expiresAt": "2026-12-15T00:00:00.000Z",
+          "usage": {
+            "daily": {
+              "requests": 0,
+              "allTokens": 0,
+              "cost": 21.5
+            }
+          },
+          "switchAt": 100
+        }
+      ]
+    },
+    "/admin/openai-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-04",
+          "name": "A04 Codex Plus",
+          "isActive": true,
+          "status": "active",
+          "schedulable": true,
+          "priority": 30,
+          "codexUsage": {
+            "primary": {
+              "usedPercent": 35.5,
+              "remainingSeconds": 9000,
+              "windowMinutes": 300
+            },
+            "secondary": {
+              "usedPercent": 80,
+              "remainingSeconds": 300000,
+              "windowMinutes": 10080
+            }
+          }
+        }
+      ]
+    },
+    "/admin/grok-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-05",
+          "name": "A05 Grok OAuth",
+          "authType": "oauth",
+          "isActive": true,
+          "status": "active",
+          "schedulable": true,
+          "grokUsage": {
+            "planLabel": "SuperGrok Heavy",
+            "headersObserved": false,
+            "tokens": {
+              "used": null,
+              "limit": null,
+              "utilization": null,
+              "remainingSeconds": null
+            },
+            "requests": {
+              "used": 12,
+              "limit": 100,
+              "utilization": 12,
+              "remainingSeconds": 3600
+            }
+          },
+          "rollingUsage": {
+            "fiveHour": {
+              "cost": 0.5,
+              "tokens": 12000,
+              "requests": 4
+            },
+            "oneDay": {
+              "cost": 2.25,
+              "tokens": 64000,
+              "requests": 21
+            },
+            "sevenDay": {
+              "cost": 9.75,
+              "tokens": 300000,
+              "requests": 88
+            },
+            "thirtyDay": {
+              "cost": 31,
+              "tokens": 1200000,
+              "requests": 301
+            }
+          }
+        },
+        {
+          "id": "acc-06",
+          "name": "A06 Grok Relay",
+          "authType": "api_key",
+          "customUpstream": true,
+          "isActive": true,
+          "status": "active",
+          "schedulable": true
+        }
+      ]
+    },
+    "/admin/gemini-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-07",
+          "name": "A07 Gemini",
+          "isActive": true,
+          "status": "blocked",
+          "errorMessage": "403 Forbidden",
+          "schedulable": true
+        }
+      ]
+    },
+    "/admin/bedrock-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-08",
+          "name": "A08 Bedrock",
+          "isActive": true,
+          "status": "active",
+          "schedulable": true,
+          "expiresAt": "2026-11-01T00:00:00.000Z"
+        }
+      ]
+    },
+    "/admin/droid-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-09",
+          "name": "A09 Droid",
+          "isApiKeyMode": true,
+          "apiKeyCount": 3,
+          "isActive": true,
+          "status": "temp_error",
+          "schedulable": true
+        }
+      ]
+    },
+    "/admin/azure-openai-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-10",
+          "name": "A10 Azure",
+          "isActive": false,
+          "status": "active",
+          "schedulable": true,
+          "expiresAt": "2027-06-01T00:00:00.000Z"
+        }
+      ]
+    },
+    "/admin/claude-accounts/rotation": {
+      "success": true,
+      "data": {
+        "acc-01": {
+          "accountType": "claude-official",
+          "state": "excluded",
+          "switchAt": 80,
+          "reasonParams": {
+            "window": "fiveHour",
+            "percent": 84
+          },
+          "resumeAt": "2026-12-12T04:10:30.000Z",
+          "windows": [
+            {
+              "label": "fiveHour",
+              "utilization": 84,
+              "resetsAt": "2026-12-12T04:10:00.000Z",
+              "lengthSeconds": 18000,
+              "model": null
+            },
+            {
+              "label": "sevenDay",
+              "utilization": 41,
+              "resetsAt": "2026-12-15T00:00:00.000Z",
+              "lengthSeconds": 604800,
+              "model": null
+            },
+            {
+              "label": "Opus",
+              "utilization": 12,
+              "resetsAt": "2026-12-15T00:00:00.000Z",
+              "lengthSeconds": 604800,
+              "model": "Opus"
+            }
+          ]
+        },
+        "acc-02": {
+          "accountType": "claude-official",
+          "state": "deprioritized",
+          "switchAt": 90,
+          "reasonParams": {
+            "window": "sevenDay",
+            "percent": 128
+          },
+          "resumeAt": null,
+          "windows": [
+            {
+              "label": "fiveHour",
+              "utilization": 22,
+              "resetsAt": "2026-12-12T05:00:00.000Z",
+              "lengthSeconds": 18000,
+              "model": null
+            },
+            {
+              "label": "sevenDay",
+              "utilization": 64,
+              "resetsAt": "2026-12-15T14:00:00.000Z",
+              "lengthSeconds": 604800,
+              "model": null
+            }
+          ]
+        },
+        "acc-03": {
+          "accountType": "claude-console",
+          "state": "normal",
+          "switchAt": 100,
+          "reasonParams": null,
+          "resumeAt": null,
+          "windows": [
+            {
+              "label": "daily",
+              "utilization": 35,
+              "resetsAt": "2026-12-12T16:00:00.000Z",
+              "lengthSeconds": 86400,
+              "model": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

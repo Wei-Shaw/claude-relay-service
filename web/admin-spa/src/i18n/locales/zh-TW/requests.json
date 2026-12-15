@@ -1,0 +1,113 @@
+{
+  "capture": {
+    "off": "擷取已關閉",
+    "on": "擷取已開啟"
+  },
+  "columns": {
+    "account": "使用帳戶",
+    "cacheHitRate": "快取命中率",
+    "duration": "耗時",
+    "endpoint": "端點",
+    "reasoning": "推理",
+    "time": "統計時間"
+  },
+  "csv": {
+    "accountType": "消費類型",
+    "durationMs": "耗時(ms)",
+    "requestId": "Request ID"
+  },
+  "description": {
+    "preview": "搜尋每次請求的 API Key、使用帳戶、模型、端點、Token、費用、耗時與去識別化後的請求快照",
+    "summary": "搜尋每次請求的 API Key、使用帳戶、模型、端點、Token、費用、耗時與請求摘要"
+  },
+  "detail": {
+    "basicInfo": "基本資訊",
+    "cacheHitFormula": "讀 / (輸入 + 讀 + 建)",
+    "copied": "已複製請求快照",
+    "copyFailed": "複製失敗，請手動複製",
+    "copyJson": "複製 JSON",
+    "costBreakdown": "費用拆分",
+    "estimatedCost": "估算成本",
+    "fallbackPricing": "備用定價",
+    "loadFailed": "載入請求詳情失敗",
+    "loadFailedWithError": "載入請求詳情失敗：{error}",
+    "longContext": "長上下文請求",
+    "noSnapshot": "未儲存請求本文快照",
+    "nonStream": "非串流請求",
+    "notFound": "找不到該請求詳情",
+    "nothingToCopy": "沒有可複製的快照",
+    "previewDisabled": "請求本文預覽已關閉，目前僅保留請求摘要欄位，不顯示請求本文快照。",
+    "realCost": "實際成本",
+    "reasoningSource": "來源：{source}",
+    "requestId": "Request ID: {id}",
+    "snapshot": "Request Body 快照",
+    "standardContext": "標準上下文",
+    "stream": "串流請求",
+    "time": "時間",
+    "tokens": "Token 明細",
+    "total": "總計",
+    "totalTokens": "總 Token",
+    "unspecified": "未指定"
+  },
+  "disabled": {
+    "banner": "請求明細擷取已關閉，目前顯示的是仍在保留期內的歷史紀錄；不會繼續寫入新的請求明細。",
+    "goToSettings": "前往系統設定",
+    "hint": "到系統設定開啟「請求明細擷取」後，後台會開始記錄新的請求摘要。歷史請求不會回填。",
+    "title": "請求明細擷取尚未開啟"
+  },
+  "empty": {
+    "default": "這裡只顯示開啟請求明細擷取之後的新請求紀錄。",
+    "filtered": "目前篩選條件下沒有結果，請嘗試放寬搜尋條件。",
+    "title": "暫無請求明細"
+  },
+  "filters": {
+    "accountOption": "{name}（{type}）",
+    "allApiKeys": "所有 API Key",
+    "allEndpoints": "所有端點",
+    "asc": "時間升冪",
+    "desc": "時間降冪",
+    "end": "結束時間",
+    "keyword": "搜尋 Request ID / API Key / 帳戶 / 模型 / 端點",
+    "reset": "重設篩選",
+    "sort": "時間排序",
+    "start": "開始時間"
+  },
+  "messages": {
+    "exportFailed": "匯出失敗：{error}",
+    "exportLimit": "資料量超過匯出上限（已匯出 {exported} 筆，共 {total} 筆），建議縮小篩選範圍後重試",
+    "loadFailed": "載入請求明細失敗",
+    "loadFailedWithError": "載入請求明細失敗：{error}"
+  },
+  "mobile": {
+    "account": "帳戶：{value}",
+    "apiKey": "API Key：{value}",
+    "cacheCreate": "快取寫：{value}",
+    "cacheRead": "快取讀：{value}",
+    "duration": "耗時：{value}",
+    "hitRate": "命中率：{value}",
+    "reasoning": "推理：{value}"
+  },
+  "purge": {
+    "button": "清理歷史預覽",
+    "checkFailed": "檢查歷史請求本文預覽失敗",
+    "confirm": "偵測到目前仍有 {count} 筆請求明細儲存了請求本文預覽。\n清理後將僅移除歷史請求本文預覽，保留請求明細摘要欄位。\n\n是否繼續？",
+    "done": "清理完畢",
+    "failed": "清理歷史請求本文預覽失敗",
+    "nothing": "暫無需要清理的歷史請求本文預覽",
+    "tooltip": "清理所有已儲存的歷史請求本文預覽資料；僅影響歷史預覽，不影響目前請求本文預覽開關設定"
+  },
+  "retention": {
+    "days": "{count} 天",
+    "daysAndHours": "{days} {hours}",
+    "hours": "{count} 小時",
+    "label": "保留 {duration}"
+  },
+  "summary": {
+    "avgDuration": "平均耗時",
+    "cacheHitFormula": "讀 / (輸入 + 讀 + 建)：{numerator} / {denominator}",
+    "inputOutput": "輸入 / 輸出",
+    "output": "輸出 {value}",
+    "totalRequests": "總請求"
+  },
+  "title": "請求明細"
+}

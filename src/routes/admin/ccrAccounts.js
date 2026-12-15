@@ -5,6 +5,7 @@ const apiKeyService = require('../../services/apiKeyService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
 const { extractErrorMessage } = require('../../utils/testPayloadHelper')
@@ -128,24 +129,45 @@ router.post('/', authenticateAdmin, async (req, res) => {
     } = req.body
 
     if (!name || !apiUrl || !apiKey) {
-      return res.status(400).json({ error: 'Name, API URL and API Key are required' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Name, API URL and API Key are required' },
+            'ACCOUNT_NAME_URL_KEY_REQUIRED'
+          )
+        )
     }
 
     // 验证priority的有效性（1-100）
     if (priority !== undefined && (priority < 1 || priority > 100)) {
-      return res.status(400).json({ error: 'Priority must be between 1 and 100' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Priority must be between 1 and 100' }, 'ACCOUNT_PRIORITY_INVALID'))
     }
 
     // 验证accountType的有效性
     if (accountType && !['shared', 'dedicated', 'group'].includes(accountType)) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果是分组类型，验证groupId
     if (accountType === 'group' && !groupId) {
-      return res.status(400).json({ error: 'Group ID is required for group type accounts' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Group ID is required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     const newAccount = await ccrAccountService.createAccount({
@@ -174,7 +196,9 @@ router.post('/', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: formattedAccount })
   } catch (error) {
     logger.error('❌ Failed to create CCR account:', error)
-    return res.status(500).json({ error: 'Failed to create CCR account', message: error.message })
+    return res
+      .status(500)
+      .json(withCode({ error: 'Failed to create CCR account', message: error.message }, error))
   }
 })
 
@@ -192,7 +216,9 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
       mappedUpdates.priority !== undefined &&
       (mappedUpdates.priority < 1 || mappedUpdates.priority > 100)
     ) {
-      return res.status(400).json({ error: 'Priority must be between 1 and 100' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Priority must be between 1 and 100' }, 'ACCOUNT_PRIORITY_INVALID'))
     }
 
     // 验证accountType的有效性
@@ -202,18 +228,30 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
     ) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果更新为分组类型，验证groupId
     if (mappedUpdates.accountType === 'group' && !mappedUpdates.groupId) {
-      return res.status(400).json({ error: 'Group ID is required for group type accounts' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Group ID is required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     // 获取账户当前信息以处理分组变更
     const currentAccount = await ccrAccountService.getAccount(accountId)
     if (!currentAccount) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 处理分组的变更
@@ -249,7 +287,9 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, message: 'CCR account updated successfully' })
   } catch (error) {
     logger.error('❌ Failed to update CCR account:', error)
-    return res.status(500).json({ error: 'Failed to update CCR account', message: error.message })
+    return res
+      .status(500)
+      .json(withCode({ error: 'Failed to update CCR account', message: error.message }, error))
   }
 })
 
@@ -297,7 +337,7 @@ router.put('/:accountId/toggle', authenticateAdmin, async (req, res) => {
 
     const account = await ccrAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const newStatus = !account.isActive
@@ -322,7 +362,7 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
 
     const account = await ccrAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const newSchedulable = !account.schedulable
@@ -362,7 +402,7 @@ router.get('/:accountId/usage', authenticateAdmin, async (req, res) => {
     const usageStats = await ccrAccountService.getAccountUsageStats(accountId)
 
     if (!usageStats) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     return res.json(usageStats)
@@ -424,13 +464,20 @@ router.post('/:accountId/test', authenticateAdmin, async (req, res) => {
     // 获取账户信息
     const account = await ccrAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 获取解密后的凭据
     const credentials = await ccrAccountService.getDecryptedCredentials(accountId)
     if (!credentials) {
-      return res.status(401).json({ error: 'Credentials not found or decryption failed' })
+      return res
+        .status(401)
+        .json(
+          withCode(
+            { error: 'Credentials not found or decryption failed' },
+            'ACCOUNT_CREDENTIALS_DECRYPT_FAILED'
+          )
+        )
     }
 
     // 构造测试请求

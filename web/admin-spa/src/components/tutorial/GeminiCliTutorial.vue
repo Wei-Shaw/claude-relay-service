@@ -12,10 +12,10 @@
           class="mr-2 flex h-6 w-6 items-center justify-center rounded-full bg-green-500 text-xs font-bold text-white sm:mr-3 sm:h-8 sm:w-8 sm:text-sm"
           >2</span
         >
-        配置 Gemini CLI 环境变量
+        {{ t('tutorial.gemini.envTitle') }}
       </h4>
       <p class="mb-3 text-sm text-gray-700 dark:text-gray-300 sm:mb-4 sm:text-base">
-        设置以下环境变量以连接到中转服务：
+        {{ t('tutorial.gemini.envDesc') }}
       </p>
 
       <div class="space-y-4">
@@ -25,24 +25,20 @@
             class="rounded-lg border border-green-200 bg-white p-3 dark:border-green-700 dark:bg-gray-800 sm:p-4"
           >
             <h6 class="mb-2 text-sm font-medium text-gray-800 dark:text-gray-300 sm:text-base">
-              PowerShell 设置方法
+              {{ t('tutorial.gemini.powershellTitle') }}
             </h6>
             <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
-              在 PowerShell 中运行以下命令：
+              {{ t('tutorial.shared.runInPowershell') }}
             </p>
             <div
               class="overflow-x-auto rounded bg-gray-900 p-2 font-mono text-xs text-green-400 sm:p-3 sm:text-sm"
             >
-              <div class="whitespace-nowrap text-gray-300">
-                $env:GOOGLE_GEMINI_BASE_URL = "{{ geminiBaseUrl }}"
-              </div>
-              <div class="whitespace-nowrap text-gray-300">$env:GEMINI_API_KEY = "你的API密钥"</div>
-              <div class="whitespace-nowrap text-gray-300">
-                $env:GEMINI_MODEL = "gemini-2.5-pro"
-              </div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.psTempBase }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.psTempKey }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.psTempModel }}</div>
             </div>
             <p class="mt-2 text-xs text-yellow-700 dark:text-yellow-400">
-              💡 使用与 Claude Code 相同的 API 密钥即可。
+              {{ t('tutorial.gemini.sameKeyTip') }}
             </p>
           </div>
 
@@ -50,31 +46,21 @@
             class="rounded-lg border border-green-200 bg-white p-3 dark:border-green-700 dark:bg-gray-800 sm:p-4"
           >
             <h6 class="mb-2 text-sm font-medium text-gray-800 dark:text-gray-300 sm:text-base">
-              PowerShell 永久设置（用户级）
+              {{ t('tutorial.gemini.powershellPermanent') }}
             </h6>
             <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
-              在 PowerShell 中运行以下命令：
+              {{ t('tutorial.shared.runInPowershell') }}
             </p>
             <div
               class="mb-3 overflow-x-auto rounded bg-gray-900 p-2 font-mono text-xs text-green-400 sm:p-3 sm:text-sm"
             >
-              <div class="mb-2"># 设置用户级环境变量（永久生效）</div>
-              <div class="whitespace-nowrap text-gray-300">
-                [System.Environment]::SetEnvironmentVariable("GOOGLE_GEMINI_BASE_URL", "{{
-                  geminiBaseUrl
-                }}", [System.EnvironmentVariableTarget]::User)
-              </div>
-              <div class="whitespace-nowrap text-gray-300">
-                [System.Environment]::SetEnvironmentVariable("GEMINI_API_KEY", "你的API密钥",
-                [System.EnvironmentVariableTarget]::User)
-              </div>
-              <div class="whitespace-nowrap text-gray-300">
-                [System.Environment]::SetEnvironmentVariable("GEMINI_MODEL", "gemini-2.5-pro",
-                [System.EnvironmentVariableTarget]::User)
-              </div>
+              <div class="mb-2"># {{ t('tutorial.shared.userEnvComment') }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.psUserBase }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.psUserKey }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.psUserModel }}</div>
             </div>
             <p class="mt-2 text-xs text-blue-700 dark:text-blue-300">
-              💡 设置后需要重新打开 PowerShell 窗口才能生效。
+              {{ t('tutorial.shared.reopenPowershell') }}
             </p>
           </div>
         </template>
@@ -85,22 +71,20 @@
             class="rounded-lg border border-green-200 bg-white p-3 dark:border-green-700 dark:bg-gray-800 sm:p-4"
           >
             <h6 class="mb-2 text-sm font-medium text-gray-800 dark:text-gray-300 sm:text-base">
-              临时设置（当前会话）
+              {{ t('tutorial.gemini.tempTitle') }}
             </h6>
-            <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">在终端中运行以下命令：</p>
+            <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
+              {{ t('tutorial.shared.runInTerminal') }}
+            </p>
             <div
               class="overflow-x-auto rounded bg-gray-900 p-2 font-mono text-xs text-green-400 sm:p-3 sm:text-sm"
             >
-              <div class="whitespace-nowrap text-gray-300">
-                export GOOGLE_GEMINI_BASE_URL="{{ geminiBaseUrl }}"
-              </div>
-              <div class="whitespace-nowrap text-gray-300">export GEMINI_API_KEY="你的API密钥"</div>
-              <div class="whitespace-nowrap text-gray-300">
-                export GEMINI_MODEL="gemini-2.5-pro"
-              </div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.exportBase }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.exportKey }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.exportModel }}</div>
             </div>
             <p class="mt-2 text-xs text-yellow-700 dark:text-yellow-400">
-              💡 使用与 Claude Code 相同的 API 密钥即可。
+              {{ t('tutorial.gemini.sameKeyTip') }}
             </p>
           </div>
 
@@ -108,31 +92,25 @@
             class="rounded-lg border border-green-200 bg-white p-3 dark:border-green-700 dark:bg-gray-800 sm:p-4"
           >
             <h6 class="mb-2 text-sm font-medium text-gray-800 dark:text-gray-300 sm:text-base">
-              永久设置（Shell 配置文件）
+              {{ t('tutorial.gemini.permanentTitle') }}
             </h6>
             <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
-              将以下内容添加到你的 shell 配置文件中（{{
-                platform === 'macos' ? '~/.zshrc' : '~/.bashrc'
-              }}）：
+              {{ t('tutorial.shared.addToShellConfig', { file: shellRc }) }}
             </p>
             <div
               class="mb-3 overflow-x-auto rounded bg-gray-900 p-2 font-mono text-xs text-green-400 sm:p-3 sm:text-sm"
             >
-              <div class="whitespace-nowrap text-gray-300">
-                export GOOGLE_GEMINI_BASE_URL="{{ geminiBaseUrl }}"
-              </div>
-              <div class="whitespace-nowrap text-gray-300">export GEMINI_API_KEY="你的API密钥"</div>
-              <div class="whitespace-nowrap text-gray-300">
-                export GEMINI_MODEL="gemini-2.5-pro"
-              </div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.exportBase }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.exportKey }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ envCommands.exportModel }}</div>
             </div>
-            <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">然后执行：</p>
+            <p class="mb-3 text-sm text-gray-600 dark:text-gray-400">
+              {{ t('tutorial.shared.thenRun') }}
+            </p>
             <div
               class="overflow-x-auto rounded bg-gray-900 p-2 font-mono text-xs text-green-400 sm:p-3 sm:text-sm"
             >
-              <div class="whitespace-nowrap text-gray-300">
-                source {{ platform === 'macos' ? '~/.zshrc' : '~/.bashrc' }}
-              </div>
+              <div class="whitespace-nowrap text-gray-300">{{ sourceCommand }}</div>
             </div>
           </div>
         </template>
@@ -142,23 +120,27 @@
           class="rounded-lg border border-green-200 bg-green-50 p-3 dark:border-green-500/40 dark:bg-green-950/30 sm:p-4"
         >
           <h6 class="mb-2 font-medium text-green-800 dark:text-green-300">
-            验证 Gemini CLI 环境变量
+            {{ t('tutorial.gemini.verifyTitle') }}
           </h6>
           <p class="mb-3 text-sm text-green-700 dark:text-green-300">
-            {{ platform === 'windows' ? '在 PowerShell 中验证：' : '在终端中验证：' }}
+            {{
+              platform === 'windows'
+                ? t('tutorial.shared.verifyInPowershell')
+                : t('tutorial.shared.verifyInTerminal')
+            }}
           </p>
           <div
             class="space-y-1 overflow-x-auto rounded bg-gray-900 p-2 font-mono text-xs text-green-400 sm:p-3 sm:text-sm"
           >
             <template v-if="platform === 'windows'">
-              <div class="whitespace-nowrap text-gray-300">echo $env:GOOGLE_GEMINI_BASE_URL</div>
-              <div class="whitespace-nowrap text-gray-300">echo $env:GEMINI_API_KEY</div>
-              <div class="whitespace-nowrap text-gray-300">echo $env:GEMINI_MODEL</div>
+              <div class="whitespace-nowrap text-gray-300">{{ CMD.echoWinBase }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ CMD.echoWinKey }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ CMD.echoWinModel }}</div>
             </template>
             <template v-else>
-              <div class="whitespace-nowrap text-gray-300">echo $GOOGLE_GEMINI_BASE_URL</div>
-              <div class="whitespace-nowrap text-gray-300">echo $GEMINI_API_KEY</div>
-              <div class="whitespace-nowrap text-gray-300">echo $GEMINI_MODEL</div>
+              <div class="whitespace-nowrap text-gray-300">{{ CMD.echoBase }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ CMD.echoKey }}</div>
+              <div class="whitespace-nowrap text-gray-300">{{ CMD.echoModel }}</div>
             </template>
           </div>
         </div>
@@ -168,10 +150,12 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useTutorialUrls } from '@/utils/useTutorialUrls'
 import NodeInstallTutorial from './NodeInstallTutorial.vue'
 
-defineProps({
+const props = defineProps({
   platform: {
     type: String,
     required: true,
@@ -179,5 +163,38 @@ defineProps({
   }
 })
 
+const { t } = useI18n()
 const { geminiBaseUrl } = useTutorialUrls()
+
+const shellRc = computed(() => (props.platform === 'macos' ? '~/.zshrc' : '~/.bashrc'))
+const sourceCommand = computed(() => `source ${shellRc.value}`)
+// Commands and values that are typed or copied as is: never translated
+const MODEL = 'gemini-2.5-pro'
+const CMD = {
+  echoWinBase: 'echo $env:GOOGLE_GEMINI_BASE_URL',
+  echoWinKey: 'echo $env:GEMINI_API_KEY',
+  echoWinModel: 'echo $env:GEMINI_MODEL',
+  echoBase: 'echo $GOOGLE_GEMINI_BASE_URL',
+  echoKey: 'echo $GEMINI_API_KEY',
+  echoModel: 'echo $GEMINI_MODEL'
+}
+const USER_TARGET = '[System.EnvironmentVariableTarget]::User'
+// Only the API key placeholder is translated
+const envCommands = computed(() => {
+  const url = geminiBaseUrl.value
+  const key = t('tutorial.shared.yourApiKey')
+  const setUser = (name, value) =>
+    `[System.Environment]::SetEnvironmentVariable("${name}", "${value}", ${USER_TARGET})`
+  return {
+    psTempBase: `$env:GOOGLE_GEMINI_BASE_URL = "${url}"`,
+    psTempKey: `$env:GEMINI_API_KEY = "${key}"`,
+    psTempModel: `$env:GEMINI_MODEL = "${MODEL}"`,
+    psUserBase: setUser('GOOGLE_GEMINI_BASE_URL', url),
+    psUserKey: setUser('GEMINI_API_KEY', key),
+    psUserModel: setUser('GEMINI_MODEL', MODEL),
+    exportBase: `export GOOGLE_GEMINI_BASE_URL="${url}"`,
+    exportKey: `export GEMINI_API_KEY="${key}"`,
+    exportModel: `export GEMINI_MODEL="${MODEL}"`
+  }
+})
 </script>

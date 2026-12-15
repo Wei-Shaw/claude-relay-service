@@ -1,0 +1,98 @@
+{
+  "createCard": "カードを作成",
+  "createModal": {
+    "count": "作成枚数",
+    "note": "メモ（任意）",
+    "notePlaceholder": "例：新年キャンペーン用",
+    "quotaAmount": "クォータ額（$）",
+    "timeAmount": "期間",
+    "title": "クォータカードを作成",
+    "type": "カードの種類"
+  },
+  "duration": {
+    "days": "{count} 日",
+    "hours": "{count} 時間",
+    "months": "{count} か月"
+  },
+  "limits": {
+    "days": "日",
+    "maxExpiry": "最大有効期間",
+    "maxQuota": "最大クォータ",
+    "protection": "引き換え上限の保護"
+  },
+  "messages": {
+    "bulkDeleteConfirm": "選択した {count} 枚のカードを削除しますか？",
+    "bulkDeleted": "{count} 枚のカードを削除しました",
+    "copiedAll": "すべてのカード番号をコピーしました",
+    "copyFailed": "コピーに失敗しました",
+    "createFailed": "カードの作成に失敗しました",
+    "created": "{count} 枚のカードを作成しました",
+    "deleteConfirm": "カード {code} を削除しますか？",
+    "deleteTitle": "カードを削除",
+    "deleted": "カードを削除しました",
+    "downloaded": "カードファイルをダウンロードしました",
+    "revoked": "カード使用を取り消しました"
+  },
+  "pagination": {
+    "after": "件",
+    "before": "1 ページあたり"
+  },
+  "resultModal": {
+    "copyAll": "すべてコピー",
+    "created": "{count} 枚のカードを作成しました",
+    "download": "TXT をダウンロード",
+    "title": "作成しました",
+    "warning": "カード番号を今すぐダウンロードまたはコピーしてください。閉じると完全なカード番号の一覧は再表示できません。"
+  },
+  "revokeModal": {
+    "confirm": "取り消す",
+    "reason": "取り消しの理由（任意）",
+    "reasonPlaceholder": "取り消しの理由を入力"
+  },
+  "selection": {
+    "bulkDelete": "一括削除",
+    "clear": "選択を解除",
+    "selected": "{count} 枚のカードを選択中"
+  },
+  "stats": {
+    "redeemed": "使用済み",
+    "revoked": "取り消し済み",
+    "total": "総カード数",
+    "unused": "未使用"
+  },
+  "status": {
+    "active": "有効",
+    "redeemed": "使用済み",
+    "revoked": "取り消し済み",
+    "unused": "未使用"
+  },
+  "subtitle": "クォータカードと期間カードを管理します。カードを使用するとユーザーのクォータが増えます",
+  "table": {
+    "added": "追加クォータ",
+    "amount": "クォータ/期間",
+    "code": "カード番号",
+    "createdAt": "作成日時",
+    "noCards": "カードがありません",
+    "noRedemptions": "カード使用の記録がありません",
+    "redeemedAt": "使用日時",
+    "redeemedBy": "使用ユーザー",
+    "revoke": "カード使用の取り消し",
+    "type": "種類",
+    "user": "ユーザー"
+  },
+  "tabs": {
+    "cards": "カード一覧",
+    "label": "タブ",
+    "redemptions": "カード使用履歴"
+  },
+  "title": "クォータカード管理",
+  "types": {
+    "combo": "組み合わせカード",
+    "quota": "クォータカード",
+    "time": "期間カード"
+  },
+  "units": {
+    "hours": "時間",
+    "months": "か月"
+  }
+}

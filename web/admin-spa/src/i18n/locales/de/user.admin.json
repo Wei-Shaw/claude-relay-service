@@ -1,0 +1,46 @@
+{
+  "changeRole": {
+    "admin": "Administrator",
+    "adminDescription": "Vollzugriff auf Benutzer- und Systemverwaltung",
+    "current": "Aktuell: {role}",
+    "failed": "Benutzerrolle konnte nicht aktualisiert werden",
+    "newRole": "Neue Rolle",
+    "title": "Benutzerrolle ändern",
+    "update": "Rolle ändern",
+    "updated": "Benutzerrolle auf {role} geändert",
+    "user": "Benutzer",
+    "userDescription": "Normaler Benutzer mit Grundberechtigungen",
+    "warningGrant": "Mit Administratorrechten erhält dieser Benutzer Vollzugriff auf das System, einschließlich der Verwaltung anderer Benutzer und ihrer API-Schlüssel.",
+    "warningRevoke": "Ohne Administratorrechte kann dieser Benutzer nur noch seine eigenen API-Schlüssel verwalten und seine eigenen Nutzungsstatistiken einsehen.",
+    "warningTitle": "Hinweis zur Rollenänderung"
+  },
+  "userUsage": {
+    "active": "Aktiviert",
+    "apiKeysUsage": "Nutzung der API-Schlüssel",
+    "chartNote": "(Ein Diagramm kann mit Chart.js, D3.js oder einer ähnlichen Bibliothek eingebunden werden)",
+    "dailyTrends": "Tägliche Nutzungstrends (Zeitraum: {period})",
+    "disabled": "Deaktiviert",
+    "in": "Eingabe: {value}",
+    "loadFailed": "Nutzungsstatistiken konnten nicht geladen werden",
+    "loading": "Nutzungsstatistiken werden geladen...",
+    "never": "Nie",
+    "noData": "Keine Nutzungsdaten",
+    "noDataHint": "Dieser Benutzer hat im gewählten Zeitraum keine API-Anfragen gestellt.",
+    "out": "Ausgabe: {value}",
+    "periodWord": {
+      "day": "Tag",
+      "month": "Monat",
+      "quarter": "Quartal",
+      "week": "Woche"
+    },
+    "periods": {
+      "day": "Letzte 24 Stunden",
+      "month": "Letzte 30 Tage",
+      "quarter": "Letzte 90 Tage",
+      "week": "Letzte 7 Tage"
+    },
+    "title": "Nutzungsstatistiken – {name}",
+    "usageChart": "Nutzungsdiagramm",
+    "usageTrend": "Nutzungstrend"
+  }
+}

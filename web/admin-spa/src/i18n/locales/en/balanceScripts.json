@@ -1,0 +1,41 @@
+{
+  "availableVariables": "Available variables: {variables}",
+  "baseUrl": "Request URL (baseUrl)",
+  "editor": {
+    "fields": "extractor return fields (optional): {fields}",
+    "subtitle": "The returned object must contain request and extractor; template variables are replaced",
+    "title": "Extractor code",
+    "usePreset": "Use sample template"
+  },
+  "interval": "Auto query interval (min)",
+  "listSeparator": ", ",
+  "messages": {
+    "saveFailed": "Save failed",
+    "testDone": "Test complete"
+  },
+  "reload": "Reload",
+  "save": "Save settings",
+  "subtitle": "Use a custom script and template variables to work with any balance API",
+  "test": {
+    "accountId": "Account ID",
+    "accountIdPlaceholder": "Account identifier (optional)",
+    "error": "Error: {value}",
+    "extra": "Extra parameters (extra)",
+    "optional": "Optional",
+    "plan": "Plan: {value}",
+    "platform": "Platform",
+    "platformPlaceholder": "e.g. claude",
+    "quota": "Quota: {value}",
+    "result": "Test result",
+    "showExtractor": "Show extractor output",
+    "showResponse": "Show raw response",
+    "subtitle": "Fill in the account context (optional) to debug the extractor output",
+    "testing": "Testing...",
+    "title": "Test script",
+    "unit": "Unit: {value}"
+  },
+  "timeout": "Timeout (s)",
+  "title": "Balance script settings",
+  "token": "Token (optional)",
+  "variables": "Template variables"
+}

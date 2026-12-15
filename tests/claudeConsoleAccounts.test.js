@@ -51,7 +51,7 @@ describe('POST /admin/claude-console-accounts/:accountId/test', () => {
       .send({})
 
     expect(response.status).toBe(400)
-    expect(response.body).toEqual({ error: 'model is required' })
+    expect(response.body).toEqual({ error: 'model is required', code: 'TEST_MODEL_REQUIRED' })
     expect(claudeConsoleRelayService.testAccountConnection).not.toHaveBeenCalled()
   })
 

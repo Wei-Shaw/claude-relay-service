@@ -195,6 +195,13 @@ describe('updateClaudeUsageSnapshot', () => {
 
     const scoped = JSON.parse(savedAccount().claudeWeeklyScopedModels)
     expect(scoped).toHaveLength(1)
+    // Only the usage fields are written: a token refreshed meanwhile is not overwritten
+    expect(Object.keys(savedAccount()).sort()).toEqual([
+      'claudeFiveHourResetsAt',
+      'claudeFiveHourUtilization',
+      'claudeUsageUpdatedAt',
+      'claudeWeeklyScopedModels'
+    ])
     expect(scoped[0]).toMatchObject({ modelName: 'Fable', utilization: 49 })
   })
 

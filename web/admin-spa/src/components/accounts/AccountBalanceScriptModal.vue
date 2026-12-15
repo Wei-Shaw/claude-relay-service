@@ -5,7 +5,7 @@
     :close-on-click-modal="false"
     :destroy-on-close="true"
     :model-value="show"
-    :title="`配置余额脚本 - ${account?.name || ''}`"
+    :title="t('accounts.components.script.title', { name: account?.name || '' })"
     top="5vh"
     width="720px"
     @close="emitClose"
@@ -13,57 +13,76 @@
     <div class="space-y-4">
       <div class="grid gap-3 md:grid-cols-2">
         <div class="space-y-2">
-          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">API Key</label>
-          <input v-model="form.apiKey" class="input-text" placeholder="access token / key" />
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
+            t('common.fields.apiKey')
+          }}</label>
+          <input v-model="form.apiKey" class="input-text" :placeholder="'access token / key'" />
         </div>
         <div class="space-y-2">
-          <label class="text-sm font-medium text-gray-700 dark:text-gray-200"
-            >请求地址（baseUrl）</label
-          >
-          <input v-model="form.baseUrl" class="input-text" placeholder="https://api.example.com" />
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
+            t('accounts.components.script.baseUrl')
+          }}</label>
+          <input
+            v-model="form.baseUrl"
+            class="input-text"
+            :placeholder="'https://api.example.com'"
+          />
         </div>
         <div class="space-y-2">
-          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">Token（可选）</label>
-          <input v-model="form.token" class="input-text" placeholder="Bearer token" />
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
+            t('accounts.components.script.token')
+          }}</label>
+          <input v-model="form.token" class="input-text" :placeholder="'Bearer token'" />
         </div>
         <div class="space-y-2">
-          <label class="text-sm font-medium text-gray-700 dark:text-gray-200"
-            >额外参数 (extra / userId)</label
-          >
-          <input v-model="form.extra" class="input-text" placeholder="用户ID等" />
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
+            t('accounts.components.script.extra')
+          }}</label>
+          <input
+            v-model="form.extra"
+            class="input-text"
+            :placeholder="t('accounts.components.script.extraPlaceholder')"
+          />
         </div>
         <div class="space-y-2">
-          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">超时时间(秒)</label>
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
+            t('accounts.components.script.timeout')
+          }}</label>
           <input v-model.number="form.timeoutSeconds" class="input-text" min="1" type="number" />
         </div>
         <div class="space-y-2">
-          <label class="text-sm font-medium text-gray-700 dark:text-gray-200"
-            >自动查询间隔(分钟)</label
-          >
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-200">{{
+            t('accounts.components.script.interval')
+          }}</label>
           <input
             v-model.number="form.autoIntervalMinutes"
             class="input-text"
             min="0"
             type="number"
           />
-          <p class="text-xs text-gray-500 dark:text-gray-400">0 表示仅手动刷新</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            {{ t('accounts.components.script.intervalHint') }}
+          </p>
         </div>
         <div class="text-xs text-gray-500 dark:text-gray-400 md:col-span-2">
-          可用变量：{{ '{' }}{{ '{' }}baseUrl{{ '}' }}{{ '}' }}、{{ '{' }}{{ '{' }}apiKey{{ '}'
-          }}{{ '}' }}、{{ '{' }}{{ '{' }}token{{ '}' }}{{ '}' }}、{{ '{' }}{{ '{' }}accountId{{ '}'
-          }}{{ '}' }}、{{ '{' }}{{ '{' }}platform{{ '}' }}{{ '}' }}、{{ '{' }}{{ '{' }}extra{{ '}'
-          }}{{ '}' }}
+          {{
+            t('accounts.components.script.variables', {
+              list: SCRIPT_VARIABLES.join(t('accounts.components.listSeparator'))
+            })
+          }}
         </div>
       </div>
 
       <div>
         <div class="mb-2 flex items-center justify-between">
-          <div class="text-sm font-semibold text-gray-800 dark:text-gray-100">提取器代码</div>
+          <div class="text-sm font-semibold text-gray-800 dark:text-gray-100">
+            {{ t('accounts.components.script.extractor') }}
+          </div>
           <button
             class="rounded bg-gray-200 px-2 py-1 text-xs dark:bg-gray-700"
             @click="applyPreset"
           >
-            使用示例
+            {{ t('accounts.components.script.usePreset') }}
           </button>
         </div>
         <textarea
@@ -72,13 +91,17 @@
           spellcheck="false"
         ></textarea>
         <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-          extractor 可返回：isValid、invalidMessage、remaining、unit、planName、total、used、extra
+          {{
+            t('accounts.components.script.extractorHint', {
+              fields: EXTRACTOR_FIELDS.join(t('accounts.components.listSeparator'))
+            })
+          }}
         </div>
       </div>
 
       <div v-if="testResult" class="rounded-lg bg-gray-50 p-3 text-sm dark:bg-gray-800/60">
         <div class="flex items-center justify-between">
-          <span class="font-semibold">测试结果</span>
+          <span class="font-semibold">{{ t('accounts.components.script.testResult') }}</span>
           <span
             :class="[
               'rounded px-2 py-0.5 text-xs',
@@ -91,21 +114,35 @@
           </span>
         </div>
         <div class="mt-2 text-xs text-gray-600 dark:text-gray-300">
-          <div>余额: {{ displayAmount(testResult.mapped?.balance) }}</div>
-          <div>单位: {{ testResult.mapped?.currency || '—' }}</div>
-          <div v-if="testResult.mapped?.planName">套餐: {{ testResult.mapped.planName }}</div>
+          <div>
+            {{
+              t('common.fields.balanceValue', {
+                value: displayAmount(testResult.mapped?.balance)
+              })
+            }}
+          </div>
+          <div>
+            {{
+              t('accounts.components.script.unit', { value: testResult.mapped?.currency || '—' })
+            }}
+          </div>
+          <div v-if="testResult.mapped?.planName">
+            {{ t('accounts.components.script.plan', { value: testResult.mapped.planName }) }}
+          </div>
           <div v-if="testResult.mapped?.errorMessage" class="text-red-500">
-            错误: {{ testResult.mapped.errorMessage }}
+            {{ t('accounts.components.script.error', { value: testResult.mapped.errorMessage }) }}
           </div>
         </div>
         <details class="text-xs text-gray-500 dark:text-gray-400">
-          <summary class="cursor-pointer">查看 extractor 输出</summary>
+          <summary class="cursor-pointer">
+            {{ t('accounts.components.script.viewExtracted') }}
+          </summary>
           <pre class="mt-1 whitespace-pre-wrap break-all">{{
             formatJson(testResult.extracted)
           }}</pre>
         </details>
         <details class="text-xs text-gray-500 dark:text-gray-400">
-          <summary class="cursor-pointer">查看原始响应</summary>
+          <summary class="cursor-pointer">{{ t('accounts.components.script.viewRaw') }}</summary>
           <pre class="mt-1 whitespace-pre-wrap break-all">{{
             formatJson(testResult.response)
           }}</pre>
@@ -115,9 +152,13 @@
 
     <template #footer>
       <div class="flex items-center gap-2">
-        <el-button :loading="testing" @click="testScript">测试脚本</el-button>
-        <el-button :loading="saving" type="primary" @click="saveConfig">保存配置</el-button>
-        <el-button @click="emitClose">取消</el-button>
+        <el-button :loading="testing" @click="testScript">{{
+          t('accounts.components.script.test')
+        }}</el-button>
+        <el-button :loading="saving" type="primary" @click="saveConfig">{{
+          t('accounts.components.script.save')
+        }}</el-button>
+        <el-button @click="emitClose">{{ t('common.actions.cancel') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -125,6 +166,7 @@
 
 <script setup>
 import { reactive, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   getAccountBalanceScriptApi,
@@ -140,10 +182,29 @@ const props = defineProps({
 
 const emit = defineEmits(['close', 'saved'])
 
+const { t } = useI18n()
+
+// Script placeholders and extractor fields: code names, not translated
+const SCRIPT_VARIABLES = ['baseUrl', 'apiKey', 'token', 'accountId', 'platform', 'extra'].map(
+  (name) => `{{${name}}}`
+)
+const EXTRACTOR_FIELDS = [
+  'isValid',
+  'invalidMessage',
+  'remaining',
+  'unit',
+  'planName',
+  'total',
+  'used',
+  'extra'
+]
+
 const saving = ref(false)
 const testing = ref(false)
 const testResult = ref(null)
 
+// Sample code put in the editor and saved as is: its Chinese strings are data, not UI text
+// eslint-disable-next-line no-restricted-syntax
 const presetScript = `({
   request: {
     url: "{{baseUrl}}/api/user/self",
@@ -218,10 +279,10 @@ const saveConfig = async () => {
     ...form
   })
   if (res?.success) {
-    showToast('已保存', 'success')
+    showToast(t('accounts.components.script.saved'), 'success')
     emit('saved')
   } else {
-    showToast(res?.message || '保存失败', 'error')
+    showToast(res?.message || t('accounts.components.script.saveFailed'), 'error')
   }
   saving.value = false
 }
@@ -235,9 +296,9 @@ const testScript = async () => {
   })
   if (res?.success) {
     testResult.value = res.data
-    showToast('测试完成', 'success')
+    showToast(t('accounts.components.script.testDone'), 'success')
   } else {
-    showToast(res?.error || '测试失败', 'error')
+    showToast(res?.error || t('common.messages.testFailed'), 'error')
   }
   testing.value = false
 }

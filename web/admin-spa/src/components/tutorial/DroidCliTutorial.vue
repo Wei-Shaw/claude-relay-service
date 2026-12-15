@@ -12,32 +12,36 @@
           class="mr-2 flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 text-xs font-bold text-white sm:mr-3 sm:h-8 sm:w-8 sm:text-sm"
           >2</span
         >
-        配置 Droid CLI
+        {{ t('tutorial.droid.title') }}
       </h4>
-      <p class="mb-3 text-sm text-gray-700 dark:text-gray-300 sm:mb-4 sm:text-base">
-        Droid CLI 使用
-        <code class="rounded bg-gray-100 px-1 dark:bg-gray-800">~/.factory/config.json</code>
-        保存自定义模型；
-        <template v-if="platform === 'windows'">
-          在 Windows 中可直接编辑
-          <code class="rounded bg-gray-100 px-1 dark:bg-gray-800"
-            >C:\Users\你的用户名\.factory\config.json</code
-          >。
+      <i18n-t
+        class="mb-3 text-sm text-gray-700 dark:text-gray-300 sm:mb-4 sm:text-base"
+        :keypath="
+          platform === 'windows' ? 'tutorial.droid.configWindows' : 'tutorial.droid.configUnix'
+        "
+        scope="global"
+        tag="p"
+      >
+        <template #path>
+          <code class="rounded bg-gray-100 px-1 dark:bg-gray-800">{{ CONFIG_PATH }}</code>
         </template>
-        <template v-else>
-          在终端中可使用
-          <code class="rounded bg-gray-100 px-1 dark:bg-gray-800">vim ~/.factory/config.json</code>
-          编辑。
+        <template #file>
+          <code class="break-words rounded bg-gray-100 px-1 dark:bg-gray-800">{{
+            windowsConfigPath
+          }}</code>
         </template>
-      </p>
+        <template #command>
+          <code class="rounded bg-gray-100 px-1 dark:bg-gray-800">{{ `vim ${CONFIG_PATH}` }}</code>
+        </template>
+      </i18n-t>
       <div
         class="rounded-lg border border-blue-200 bg-blue-50 p-3 dark:border-blue-500/40 dark:bg-blue-950/30 sm:p-4"
       >
         <h6 class="mb-2 text-sm font-medium text-blue-800 dark:text-blue-200 sm:text-base">
-          配置文件示例
+          {{ t('tutorial.droid.exampleTitle') }}
         </h6>
         <p class="mb-3 text-sm text-blue-700 dark:text-blue-200">
-          将以下内容追加到配置文件中，并替换示例中的域名和 API 密钥：
+          {{ t('tutorial.droid.exampleDesc') }}
         </p>
         <div
           class="overflow-x-auto rounded bg-gray-900 p-2 font-mono text-xs text-green-400 sm:p-3 sm:text-sm"
@@ -51,7 +55,7 @@
           </div>
         </div>
         <p class="mt-3 text-xs text-blue-700 dark:text-blue-200 sm:text-sm">
-          💡 在 Droid CLI 中选择自定义模型即可使用新的 Droid 账号池；确保服务地址可被本地访问。
+          {{ t('tutorial.droid.tip') }}
         </p>
       </div>
     </div>
@@ -60,6 +64,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useTutorialUrls } from '@/utils/useTutorialUrls'
 import NodeInstallTutorial from './NodeInstallTutorial.vue'
 
@@ -71,7 +76,13 @@ defineProps({
   }
 })
 
+const { t } = useI18n()
 const { droidClaudeBaseUrl, droidOpenaiBaseUrl } = useTutorialUrls()
+
+const CONFIG_PATH = '~/.factory/config.json'
+const windowsConfigPath = computed(
+  () => `C:\\Users\\${t('tutorial.shared.yourUsername')}\\.factory\\config.json`
+)
 
 const droidCliConfigLines = computed(() => [
   '{',
@@ -80,7 +91,7 @@ const droidCliConfigLines = computed(() => [
   '      "model_display_name": "Sonnet 4.5 [crs]",',
   '      "model": "claude-sonnet-4-5-20250929",',
   `      "base_url": "${droidClaudeBaseUrl.value}",`,
-  '      "api_key": "你的API密钥",',
+  `      "api_key": "${t('tutorial.shared.yourApiKey')}",`,
   '      "provider": "anthropic",',
   '      "max_tokens": 8192',
   '    },',
@@ -88,7 +99,7 @@ const droidCliConfigLines = computed(() => [
   '      "model_display_name": "GPT5.5 [crs]",',
   '      "model": "gpt-5.5",',
   `      "base_url": "${droidOpenaiBaseUrl.value}",`,
-  '      "api_key": "你的API密钥",',
+  `      "api_key": "${t('tutorial.shared.yourApiKey')}",`,
   '      "provider": "openai",',
   '      "max_tokens": 16384',
   '    }',

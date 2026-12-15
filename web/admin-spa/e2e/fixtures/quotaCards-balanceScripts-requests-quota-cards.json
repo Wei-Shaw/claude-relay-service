@@ -1,0 +1,81 @@
+{
+  "path": "quota-cards",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } },
+    "/admin/quota-cards": {
+      "success": true,
+      "data": {
+        "total": 3,
+        "cards": [
+          {
+            "id": "c1",
+            "code": "QC-7F3A-91B2-44D0",
+            "type": "quota",
+            "quotaAmount": 10,
+            "status": "unused",
+            "createdAt": "2026-12-01T08:30:00.000Z"
+          },
+          {
+            "id": "c2",
+            "code": "QC-2B8E-55C1-0A9F",
+            "type": "time",
+            "timeAmount": 30,
+            "timeUnit": "days",
+            "status": "redeemed",
+            "redeemedByUsername": "alice",
+            "createdAt": "2026-12-02T09:00:00.000Z"
+          },
+          {
+            "id": "c3",
+            "code": "QC-9D4C-13E7-B6A2",
+            "type": "combo",
+            "quotaAmount": 5,
+            "timeAmount": 12,
+            "timeUnit": "hours",
+            "status": "revoked",
+            "createdAt": "2026-12-03T10:15:00.000Z"
+          }
+        ]
+      }
+    },
+    "/admin/quota-cards/stats": {
+      "success": true,
+      "data": { "total": 3, "unused": 1, "redeemed": 1, "revoked": 1, "expired": 0 }
+    },
+    "/admin/quota-cards/limits": {
+      "success": true,
+      "data": { "enabled": true, "maxExpiryDays": 90, "maxTotalCostLimit": 1000 }
+    },
+    "/admin/redemptions": {
+      "success": true,
+      "data": {
+        "redemptions": [
+          {
+            "id": "r1",
+            "cardCode": "QC-2B8E-55C1-0A9F",
+            "username": "alice",
+            "apiKeyName": "alice-key",
+            "quotaAdded": 0,
+            "timeAdded": 30,
+            "timeUnit": "days",
+            "status": "active",
+            "timestamp": "2026-12-04T11:00:00.000Z"
+          },
+          {
+            "id": "r2",
+            "cardCode": "QC-1A2B-3C4D-5E6F",
+            "username": "bob",
+            "apiKeyName": "bob-key",
+            "quotaAdded": 20,
+            "timeAdded": 1,
+            "timeUnit": "months",
+            "status": "revoked",
+            "timestamp": "2026-12-05T12:00:00.000Z"
+          }
+        ]
+      }
+    }
+  }
+}

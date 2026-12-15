@@ -1,0 +1,46 @@
+{
+  "changeRole": {
+    "admin": "Administrateur",
+    "adminDescription": "Accès complet à la gestion des utilisateurs et du système",
+    "current": "Actuel : {role}",
+    "failed": "Échec de la mise à jour du rôle",
+    "newRole": "Nouveau rôle",
+    "title": "Modifier le rôle de l'utilisateur",
+    "update": "Mettre à jour le rôle",
+    "updated": "Rôle de l'utilisateur mis à jour : {role}",
+    "user": "Utilisateur",
+    "userDescription": "Utilisateur standard avec des droits de base",
+    "warningGrant": "Accorder les droits d'administrateur donne à cet utilisateur un accès complet au système, y compris la gestion des autres utilisateurs et de leurs clés d'API.",
+    "warningRevoke": "Retirer les droits d'administrateur limite cet utilisateur à la gestion de ses propres clés d'API et à la consultation de ses propres statistiques d'utilisation.",
+    "warningTitle": "Avertissement : changement de rôle"
+  },
+  "userUsage": {
+    "active": "Activée",
+    "apiKeysUsage": "Utilisation des clés d'API",
+    "chartNote": "(Un graphique peut être intégré avec Chart.js, D3.js ou une bibliothèque similaire)",
+    "dailyTrends": "Tendances d'utilisation quotidiennes (période : {period})",
+    "disabled": "Désactivée",
+    "in": "Entrée : {value}",
+    "loadFailed": "Échec du chargement des statistiques d'utilisation",
+    "loading": "Chargement des statistiques d'utilisation...",
+    "never": "Jamais",
+    "noData": "Aucune donnée d'utilisation",
+    "noDataHint": "Cet utilisateur n'a envoyé aucune requête d'API sur la période choisie.",
+    "out": "Sortie : {value}",
+    "periodWord": {
+      "day": "jour",
+      "month": "mois",
+      "quarter": "trimestre",
+      "week": "semaine"
+    },
+    "periods": {
+      "day": "24 dernières heures",
+      "month": "30 derniers jours",
+      "quarter": "90 derniers jours",
+      "week": "7 derniers jours"
+    },
+    "title": "Statistiques d'utilisation - {name}",
+    "usageChart": "Graphique d'utilisation",
+    "usageTrend": "Tendance d'utilisation"
+  }
+}
