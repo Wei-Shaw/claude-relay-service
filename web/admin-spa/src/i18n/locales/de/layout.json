@@ -1,0 +1,72 @@
+{
+  "accountModal": {
+    "accountUpdated": "Kontodaten geändert, bitte melden Sie sich erneut an",
+    "changeFailed": "Passwort konnte nicht geändert werden",
+    "confirmPassword": "Neues Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Passwort wiederholen",
+    "currentPassword": "Aktuelles Passwort",
+    "currentPasswordPlaceholder": "Aktuelles Passwort",
+    "currentUsername": "Aktueller Benutzername",
+    "currentUsernameHint": "Aktueller Benutzername; geben Sie einen neuen ein, um ihn zu ändern.",
+    "mismatch": "Die Passwörter stimmen nicht überein",
+    "newPassword": "Neues Passwort",
+    "newPasswordPlaceholder": "Neues Passwort",
+    "newUsername": "Neuer Benutzername",
+    "newUsernameHint": "Leer lassen, um den Benutzernamen beizubehalten.",
+    "newUsernamePlaceholder": "Leer = unverändert",
+    "passwordHint": "Mindestens {min} Zeichen.",
+    "passwordUpdated": "Passwort geändert, bitte melden Sie sich erneut an",
+    "saveChanges": "Änderungen speichern",
+    "tooShort": "Das neue Passwort muss mindestens {min} Zeichen lang sein",
+    "updateFailed": "Änderung fehlgeschlagen"
+  },
+  "header": {
+    "checkUpdate": "Nach Updates suchen",
+    "checkingUpdate": "Suche nach Updates...",
+    "currentVersion": "Aktuelle Version",
+    "editAccount": "Kontodaten ändern",
+    "logout": "Abmelden",
+    "newVersion": "Neue Version",
+    "newVersionAvailable": "Neue Version verfügbar",
+    "subtitle": "Verwaltung",
+    "upToDate": "Sie haben die neueste Version",
+    "updateAvailable": "Update verfügbar",
+    "version": "v{version}",
+    "viewUpdate": "Update ansehen"
+  },
+  "logout": {
+    "confirm": "Abmelden",
+    "done": "Sie wurden abgemeldet",
+    "message": "Möchten Sie sich wirklich abmelden?"
+  },
+  "tabs": {
+    "accounts": {
+      "name": "Konten",
+      "short": "Konten"
+    },
+    "apiKeys": {
+      "name": "API-Schlüssel",
+      "short": "API"
+    },
+    "dashboard": {
+      "name": "Dashboard",
+      "short": "Dashboard"
+    },
+    "quotaCards": {
+      "name": "Kontingentkarten",
+      "short": "Karten"
+    },
+    "requestDetails": {
+      "name": "Anfragedetails",
+      "short": "Details"
+    },
+    "settings": {
+      "name": "Einstellungen",
+      "short": "Einstellungen"
+    },
+    "userManagement": {
+      "name": "Benutzer",
+      "short": "Benutzer"
+    }
+  }
+}

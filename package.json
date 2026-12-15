@@ -100,5 +100,11 @@
     "anthropic"
   ],
   "author": "Claude Relay Service",
-  "license": "MIT"
+  "license": "MIT",
+  "jest": {
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "<rootDir>/web/"
+    ]
+  }
 }

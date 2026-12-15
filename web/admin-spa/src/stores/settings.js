@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
+import { useAuthStore } from '@/stores/auth'
 import { getOemSettingsApi, updateOemSettingsApi } from '@/utils/http_apis'
 
 export const useSettingsStore = defineStore('settings', () => {
@@ -56,10 +57,11 @@ export const useSettingsStore = defineStore('settings', () => {
 
   // 应用OEM设置到页面
   const applyOemSettings = () => {
-    // 更新页面标题
-    if (oemSettings.value.siteName) {
-      document.title = `${oemSettings.value.siteName} - 管理后台`
-    }
+    // Coupling: App.vue (tab title) and AppHeader read authStore.oemSettings, so keep it in sync
+    const authOem = useAuthStore().oemSettings
+    if (oemSettings.value.siteName) authOem.siteName = oemSettings.value.siteName
+    authOem.siteIcon = oemSettings.value.siteIcon
+    authOem.siteIconData = oemSettings.value.siteIconData
 
     // 更新favicon
     if (oemSettings.value.siteIconData || oemSettings.value.siteIcon) {

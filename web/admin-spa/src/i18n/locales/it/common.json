@@ -1,0 +1,124 @@
+{
+  "accountSelector": {
+    "dedicated": "Account dedicati {platform}",
+    "groupLabel": "{name} ({count} membro) | {name} ({count} membri)",
+    "groups": "Gruppi di pianificazione",
+    "memberCount": "{count} membro | {count} membri",
+    "noMatch": "Nessun account corrispondente",
+    "searchPlaceholder": "Cerca nome account...",
+    "sharedPool": "Usa il pool di account condivisi"
+  },
+  "accountStatus": {
+    "error": "Errore",
+    "pending": "In attesa di verifica",
+    "quotaExceeded": "Quota superata",
+    "rateLimited": "Frequenza limitata",
+    "tokenError": "Errore token",
+    "unauthorized": "Non autorizzato"
+  },
+  "actions": {
+    "add": "Aggiungi",
+    "back": "Indietro",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "confirm": "Conferma",
+    "continue": "Continua",
+    "copy": "Copia",
+    "create": "Crea",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "more": "Altre azioni",
+    "ok": "OK",
+    "refresh": "Aggiorna",
+    "reset": "Reimposta",
+    "retry": "Riprova",
+    "save": "Salva",
+    "search": "Cerca",
+    "submit": "Invia"
+  },
+  "appTitle": "{siteName} - Amministrazione",
+  "dropdown": {
+    "placeholder": "Seleziona",
+    "selectedCount": "{count} selezionato | {count} selezionati"
+  },
+  "language": {
+    "loadFailed": "Impossibile caricare la lingua",
+    "select": "Seleziona la lingua"
+  },
+  "loading": "Caricamento...",
+  "logo": "Logo",
+  "modelSelector": {
+    "backToList": "Torna all'elenco",
+    "custom": "Modello personalizzato...",
+    "placeholder": "Inserire l'ID del modello..."
+  },
+  "no": "No",
+  "noData": "Nessun dato",
+  "saving": "Salvataggio...",
+  "status": {
+    "active": "Attivo",
+    "disabled": "Disabilitato",
+    "enabled": "Abilitato",
+    "error": "Errore",
+    "normal": "Normale",
+    "success": "Riuscito",
+    "unknown": "Sconosciuto"
+  },
+  "testModal": {
+    "accountType": "Tipo di account",
+    "aiResponse": "Risposta IA",
+    "apiKey": "Chiave API",
+    "chars": "{count} carattere | {count} caratteri",
+    "connectionFailed": "Connessione non riuscita",
+    "currentApiKey": "Chiave API corrente",
+    "duration": "Durata: {seconds} s",
+    "endpoint": "Endpoint di test",
+    "errorDescription": "Impossibile connettersi a {api}",
+    "idleAccount": "Fare clic sul pulsante qui sotto per testare la connettività dell'account.",
+    "idleApiKey": "Fare clic sul pulsante qui sotto per testare la connettività della chiave API.",
+    "maxTokens": "Token di output max",
+    "model": "Modello di test",
+    "platformType": "Piattaforma",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Inserire il prompt di test...",
+    "retest": "Ripeti test",
+    "service": "Servizio di test",
+    "start": "Avvia test",
+    "status": {
+      "error": "Test non riuscito",
+      "idle": "Pronto",
+      "success": "Test riuscito",
+      "testing": "Test in corso..."
+    },
+    "successAccount": "L'account può accedere a {api}.",
+    "successApiKey": "La chiave API può accedere al servizio.",
+    "testing": "Test in corso...",
+    "testingDescription": "Invio della richiesta di test e attesa della risposta",
+    "titleAccount": "Test di connettività dell'account",
+    "titleApiKey": "Test endpoint della chiave API",
+    "unknownAccount": "Account sconosciuto",
+    "unknownError": "Errore sconosciuto",
+    "waiting": "In attesa di risposta..."
+  },
+  "theme": {
+    "auto": "Come da sistema",
+    "autoShort": "Auto",
+    "colorScheme": "Colori: {name}",
+    "dark": "Modalità scura",
+    "darkShort": "Scuro",
+    "light": "Modalità chiara",
+    "lightShort": "Chiaro",
+    "schemes": {
+      "amber": "Ambra",
+      "celadon": "Celadon",
+      "cinnabar": "Cinabro",
+      "indigo": "Blu navy",
+      "jade": "Giada",
+      "purple": "Predefinito",
+      "rouge": "Carminio"
+    },
+    "toggle": "Cambia tema",
+    "toggleTitle": "Fare clic per cambiare tema - {mode}"
+  },
+  "yes": "Sì"
+}

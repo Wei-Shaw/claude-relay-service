@@ -1,0 +1,124 @@
+{
+  "accountSelector": {
+    "dedicated": "{platform} 專屬帳戶",
+    "groupLabel": "{name} ({count} 個成員)",
+    "groups": "調度群組",
+    "memberCount": "{count} 個成員",
+    "noMatch": "找不到符合的帳戶",
+    "searchPlaceholder": "搜尋帳戶名稱...",
+    "sharedPool": "使用共用帳戶池"
+  },
+  "accountStatus": {
+    "error": "異常",
+    "pending": "待驗證",
+    "quotaExceeded": "額度超限",
+    "rateLimited": "限流中",
+    "tokenError": "權杖錯誤",
+    "unauthorized": "未授權"
+  },
+  "actions": {
+    "add": "新增",
+    "back": "返回",
+    "cancel": "取消",
+    "close": "關閉",
+    "confirm": "確認",
+    "continue": "繼續",
+    "copy": "複製",
+    "create": "建立",
+    "delete": "刪除",
+    "edit": "編輯",
+    "more": "更多操作",
+    "ok": "確定",
+    "refresh": "重新整理",
+    "reset": "重設",
+    "retry": "重試",
+    "save": "儲存",
+    "search": "搜尋",
+    "submit": "提交"
+  },
+  "appTitle": "{siteName} - 管理後台",
+  "dropdown": {
+    "placeholder": "請選擇",
+    "selectedCount": "已選 {count} 個"
+  },
+  "language": {
+    "loadFailed": "語言載入失敗",
+    "select": "選擇語言"
+  },
+  "loading": "載入中...",
+  "logo": "Logo",
+  "modelSelector": {
+    "backToList": "返回清單",
+    "custom": "自訂模型...",
+    "placeholder": "輸入模型 ID..."
+  },
+  "no": "否",
+  "noData": "暫無資料",
+  "saving": "儲存中...",
+  "status": {
+    "active": "活躍",
+    "disabled": "停用",
+    "enabled": "啟用",
+    "error": "錯誤",
+    "normal": "正常",
+    "success": "成功",
+    "unknown": "未知"
+  },
+  "testModal": {
+    "accountType": "帳戶類型",
+    "aiResponse": "AI 回應",
+    "apiKey": "API Key",
+    "chars": "{count} 字元",
+    "connectionFailed": "連線失敗",
+    "currentApiKey": "目前的 API Key",
+    "duration": "耗時 {seconds} 秒",
+    "endpoint": "測試端點",
+    "errorDescription": "無法連線到 {api}",
+    "idleAccount": "點擊下方按鈕開始測試帳戶連線",
+    "idleApiKey": "點擊下方按鈕開始測試 API Key 連線",
+    "maxTokens": "最大輸出 Token",
+    "model": "測試模型",
+    "platformType": "平台類型",
+    "prompt": "提示詞",
+    "promptPlaceholder": "輸入測試提示詞...",
+    "retest": "重新測試",
+    "service": "測試服務",
+    "start": "開始測試",
+    "status": {
+      "error": "測試失敗",
+      "idle": "準備就緒",
+      "success": "測試成功",
+      "testing": "正在測試..."
+    },
+    "successAccount": "帳戶可以正常存取 {api}",
+    "successApiKey": "API Key 可以正常存取服務",
+    "testing": "測試中...",
+    "testingDescription": "正在傳送測試請求並等待回應",
+    "titleAccount": "帳戶連線測試",
+    "titleApiKey": "API Key 端點測試",
+    "unknownAccount": "未知帳戶",
+    "unknownError": "未知錯誤",
+    "waiting": "等待回應中..."
+  },
+  "theme": {
+    "auto": "跟隨系統",
+    "autoShort": "自動",
+    "colorScheme": "色系: {name}",
+    "dark": "深色模式",
+    "darkShort": "深色",
+    "light": "淺色模式",
+    "lightShort": "淺色",
+    "schemes": {
+      "amber": "琥珀",
+      "celadon": "青瓷",
+      "cinnabar": "朱砂",
+      "indigo": "藏青",
+      "jade": "墨玉",
+      "purple": "預設紫",
+      "rouge": "胭脂"
+    },
+    "toggle": "切換主題",
+    "toggleTitle": "點擊切換主題 - {mode}"
+  },
+  "yes": "是"
+}

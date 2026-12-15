@@ -3,7 +3,8 @@
     class="relative flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 dark:bg-gray-900 sm:px-6 lg:px-8"
   >
     <!-- 主题切换按钮 -->
-    <div class="fixed right-4 top-4 z-10">
+    <div class="fixed right-4 top-4 z-10 flex items-center gap-2">
+      <LanguageSwitcher />
       <ThemeToggle mode="dropdown" />
     </div>
 
@@ -152,6 +153,7 @@ import { useUserStore } from '@/stores/user'
 import { useThemeStore } from '@/stores/theme'
 import { showToast } from '@/utils/tools'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
+import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 
 const router = useRouter()
 const userStore = useUserStore()

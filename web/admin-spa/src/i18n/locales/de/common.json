@@ -1,0 +1,124 @@
+{
+  "accountSelector": {
+    "dedicated": "Dedizierte Konten ({platform})",
+    "groupLabel": "{name} ({count} Mitglied) | {name} ({count} Mitglieder)",
+    "groups": "Scheduling-Gruppen",
+    "memberCount": "{count} Mitglied | {count} Mitglieder",
+    "noMatch": "Keine passenden Konten gefunden",
+    "searchPlaceholder": "Kontoname suchen...",
+    "sharedPool": "Gemeinsamen Kontopool verwenden"
+  },
+  "accountStatus": {
+    "error": "Fehler",
+    "pending": "Prüfung ausstehend",
+    "quotaExceeded": "Kontingent überschritten",
+    "rateLimited": "Ratenlimit erreicht",
+    "tokenError": "Token-Fehler",
+    "unauthorized": "Nicht autorisiert"
+  },
+  "actions": {
+    "add": "Hinzufügen",
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "confirm": "Bestätigen",
+    "continue": "Weiter",
+    "copy": "Kopieren",
+    "create": "Erstellen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "more": "Weitere Aktionen",
+    "ok": "OK",
+    "refresh": "Aktualisieren",
+    "reset": "Zurücksetzen",
+    "retry": "Erneut versuchen",
+    "save": "Speichern",
+    "search": "Suchen",
+    "submit": "Senden"
+  },
+  "appTitle": "{siteName} - Verwaltung",
+  "dropdown": {
+    "placeholder": "Auswählen",
+    "selectedCount": "{count} ausgewählt | {count} ausgewählt"
+  },
+  "language": {
+    "loadFailed": "Sprache konnte nicht geladen werden",
+    "select": "Sprache wählen"
+  },
+  "loading": "Wird geladen...",
+  "logo": "Logo",
+  "modelSelector": {
+    "backToList": "Zurück zur Liste",
+    "custom": "Eigenes Modell...",
+    "placeholder": "Modell-ID eingeben..."
+  },
+  "no": "Nein",
+  "noData": "Keine Daten",
+  "saving": "Wird gespeichert...",
+  "status": {
+    "active": "Aktiv",
+    "disabled": "Deaktiviert",
+    "enabled": "Aktiviert",
+    "error": "Fehler",
+    "normal": "Normal",
+    "success": "Erfolgreich",
+    "unknown": "Unbekannt"
+  },
+  "testModal": {
+    "accountType": "Kontotyp",
+    "aiResponse": "KI-Antwort",
+    "apiKey": "API-Schlüssel",
+    "chars": "{count} Zeichen | {count} Zeichen",
+    "connectionFailed": "Verbindung fehlgeschlagen",
+    "currentApiKey": "Aktueller API-Schlüssel",
+    "duration": "Dauer: {seconds} Sek.",
+    "endpoint": "Testendpunkt",
+    "errorDescription": "Keine Verbindung zu {api}",
+    "idleAccount": "Klicken Sie unten auf die Schaltfläche, um die Kontoverbindung zu testen.",
+    "idleApiKey": "Klicken Sie unten auf die Schaltfläche, um die Verbindung des API-Schlüssels zu testen.",
+    "maxTokens": "Max. Ausgabetokens",
+    "model": "Testmodell",
+    "platformType": "Plattform",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Testprompt eingeben...",
+    "retest": "Erneut testen",
+    "service": "Testdienst",
+    "start": "Test starten",
+    "status": {
+      "error": "Test fehlgeschlagen",
+      "idle": "Bereit",
+      "success": "Test erfolgreich",
+      "testing": "Test läuft..."
+    },
+    "successAccount": "Das Konto kann {api} erreichen.",
+    "successApiKey": "Der API-Schlüssel kann den Dienst erreichen.",
+    "testing": "Test läuft...",
+    "testingDescription": "Testanfrage wird gesendet, Antwort wird erwartet",
+    "titleAccount": "Konto-Verbindungstest",
+    "titleApiKey": "API-Schlüssel-Endpunkttest",
+    "unknownAccount": "Unbekanntes Konto",
+    "unknownError": "Unbekannter Fehler",
+    "waiting": "Warte auf Antwort..."
+  },
+  "theme": {
+    "auto": "Systemstandard",
+    "autoShort": "Auto",
+    "colorScheme": "Farbschema: {name}",
+    "dark": "Dunkler Modus",
+    "darkShort": "Dunkel",
+    "light": "Heller Modus",
+    "lightShort": "Hell",
+    "schemes": {
+      "amber": "Bernstein",
+      "celadon": "Seladon",
+      "cinnabar": "Zinnober",
+      "indigo": "Marineblau",
+      "jade": "Jade",
+      "purple": "Standard",
+      "rouge": "Karmin"
+    },
+    "toggle": "Design wechseln",
+    "toggleTitle": "Klicken Sie, um das Design zu wechseln - {mode}"
+  },
+  "yes": "Ja"
+}

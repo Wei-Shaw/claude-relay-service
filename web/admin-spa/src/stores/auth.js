@@ -92,10 +92,6 @@ export const useAuthStore = defineStore('auth', () => {
           link.href = result.data.siteIconData || result.data.siteIcon
           document.getElementsByTagName('head')[0].appendChild(link)
         }
-
-        if (result.data.siteName) {
-          document.title = `${result.data.siteName} - 管理后台`
-        }
       }
     } catch (error) {
       console.error('加载OEM设置失败:', error)

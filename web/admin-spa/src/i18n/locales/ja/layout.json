@@ -1,0 +1,72 @@
+{
+  "accountModal": {
+    "accountUpdated": "アカウント情報を変更しました。再度ログインしてください",
+    "changeFailed": "パスワードの変更に失敗しました",
+    "confirmPassword": "新しいパスワード（確認）",
+    "confirmPasswordPlaceholder": "もう一度入力",
+    "currentPassword": "現在のパスワード",
+    "currentPasswordPlaceholder": "現在のパスワード",
+    "currentUsername": "現在のユーザー名",
+    "currentUsernameHint": "現在のユーザー名です。変更するには新しいユーザー名を入力してください",
+    "mismatch": "パスワードが一致しません",
+    "newPassword": "新しいパスワード",
+    "newPasswordPlaceholder": "新しいパスワード",
+    "newUsername": "新しいユーザー名",
+    "newUsernameHint": "空欄の場合、ユーザー名は変更されません",
+    "newUsernamePlaceholder": "空欄で変更なし",
+    "passwordHint": "{min} 文字以上で入力してください",
+    "passwordUpdated": "パスワードを変更しました。再度ログインしてください",
+    "saveChanges": "変更を保存",
+    "tooShort": "新しいパスワードは {min} 文字以上にしてください",
+    "updateFailed": "変更に失敗しました"
+  },
+  "header": {
+    "checkUpdate": "更新を確認",
+    "checkingUpdate": "更新を確認中...",
+    "currentVersion": "現在のバージョン",
+    "editAccount": "アカウント情報を変更",
+    "logout": "ログアウト",
+    "newVersion": "新バージョン",
+    "newVersionAvailable": "新しいバージョンがあります",
+    "subtitle": "管理画面",
+    "upToDate": "最新バージョンです",
+    "updateAvailable": "新バージョンあり",
+    "version": "v{version}",
+    "viewUpdate": "更新を表示"
+  },
+  "logout": {
+    "confirm": "ログアウト",
+    "done": "ログアウトしました",
+    "message": "ログアウトしますか？"
+  },
+  "tabs": {
+    "accounts": {
+      "name": "アカウント管理",
+      "short": "アカウント"
+    },
+    "apiKeys": {
+      "name": "API キー",
+      "short": "API"
+    },
+    "dashboard": {
+      "name": "ダッシュボード",
+      "short": "ダッシュボード"
+    },
+    "quotaCards": {
+      "name": "クォータカード",
+      "short": "カード"
+    },
+    "requestDetails": {
+      "name": "リクエスト詳細",
+      "short": "詳細"
+    },
+    "settings": {
+      "name": "システム設定",
+      "short": "設定"
+    },
+    "userManagement": {
+      "name": "ユーザー管理",
+      "short": "ユーザー"
+    }
+  }
+}

@@ -41,7 +41,7 @@
                 ref="searchInput"
                 v-model="searchQuery"
                 class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                placeholder="搜索账号名称..."
+                :placeholder="t('common.accountSelector.searchPlaceholder')"
                 style="padding-left: 40px; padding-right: 36px"
                 type="text"
                 @input="handleSearch"
@@ -90,7 +90,9 @@
               :class="{ 'bg-blue-50 dark:bg-blue-900/20': !modelValue }"
               @click="selectAccount(null)"
             >
-              <span class="text-gray-700 dark:text-gray-300">{{ defaultOptionText }}</span>
+              <span class="text-gray-700 dark:text-gray-300">{{
+                defaultOptionText ?? t('common.accountSelector.sharedPool')
+              }}</span>
             </div>
 
             <!-- 分组选项 -->
@@ -98,7 +100,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                调度分组
+                {{ t('common.accountSelector.groups') }}
               </div>
               <div
                 v-for="group in filteredGroups"
@@ -109,9 +111,9 @@
               >
                 <div class="flex items-center justify-between">
                   <span class="text-gray-700 dark:text-gray-300">{{ group.name }}</span>
-                  <span class="text-xs text-gray-500 dark:text-gray-400"
-                    >{{ group.memberCount || 0 }} 个成员</span
-                  >
+                  <span class="text-xs text-gray-500 dark:text-gray-400">{{
+                    t('common.accountSelector.memberCount', group.memberCount || 0)
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -122,17 +124,20 @@
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
                 {{
-                  platform === 'claude'
-                    ? 'Claude OAuth 专属账号'
-                    : platform === 'openai'
-                      ? 'OpenAI 专属账号'
-                      : platform === 'droid'
-                        ? 'Droid 专属账号'
-                        : platform === 'grok'
-                          ? 'Grok 专属账号'
-                          : platform === 'gemini'
-                            ? 'Gemini OAuth 专属账号'
-                            : 'OAuth 专属账号'
+                  t('common.accountSelector.dedicated', {
+                    platform:
+                      platform === 'claude'
+                        ? 'Claude OAuth'
+                        : platform === 'openai'
+                          ? 'OpenAI'
+                          : platform === 'droid'
+                            ? 'Droid'
+                            : platform === 'grok'
+                              ? 'Grok'
+                              : platform === 'gemini'
+                                ? 'Gemini OAuth'
+                                : 'OAuth'
+                  })
                 }}
               </div>
               <div
@@ -170,7 +175,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                Claude Console 专属账号
+                {{ t('common.accountSelector.dedicated', { platform: 'Claude Console' }) }}
               </div>
               <div
                 v-for="account in filteredConsoleAccounts"
@@ -209,7 +214,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                OpenAI-Responses 专属账号
+                {{ t('common.accountSelector.dedicated', { platform: 'OpenAI-Responses' }) }}
               </div>
               <div
                 v-for="account in filteredOpenAIResponsesAccounts"
@@ -248,7 +253,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                Gemini-API 专属账号
+                {{ t('common.accountSelector.dedicated', { platform: 'Gemini-API' }) }}
               </div>
               <div
                 v-for="account in filteredGeminiApiAccounts"
@@ -288,7 +293,7 @@
               class="px-4 py-8 text-center text-gray-500 dark:text-gray-400"
             >
               <i class="fas fa-search mb-2 text-2xl" />
-              <p class="text-sm">没有找到匹配的账号</p>
+              <p class="text-sm">{{ t('common.accountSelector.noMatch') }}</p>
             </div>
           </div>
         </div>
@@ -299,7 +304,10 @@
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { formatDate } from '@/utils/tools'
+
+const { t } = useI18n()
 
 const props = defineProps({
   modelValue: {
@@ -323,13 +331,15 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  // Not displayed (kept for callers that pass it)
   placeholder: {
     type: String,
-    default: '请选择账号'
+    default: ''
   },
+  // Without a value: common.accountSelector.sharedPool in the current language
   defaultOptionText: {
     type: String,
-    default: '使用共享账号池'
+    default: undefined
   },
   specialOptions: {
     type: Array,
@@ -358,13 +368,15 @@ const selectedLabel = computed(() => {
   }
 
   // 如果没有选中值，显示默认选项文本
-  if (!props.modelValue) return props.defaultOptionText
+  if (!props.modelValue) return props.defaultOptionText ?? t('common.accountSelector.sharedPool')
 
   // 分组
   if (props.modelValue.startsWith('group:')) {
     const groupId = props.modelValue.substring(6)
     const group = props.groups.find((g) => g.id === groupId)
-    return group ? `${group.name} (${group.memberCount || 0} 个成员)` : ''
+    return group
+      ? t('common.accountSelector.groupLabel', { name: group.name }, group.memberCount || 0)
+      : ''
   }
 
   // Console 账号
@@ -399,7 +411,7 @@ const selectedLabel = computed(() => {
 
 // 获取账户状态文本
 const getAccountStatusText = (account) => {
-  if (!account) return '未知'
+  if (!account) return t('common.status.unknown')
 
   // 处理 OpenAI-Responses 账号（isActive 可能是字符串）
   const isActive = account.isActive === 'true' || account.isActive === true
@@ -409,26 +421,26 @@ const getAccountStatusText = (account) => {
     // 根据 status 提供更详细的状态信息
     switch (account.status) {
       case 'unauthorized':
-        return '未授权'
+        return t('common.accountStatus.unauthorized')
       case 'error':
-        return 'Token错误'
+        return t('common.accountStatus.tokenError')
       case 'created':
-        return '待验证'
+        return t('common.accountStatus.pending')
       case 'rate_limited':
-        return '限流中'
+        return t('common.accountStatus.rateLimited')
       case 'quota_exceeded':
-        return '额度超限'
+        return t('common.accountStatus.quotaExceeded')
       default:
-        return '异常'
+        return t('common.accountStatus.error')
     }
   }
 
   // 对于激活的账号，如果是限流状态也要显示
   if (account.status === 'rate_limited') {
-    return '限流中'
+    return t('common.accountStatus.rateLimited')
   }
 
-  return '正常'
+  return t('common.status.normal')
 }
 
 // 按创建时间倒序排序账号

@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test:unit": "vitest run",
+    "i18n:check": "node scripts/i18n-check.mjs",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore",
     "format": "prettier --write src/"
   },
@@ -18,11 +20,14 @@
     "element-plus": "^2.4.4",
     "pinia": "^2.1.7",
     "vue": "^3.3.4",
+    "vue-i18n": "^11.4.29",
     "vue-router": "^4.2.5",
     "xlsx": "^0.18.5",
     "xlsx-js-style": "^1.2.0"
   },
   "devDependencies": {
+    "@intlify/eslint-plugin-vue-i18n": "^3.2.0",
+    "@intlify/unplugin-vue-i18n": "^6.0.8",
     "@playwright/test": "^1.55.0",
     "@vitejs/plugin-vue": "^4.5.2",
     "@vue/eslint-config-prettier": "^10.2.0",
@@ -30,6 +35,7 @@
     "eslint": "^8.55.0",
     "eslint-plugin-prettier": "^5.5.4",
     "eslint-plugin-vue": "^9.19.2",
+    "jsdom": "^26.1.0",
     "playwright": "^1.55.0",
     "postcss": "^8.4.32",
     "prettier": "^3.1.1",
@@ -39,6 +45,7 @@
     "unplugin-element-plus": "^0.8.0",
     "unplugin-vue-components": "^0.26.0",
     "vite": "^5.0.8",
-    "vite-plugin-checker": "^0.10.2"
+    "vite-plugin-checker": "^0.10.2",
+    "vitest": "^3.2.7"
   }
 }

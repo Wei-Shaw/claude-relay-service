@@ -22,7 +22,8 @@
         />
         <div class="flex items-center gap-2 md:gap-4">
           <!-- 主题切换按钮 -->
-          <div class="flex items-center">
+          <div class="flex items-center gap-2">
+            <LanguageSwitcher />
             <ThemeToggle mode="dropdown" />
           </div>
 
@@ -535,6 +536,7 @@ import { redeemCardByApiIdApi, getRedemptionHistoryByApiIdApi } from '@/utils/ht
 import { formatDateTime, showToast } from '@/utils/tools'
 import LogoTitle from '@/components/common/LogoTitle.vue'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
+import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 import ApiKeyInput from '@/components/apistats/ApiKeyInput.vue'
 import StatsOverview from '@/components/apistats/StatsOverview.vue'
 import TokenDistribution from '@/components/apistats/TokenDistribution.vue'

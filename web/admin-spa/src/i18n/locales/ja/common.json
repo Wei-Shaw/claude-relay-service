@@ -1,0 +1,124 @@
+{
+  "accountSelector": {
+    "dedicated": "{platform} 専用アカウント",
+    "groupLabel": "{name} (メンバー {count} 人)",
+    "groups": "スケジューリンググループ",
+    "memberCount": "メンバー {count} 人",
+    "noMatch": "一致するアカウントが見つかりません",
+    "searchPlaceholder": "アカウント名を検索...",
+    "sharedPool": "共有アカウントプールを使用"
+  },
+  "accountStatus": {
+    "error": "エラー",
+    "pending": "検証待ち",
+    "quotaExceeded": "クォータ超過",
+    "rateLimited": "レート制限中",
+    "tokenError": "トークンエラー",
+    "unauthorized": "未認証"
+  },
+  "actions": {
+    "add": "追加",
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "confirm": "確認",
+    "continue": "続行",
+    "copy": "コピー",
+    "create": "作成",
+    "delete": "削除",
+    "edit": "編集",
+    "more": "その他の操作",
+    "ok": "OK",
+    "refresh": "更新",
+    "reset": "リセット",
+    "retry": "再試行",
+    "save": "保存",
+    "search": "検索",
+    "submit": "送信"
+  },
+  "appTitle": "{siteName} - 管理画面",
+  "dropdown": {
+    "placeholder": "選択してください",
+    "selectedCount": "{count} 件選択"
+  },
+  "language": {
+    "loadFailed": "言語の読み込みに失敗しました",
+    "select": "言語を選択"
+  },
+  "loading": "読み込み中...",
+  "logo": "ロゴ",
+  "modelSelector": {
+    "backToList": "リストに戻る",
+    "custom": "カスタムモデル...",
+    "placeholder": "モデル ID を入力..."
+  },
+  "no": "いいえ",
+  "noData": "データがありません",
+  "saving": "保存中...",
+  "status": {
+    "active": "アクティブ",
+    "disabled": "無効",
+    "enabled": "有効",
+    "error": "エラー",
+    "normal": "正常",
+    "success": "成功",
+    "unknown": "不明"
+  },
+  "testModal": {
+    "accountType": "アカウントの種類",
+    "aiResponse": "AI の応答",
+    "apiKey": "API キー",
+    "chars": "{count} 文字",
+    "connectionFailed": "接続に失敗しました",
+    "currentApiKey": "現在の API キー",
+    "duration": "処理時間 {seconds} 秒",
+    "endpoint": "テストエンドポイント",
+    "errorDescription": "{api} に接続できません",
+    "idleAccount": "下のボタンをクリックしてアカウントの接続テストを開始します",
+    "idleApiKey": "下のボタンをクリックして API キーの接続テストを開始します",
+    "maxTokens": "最大出力トークン",
+    "model": "テストモデル",
+    "platformType": "プラットフォーム",
+    "prompt": "プロンプト",
+    "promptPlaceholder": "テストプロンプトを入力...",
+    "retest": "再テスト",
+    "service": "テストサービス",
+    "start": "テスト開始",
+    "status": {
+      "error": "テスト失敗",
+      "idle": "準備完了",
+      "success": "テスト成功",
+      "testing": "テスト中..."
+    },
+    "successAccount": "アカウントは {api} に正常にアクセスできます",
+    "successApiKey": "API キーはサービスに正常にアクセスできます",
+    "testing": "テスト中...",
+    "testingDescription": "テストリクエストを送信し、応答を待っています",
+    "titleAccount": "アカウント接続テスト",
+    "titleApiKey": "API キーのエンドポイントテスト",
+    "unknownAccount": "不明なアカウント",
+    "unknownError": "不明なエラー",
+    "waiting": "応答を待っています..."
+  },
+  "theme": {
+    "auto": "システム設定に従う",
+    "autoShort": "自動",
+    "colorScheme": "カラー: {name}",
+    "dark": "ダークモード",
+    "darkShort": "ダーク",
+    "light": "ライトモード",
+    "lightShort": "ライト",
+    "schemes": {
+      "amber": "琥珀",
+      "celadon": "青磁",
+      "cinnabar": "朱色",
+      "indigo": "紺",
+      "jade": "黒翡翠",
+      "purple": "デフォルト",
+      "rouge": "臙脂"
+    },
+    "toggle": "テーマを切り替え",
+    "toggleTitle": "クリックしてテーマを切り替え - {mode}"
+  },
+  "yes": "はい"
+}

@@ -1,0 +1,8 @@
+{
+  "path": "dashboard",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } }
+  }
+}

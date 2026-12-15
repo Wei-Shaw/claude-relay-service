@@ -4,11 +4,7 @@
     <div v-if="mode === 'compact'" class="flex items-center gap-2">
       <!-- 色系切换按钮 -->
       <div class="relative">
-        <button
-          class="color-scheme-button"
-          :title="`色系: ${themeStore.currentColorScheme.name}`"
-          @click="toggleColorMenu"
-        >
+        <button class="color-scheme-button" :title="colorSchemeTitle" @click="toggleColorMenu">
           <span class="color-dot" :style="{ background: themeStore.currentColorScheme.primary }" />
         </button>
         <!-- 色系下拉菜单 -->
@@ -19,7 +15,7 @@
               :key="key"
               class="color-option"
               :class="{ active: themeStore.colorScheme === key }"
-              :title="scheme.name"
+              :title="t(`common.theme.schemes.${key}`)"
               @click="selectColorScheme(key)"
             >
               <span
@@ -28,7 +24,7 @@
                   background: `linear-gradient(135deg, ${scheme.primary} 0%, ${scheme.secondary} 100%)`
                 }"
               />
-              <span class="color-name">{{ scheme.name }}</span>
+              <span class="color-name">{{ t(`common.theme.schemes.${key}`) }}</span>
             </button>
           </div>
         </transition>
@@ -47,11 +43,7 @@
     <div v-else-if="mode === 'dropdown'" class="theme-switch-wrapper">
       <!-- 色系切换按钮 -->
       <div class="relative mr-3">
-        <button
-          class="color-scheme-button-lg"
-          :title="`色系: ${themeStore.currentColorScheme.name}`"
-          @click="toggleColorMenu"
-        >
+        <button class="color-scheme-button-lg" :title="colorSchemeTitle" @click="toggleColorMenu">
           <span
             class="color-dot-lg"
             :style="{
@@ -68,7 +60,7 @@
               :key="key"
               class="color-option"
               :class="{ active: themeStore.colorScheme === key }"
-              :title="scheme.name"
+              :title="t(`common.theme.schemes.${key}`)"
               @click="selectColorScheme(key)"
             >
               <span
@@ -77,7 +69,7 @@
                   background: `linear-gradient(135deg, ${scheme.primary} 0%, ${scheme.secondary} 100%)`
                 }"
               />
-              <span class="color-name">{{ scheme.name }}</span>
+              <span class="color-name">{{ t(`common.theme.schemes.${key}`) }}</span>
             </button>
           </div>
         </transition>
@@ -135,6 +127,9 @@
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useThemeStore } from '@/stores/theme'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 // Props
 defineProps({
@@ -158,32 +153,39 @@ const themeStore = useThemeStore()
 const showColorMenu = ref(false)
 
 // 主题选项配置
-const themeOptions = [
+const themeOptions = computed(() => [
   {
     value: 'light',
-    label: '浅色模式',
-    shortLabel: '浅色',
+    label: t('common.theme.light'),
+    shortLabel: t('common.theme.lightShort'),
     icon: 'fas fa-sun'
   },
   {
     value: 'dark',
-    label: '深色模式',
-    shortLabel: '深色',
+    label: t('common.theme.dark'),
+    shortLabel: t('common.theme.darkShort'),
     icon: 'fas fa-moon'
   },
   {
     value: 'auto',
-    label: '跟随系统',
-    shortLabel: '自动',
+    label: t('common.theme.auto'),
+    shortLabel: t('common.theme.autoShort'),
     icon: 'fas fa-circle-half-stroke'
   }
-]
+])
 
 // 计算属性
 const themeTooltip = computed(() => {
-  const current = themeOptions.find((opt) => opt.value === themeStore.themeMode)
-  return current ? `点击切换主题 - ${current.label}` : '切换主题'
+  const current = themeOptions.value.find((opt) => opt.value === themeStore.themeMode)
+  return current ? t('common.theme.toggleTitle', { mode: current.label }) : t('common.theme.toggle')
 })
+
+// Scheme names come from common.theme.schemes.<key>; the store's Chinese name is not shown
+const colorSchemeTitle = computed(() =>
+  t('common.theme.colorScheme', {
+    name: t(`common.theme.schemes.${themeStore.colorScheme}`)
+  })
+)
 
 // 方法
 const handleCycleTheme = () => {

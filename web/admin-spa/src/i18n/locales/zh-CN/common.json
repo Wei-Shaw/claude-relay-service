@@ -1,0 +1,124 @@
+{
+  "accountSelector": {
+    "dedicated": "{platform} 专属账号",
+    "groupLabel": "{name} ({count} 个成员)",
+    "groups": "调度分组",
+    "memberCount": "{count} 个成员",
+    "noMatch": "没有找到匹配的账号",
+    "searchPlaceholder": "搜索账号名称...",
+    "sharedPool": "使用共享账号池"
+  },
+  "accountStatus": {
+    "error": "异常",
+    "pending": "待验证",
+    "quotaExceeded": "额度超限",
+    "rateLimited": "限流中",
+    "tokenError": "Token错误",
+    "unauthorized": "未授权"
+  },
+  "actions": {
+    "add": "添加",
+    "back": "返回",
+    "cancel": "取消",
+    "close": "关闭",
+    "confirm": "确认",
+    "continue": "继续",
+    "copy": "复制",
+    "create": "创建",
+    "delete": "删除",
+    "edit": "编辑",
+    "more": "更多操作",
+    "ok": "确定",
+    "refresh": "刷新",
+    "reset": "重置",
+    "retry": "重试",
+    "save": "保存",
+    "search": "搜索",
+    "submit": "提交"
+  },
+  "appTitle": "{siteName} - 管理后台",
+  "dropdown": {
+    "placeholder": "请选择",
+    "selectedCount": "已选 {count} 个"
+  },
+  "language": {
+    "loadFailed": "语言加载失败",
+    "select": "选择语言"
+  },
+  "loading": "加载中...",
+  "logo": "Logo",
+  "modelSelector": {
+    "backToList": "返回列表",
+    "custom": "自定义模型...",
+    "placeholder": "输入模型 ID..."
+  },
+  "no": "否",
+  "noData": "暂无数据",
+  "saving": "保存中...",
+  "status": {
+    "active": "活跃",
+    "disabled": "禁用",
+    "enabled": "启用",
+    "error": "错误",
+    "normal": "正常",
+    "success": "成功",
+    "unknown": "未知"
+  },
+  "testModal": {
+    "accountType": "账号类型",
+    "aiResponse": "AI 响应",
+    "apiKey": "API Key",
+    "chars": "{count} 字符",
+    "connectionFailed": "连接失败",
+    "currentApiKey": "当前 API Key",
+    "duration": "耗时 {seconds} 秒",
+    "endpoint": "测试端点",
+    "errorDescription": "无法连接到 {api}",
+    "idleAccount": "点击下方按钮开始测试账户连通性",
+    "idleApiKey": "点击下方按钮开始测试 API Key 连通性",
+    "maxTokens": "最大输出 Token",
+    "model": "测试模型",
+    "platformType": "平台类型",
+    "prompt": "提示词",
+    "promptPlaceholder": "输入测试提示词...",
+    "retest": "重新测试",
+    "service": "测试服务",
+    "start": "开始测试",
+    "status": {
+      "error": "测试失败",
+      "idle": "准备就绪",
+      "success": "测试成功",
+      "testing": "正在测试..."
+    },
+    "successAccount": "账户可以正常访问 {api}",
+    "successApiKey": "API Key 可以正常访问服务",
+    "testing": "测试中...",
+    "testingDescription": "正在发送测试请求并等待响应",
+    "titleAccount": "账户连通性测试",
+    "titleApiKey": "API Key 端点测试",
+    "unknownAccount": "未知账户",
+    "unknownError": "未知错误",
+    "waiting": "等待响应中..."
+  },
+  "theme": {
+    "auto": "跟随系统",
+    "autoShort": "自动",
+    "colorScheme": "色系: {name}",
+    "dark": "深色模式",
+    "darkShort": "深色",
+    "light": "浅色模式",
+    "lightShort": "浅色",
+    "schemes": {
+      "amber": "琥珀",
+      "celadon": "青瓷",
+      "cinnabar": "朱砂",
+      "indigo": "藏蓝",
+      "jade": "墨玉",
+      "purple": "默认紫",
+      "rouge": "胭脂"
+    },
+    "toggle": "切换主题",
+    "toggleTitle": "点击切换主题 - {mode}"
+  },
+  "yes": "是"
+}

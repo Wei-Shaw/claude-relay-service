@@ -1,7 +1,8 @@
 <template>
   <div class="flex min-h-screen items-center justify-center p-4 sm:p-6">
     <!-- 主题切换按钮 - 固定在右上角 -->
-    <div class="fixed right-4 top-4 z-50">
+    <div class="fixed right-4 top-4 z-50 flex items-center gap-2">
+      <LanguageSwitcher />
       <ThemeToggle mode="dropdown" />
     </div>
 
@@ -100,6 +101,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useThemeStore } from '@/stores/theme'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
+import LanguageSwitcher from '@/components/common/LanguageSwitcher.vue'
 
 const authStore = useAuthStore()
 const themeStore = useThemeStore()

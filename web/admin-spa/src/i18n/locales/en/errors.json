@@ -1,0 +1,9 @@
+{
+  "requestFailed": "Request failed",
+  "http": {
+    "401": "Unauthorized, please sign in again",
+    "403": "Access denied",
+    "404": "The requested resource does not exist",
+    "500": "Internal server error"
+  }
+}

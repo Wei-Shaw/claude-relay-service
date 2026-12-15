@@ -1,0 +1,72 @@
+{
+  "accountModal": {
+    "accountUpdated": "Dati dell'account modificati, accedere di nuovo",
+    "changeFailed": "Impossibile modificare la password",
+    "confirmPassword": "Conferma nuova password",
+    "confirmPasswordPlaceholder": "Ripetere la password",
+    "currentPassword": "Password attuale",
+    "currentPasswordPlaceholder": "Password attuale",
+    "currentUsername": "Nome utente attuale",
+    "currentUsernameHint": "Nome utente attuale; inserirne uno nuovo per modificarlo.",
+    "mismatch": "Le password non corrispondono",
+    "newPassword": "Nuova password",
+    "newPasswordPlaceholder": "Nuova password",
+    "newUsername": "Nuovo nome utente",
+    "newUsernameHint": "Lasciare vuoto per mantenere il nome utente.",
+    "newUsernamePlaceholder": "Vuoto = invariato",
+    "passwordHint": "Almeno {min} caratteri.",
+    "passwordUpdated": "Password modificata, accedere di nuovo",
+    "saveChanges": "Salva modifiche",
+    "tooShort": "La nuova password deve contenere almeno {min} caratteri",
+    "updateFailed": "Modifica non riuscita"
+  },
+  "header": {
+    "checkUpdate": "Verifica aggiornamenti",
+    "checkingUpdate": "Ricerca aggiornamenti...",
+    "currentVersion": "Versione attuale",
+    "editAccount": "Modifica dati account",
+    "logout": "Esci",
+    "newVersion": "Nuova versione",
+    "newVersionAvailable": "Nuova versione disponibile",
+    "subtitle": "Amministrazione",
+    "upToDate": "È già in uso la versione più recente",
+    "updateAvailable": "Nuova versione",
+    "version": "v{version}",
+    "viewUpdate": "Vedi novità"
+  },
+  "logout": {
+    "confirm": "Esci",
+    "done": "Disconnessione effettuata",
+    "message": "Uscire dall'account?"
+  },
+  "tabs": {
+    "accounts": {
+      "name": "Account",
+      "short": "Account"
+    },
+    "apiKeys": {
+      "name": "Chiavi API",
+      "short": "API"
+    },
+    "dashboard": {
+      "name": "Dashboard",
+      "short": "Dashboard"
+    },
+    "quotaCards": {
+      "name": "Carte quota",
+      "short": "Carte"
+    },
+    "requestDetails": {
+      "name": "Dettagli richieste",
+      "short": "Dettagli"
+    },
+    "settings": {
+      "name": "Impostazioni",
+      "short": "Impostazioni"
+    },
+    "userManagement": {
+      "name": "Utenti",
+      "short": "Utenti"
+    }
+  }
+}

@@ -38,6 +38,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/stores/auth'
 
 defineProps({
@@ -50,28 +51,30 @@ defineProps({
 defineEmits(['tab-change'])
 
 const authStore = useAuthStore()
+const { t } = useI18n()
 
 // 根据 LDAP 配置动态生成 tabs
 const tabs = computed(() => {
+  const tab = (key, icon) => ({
+    key,
+    name: t(`layout.tabs.${key}.name`),
+    shortName: t(`layout.tabs.${key}.short`),
+    icon
+  })
   const baseTabs = [
-    { key: 'dashboard', name: '仪表板', shortName: '仪表板', icon: 'fas fa-tachometer-alt' },
-    { key: 'apiKeys', name: 'API Keys', shortName: 'API', icon: 'fas fa-key' },
-    { key: 'accounts', name: '账户管理', shortName: '账户', icon: 'fas fa-user-circle' },
-    { key: 'requestDetails', name: '请求明细', shortName: '明细', icon: 'fas fa-table' },
-    { key: 'quotaCards', name: '额度卡', shortName: '额度卡', icon: 'fas fa-ticket-alt' }
+    tab('dashboard', 'fas fa-tachometer-alt'),
+    tab('apiKeys', 'fas fa-key'),
+    tab('accounts', 'fas fa-user-circle'),
+    tab('requestDetails', 'fas fa-table'),
+    tab('quotaCards', 'fas fa-ticket-alt')
   ]
 
   // 只有在 LDAP 启用时才显示用户管理
   if (authStore.oemSettings?.ldapEnabled) {
-    baseTabs.push({
-      key: 'userManagement',
-      name: '用户管理',
-      shortName: '用户',
-      icon: 'fas fa-users'
-    })
+    baseTabs.push(tab('userManagement', 'fas fa-users'))
   }
 
-  baseTabs.push({ key: 'settings', name: '系统设置', shortName: '设置', icon: 'fas fa-cogs' })
+  baseTabs.push(tab('settings', 'fas fa-cogs'))
 
   return baseTabs
 })

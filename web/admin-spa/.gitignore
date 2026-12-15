@@ -33,3 +33,7 @@ web/admin/
 *.njsproj
 *.sln
 *.sw?
+# Playwright
+e2e/__screenshots__/
+test-results/
+playwright-report/
