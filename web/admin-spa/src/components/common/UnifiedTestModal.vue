@@ -55,7 +55,7 @@
           <!-- [apikey] API Key 显示 -->
           <div v-if="mode === 'apikey'" class="mb-4">
             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-              API Key
+              {{ t('common.fields.apiKey') }}
             </label>
             <div class="relative">
               <input
@@ -74,7 +74,9 @@
           <div class="mb-4 space-y-2">
             <!-- [account] 平台类型 -->
             <div v-if="mode === 'account'" class="flex items-center justify-between text-sm">
-              <span class="text-gray-500 dark:text-gray-400">平台类型</span>
+              <span class="text-gray-500 dark:text-gray-400">{{
+                t('common.fields.platform')
+              }}</span>
               <span
                 :class="[
                   'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium',
@@ -90,7 +92,9 @@
               v-if="mode === 'account' && account?.platform === 'bedrock'"
               class="flex items-center justify-between text-sm"
             >
-              <span class="text-gray-500 dark:text-gray-400">账号类型</span>
+              <span class="text-gray-500 dark:text-gray-400">{{
+                t('common.testModal.accountType')
+              }}</span>
               <span
                 :class="[
                   'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium',
@@ -103,7 +107,9 @@
             </div>
             <!-- [apikey] 测试端点 -->
             <div v-if="mode === 'apikey'" class="flex items-center justify-between text-sm">
-              <span class="text-gray-500 dark:text-gray-400">测试端点</span>
+              <span class="text-gray-500 dark:text-gray-400">{{
+                t('common.testModal.endpoint')
+              }}</span>
               <span
                 class="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-500/20 dark:text-blue-300"
               >
@@ -114,7 +120,9 @@
             <!-- 测试模型（两种模式都有） -->
             <div class="text-sm">
               <div class="mb-1 flex items-center justify-between">
-                <span class="text-gray-500 dark:text-gray-400">测试模型</span>
+                <span class="text-gray-500 dark:text-gray-400">{{
+                  t('common.testModal.model')
+                }}</span>
                 <ModelSelector
                   v-model="selectedModel"
                   :disabled="state.testStatus.value === 'testing'"
@@ -128,7 +136,9 @@
             <!-- [apikey] 最大输出 Token -->
             <div v-if="mode === 'apikey'" class="text-sm">
               <div class="mb-1 flex items-center justify-between">
-                <span class="text-gray-500 dark:text-gray-400">最大输出 Token</span>
+                <span class="text-gray-500 dark:text-gray-400">{{
+                  t('common.testModal.maxTokens')
+                }}</span>
                 <select
                   v-model="maxTokens"
                   class="rounded-lg border border-gray-200 bg-white px-2 py-1 text-sm text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300"
@@ -141,7 +151,9 @@
             </div>
             <!-- [apikey] 测试服务 -->
             <div v-if="mode === 'apikey'" class="flex items-center justify-between text-sm">
-              <span class="text-gray-500 dark:text-gray-400">测试服务</span>
+              <span class="text-gray-500 dark:text-gray-400">{{
+                t('common.testModal.service')
+              }}</span>
               <span class="font-medium text-gray-700 dark:text-gray-300">
                 {{ apikeyServiceConfig.name }}
               </span>
@@ -151,12 +163,12 @@
           <!-- [apikey] 提示词输入 -->
           <div v-if="mode === 'apikey'" class="mb-4">
             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-              提示词
+              {{ t('common.testModal.prompt') }}
             </label>
             <textarea
               v-model="testPrompt"
               class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
-              placeholder="输入测试提示词..."
+              :placeholder="t('common.testModal.promptPlaceholder')"
               rows="2"
             />
           </div>
@@ -194,12 +206,14 @@
             <div
               class="flex items-center justify-between border-b border-gray-200 bg-gray-100 px-3 py-2 dark:border-gray-700 dark:bg-gray-800"
             >
-              <span class="text-xs font-medium text-gray-600 dark:text-gray-400">AI 响应</span>
+              <span class="text-xs font-medium text-gray-600 dark:text-gray-400">{{
+                t('common.testModal.aiResponse')
+              }}</span>
               <span
                 v-if="state.responseText.value"
                 class="text-xs text-gray-500 dark:text-gray-500"
               >
-                {{ state.responseText.value.length }} 字符
+                {{ t('common.testModal.chars', state.responseText.value.length) }}
               </span>
             </div>
             <div class="max-h-40 overflow-y-auto p-3">
@@ -218,7 +232,7 @@
                 class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"
               >
                 <i class="fas fa-circle-notch fa-spin" />
-                等待响应中...
+                {{ t('common.testModal.waiting') }}
               </p>
               <p
                 v-else-if="state.testStatus.value === 'error' && state.errorMessage.value"
@@ -235,7 +249,7 @@
             class="mb-4 flex items-center justify-center gap-2 text-xs text-gray-500 dark:text-gray-400"
           >
             <i class="fas fa-clock" />
-            <span>耗时 {{ (state.testDuration.value / 1000).toFixed(2) }} 秒</span>
+            <span>{{ t('common.testModal.duration', { seconds: durationSeconds }) }}</span>
           </div>
         </div>
 
@@ -248,7 +262,7 @@
             :disabled="state.testStatus.value === 'testing'"
             @click="handleClose"
           >
-            关闭
+            {{ t('common.actions.close') }}
           </button>
           <button
             :class="[
@@ -268,10 +282,10 @@
             />
             {{
               state.testStatus.value === 'testing'
-                ? '测试中...'
+                ? t('common.testModal.testing')
                 : state.testStatus.value === 'idle'
-                  ? '开始测试'
-                  : '重新测试'
+                  ? t('common.testModal.start')
+                  : t('common.testModal.retest')
             }}
           </button>
         </div>
@@ -282,6 +296,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { APP_CONFIG } from '@/utils/tools'
 import { getModelsApi } from '@/utils/http_apis'
 import { useTestState } from '@/utils/useTestState'
@@ -299,7 +314,18 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close'])
+const { t, n } = useI18n()
 const state = useTestState()
+
+// Same digits as toFixed(2) (two decimals, no grouping), with the language's decimal separator
+const durationSeconds = computed(() =>
+  n(state.testDuration.value / 1000, {
+    key: 'decimal',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+    useGrouping: false
+  })
+)
 
 // ========== 模型相关 ==========
 const selectedModel = ref('')
@@ -464,7 +490,7 @@ const platformConfigs = {
 const platformConfig = computed(
   () =>
     platformConfigs[props.account?.platform] || {
-      label: '未知',
+      label: t('common.status.unknown'),
       icon: 'fas fa-question',
       badge: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
     }
@@ -495,11 +521,11 @@ const credentialTypeBadgeClass = computed(() => {
 
 // ========== 通用计算属性 ==========
 const modalTitle = computed(() =>
-  props.mode === 'account' ? '账户连通性测试' : 'API Key 端点测试'
+  props.mode === 'account' ? t('common.testModal.titleAccount') : t('common.testModal.titleApiKey')
 )
 const modalSubtitle = computed(() => {
-  if (props.mode === 'account') return props.account?.name || '未知账户'
-  return props.apiKeyName || '当前 API Key'
+  if (props.mode === 'account') return props.account?.name || t('common.fields.unknownAccount')
+  return props.apiKeyName || t('common.testModal.currentApiKey')
 })
 
 const headerIconBgClass = computed(() => {
@@ -514,12 +540,15 @@ const statusDescription = computed(() => {
   const apiName = props.mode === 'account' ? platformLabel.value : apikeyServiceConfig.value.name
   if (s === 'idle')
     return props.mode === 'account'
-      ? '点击下方按钮开始测试账户连通性'
-      : '点击下方按钮开始测试 API Key 连通性'
-  if (s === 'testing') return '正在发送测试请求并等待响应'
+      ? t('common.testModal.idleAccount')
+      : t('common.testModal.idleApiKey')
+  if (s === 'testing') return t('common.testModal.testingDescription')
   if (s === 'success')
-    return props.mode === 'account' ? `账户可以正常访问 ${apiName}` : 'API Key 可以正常访问服务'
-  if (s === 'error') return state.errorMessage.value || `无法连接到 ${apiName}`
+    return props.mode === 'account'
+      ? t('common.testModal.successAccount', { api: apiName })
+      : t('common.testModal.successApiKey')
+  if (s === 'error')
+    return state.errorMessage.value || t('common.testModal.errorDescription', { api: apiName })
   return ''
 })
 

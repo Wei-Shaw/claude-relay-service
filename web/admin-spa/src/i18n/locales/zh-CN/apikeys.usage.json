@@ -1,0 +1,47 @@
+{
+  "back": "← 返回",
+  "columns": {
+    "account": "账户",
+    "cache": "缓存(创/读)",
+    "time": "时间"
+  },
+  "csv": {
+    "account": "账户",
+    "cacheCreateTokens": "缓存创建Token",
+    "cacheReadTokens": "缓存读取Token",
+    "channel": "渠道",
+    "cost": "费用",
+    "inputTokens": "输入Token",
+    "model": "模型",
+    "outputTokens": "输出Token",
+    "time": "时间",
+    "totalTokens": "总Token"
+  },
+  "empty": "暂无记录",
+  "filters": {
+    "accountOption": "{name}（{type}）",
+    "endTime": "结束时间",
+    "sort": "排序",
+    "startTime": "开始时间",
+    "timeAsc": "时间升序",
+    "timeDesc": "时间降序"
+  },
+  "keyId": "ID: {id}",
+  "mobile": {
+    "cache": "缓存创/读：{create} / {read}",
+    "model": "模型：{model}",
+    "totalTokens": "总 Token：{value}"
+  },
+  "recentHint": "显示近 {count} 条记录",
+  "summary": {
+    "avgCost": "平均费用/次",
+    "totalCost": "总费用",
+    "totalRequests": "总请求",
+    "totalTokens": "总 Token"
+  },
+  "title": "API Key 请求详情时间线",
+  "toast": {
+    "exportFailed": "导出失败：{error}",
+    "loadFailed": "加载请求记录失败：{error}"
+  }
+}

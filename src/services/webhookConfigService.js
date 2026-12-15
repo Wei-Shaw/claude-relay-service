@@ -1,5 +1,6 @@
 const redis = require('../models/redis')
 const logger = require('../utils/logger')
+const { CodedError } = require('../utils/errorCodes')
 const { v4: uuidv4 } = require('uuid')
 
 class WebhookConfigService {
@@ -68,7 +69,7 @@ class WebhookConfigService {
    */
   validateConfig(config) {
     if (!config || typeof config !== 'object') {
-      throw new Error('无效的配置格式')
+      throw new CodedError('CONFIG_FORMAT_INVALID', '无效的配置格式')
     }
 
     // 验证平台配置
@@ -87,13 +88,19 @@ class WebhookConfigService {
 
       for (const platform of config.platforms) {
         if (!validPlatforms.includes(platform.type)) {
-          throw new Error(`不支持的平台类型: ${platform.type}`)
+          throw new CodedError(
+            'WEBHOOK_PLATFORM_TYPE_UNSUPPORTED',
+            `不支持的平台类型: ${platform.type}`,
+            { type: platform.type }
+          )
         }
 
         // Bark和SMTP平台不使用标准URL
         if (!['bark', 'smtp', 'telegram'].includes(platform.type)) {
           if (!platform.url || !this.isValidUrl(platform.url)) {
-            throw new Error(`无效的webhook URL: ${platform.url}`)
+            throw new CodedError('WEBHOOK_URL_INVALID', `无效的webhook URL: ${platform.url}`, {
+              url: platform.url
+            })
           }
         }
 
@@ -114,13 +121,13 @@ class WebhookConfigService {
       case 'dingtalk':
         // 钉钉可能需要secret用于签名
         if (platform.enableSign && !platform.secret) {
-          throw new Error('钉钉启用签名时必须提供secret')
+          throw new CodedError('WEBHOOK_DINGTALK_SECRET_REQUIRED', '钉钉启用签名时必须提供secret')
         }
         break
       case 'feishu':
         // 飞书可能需要签名
         if (platform.enableSign && !platform.secret) {
-          throw new Error('飞书启用签名时必须提供secret')
+          throw new CodedError('WEBHOOK_FEISHU_SECRET_REQUIRED', '飞书启用签名时必须提供secret')
         }
         break
       case 'slack':
@@ -137,10 +144,16 @@ class WebhookConfigService {
         break
       case 'telegram':
         if (!platform.botToken) {
-          throw new Error('Telegram 平台必须提供机器人 Token')
+          throw new CodedError(
+            'WEBHOOK_TELEGRAM_PLATFORM_TOKEN_REQUIRED',
+            'Telegram 平台必须提供机器人 Token'
+          )
         }
         if (!platform.chatId) {
-          throw new Error('Telegram 平台必须提供 Chat ID')
+          throw new CodedError(
+            'WEBHOOK_TELEGRAM_PLATFORM_CHAT_ID_REQUIRED',
+            'Telegram 平台必须提供 Chat ID'
+          )
         }
 
         if (!platform.botToken.includes(':')) {
@@ -153,22 +166,31 @@ class WebhookConfigService {
 
         if (platform.apiBaseUrl) {
           if (!this.isValidUrl(platform.apiBaseUrl)) {
-            throw new Error('Telegram API 基础地址格式无效')
+            throw new CodedError(
+              'WEBHOOK_TELEGRAM_API_URL_FORMAT_INVALID',
+              'Telegram API 基础地址格式无效'
+            )
           }
           const { protocol } = new URL(platform.apiBaseUrl)
           if (!['http:', 'https:'].includes(protocol)) {
-            throw new Error('Telegram API 基础地址仅支持 http 或 https 协议')
+            throw new CodedError(
+              'WEBHOOK_TELEGRAM_API_PROTOCOL_UNSUPPORTED',
+              'Telegram API 基础地址仅支持 http 或 https 协议'
+            )
           }
         }
 
         if (platform.proxyUrl) {
           if (!this.isValidUrl(platform.proxyUrl)) {
-            throw new Error('Telegram 代理地址格式无效')
+            throw new CodedError('WEBHOOK_TELEGRAM_PROXY_URL_INVALID', 'Telegram 代理地址格式无效')
           }
           const proxyProtocol = new URL(platform.proxyUrl).protocol
           const supportedProtocols = ['http:', 'https:', 'socks4:', 'socks4a:', 'socks5:']
           if (!supportedProtocols.includes(proxyProtocol)) {
-            throw new Error('Telegram 代理仅支持 http/https/socks 协议')
+            throw new CodedError(
+              'WEBHOOK_TELEGRAM_PROXY_PROTOCOL_INVALID',
+              'Telegram 代理仅支持 http/https/socks 协议'
+            )
           }
         }
         break
@@ -178,7 +200,10 @@ class WebhookConfigService {
       case 'bark':
         // 验证设备密钥
         if (!platform.deviceKey) {
-          throw new Error('Bark平台必须提供设备密钥')
+          throw new CodedError(
+            'WEBHOOK_BARK_PLATFORM_DEVICE_KEY_REQUIRED',
+            'Bark平台必须提供设备密钥'
+          )
         }
 
         // 验证设备密钥格式（通常是22-24位字符）
@@ -189,7 +214,7 @@ class WebhookConfigService {
         // 验证服务器URL（如果提供）
         if (platform.serverUrl) {
           if (!this.isValidUrl(platform.serverUrl)) {
-            throw new Error('Bark服务器URL格式无效')
+            throw new CodedError('WEBHOOK_BARK_SERVER_URL_FORMAT_INVALID', 'Bark服务器URL格式无效')
           }
           if (!platform.serverUrl.includes('/push')) {
             logger.warn('⚠️ Bark服务器URL应该以/push结尾')
@@ -243,7 +268,11 @@ class WebhookConfigService {
         if (platform.level) {
           const validLevels = ['active', 'timeSensitive', 'passive', 'critical']
           if (!validLevels.includes(platform.level)) {
-            throw new Error(`无效的Bark通知级别: ${platform.level}`)
+            throw new CodedError(
+              'WEBHOOK_BARK_LEVEL_INVALID',
+              `无效的Bark通知级别: ${platform.level}`,
+              { level: platform.level }
+            )
           }
         }
 
@@ -260,21 +289,21 @@ class WebhookConfigService {
       case 'smtp': {
         // 验证SMTP必需配置
         if (!platform.host) {
-          throw new Error('SMTP平台必须提供主机地址')
+          throw new CodedError('WEBHOOK_SMTP_PLATFORM_HOST_REQUIRED', 'SMTP平台必须提供主机地址')
         }
         if (!platform.user) {
-          throw new Error('SMTP平台必须提供用户名')
+          throw new CodedError('WEBHOOK_SMTP_PLATFORM_USER_REQUIRED', 'SMTP平台必须提供用户名')
         }
         if (!platform.pass) {
-          throw new Error('SMTP平台必须提供密码')
+          throw new CodedError('WEBHOOK_SMTP_PLATFORM_PASSWORD_REQUIRED', 'SMTP平台必须提供密码')
         }
         if (!platform.to) {
-          throw new Error('SMTP平台必须提供接收邮箱')
+          throw new CodedError('WEBHOOK_SMTP_PLATFORM_TO_REQUIRED', 'SMTP平台必须提供接收邮箱')
         }
 
         // 验证端口
         if (platform.port && (platform.port < 1 || platform.port > 65535)) {
-          throw new Error('SMTP端口必须在1-65535之间')
+          throw new CodedError('WEBHOOK_SMTP_PORT_INVALID', 'SMTP端口必须在1-65535之间')
         }
 
         // 验证邮箱格式
@@ -287,7 +316,9 @@ class WebhookConfigService {
           // 提取实际邮箱地址（如果是 Name <email> 格式）
           const actualEmail = email.includes('<') ? email.match(/<([^>]+)>/)?.[1] : email
           if (!actualEmail || !simpleEmailRegex.test(actualEmail)) {
-            throw new Error(`无效的接收邮箱格式: ${email}`)
+            throw new CodedError('WEBHOOK_SMTP_TO_INVALID', `无效的接收邮箱格式: ${email}`, {
+              email
+            })
           }
         }
 
@@ -297,7 +328,11 @@ class WebhookConfigService {
             ? platform.from.match(/<([^>]+)>/)?.[1]
             : platform.from
           if (!actualFromEmail || !simpleEmailRegex.test(actualFromEmail)) {
-            throw new Error(`无效的发送邮箱格式: ${platform.from}`)
+            throw new CodedError(
+              'WEBHOOK_SMTP_FROM_INVALID',
+              `无效的发送邮箱格式: ${platform.from}`,
+              { email: platform.from }
+            )
           }
         }
         break
@@ -379,7 +414,7 @@ class WebhookConfigService {
 
       const index = config.platforms.findIndex((p) => p.id === platformId)
       if (index === -1) {
-        throw new Error('找不到指定的webhook平台')
+        throw new CodedError('WEBHOOK_PLATFORM_NOT_FOUND', '找不到指定的webhook平台')
       }
 
       // 合并更新
@@ -429,7 +464,7 @@ class WebhookConfigService {
 
       const platform = config.platforms.find((p) => p.id === platformId)
       if (!platform) {
-        throw new Error('找不到指定的webhook平台')
+        throw new CodedError('WEBHOOK_PLATFORM_NOT_FOUND', '找不到指定的webhook平台')
       }
 
       platform.enabled = !platform.enabled

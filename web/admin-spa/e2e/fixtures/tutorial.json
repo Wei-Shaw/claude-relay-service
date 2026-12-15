@@ -1,0 +1,7 @@
+{
+  "path": "api-stats",
+  "auth": false,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } }
+  }
+}

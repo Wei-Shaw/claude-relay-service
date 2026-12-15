@@ -1,0 +1,165 @@
+{
+  "accountDisabled": "您的账户已被禁用",
+  "actions": {
+    "done": "完成"
+  },
+  "apiKeys": {
+    "created": "创建时间：{date}",
+    "deleteFailed": "删除 API Key 失败",
+    "deleteMessage": "确定要删除“{name}”吗？此操作无法撤销。",
+    "deleted": "已删除 API Key",
+    "deletedAt": "删除时间：{date}",
+    "empty": "暂无 API Key",
+    "emptyHint": "创建您的第一个 API Key 以开始使用。",
+    "expires": "到期时间：{date}",
+    "lastUsed": "最后使用：{date}",
+    "limitReached": "您的 API Key 数量已达上限（{max}）。请先删除现有的 API Key 再创建新的。",
+    "loadFailed": "API Key 加载失败",
+    "loading": "正在加载 API Key...",
+    "neverUsed": "从未使用",
+    "noDescription": "无描述",
+    "subtitle": "管理用于访问 Claude Relay 服务的 API Key",
+    "title": "我的 API Key",
+    "view": "查看 API Key"
+  },
+  "brand": "Claude Relay",
+  "copied": "已复制到剪贴板",
+  "copyFailed": "复制失败",
+  "createKey": {
+    "copied": "已将 API Key 复制到剪贴板",
+    "copyNow": "{important}请立即复制您的 API Key，之后将无法再次查看！",
+    "created": "API Key 创建成功！",
+    "descriptionPlaceholder": "描述（可选）",
+    "failed": "创建 API Key 失败",
+    "important": "重要：",
+    "nameMissing": "请输入 API Key 名称",
+    "namePlaceholder": "输入 API Key 名称",
+    "nameRequired": "名称 *",
+    "submit": "创建 API Key",
+    "success": "API Key 创建成功",
+    "title": "创建新的 API Key"
+  },
+  "dashboard": {
+    "accountInfo": "账户信息",
+    "activeKeys": "活跃 API Key",
+    "deletedKeys": "已删除的 API Key",
+    "displayName": "显示名称",
+    "email": "电子邮件",
+    "lastLogin": "最后登录",
+    "loggedOut": "已退出登录",
+    "logout": "退出登录",
+    "logoutFailed": "退出登录失败",
+    "memberSince": "加入时间",
+    "profileFailed": "用户资料加载失败",
+    "role": "角色",
+    "subtitle": "欢迎使用您的 Claude Relay 仪表板",
+    "tabs": {
+      "apiKeys": "API Key",
+      "overview": "概览",
+      "tutorial": "教程",
+      "usage": "使用统计"
+    },
+    "title": "仪表板概览",
+    "welcome": "欢迎，{name}"
+  },
+  "fields": {
+    "description": "描述",
+    "requests": "请求数",
+    "totalCost": "总费用",
+    "totalRequests": "总请求数"
+  },
+  "management": {
+    "activeUsers": "活跃用户",
+    "allRoles": "所有角色",
+    "allStatus": "所有状态",
+    "changeRole": "修改角色",
+    "countOf": "（{shown} / {total}）",
+    "disable": {
+      "confirm": "禁用",
+      "message": "确定要禁用用户“{name}”吗？禁用后该用户将无法登录。",
+      "title": "禁用用户"
+    },
+    "disableKeys": {
+      "confirm": "禁用 API Key",
+      "message": "确定要禁用用户“{name}”的全部 {count} 个 API Key 吗？禁用后该用户将无法使用服务。",
+      "title": "禁用所有 API Key"
+    },
+    "disabled": "已禁用用户",
+    "empty": "未找到用户",
+    "enable": {
+      "confirm": "启用",
+      "message": "确定要启用用户“{name}”吗？",
+      "title": "启用用户"
+    },
+    "enabled": "已启用用户",
+    "failed": {
+      "disableKeys": "禁用 API Key 失败",
+      "toggleStatus": "修改用户状态失败"
+    },
+    "keyCount": "{count} 个 API Key",
+    "keysDisabled": "已禁用 {count} 个 API Key",
+    "lastLogin": "最后登录：{date}",
+    "loadFailed": "用户加载失败",
+    "loading": "正在加载用户...",
+    "neverLoggedIn": "从未登录",
+    "noMatch": "没有符合搜索条件的用户。",
+    "noUsers": "尚未创建任何用户。",
+    "searchPlaceholder": "搜索用户...",
+    "subtitle": "管理用户及其 API Key，并查看使用统计",
+    "title": "用户管理",
+    "totalCost": "总费用 {cost}",
+    "totalKeys": "API Key 总数",
+    "totalUsers": "用户总数",
+    "users": "用户",
+    "viewStats": "查看使用统计"
+  },
+  "notAvailable": "无",
+  "requests": "{count} 次请求",
+  "roles": {
+    "admin": "管理员",
+    "user": "用户"
+  },
+  "status": {
+    "deleted": "已删除"
+  },
+  "usage": {
+    "byKey": "各 API Key 使用量",
+    "byModel": "各模型使用量",
+    "chart": "使用量图表",
+    "chartHint": "每日使用趋势将显示于此",
+    "chartNote": "（可使用 Chart.js、D3.js 或类似库集成图表）",
+    "dailyTrend": "每日使用趋势",
+    "empty": "暂无使用数据",
+    "emptyHint": "您尚未发出任何 API 请求。请创建 API Key 并开始使用服务，即可查看使用统计。",
+    "loadFailed": "使用统计加载失败",
+    "loading": "正在加载使用统计...",
+    "periods": {
+      "day": "最近 24 小时",
+      "month": "最近 30 天",
+      "quarter": "最近 90 天",
+      "week": "最近 7 天"
+    },
+    "status": {
+      "enabled": "启用",
+      "disabled": "禁用",
+      "deleted": "已删除"
+    },
+    "subtitle": "查看您的 API 使用统计与费用",
+    "title": "使用统计"
+  },
+  "viewKey": {
+    "created": "创建时间：",
+    "expires": "到期时间：",
+    "fullKeyHint": "完整的 API Key 仅在首次创建或重新生成时显示",
+    "hide": "隐藏",
+    "inputTokens": "输入 Token：",
+    "lastUsed": "最后使用：",
+    "notAvailable": "不可用",
+    "outputTokens": "输出 Token：",
+    "requests": "请求数：",
+    "show": "显示",
+    "title": "API Key 详情",
+    "totalCost": "总费用：",
+    "usage": "使用统计"
+  }
+}

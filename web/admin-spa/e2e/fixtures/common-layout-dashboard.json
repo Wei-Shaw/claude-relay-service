@@ -1,0 +1,17 @@
+{
+  "path": "dashboard",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } },
+    "/admin/check-updates": {
+      "success": true,
+      "data": {
+        "current": "1.1.250",
+        "latest": "1.1.260",
+        "hasUpdate": true,
+        "releaseInfo": { "htmlUrl": "https://example.com/release" }
+      }
+    }
+  }
+}

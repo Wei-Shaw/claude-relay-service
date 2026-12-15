@@ -1,0 +1,46 @@
+{
+  "changeRole": {
+    "admin": "管理者",
+    "adminDescription": "ユーザーとシステムを完全に管理できます",
+    "current": "現在：{role}",
+    "failed": "ユーザーのロールの更新に失敗しました",
+    "newRole": "新しいロール",
+    "title": "ユーザーのロールを変更",
+    "update": "ロールを更新",
+    "updated": "ユーザーのロールを {role} に更新しました",
+    "user": "ユーザー",
+    "userDescription": "基本的な権限を持つ一般ユーザー",
+    "warningGrant": "管理者権限を付与すると、このユーザーは他のユーザーとその API キーの管理を含め、システムへのフルアクセス権を持ちます。",
+    "warningRevoke": "管理者権限を外すと、このユーザーは自分の API キーの管理と自分の使用統計の閲覧のみに制限されます。",
+    "warningTitle": "ロール変更の注意"
+  },
+  "userUsage": {
+    "active": "有効",
+    "apiKeysUsage": "API キーの使用量",
+    "chartNote": "（Chart.js、D3.js などのライブラリでグラフを組み込めます）",
+    "dailyTrends": "日別の使用量の推移（期間：{period}）",
+    "disabled": "無効",
+    "in": "入力：{value}",
+    "loadFailed": "使用統計の読み込みに失敗しました",
+    "loading": "使用統計を読み込み中...",
+    "never": "使用履歴なし",
+    "noData": "使用データがありません",
+    "noDataHint": "このユーザーは選択した期間に API リクエストを行っていません。",
+    "out": "出力：{value}",
+    "periodWord": {
+      "day": "日",
+      "month": "月",
+      "quarter": "四半期",
+      "week": "週"
+    },
+    "periods": {
+      "day": "過去 24 時間",
+      "month": "過去 30 日間",
+      "quarter": "過去 90 日間",
+      "week": "過去 7 日間"
+    },
+    "title": "使用統計 - {name}",
+    "usageChart": "使用量グラフ",
+    "usageTrend": "使用量の推移"
+  }
+}

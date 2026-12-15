@@ -7,6 +7,7 @@ const quotaCardService = require('../../services/quotaCardService')
 const apiKeyService = require('../../services/apiKeyService')
 const logger = require('../../utils/logger')
 const { authenticateAdmin } = require('../../middleware/auth')
+const { withCode } = require('../../utils/errorCodes')
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 额度卡管理
@@ -84,10 +85,9 @@ router.get('/quota-cards/:id', authenticateAdmin, async (req, res) => {
   try {
     const card = await quotaCardService.getCardById(req.params.id)
     if (!card) {
-      return res.status(404).json({
-        success: false,
-        error: 'Card not found'
-      })
+      return res
+        .status(404)
+        .json(withCode({ success: false, error: 'Card not found' }, 'QUOTA_CARD_NOT_FOUND'))
     }
 
     res.json({
@@ -109,10 +109,9 @@ router.post('/quota-cards', authenticateAdmin, async (req, res) => {
     const { type, quotaAmount, timeAmount, timeUnit, expiresAt, note, count = 1 } = req.body
 
     if (!type) {
-      return res.status(400).json({
-        success: false,
-        error: 'type is required'
-      })
+      return res
+        .status(400)
+        .json(withCode({ success: false, error: 'type is required' }, 'QUOTA_CARD_TYPE_REQUIRED'))
     }
 
     const createdBy = req.session?.username || 'admin'
@@ -139,10 +138,7 @@ router.post('/quota-cards', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to create quota card:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(withCode({ success: false, error: error.message }, error))
   }
 })
 
@@ -156,10 +152,7 @@ router.delete('/quota-cards/:id', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to delete quota card:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(withCode({ success: false, error: error.message }, error))
   }
 })
 
@@ -205,10 +198,7 @@ router.post('/redemptions/:id/revoke', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to revoke redemption:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(withCode({ success: false, error: error.message }, error))
   }
 })
 
@@ -218,10 +208,14 @@ router.post('/api-keys/:id/extend-expiry', authenticateAdmin, async (req, res) =
     const { amount, unit = 'days' } = req.body
 
     if (!amount || amount <= 0) {
-      return res.status(400).json({
-        success: false,
-        error: 'amount must be a positive number'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: 'amount must be a positive number' },
+            'EXTEND_AMOUNT_INVALID'
+          )
+        )
     }
 
     const result = await apiKeyService.extendExpiry(req.params.id, parseInt(amount), unit)

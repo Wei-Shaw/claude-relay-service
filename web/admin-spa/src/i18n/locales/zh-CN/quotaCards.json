@@ -1,0 +1,98 @@
+{
+  "createCard": "创建卡片",
+  "createModal": {
+    "count": "批量生成数量",
+    "note": "备注（可选）",
+    "notePlaceholder": "例如：新年促销卡",
+    "quotaAmount": "额度数量 (美元)",
+    "timeAmount": "时间数量",
+    "title": "创建额度卡",
+    "type": "卡片类型"
+  },
+  "duration": {
+    "days": "{count} 天",
+    "hours": "{count} 小时",
+    "months": "{count} 月"
+  },
+  "limits": {
+    "days": "天",
+    "maxExpiry": "最大有效期",
+    "maxQuota": "最大额度",
+    "protection": "兑换上限保护"
+  },
+  "messages": {
+    "bulkDeleteConfirm": "确定删除选中的 {count} 张卡片？",
+    "bulkDeleted": "已删除 {count} 张卡片",
+    "copiedAll": "已复制所有卡号",
+    "copyFailed": "复制失败",
+    "createFailed": "创建卡片失败",
+    "created": "成功创建 {count} 张卡片",
+    "deleteConfirm": "确定删除卡片 {code}？",
+    "deleteTitle": "删除卡片",
+    "deleted": "卡片已删除",
+    "downloaded": "卡片文件已下载",
+    "revoked": "核销已撤销"
+  },
+  "pagination": {
+    "after": "条",
+    "before": "每页"
+  },
+  "resultModal": {
+    "copyAll": "复制全部",
+    "created": "已创建 {count} 张卡片",
+    "download": "下载 TXT",
+    "title": "创建成功",
+    "warning": "请立即下载或复制卡号，关闭后将无法再次查看完整卡号列表。"
+  },
+  "revokeModal": {
+    "confirm": "确认撤销",
+    "reason": "撤销原因（可选）",
+    "reasonPlaceholder": "请输入撤销原因"
+  },
+  "selection": {
+    "bulkDelete": "批量删除",
+    "clear": "取消选择",
+    "selected": "已选择 {count} 张卡片"
+  },
+  "stats": {
+    "redeemed": "已核销",
+    "revoked": "已撤销",
+    "total": "总卡片数",
+    "unused": "未使用"
+  },
+  "status": {
+    "active": "有效",
+    "redeemed": "已核销",
+    "revoked": "已撤销",
+    "unused": "未使用"
+  },
+  "subtitle": "管理额度卡和时间卡，用户可核销增加额度",
+  "table": {
+    "added": "增加额度",
+    "amount": "额度/时间",
+    "code": "卡号",
+    "createdAt": "创建时间",
+    "noCards": "暂无卡片数据",
+    "noRedemptions": "暂无核销记录",
+    "redeemedAt": "核销时间",
+    "redeemedBy": "核销用户",
+    "revoke": "撤销核销",
+    "type": "类型",
+    "user": "用户"
+  },
+  "tabs": {
+    "cards": "卡片列表",
+    "label": "Tabs",
+    "redemptions": "核销记录"
+  },
+  "title": "额度卡管理",
+  "types": {
+    "combo": "组合卡",
+    "quota": "额度卡",
+    "time": "时间卡"
+  },
+  "units": {
+    "hours": "小时",
+    "months": "月"
+  }
+}

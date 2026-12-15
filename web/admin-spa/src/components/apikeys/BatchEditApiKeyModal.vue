@@ -12,7 +12,7 @@
               <i class="fas fa-edit text-sm text-white sm:text-base" />
             </div>
             <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
-              批量编辑 API Keys ({{ selectedCount }} 个)
+              {{ t('apikeys.components.batchEdit.title', selectedCount) }}
             </h3>
           </div>
           <button
@@ -32,10 +32,11 @@
             <div class="flex items-start gap-3">
               <i class="fas fa-info-circle mt-1 text-blue-500" />
               <div>
-                <p class="text-sm font-medium text-blue-800 dark:text-blue-300">批量编辑说明</p>
+                <p class="text-sm font-medium text-blue-800 dark:text-blue-300">
+                  {{ t('apikeys.components.batchEdit.introTitle') }}
+                </p>
                 <p class="mt-1 text-sm text-blue-700 dark:text-blue-400">
-                  以下设置将应用到所选的 {{ selectedCount }} 个 API
-                  Key。只有填写或修改的字段才会被更新，空白字段将保持原值不变。
+                  {{ t('apikeys.components.batchEdit.intro', selectedCount) }}
                 </p>
               </div>
             </div>
@@ -46,26 +47,34 @@
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
             >
-              标签 (批量操作)
+              {{ t('apikeys.components.batchEdit.tagsBulk') }}
             </label>
             <div class="space-y-4">
               <!-- 标签操作模式选择 -->
               <div class="flex flex-wrap gap-4">
                 <label class="flex cursor-pointer items-center">
                   <input v-model="tagOperation" class="mr-2" type="radio" value="replace" />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">替换标签</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.batchEdit.replaceTags')
+                  }}</span>
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input v-model="tagOperation" class="mr-2" type="radio" value="add" />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">添加标签</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.batchEdit.addTags')
+                  }}</span>
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input v-model="tagOperation" class="mr-2" type="radio" value="remove" />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">移除标签</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.batchEdit.removeTags')
+                  }}</span>
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input v-model="tagOperation" class="mr-2" type="radio" value="none" />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">不修改标签</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.batchEdit.keepTags')
+                  }}</span>
                 </label>
               </div>
 
@@ -76,10 +85,10 @@
                   <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
                     {{
                       tagOperation === 'replace'
-                        ? '新标签列表:'
+                        ? t('apikeys.components.batchEdit.newTagList')
                         : tagOperation === 'add'
-                          ? '要添加的标签:'
-                          : '要移除的标签:'
+                          ? t('apikeys.components.batchEdit.tagsToAdd')
+                          : t('apikeys.components.batchEdit.tagsToRemove')
                     }}
                   </div>
                   <div class="flex flex-wrap gap-2">
@@ -103,7 +112,7 @@
                 <!-- 可选择的已有标签 -->
                 <div v-if="unselectedTags.length > 0">
                   <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                    点击选择已有标签:
+                    {{ t('apikeys.components.form.pickExistingTags') }}
                   </div>
                   <div class="flex flex-wrap gap-2">
                     <button
@@ -122,13 +131,13 @@
                 <!-- 创建新标签 -->
                 <div>
                   <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                    创建新标签:
+                    {{ t('apikeys.components.form.createTag') }}
                   </div>
                   <div class="flex gap-2">
                     <input
                       v-model="newTag"
                       class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
-                      placeholder="输入新标签名称"
+                      :placeholder="t('apikeys.components.tags.newTagPlaceholder')"
                       type="text"
                       @keypress.enter.prevent="addTag"
                     />
@@ -155,46 +164,48 @@
               >
                 <i class="fas fa-tachometer-alt text-xs text-white" />
               </div>
-              <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">速率限制设置</h4>
+              <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                {{ t('apikeys.components.form.rateLimits.title') }}
+              </h4>
             </div>
 
             <div class="space-y-2">
               <div class="grid grid-cols-1 gap-2 lg:grid-cols-3">
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">
-                    时间窗口 (分钟)
+                    {{ t('apikeys.components.form.rateLimits.window') }}
                   </label>
                   <input
                     v-model="form.rateLimitWindow"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
                     min="1"
-                    placeholder="不修改"
+                    :placeholder="t('apikeys.components.batchEdit.unchanged')"
                     type="number"
                   />
                 </div>
 
                 <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >请求次数限制</label
-                  >
+                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.form.rateLimits.requests')
+                  }}</label>
                   <input
                     v-model="form.rateLimitRequests"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
                     min="1"
-                    placeholder="不修改"
+                    :placeholder="t('apikeys.components.batchEdit.unchanged')"
                     type="number"
                   />
                 </div>
 
                 <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >费用限制 (美元)</label
-                  >
+                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.form.rateLimits.cost')
+                  }}</label>
                   <input
                     v-model="form.rateLimitCost"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
                     min="0"
-                    placeholder="不修改"
+                    :placeholder="t('apikeys.components.batchEdit.unchanged')"
                     step="0.01"
                     type="number"
                   />
@@ -206,13 +217,13 @@
           <!-- 每日费用限制 -->
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-              每日费用限制 (美元)
+              {{ t('apikeys.components.form.dailyCostLimitUsd') }}
             </label>
             <input
               v-model="form.dailyCostLimit"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
               min="0"
-              placeholder="不修改 (0 表示无限制)"
+              :placeholder="t('apikeys.components.batchEdit.unchangedZero')"
               step="0.01"
               type="number"
             />
@@ -220,13 +231,13 @@
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-              总费用限制 (美元)
+              {{ t('apikeys.components.form.totalCostLimitUsd') }}
             </label>
             <input
               v-model="form.totalCostLimit"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
               min="0"
-              placeholder="不修改 (0 表示无限制)"
+              :placeholder="t('apikeys.components.batchEdit.unchangedZero')"
               step="0.01"
               type="number"
             />
@@ -235,50 +246,50 @@
           <!-- Claude 模型周费用限制 -->
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-              Claude 模型周费用限制 (美元)
+              {{ t('apikeys.components.form.weeklyOpusLimitUsd') }}
             </label>
             <input
               v-model="form.weeklyOpusCostLimit"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
               min="0"
-              placeholder="不修改 (0 表示无限制)"
+              :placeholder="t('apikeys.components.batchEdit.unchangedZero')"
               step="0.01"
               type="number"
             />
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              设置 Claude 模型的周费用限制，仅对 Claude 模型请求生效
+              {{ t('apikeys.components.form.weeklyOpusHintShort') }}
             </p>
             <div
               v-if="form.weeklyOpusCostLimit && Number(form.weeklyOpusCostLimit) > 0"
               class="mt-2 flex gap-3"
             >
               <div class="flex-1">
-                <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
-                  >重置日</label
-                >
+                <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">{{
+                  t('apikeys.components.form.resetDay')
+                }}</label>
                 <select
                   v-model="form.weeklyResetDay"
                   class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 >
-                  <option value="">不修改</option>
-                  <option :value="1">周一</option>
-                  <option :value="2">周二</option>
-                  <option :value="3">周三</option>
-                  <option :value="4">周四</option>
-                  <option :value="5">周五</option>
-                  <option :value="6">周六</option>
-                  <option :value="7">周日</option>
+                  <option value="">{{ t('apikeys.components.batchEdit.unchanged') }}</option>
+                  <option :value="1">{{ t('apikeys.components.form.weekday1') }}</option>
+                  <option :value="2">{{ t('apikeys.components.form.weekday2') }}</option>
+                  <option :value="3">{{ t('apikeys.components.form.weekday3') }}</option>
+                  <option :value="4">{{ t('apikeys.components.form.weekday4') }}</option>
+                  <option :value="5">{{ t('apikeys.components.form.weekday5') }}</option>
+                  <option :value="6">{{ t('apikeys.components.form.weekday6') }}</option>
+                  <option :value="7">{{ t('apikeys.components.form.weekday7') }}</option>
                 </select>
               </div>
               <div class="flex-1">
-                <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
-                  >重置时间 (UTC+8)</label
-                >
+                <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">{{
+                  t('apikeys.components.form.resetTime')
+                }}</label>
                 <select
                   v-model="form.weeklyResetHour"
                   class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 >
-                  <option value="">不修改</option>
+                  <option value="">{{ t('apikeys.components.batchEdit.unchanged') }}</option>
                   <option v-for="h in 24" :key="h - 1" :value="h - 1">
                     {{ String(h - 1).padStart(2, '0') }}:00
                   </option>
@@ -289,34 +300,42 @@
 
           <!-- 并发限制 -->
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >并发限制</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.form.concurrencyLimit')
+            }}</label>
             <input
               v-model="form.concurrencyLimit"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
               min="0"
-              placeholder="不修改 (0 表示无限制)"
+              :placeholder="t('apikeys.components.batchEdit.unchangedZero')"
               type="number"
             />
           </div>
 
           <!-- 激活状态 -->
           <div>
-            <div class="mb-3 flex items-center gap-4">
-              <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">激活状态</label>
-              <div class="flex gap-4">
+            <div class="mb-3 flex items-center gap-4" :class="{ 'flex-wrap': wrapsByWord }">
+              <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+                t('apikeys.components.batchEdit.activeStatus')
+              }}</label>
+              <div class="flex gap-4" :class="{ 'flex-wrap': wrapsByWord }">
                 <label class="flex cursor-pointer items-center">
                   <input v-model="form.isActive" class="mr-2" type="radio" :value="true" />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">激活</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.batchEdit.enable')
+                  }}</span>
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input v-model="form.isActive" class="mr-2" type="radio" :value="false" />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">禁用</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.batchEdit.disable')
+                  }}</span>
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input v-model="form.isActive" class="mr-2" type="radio" :value="null" />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">不修改</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.batchEdit.unchanged')
+                  }}</span>
                 </label>
               </div>
             </div>
@@ -324,37 +343,49 @@
 
           <!-- 服务权限 -->
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >服务权限</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.form.servicePermissions')
+            }}</label>
             <div class="flex flex-wrap gap-4">
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="" />
-                <span class="text-sm text-gray-700">不修改</span>
+                <span class="text-sm text-gray-700">{{
+                  t('apikeys.components.batchEdit.unchanged')
+                }}</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="all" />
-                <span class="text-sm text-gray-700">全部服务</span>
+                <span class="text-sm text-gray-700">{{ t('common.fields.allServices') }}</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="claude" />
-                <span class="text-sm text-gray-700">仅 Claude</span>
+                <span class="text-sm text-gray-700">{{
+                  t('apikeys.components.form.permission.claude')
+                }}</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="gemini" />
-                <span class="text-sm text-gray-700">仅 Gemini</span>
+                <span class="text-sm text-gray-700">{{
+                  t('apikeys.components.form.permission.gemini')
+                }}</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="openai" />
-                <span class="text-sm text-gray-700">仅 OpenAI</span>
+                <span class="text-sm text-gray-700">{{
+                  t('apikeys.components.form.permission.openai')
+                }}</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="droid" />
-                <span class="text-sm text-gray-700">仅 Droid</span>
+                <span class="text-sm text-gray-700">{{
+                  t('apikeys.components.form.permission.droid')
+                }}</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input v-model="form.permissions" class="mr-2" type="radio" value="grok" />
-                <span class="text-sm text-gray-700">仅 Grok</span>
+                <span class="text-sm text-gray-700">{{
+                  t('apikeys.components.form.permission.grok')
+                }}</span>
               </label>
             </div>
           </div>
@@ -362,13 +393,13 @@
           <!-- 专属账号绑定 -->
           <div>
             <div class="mb-3 flex items-center justify-between">
-              <label class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >专属账号绑定</label
-              >
+              <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+                t('apikeys.components.form.dedicatedAccounts')
+              }}</label>
               <button
                 class="flex items-center gap-1 text-sm text-blue-600 transition-colors hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"
                 :disabled="accountsLoading"
-                title="刷新账号列表"
+                :title="t('apikeys.components.form.refreshAccountsList')"
                 type="button"
                 @click="refreshAccounts"
               >
@@ -379,96 +410,106 @@
                     'text-xs'
                   ]"
                 />
-                <span>{{ accountsLoading ? '刷新中...' : '刷新账号' }}</span>
+                <span>{{
+                  accountsLoading
+                    ? t('common.states.refreshing')
+                    : t('apikeys.components.form.refreshAccounts')
+                }}</span>
               </button>
             </div>
             <div class="grid grid-cols-1 gap-3">
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Claude 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Claude' })
+                }}</label>
                 <AccountSelector
                   v-model="claudeAccountSelectorValue"
                   :accounts="localAccounts.claude"
-                  default-option-text="请选择Claude账号"
+                  :default-option-text="
+                    t('apikeys.components.form.selectAccount', { platform: 'Claude' })
+                  "
                   :disabled="!isServiceSelectable('claude')"
                   :groups="localAccounts.claudeGroups"
-                  placeholder="请选择Claude账号"
                   platform="claude"
                   :special-options="accountSpecialOptions"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Gemini 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Gemini' })
+                }}</label>
                 <AccountSelector
                   v-model="geminiAccountSelectorValue"
                   :accounts="localAccounts.gemini"
-                  default-option-text="请选择Gemini账号"
+                  :default-option-text="
+                    t('apikeys.components.form.selectAccount', { platform: 'Gemini' })
+                  "
                   :disabled="!isServiceSelectable('gemini')"
                   :groups="localAccounts.geminiGroups"
-                  placeholder="请选择Gemini账号"
                   platform="gemini"
                   :special-options="accountSpecialOptions"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >OpenAI 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'OpenAI' })
+                }}</label>
                 <AccountSelector
                   v-model="openaiAccountSelectorValue"
                   :accounts="localAccounts.openai"
-                  default-option-text="请选择OpenAI账号"
+                  :default-option-text="
+                    t('apikeys.components.form.selectAccount', { platform: 'OpenAI' })
+                  "
                   :disabled="!isServiceSelectable('openai')"
                   :groups="localAccounts.openaiGroups"
-                  placeholder="请选择OpenAI账号"
                   platform="openai"
                   :special-options="accountSpecialOptions"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Bedrock 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Bedrock' })
+                }}</label>
                 <AccountSelector
                   v-model="bedrockAccountSelectorValue"
                   :accounts="localAccounts.bedrock"
-                  default-option-text="请选择Bedrock账号"
+                  :default-option-text="
+                    t('apikeys.components.form.selectAccount', { platform: 'Bedrock' })
+                  "
                   :disabled="!isServiceSelectable('openai')"
                   :groups="[]"
-                  placeholder="请选择Bedrock账号"
                   platform="bedrock"
                   :special-options="accountSpecialOptions"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Droid 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Droid' })
+                }}</label>
                 <AccountSelector
                   v-model="droidAccountSelectorValue"
                   :accounts="localAccounts.droid"
-                  default-option-text="请选择Droid账号"
+                  :default-option-text="
+                    t('apikeys.components.form.selectAccount', { platform: 'Droid' })
+                  "
                   :disabled="!isServiceSelectable('droid')"
                   :groups="localAccounts.droidGroups"
-                  placeholder="请选择Droid账号"
                   platform="droid"
                   :special-options="accountSpecialOptions"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Grok 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Grok' })
+                }}</label>
                 <AccountSelector
                   v-model="grokAccountSelectorValue"
                   :accounts="localAccounts.grok"
-                  default-option-text="请选择Grok账号"
+                  :default-option-text="
+                    t('apikeys.components.form.selectAccount', { platform: 'Grok' })
+                  "
                   :disabled="!isServiceSelectable('grok')"
                   :groups="localAccounts.grokGroups"
-                  placeholder="请选择Grok账号"
                   platform="grok"
                   :special-options="accountSpecialOptions"
                 />
@@ -482,7 +523,7 @@
               type="button"
               @click="$emit('close')"
             >
-              取消
+              {{ t('common.actions.cancel') }}
             </button>
             <button
               class="btn btn-primary flex-1 px-6 py-3 font-semibold"
@@ -491,7 +532,7 @@
             >
               <div v-if="loading" class="loading-spinner mr-2" />
               <i v-else class="fas fa-save mr-2" />
-              {{ loading ? '保存中...' : '批量保存' }}
+              {{ loading ? t('common.saving') : t('apikeys.components.batchEdit.batchSave') }}
             </button>
           </div>
         </form>
@@ -502,10 +543,16 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useWrapsByWord } from '@/i18n/useWrapsByWord'
 import { showToast } from '@/utils/tools'
 import { useApiKeysStore } from '@/stores/apiKeys'
 import * as httpApis from '@/utils/http_apis'
 import AccountSelector from '@/components/common/AccountSelector.vue'
+
+const { t } = useI18n()
+// The status choices go to a second line instead of overflowing at 360 px
+const wrapsByWord = useWrapsByWord()
 
 const props = defineProps({
   selectedKeys: {
@@ -584,10 +631,10 @@ const form = reactive({
 
 const UNCHANGED_OPTION_VALUE = '__KEEP_ORIGINAL__'
 
-const accountSpecialOptions = [
-  { value: UNCHANGED_OPTION_VALUE, label: '不修改' },
-  { value: 'SHARED_POOL', label: '使用共享账号池' }
-]
+const accountSpecialOptions = computed(() => [
+  { value: UNCHANGED_OPTION_VALUE, label: t('apikeys.components.batchEdit.unchanged') },
+  { value: 'SHARED_POOL', label: t('common.accountSelector.sharedPool') }
+])
 
 const createAccountSelectorModel = (field) =>
   computed({
@@ -772,9 +819,9 @@ const refreshAccounts = async () => {
       localAccounts.value.grokGroups = allGroups.filter((g) => g.platform === 'grok')
     }
 
-    showToast('账号列表已刷新', 'success')
+    showToast(t('apikeys.components.form.accountsRefreshed'), 'success')
   } catch (error) {
-    showToast('刷新账号列表失败', 'error')
+    showToast(t('apikeys.components.form.accountsRefreshFailed'), 'error')
   } finally {
     accountsLoading.value = false
   }
@@ -899,24 +946,30 @@ const batchUpdateApiKeys = async () => {
       const { successCount, failedCount, errors } = result.data
 
       if (successCount > 0) {
-        showToast(`成功批量编辑 ${successCount} 个 API Keys`, 'success')
+        showToast(t('apikeys.components.batchEdit.success', successCount), 'success')
 
         if (failedCount > 0) {
           const errorMessages = errors.map((e) => `${e.keyId}: ${e.error}`).join('\n')
-          showToast(`${failedCount} 个编辑失败:\n${errorMessages}`, 'warning')
+          showToast(
+            t('apikeys.components.batchEdit.partialFailure', {
+              count: failedCount,
+              errors: errorMessages
+            }),
+            'warning'
+          )
         }
       } else {
-        showToast('所有 API Keys 编辑失败', 'error')
+        showToast(t('apikeys.components.batchEdit.allFailed'), 'error')
       }
 
       emit('success')
       emit('close')
     } else {
-      showToast(result.message || '批量编辑失败', 'error')
+      showToast(result.message || t('apikeys.components.batchEdit.failed'), 'error')
     }
   } catch (error) {
-    showToast('批量编辑失败', 'error')
-    console.error('批量编辑 API Keys 失败:', error)
+    showToast(t('apikeys.components.batchEdit.failed'), 'error')
+    console.error('Batch edit of API keys failed:', error)
   } finally {
     loading.value = false
   }

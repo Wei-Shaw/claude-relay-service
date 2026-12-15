@@ -1,0 +1,46 @@
+{
+  "back": "← Retour",
+  "card": {
+    "cache": "Cache écr./lect. : {create} / {read}",
+    "model": "Modèle : {value}",
+    "totalTokens": "Total des jetons : {value}"
+  },
+  "channel": "Canal : {name}",
+  "claudeOfficial": "Claude (officiel)",
+  "columns": {
+    "cache": "Cache (écr./lect.)",
+    "time": "Date et heure",
+    "totalTokens": "Total des jetons"
+  },
+  "csv": {
+    "cacheCreateTokens": "Jetons d'écriture du cache",
+    "cacheReadTokens": "Jetons de lecture du cache",
+    "inputTokens": "Jetons d'entrée",
+    "outputTokens": "Jetons de sortie",
+    "time": "Date et heure",
+    "totalTokens": "Total des jetons"
+  },
+  "empty": "Aucun enregistrement",
+  "eyebrow": "Chronologie des requêtes du compte",
+  "filters": {
+    "allKeys": "Toutes les clés d'API",
+    "end": "Date de fin",
+    "newest": "Date décroissante",
+    "oldest": "Date croissante",
+    "sort": "Tri",
+    "start": "Date de début"
+  },
+  "id": "ID : {id}",
+  "latestRecords": "Affichage des {count} derniers enregistrements",
+  "messages": {
+    "exportFailed": "Échec de l'export : {error}",
+    "loadFailed": "Échec du chargement des enregistrements : {error}"
+  },
+  "summary": {
+    "avgCost": "Coût moyen par requête",
+    "cost": "Coût total",
+    "requests": "Total des requêtes",
+    "tokens": "Total des jetons"
+  },
+  "unknownKey": "Clé inconnue"
+}

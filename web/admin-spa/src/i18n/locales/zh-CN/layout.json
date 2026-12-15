@@ -1,0 +1,71 @@
+{
+  "accountModal": {
+    "accountUpdated": "账户信息修改成功，请重新登录",
+    "changeFailed": "修改密码失败",
+    "confirmPassword": "确认新密码",
+    "confirmPasswordPlaceholder": "请再次输入新密码",
+    "currentPassword": "当前密码",
+    "currentPasswordPlaceholder": "请输入当前密码",
+    "currentUsername": "当前用户名",
+    "currentUsernameHint": "当前用户名，输入新用户名以修改",
+    "mismatch": "两次输入的密码不一致",
+    "newPassword": "新密码",
+    "newPasswordPlaceholder": "请输入新密码",
+    "newUsername": "新用户名",
+    "newUsernameHint": "留空表示不修改用户名",
+    "newUsernamePlaceholder": "输入新用户名（留空保持不变）",
+    "passwordHint": "密码长度至少{min}位",
+    "passwordUpdated": "密码修改成功，请重新登录",
+    "saveChanges": "保存修改",
+    "tooShort": "新密码长度至少{min}位",
+    "updateFailed": "修改失败"
+  },
+  "header": {
+    "checkUpdate": "检查更新",
+    "checkingUpdate": "检查更新中...",
+    "currentVersion": "当前版本",
+    "editAccount": "修改账户信息",
+    "logout": "退出登录",
+    "newVersion": "新版本",
+    "newVersionAvailable": "有新版本可用",
+    "upToDate": "当前已是最新版本",
+    "updateAvailable": "有新版本",
+    "version": "v{version}",
+    "viewUpdate": "查看更新"
+  },
+  "logout": {
+    "confirm": "确定退出",
+    "done": "已安全退出",
+    "message": "确定要退出登录吗？"
+  },
+  "tabs": {
+    "accounts": {
+      "name": "账户管理",
+      "short": "账户"
+    },
+    "apiKeys": {
+      "name": "API Keys",
+      "short": "API"
+    },
+    "dashboard": {
+      "name": "仪表板",
+      "short": "仪表板"
+    },
+    "quotaCards": {
+      "name": "额度卡",
+      "short": "额度卡"
+    },
+    "requestDetails": {
+      "name": "请求明细",
+      "short": "明细"
+    },
+    "settings": {
+      "name": "系统设置",
+      "short": "设置"
+    },
+    "userManagement": {
+      "name": "用户管理",
+      "short": "用户"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "changeRole": {
+    "admin": "Admin",
+    "adminDescription": "Full access to users and the system",
+    "current": "Current: {role}",
+    "failed": "Failed to update user role",
+    "newRole": "New role",
+    "title": "Change user role",
+    "update": "Update role",
+    "updated": "User role updated to {role}",
+    "user": "User",
+    "userDescription": "Regular user with basic permissions",
+    "warningGrant": "Granting admin privileges will give this user full access to the system, including the ability to manage other users and their API keys.",
+    "warningRevoke": "Without admin privileges, this user can only manage their own API keys and view their own usage statistics.",
+    "warningTitle": "Role change warning"
+  },
+  "userUsage": {
+    "active": "Enabled",
+    "apiKeysUsage": "API key usage",
+    "chartNote": "(Chart integration can be added with Chart.js, D3.js or a similar library)",
+    "dailyTrends": "Daily usage trend (period: {period})",
+    "disabled": "Disabled",
+    "in": "In: {value}",
+    "loadFailed": "Failed to load usage statistics",
+    "loading": "Loading usage statistics...",
+    "never": "Never",
+    "noData": "No usage data",
+    "noDataHint": "This user hasn't made any API requests in the selected period.",
+    "out": "Out: {value}",
+    "periodWord": {
+      "day": "day",
+      "month": "month",
+      "quarter": "quarter",
+      "week": "week"
+    },
+    "periods": {
+      "day": "Last 24 hours",
+      "month": "Last 30 days",
+      "quarter": "Last 90 days",
+      "week": "Last 7 days"
+    },
+    "title": "Usage statistics - {name}",
+    "usageChart": "Usage chart",
+    "usageTrend": "Usage trend"
+  }
+}

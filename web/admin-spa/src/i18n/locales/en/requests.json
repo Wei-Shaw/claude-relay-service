@@ -1,0 +1,113 @@
+{
+  "capture": {
+    "off": "Capture disabled",
+    "on": "Capture enabled"
+  },
+  "columns": {
+    "account": "Account",
+    "cacheHitRate": "Cache hit rate",
+    "duration": "Duration",
+    "endpoint": "Endpoint",
+    "reasoning": "Reasoning",
+    "time": "Time"
+  },
+  "csv": {
+    "accountType": "Account type",
+    "durationMs": "Duration (ms)",
+    "requestId": "Request ID"
+  },
+  "description": {
+    "preview": "Search every request by API key, account used, model, endpoint, tokens, cost, duration and masked request snapshot",
+    "summary": "Search every request by API key, account used, model, endpoint, tokens, cost, duration and request summary"
+  },
+  "detail": {
+    "basicInfo": "General",
+    "cacheHitFormula": "read / (input + read + write)",
+    "copied": "Request snapshot copied",
+    "copyFailed": "Copy failed. Copy it manually.",
+    "copyJson": "Copy JSON",
+    "costBreakdown": "Cost breakdown",
+    "estimatedCost": "Estimated cost",
+    "fallbackPricing": "fallback pricing",
+    "loadFailed": "Failed to load the request details",
+    "loadFailedWithError": "Failed to load the request details: {error}",
+    "longContext": "Long-context request",
+    "noSnapshot": "No request body snapshot saved",
+    "nonStream": "Non-streaming request",
+    "notFound": "Request details not found",
+    "nothingToCopy": "No snapshot to copy",
+    "previewDisabled": "Request body preview is disabled: only the summary fields are kept and no body snapshot is shown.",
+    "realCost": "Actual cost",
+    "reasoningSource": "Source: {source}",
+    "requestId": "Request ID: {id}",
+    "snapshot": "Request body snapshot",
+    "standardContext": "Standard context",
+    "stream": "Streaming request",
+    "time": "Time",
+    "tokens": "Token breakdown",
+    "total": "Total",
+    "totalTokens": "Total tokens",
+    "unspecified": "Not specified"
+  },
+  "disabled": {
+    "banner": "Request detail capture is disabled. The records shown are past records still within the retention period; no new request details are recorded.",
+    "goToSettings": "Go to system settings",
+    "hint": "Turn on “Request detail capture” in the system settings and the service starts recording a summary of each new request. Past requests are not backfilled.",
+    "title": "Request detail capture is not enabled"
+  },
+  "empty": {
+    "default": "Only requests received after request detail capture was enabled are shown here.",
+    "filtered": "No results match the current filters. Try broadening your search.",
+    "title": "No request details"
+  },
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "allApiKeys": "All API keys",
+    "allEndpoints": "All endpoints",
+    "asc": "Oldest first",
+    "desc": "Newest first",
+    "end": "End time",
+    "keyword": "Search request ID / API key / account / model / endpoint",
+    "reset": "Reset filters",
+    "sort": "Sort by time",
+    "start": "Start time"
+  },
+  "messages": {
+    "exportFailed": "Export failed: {error}",
+    "exportLimit": "Too many records to export ({exported} of {total} exported). Narrow your filters and try again.",
+    "loadFailed": "Failed to load request details",
+    "loadFailedWithError": "Failed to load request details: {error}"
+  },
+  "mobile": {
+    "account": "Account: {value}",
+    "apiKey": "API key: {value}",
+    "cacheCreate": "Cache write: {value}",
+    "cacheRead": "Cache read: {value}",
+    "duration": "Duration: {value}",
+    "hitRate": "Hit rate: {value}",
+    "reasoning": "Reasoning: {value}"
+  },
+  "purge": {
+    "button": "Clear past previews",
+    "checkFailed": "Failed to check past request body previews",
+    "confirm": "{count} request detail still has a saved request body preview.\nClearing removes only the past body previews and keeps the request summary fields.\n\nContinue? | {count} request details still have a saved request body preview.\nClearing removes only the past body previews and keeps the request summary fields.\n\nContinue?",
+    "done": "Previews cleared",
+    "failed": "Failed to clear past request body previews",
+    "nothing": "No past request body previews to clear",
+    "tooltip": "Deletes every saved request body preview. Only past previews are affected; the request body preview setting does not change."
+  },
+  "retention": {
+    "days": "{count} day | {count} days",
+    "daysAndHours": "{days} {hours}",
+    "hours": "{count} hour | {count} hours",
+    "label": "Kept for {duration}"
+  },
+  "summary": {
+    "avgDuration": "Average duration",
+    "cacheHitFormula": "read / (input + read + write): {numerator} / {denominator}",
+    "inputOutput": "Input / output",
+    "output": "Output {value}",
+    "totalRequests": "Total requests"
+  },
+  "title": "Request details"
+}

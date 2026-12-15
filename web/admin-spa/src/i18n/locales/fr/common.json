@@ -1,0 +1,180 @@
+{
+  "accountSelector": {
+    "dedicated": "Comptes dédiés {platform}",
+    "groupLabel": "{name} ({count} membre) | {name} ({count} membres)",
+    "groups": "Groupes de planification",
+    "memberCount": "{count} membre | {count} membres",
+    "noMatch": "Aucun compte correspondant",
+    "searchPlaceholder": "Rechercher un compte...",
+    "sharedPool": "Utiliser le pool de comptes partagés"
+  },
+  "accountStatus": {
+    "error": "En erreur",
+    "pending": "En attente de vérification",
+    "quotaExceeded": "Quota dépassé",
+    "rateLimited": "Débit limité",
+    "tokenError": "Erreur de jeton",
+    "unauthorized": "Non autorisé"
+  },
+  "actions": {
+    "add": "Ajouter",
+    "back": "Retour",
+    "cancel": "Annuler",
+    "clickToCopy": "Cliquer pour copier",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "confirmDelete": "Supprimer",
+    "continue": "Continuer",
+    "copy": "Copier",
+    "create": "Créer",
+    "delete": "Supprimer",
+    "deleteApiKey": "Supprimer la clé d'API",
+    "details": "Détails",
+    "edit": "Modifier",
+    "exportCsv": "Exporter en CSV",
+    "more": "Plus d'actions",
+    "ok": "OK",
+    "refresh": "Actualiser",
+    "reset": "Réinitialiser",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "search": "Rechercher",
+    "submit": "Envoyer"
+  },
+  "appTitle": "{siteName} - Administration",
+  "dropdown": {
+    "placeholder": "Sélectionner",
+    "selectedCount": "{count} sélectionné | {count} sélectionnés"
+  },
+  "fields": {
+    "actions": "Actions",
+    "adminPanel": "Administration",
+    "allServices": "Tous les services",
+    "apiKey": "Clé d'API",
+    "balanceValue": "Solde : {value}",
+    "cacheCreate": "Écriture du cache",
+    "cacheRead": "Lecture du cache",
+    "cost": "Coût",
+    "costValue": "Coût : {value}",
+    "input": "Entrée",
+    "inputTokens": "Jetons d'entrée",
+    "inputValue": "Entrée : {value}",
+    "lastUsed": "Dernière utilisation",
+    "model": "Modèle",
+    "name": "Nom",
+    "output": "Sortie",
+    "outputTokens": "Jetons de sortie",
+    "outputValue": "Sortie : {value}",
+    "platform": "Plateforme",
+    "requests": "Requêtes",
+    "requestsShort": "Requêtes",
+    "status": "Statut",
+    "tokens": "Jetons",
+    "totalCost": "Coût total",
+    "unknownAccount": "Compte inconnu",
+    "unknownChannel": "Canal inconnu",
+    "username": "Nom d'utilisateur"
+  },
+  "filters": {
+    "all": "Tous",
+    "allAccounts": "Tous les comptes",
+    "allModels": "Tous les modèles"
+  },
+  "language": {
+    "loadFailed": "Impossible de charger la langue",
+    "select": "Choisir la langue"
+  },
+  "loading": "Chargement...",
+  "logo": "Logo",
+  "messages": {
+    "csvExported": "CSV exporté",
+    "nothingToExport": "Aucun enregistrement à exporter",
+    "settingsSaved": "Paramètres enregistrés",
+    "testFailed": "Échec du test",
+    "unknownError": "Erreur inconnue"
+  },
+  "modelSelector": {
+    "backToList": "Revenir à la liste",
+    "custom": "Modèle personnalisé...",
+    "placeholder": "Saisissez l'ID du modèle..."
+  },
+  "no": "Non",
+  "noData": "Aucune donnée",
+  "pagination": {
+    "total": "{count} enregistrement | {count} enregistrements"
+  },
+  "saving": "Enregistrement...",
+  "states": {
+    "creating": "Création...",
+    "neverExpires": "N'expire jamais",
+    "refreshing": "Actualisation...",
+    "unlimited": "Illimité",
+    "updating": "Mise à jour..."
+  },
+  "status": {
+    "active": "Actif",
+    "disabled": "Désactivé",
+    "enabled": "Activé",
+    "error": "Erreur",
+    "normal": "Normal",
+    "success": "Succès",
+    "unknown": "Inconnu"
+  },
+  "testModal": {
+    "accountType": "Type de compte",
+    "aiResponse": "Réponse de l'IA",
+    "chars": "{count} caractère | {count} caractères",
+    "connectionFailed": "Échec de la connexion",
+    "currentApiKey": "Clé d'API actuelle",
+    "duration": "Durée : {seconds} s",
+    "endpoint": "Point de terminaison testé",
+    "errorDescription": "Impossible de se connecter à {api}",
+    "idleAccount": "Cliquez sur le bouton ci-dessous pour tester la connectivité du compte.",
+    "idleApiKey": "Cliquez sur le bouton ci-dessous pour tester la connectivité de la clé d'API.",
+    "maxTokens": "Jetons de sortie max.",
+    "model": "Modèle de test",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Saisissez le prompt de test...",
+    "retest": "Relancer le test",
+    "service": "Service testé",
+    "start": "Lancer le test",
+    "status": {
+      "error": "Échec du test",
+      "idle": "Prêt",
+      "success": "Test réussi",
+      "testing": "Test en cours..."
+    },
+    "successAccount": "Le compte accède correctement à {api}.",
+    "successApiKey": "La clé d'API accède correctement au service.",
+    "testing": "Test en cours...",
+    "testingDescription": "Envoi de la requête de test, en attente de la réponse",
+    "titleAccount": "Test de connectivité du compte",
+    "titleApiKey": "Test du point de terminaison de la clé d'API",
+    "waiting": "En attente de la réponse..."
+  },
+  "theme": {
+    "auto": "Selon le système",
+    "autoShort": "Auto",
+    "colorScheme": "Palette : {name}",
+    "dark": "Mode sombre",
+    "darkShort": "Sombre",
+    "light": "Mode clair",
+    "lightShort": "Clair",
+    "schemes": {
+      "amber": "Ambre",
+      "celadon": "Céladon",
+      "cinnabar": "Cinabre",
+      "indigo": "Bleu marine",
+      "jade": "Jade",
+      "purple": "Par défaut",
+      "rouge": "Carmin"
+    },
+    "toggle": "Changer de thème",
+    "toggleTitle": "Cliquez pour changer de thème - {mode}"
+  },
+  "units": {
+    "days": "Jours",
+    "minutes": "{minutes} min"
+  },
+  "yes": "Oui"
+}

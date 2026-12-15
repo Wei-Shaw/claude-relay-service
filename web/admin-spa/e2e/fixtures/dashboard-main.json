@@ -1,0 +1,478 @@
+{
+  "path": "dashboard",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service"
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/dashboard": {
+      "success": true,
+      "data": {
+        "overview": {
+          "totalApiKeys": 24,
+          "activeApiKeys": 18,
+          "totalAccounts": 17,
+          "normalAccounts": 12,
+          "abnormalAccounts": 2,
+          "pausedAccounts": 1,
+          "rateLimitedAccounts": 2,
+          "accountsByPlatform": {
+            "claude": {
+              "total": 5,
+              "normal": 4,
+              "abnormal": 1,
+              "paused": 0,
+              "rateLimited": 0
+            },
+            "claude-console": {
+              "total": 2,
+              "normal": 2,
+              "abnormal": 0,
+              "paused": 0,
+              "rateLimited": 0
+            },
+            "gemini": {
+              "total": 3,
+              "normal": 2,
+              "abnormal": 0,
+              "paused": 1,
+              "rateLimited": 0
+            },
+            "bedrock": {
+              "total": 1,
+              "normal": 1,
+              "abnormal": 0,
+              "paused": 0,
+              "rateLimited": 0
+            },
+            "openai": {
+              "total": 3,
+              "normal": 2,
+              "abnormal": 1,
+              "paused": 0,
+              "rateLimited": 0
+            },
+            "azure_openai": {
+              "total": 1,
+              "normal": 1,
+              "abnormal": 0,
+              "paused": 0,
+              "rateLimited": 0
+            },
+            "openai-responses": {
+              "total": 1,
+              "normal": 0,
+              "abnormal": 0,
+              "paused": 0,
+              "rateLimited": 1
+            },
+            "grok": {
+              "total": 1,
+              "normal": 0,
+              "abnormal": 0,
+              "paused": 0,
+              "rateLimited": 1
+            }
+          },
+          "totalRequestsUsed": 1234567,
+          "totalInputTokensUsed": 98765432,
+          "totalOutputTokensUsed": 12345678,
+          "totalCacheCreateTokensUsed": 2345678,
+          "totalCacheReadTokensUsed": 34567890
+        },
+        "recentActivity": {
+          "requestsToday": 4321,
+          "inputTokensToday": 1234567,
+          "outputTokensToday": 234567,
+          "cacheCreateTokensToday": 34567,
+          "cacheReadTokensToday": 456789
+        },
+        "systemAverages": {
+          "rpm": 12,
+          "tpm": 34567
+        },
+        "realtimeMetrics": {
+          "rpm": 15,
+          "tpm": 45678,
+          "windowMinutes": 5,
+          "isHistorical": true
+        },
+        "systemHealth": {
+          "redisConnected": true,
+          "uptime": 266400
+        },
+        "systemTimezone": 8
+      }
+    },
+    "/admin/usage-costs": {
+      "success": true,
+      "data": {
+        "totalCosts": {
+          "totalCost": 12.34,
+          "formatted": {
+            "totalCost": "$12.34"
+          }
+        }
+      }
+    },
+    "/admin/accounts/balance/summary": {
+      "success": true,
+      "data": {
+        "totalBalance": 152.5,
+        "totalCost": 48.2,
+        "lowBalanceCount": 2,
+        "platforms": {
+          "claude-console": {
+            "accounts": [
+              {
+                "name": "console-low",
+                "data": {
+                  "accountId": "c1",
+                  "platform": "claude-console",
+                  "balance": {
+                    "amount": 3.2,
+                    "formattedAmount": "$3.20"
+                  }
+                }
+              }
+            ]
+          },
+          "openai": {
+            "accounts": [
+              {
+                "name": "openai-quota",
+                "data": {
+                  "accountId": "o1",
+                  "platform": "openai",
+                  "quota": {
+                    "percentage": 94.5
+                  },
+                  "statistics": {
+                    "dailyCost": 1.25
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "/admin/usage-trend": {
+      "success": true,
+      "data": [
+        {
+          "hour": "2026-12-12T00:00:00.000Z",
+          "inputTokens": 1000,
+          "outputTokens": 800,
+          "cacheCreateTokens": 0,
+          "cacheReadTokens": 0,
+          "requests": 10,
+          "cost": 0.05
+        },
+        {
+          "hour": "2026-12-12T01:00:00.000Z",
+          "inputTokens": 2000,
+          "outputTokens": 1600,
+          "cacheCreateTokens": 300,
+          "cacheReadTokens": 5000,
+          "requests": 13,
+          "cost": 0.1
+        },
+        {
+          "hour": "2026-12-12T02:00:00.000Z",
+          "inputTokens": 3000,
+          "outputTokens": 2400,
+          "cacheCreateTokens": 600,
+          "cacheReadTokens": 10000,
+          "requests": 16,
+          "cost": 0.15000000000000002
+        },
+        {
+          "hour": "2026-12-12T03:00:00.000Z",
+          "inputTokens": 4000,
+          "outputTokens": 3200,
+          "cacheCreateTokens": 900,
+          "cacheReadTokens": 15000,
+          "requests": 19,
+          "cost": 0.2
+        },
+        {
+          "hour": "2026-12-12T04:00:00.000Z",
+          "inputTokens": 5000,
+          "outputTokens": 4000,
+          "cacheCreateTokens": 1200,
+          "cacheReadTokens": 20000,
+          "requests": 22,
+          "cost": 0.25
+        },
+        {
+          "hour": "2026-12-12T05:00:00.000Z",
+          "inputTokens": 6000,
+          "outputTokens": 4800,
+          "cacheCreateTokens": 1500,
+          "cacheReadTokens": 25000,
+          "requests": 25,
+          "cost": 0.30000000000000004
+        }
+      ]
+    },
+    "/admin/model-stats": {
+      "success": true,
+      "data": [
+        {
+          "model": "claude-sonnet-4-5-20250929",
+          "requests": 3200,
+          "allTokens": 2500000,
+          "formatted": {
+            "total": "$8.20"
+          }
+        },
+        {
+          "model": "claude-opus-4-1-20250805",
+          "requests": 800,
+          "allTokens": 900000,
+          "formatted": {
+            "total": "$12.40"
+          }
+        },
+        {
+          "model": "gpt-5-codex",
+          "requests": 321,
+          "allTokens": 300000,
+          "formatted": {
+            "total": "$1.10"
+          }
+        }
+      ]
+    },
+    "/admin/api-keys-usage-trend": {
+      "success": true,
+      "data": [
+        {
+          "label": "12/12 00:00",
+          "apiKeys": {
+            "k1": {
+              "name": "prod-key",
+              "requests": 20,
+              "tokens": 15000,
+              "formattedCost": "$0.12"
+            },
+            "k2": {
+              "name": "dev-key",
+              "requests": 5,
+              "tokens": 4000,
+              "formattedCost": "$0.03"
+            }
+          }
+        },
+        {
+          "label": "12/12 01:00",
+          "apiKeys": {
+            "k1": {
+              "name": "prod-key",
+              "requests": 21,
+              "tokens": 30000,
+              "formattedCost": "$0.12"
+            },
+            "k2": {
+              "name": "dev-key",
+              "requests": 6,
+              "tokens": 8000,
+              "formattedCost": "$0.03"
+            }
+          }
+        },
+        {
+          "label": "12/12 02:00",
+          "apiKeys": {
+            "k1": {
+              "name": "prod-key",
+              "requests": 22,
+              "tokens": 45000,
+              "formattedCost": "$0.12"
+            },
+            "k2": {
+              "name": "dev-key",
+              "requests": 7,
+              "tokens": 12000,
+              "formattedCost": "$0.03"
+            }
+          }
+        },
+        {
+          "label": "12/12 03:00",
+          "apiKeys": {
+            "k1": {
+              "name": "prod-key",
+              "requests": 23,
+              "tokens": 60000,
+              "formattedCost": "$0.12"
+            },
+            "k2": {
+              "name": "dev-key",
+              "requests": 8,
+              "tokens": 16000,
+              "formattedCost": "$0.03"
+            }
+          }
+        },
+        {
+          "label": "12/12 04:00",
+          "apiKeys": {
+            "k1": {
+              "name": "prod-key",
+              "requests": 24,
+              "tokens": 75000,
+              "formattedCost": "$0.12"
+            },
+            "k2": {
+              "name": "dev-key",
+              "requests": 9,
+              "tokens": 20000,
+              "formattedCost": "$0.03"
+            }
+          }
+        },
+        {
+          "label": "12/12 05:00",
+          "apiKeys": {
+            "k1": {
+              "name": "prod-key",
+              "requests": 25,
+              "tokens": 90000,
+              "formattedCost": "$0.12"
+            },
+            "k2": {
+              "name": "dev-key",
+              "requests": 10,
+              "tokens": 24000,
+              "formattedCost": "$0.03"
+            }
+          }
+        }
+      ],
+      "topApiKeys": ["k1", "k2"],
+      "totalApiKeys": 24
+    },
+    "/admin/account-usage-trend": {
+      "success": true,
+      "data": [
+        {
+          "label": "12/12 00:00",
+          "accounts": {
+            "a1": {
+              "name": "claude-main",
+              "cost": 0.4,
+              "formattedCost": "$0.40",
+              "requests": 30
+            },
+            "a2": {
+              "name": "claude-backup",
+              "cost": 0.1,
+              "formattedCost": "$0.10",
+              "requests": 8
+            }
+          }
+        },
+        {
+          "label": "12/12 01:00",
+          "accounts": {
+            "a1": {
+              "name": "claude-main",
+              "cost": 0.8,
+              "formattedCost": "$0.80",
+              "requests": 31
+            },
+            "a2": {
+              "name": "claude-backup",
+              "cost": 0.2,
+              "formattedCost": "$0.20",
+              "requests": 9
+            }
+          }
+        },
+        {
+          "label": "12/12 02:00",
+          "accounts": {
+            "a1": {
+              "name": "claude-main",
+              "cost": 1.2000000000000002,
+              "formattedCost": "$1.20",
+              "requests": 32
+            },
+            "a2": {
+              "name": "claude-backup",
+              "cost": 0.30000000000000004,
+              "formattedCost": "$0.30",
+              "requests": 10
+            }
+          }
+        },
+        {
+          "label": "12/12 03:00",
+          "accounts": {
+            "a1": {
+              "name": "claude-main",
+              "cost": 1.6,
+              "formattedCost": "$1.60",
+              "requests": 33
+            },
+            "a2": {
+              "name": "claude-backup",
+              "cost": 0.4,
+              "formattedCost": "$0.40",
+              "requests": 11
+            }
+          }
+        },
+        {
+          "label": "12/12 04:00",
+          "accounts": {
+            "a1": {
+              "name": "claude-main",
+              "cost": 2.0,
+              "formattedCost": "$2.00",
+              "requests": 34
+            },
+            "a2": {
+              "name": "claude-backup",
+              "cost": 0.5,
+              "formattedCost": "$0.50",
+              "requests": 12
+            }
+          }
+        },
+        {
+          "label": "12/12 05:00",
+          "accounts": {
+            "a1": {
+              "name": "claude-main",
+              "cost": 2.4000000000000004,
+              "formattedCost": "$2.40",
+              "requests": 35
+            },
+            "a2": {
+              "name": "claude-backup",
+              "cost": 0.6000000000000001,
+              "formattedCost": "$0.60",
+              "requests": 13
+            }
+          }
+        }
+      ],
+      "topAccounts": ["a1", "a2"],
+      "totalAccounts": 5,
+      "group": "claude",
+      "groupLabel": "Claude账户"
+    }
+  }
+}

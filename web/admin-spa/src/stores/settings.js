@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
+import { i18n } from '@/i18n'
+import { useAuthStore } from '@/stores/auth'
 import { getOemSettingsApi, updateOemSettingsApi } from '@/utils/http_apis'
 
 export const useSettingsStore = defineStore('settings', () => {
@@ -56,10 +58,11 @@ export const useSettingsStore = defineStore('settings', () => {
 
   // 应用OEM设置到页面
   const applyOemSettings = () => {
-    // 更新页面标题
-    if (oemSettings.value.siteName) {
-      document.title = `${oemSettings.value.siteName} - 管理后台`
-    }
+    // Coupling: App.vue (tab title) and AppHeader read authStore.oemSettings, so keep it in sync
+    const authOem = useAuthStore().oemSettings
+    if (oemSettings.value.siteName) authOem.siteName = oemSettings.value.siteName
+    authOem.siteIcon = oemSettings.value.siteIcon
+    authOem.siteIconData = oemSettings.value.siteIconData
 
     // 更新favicon
     if (oemSettings.value.siteIconData || oemSettings.value.siteIcon) {
@@ -75,14 +78,7 @@ export const useSettingsStore = defineStore('settings', () => {
   // 格式化日期时间
   const formatDateTime = (dateString) => {
     if (!dateString) return ''
-    return new Date(dateString).toLocaleString('zh-CN', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    })
+    return i18n.global.d(new Date(dateString), 'long')
   }
 
   // 验证文件上传
@@ -91,13 +87,13 @@ export const useSettingsStore = defineStore('settings', () => {
 
     // 检查文件大小 (350KB)
     if (file.size > 350 * 1024) {
-      errors.push('图标文件大小不能超过 350KB')
+      errors.push(i18n.global.t('settings.branding.iconTooLarge'))
     }
 
     // 检查文件类型
     const allowedTypes = ['image/x-icon', 'image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml']
     if (!allowedTypes.includes(file.type)) {
-      errors.push('不支持的文件类型，请选择 .ico, .png, .jpg 或 .svg 文件')
+      errors.push(i18n.global.t('settings.branding.iconTypeUnsupported'))
     }
 
     return {

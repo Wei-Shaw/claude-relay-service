@@ -13,6 +13,7 @@ const {
 } = require('../utils/testPayloadHelper')
 const modelsConfig = require('../../config/models')
 const { getSafeMessage } = require('../utils/errorSanitizer')
+const { withCode } = require('../utils/errorCodes')
 
 const router = express.Router()
 
@@ -54,18 +55,28 @@ router.post('/api/get-key-id', async (req, res) => {
     const { apiKey } = req.body
 
     if (!apiKey) {
-      return res.status(400).json({
-        error: 'API Key is required',
-        message: 'Please provide your API Key'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'API Key is required',
+            message: 'Please provide your API Key'
+          },
+          'STATS_API_KEY_REQUIRED'
+        )
+      )
     }
 
     // 基本API Key格式验证
     if (typeof apiKey !== 'string' || apiKey.length < 10 || apiKey.length > 512) {
-      return res.status(400).json({
-        error: 'Invalid API key format',
-        message: 'API key format is invalid'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid API key format',
+            message: 'API key format is invalid'
+          },
+          'STATS_API_KEY_INVALID_FORMAT'
+        )
+      )
     }
 
     // 验证API Key（使用不触发激活的验证方法）
@@ -90,10 +101,15 @@ router.post('/api/get-key-id', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to get API key ID:', error)
-    return res.status(500).json({
-      error: 'Internal server error',
-      message: 'Failed to retrieve API key ID'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Internal server error',
+          message: 'Failed to retrieve API key ID'
+        },
+        'STATS_KEY_ID_FAILED'
+      )
+    )
   }
 })
 
@@ -111,10 +127,15 @@ router.post('/api/user-stats', async (req, res) => {
         typeof apiId !== 'string' ||
         !apiId.match(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i)
       ) {
-        return res.status(400).json({
-          error: 'Invalid API ID format',
-          message: 'API ID must be a valid UUID'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error: 'Invalid API ID format',
+              message: 'API ID must be a valid UUID'
+            },
+            'STATS_API_ID_INVALID_FORMAT'
+          )
+        )
       }
 
       // 直接通过 ID 获取 API Key 数据
@@ -122,30 +143,47 @@ router.post('/api/user-stats', async (req, res) => {
 
       if (!keyData || Object.keys(keyData).length === 0) {
         logger.security(`API key not found for ID: ${apiId} from ${req.ip || 'unknown'}`)
-        return res.status(404).json({
-          error: 'API key not found',
-          message: 'The specified API key does not exist'
-        })
+        return res.status(404).json(
+          withCode(
+            {
+              error: 'API key not found',
+              message: 'The specified API key does not exist'
+            },
+            'STATS_API_KEY_NOT_FOUND'
+          )
+        )
       }
 
       // 检查是否激活
       if (keyData.isActive !== 'true') {
         const keyName = keyData.name || 'Unknown'
-        return res.status(403).json({
-          error: 'API key is disabled',
-          message: `API Key "${keyName}" 已被禁用`,
-          keyName
-        })
+        return res.status(403).json(
+          withCode(
+            {
+              error: 'API key is disabled',
+              message: `API Key "${keyName}" 已被禁用`,
+              keyName
+            },
+            'STATS_API_KEY_DISABLED',
+            { name: keyName }
+          )
+        )
       }
 
       // 检查是否过期
       if (keyData.expiresAt && new Date() > new Date(keyData.expiresAt)) {
         const keyName = keyData.name || 'Unknown'
-        return res.status(403).json({
-          error: 'API key has expired',
-          message: `API Key "${keyName}" 已过期`,
-          keyName
-        })
+        return res.status(403).json(
+          withCode(
+            {
+              error: 'API key has expired',
+              message: `API Key "${keyName}" 已过期`,
+              keyName
+            },
+            'STATS_API_KEY_EXPIRED',
+            { name: keyName }
+          )
+        )
       }
 
       keyId = apiId
@@ -201,10 +239,15 @@ router.post('/api/user-stats', async (req, res) => {
       // 通过 apiKey 查询（保持向后兼容）
       if (typeof apiKey !== 'string' || apiKey.length < 10 || apiKey.length > 512) {
         logger.security(`Invalid API key format in user stats query from ${req.ip || 'unknown'}`)
-        return res.status(400).json({
-          error: 'Invalid API key format',
-          message: 'API key format is invalid'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error: 'Invalid API key format',
+              message: 'API key format is invalid'
+            },
+            'STATS_API_KEY_INVALID_FORMAT'
+          )
+        )
       }
 
       // 验证API Key（使用不触发激活的验证方法）
@@ -226,10 +269,15 @@ router.post('/api/user-stats', async (req, res) => {
       keyId = keyData.id
     } else {
       logger.security(`Missing API key or ID in user stats query from ${req.ip || 'unknown'}`)
-      return res.status(400).json({
-        error: 'API Key or ID is required',
-        message: 'Please provide your API Key or API ID'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'API Key or ID is required',
+            message: 'Please provide your API Key or API ID'
+          },
+          'STATS_API_KEY_OR_ID_REQUIRED'
+        )
+      )
     }
 
     // 记录合法查询
@@ -579,10 +627,15 @@ router.post('/api/user-stats', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to process user stats query:', error)
-    return res.status(500).json({
-      error: 'Internal server error',
-      message: 'Failed to retrieve API key statistics'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Internal server error',
+          message: 'Failed to retrieve API key statistics'
+        },
+        'STATS_KEY_STATS_FAILED'
+      )
+    )
   }
 })
 
@@ -593,28 +646,44 @@ router.post('/api/batch-stats', async (req, res) => {
 
     // 验证输入
     if (!apiIds || !Array.isArray(apiIds) || apiIds.length === 0) {
-      return res.status(400).json({
-        error: 'Invalid input',
-        message: 'API IDs array is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid input',
+            message: 'API IDs array is required'
+          },
+          'STATS_API_IDS_REQUIRED'
+        )
+      )
     }
 
     // 限制最多查询 30 个
     if (apiIds.length > 30) {
-      return res.status(400).json({
-        error: 'Too many keys',
-        message: 'Maximum 30 API keys can be queried at once'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Too many keys',
+            message: 'Maximum 30 API keys can be queried at once'
+          },
+          'STATS_TOO_MANY_KEYS'
+        )
+      )
     }
 
     // 验证所有 ID 格式
     const uuidRegex = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i
     const invalidIds = apiIds.filter((id) => !uuidRegex.test(id))
     if (invalidIds.length > 0) {
-      return res.status(400).json({
-        error: 'Invalid API ID format',
-        message: `Invalid API IDs: ${invalidIds.join(', ')}`
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid API ID format',
+            message: `Invalid API IDs: ${invalidIds.join(', ')}`
+          },
+          'STATS_API_IDS_INVALID',
+          { ids: invalidIds.join(', ') }
+        )
+      )
     }
 
     const individualStats = []
@@ -780,10 +849,15 @@ router.post('/api/batch-stats', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to process batch stats query:', error)
-    return res.status(500).json({
-      error: 'Internal server error',
-      message: 'Failed to retrieve batch statistics'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Internal server error',
+          message: 'Failed to retrieve batch statistics'
+        },
+        'STATS_BATCH_STATS_FAILED'
+      )
+    )
   }
 })
 
@@ -794,18 +868,28 @@ router.post('/api/batch-model-stats', async (req, res) => {
 
     // 验证输入
     if (!apiIds || !Array.isArray(apiIds) || apiIds.length === 0) {
-      return res.status(400).json({
-        error: 'Invalid input',
-        message: 'API IDs array is required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid input',
+            message: 'API IDs array is required'
+          },
+          'STATS_API_IDS_REQUIRED'
+        )
+      )
     }
 
     // 限制最多查询 30 个
     if (apiIds.length > 30) {
-      return res.status(400).json({
-        error: 'Too many keys',
-        message: 'Maximum 30 API keys can be queried at once'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Too many keys',
+            message: 'Maximum 30 API keys can be queried at once'
+          },
+          'STATS_TOO_MANY_KEYS'
+        )
+      )
     }
 
     const _client = redis.getClientSafe()
@@ -932,10 +1016,15 @@ router.post('/api/batch-model-stats', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to process batch model stats query:', error)
-    return res.status(500).json({
-      error: 'Internal server error',
-      message: 'Failed to retrieve batch model statistics'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Internal server error',
+          message: 'Failed to retrieve batch model statistics'
+        },
+        'STATS_BATCH_MODEL_STATS_FAILED'
+      )
+    )
   }
 })
 
@@ -954,17 +1043,27 @@ router.post('/api-key/test', async (req, res) => {
     const maxTokens = sanitizeMaxTokens(req.body.maxTokens)
 
     if (!apiKey) {
-      return res.status(400).json({
-        error: 'API Key is required',
-        message: 'Please provide your API Key'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'API Key is required',
+            message: 'Please provide your API Key'
+          },
+          'STATS_API_KEY_REQUIRED'
+        )
+      )
     }
 
     if (typeof apiKey !== 'string' || apiKey.length < 10 || apiKey.length > 512) {
-      return res.status(400).json({
-        error: 'Invalid API key format',
-        message: 'API key format is invalid'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid API key format',
+            message: 'API key format is invalid'
+          },
+          'STATS_API_KEY_INVALID_FORMAT'
+        )
+      )
     }
 
     const validation = await apiKeyService.validateApiKeyForStats(apiKey)
@@ -1019,17 +1118,27 @@ router.post('/api-key/test-gemini', async (req, res) => {
     const maxTokens = sanitizeMaxTokens(req.body.maxTokens)
 
     if (!apiKey) {
-      return res.status(400).json({
-        error: 'API Key is required',
-        message: 'Please provide your API Key'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'API Key is required',
+            message: 'Please provide your API Key'
+          },
+          'STATS_API_KEY_REQUIRED'
+        )
+      )
     }
 
     if (typeof apiKey !== 'string' || apiKey.length < 10 || apiKey.length > 512) {
-      return res.status(400).json({
-        error: 'Invalid API key format',
-        message: 'API key format is invalid'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid API key format',
+            message: 'API key format is invalid'
+          },
+          'STATS_API_KEY_INVALID_FORMAT'
+        )
+      )
     }
 
     const validation = await apiKeyService.validateApiKeyForStats(apiKey)
@@ -1042,10 +1151,16 @@ router.post('/api-key/test-gemini', async (req, res) => {
 
     // 检查 Gemini 权限
     if (!apiKeyService.hasPermission(validation.keyData.permissions, 'gemini')) {
-      return res.status(403).json({
-        error: 'Permission denied',
-        message: 'This API key does not have Gemini permission'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            error: 'Permission denied',
+            message: 'This API key does not have Gemini permission'
+          },
+          'STATS_PERMISSION_DENIED',
+          { platform: 'Gemini' }
+        )
+      )
     }
 
     logger.api(
@@ -1171,17 +1286,27 @@ router.post('/api-key/test-openai', async (req, res) => {
     const maxTokens = sanitizeMaxTokens(req.body.maxTokens)
 
     if (!apiKey) {
-      return res.status(400).json({
-        error: 'API Key is required',
-        message: 'Please provide your API Key'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'API Key is required',
+            message: 'Please provide your API Key'
+          },
+          'STATS_API_KEY_REQUIRED'
+        )
+      )
     }
 
     if (typeof apiKey !== 'string' || apiKey.length < 10 || apiKey.length > 512) {
-      return res.status(400).json({
-        error: 'Invalid API key format',
-        message: 'API key format is invalid'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid API key format',
+            message: 'API key format is invalid'
+          },
+          'STATS_API_KEY_INVALID_FORMAT'
+        )
+      )
     }
 
     const validation = await apiKeyService.validateApiKeyForStats(apiKey)
@@ -1194,10 +1319,16 @@ router.post('/api-key/test-openai', async (req, res) => {
 
     // 检查 OpenAI 权限
     if (!apiKeyService.hasPermission(validation.keyData.permissions, 'openai')) {
-      return res.status(403).json({
-        error: 'Permission denied',
-        message: 'This API key does not have OpenAI permission'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            error: 'Permission denied',
+            message: 'This API key does not have OpenAI permission'
+          },
+          'STATS_PERMISSION_DENIED',
+          { platform: 'OpenAI' }
+        )
+      )
     }
 
     logger.api(
@@ -1329,10 +1460,15 @@ router.post('/api/user-model-stats', async (req, res) => {
         typeof apiId !== 'string' ||
         !apiId.match(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i)
       ) {
-        return res.status(400).json({
-          error: 'Invalid API ID format',
-          message: 'API ID must be a valid UUID'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error: 'Invalid API ID format',
+              message: 'API ID must be a valid UUID'
+            },
+            'STATS_API_ID_INVALID_FORMAT'
+          )
+        )
       }
 
       // 直接通过 ID 获取 API Key 数据
@@ -1340,20 +1476,31 @@ router.post('/api/user-model-stats', async (req, res) => {
 
       if (!keyData || Object.keys(keyData).length === 0) {
         logger.security(`API key not found for ID: ${apiId} from ${req.ip || 'unknown'}`)
-        return res.status(404).json({
-          error: 'API key not found',
-          message: 'The specified API key does not exist'
-        })
+        return res.status(404).json(
+          withCode(
+            {
+              error: 'API key not found',
+              message: 'The specified API key does not exist'
+            },
+            'STATS_API_KEY_NOT_FOUND'
+          )
+        )
       }
 
       // 检查是否激活
       if (keyData.isActive !== 'true') {
         const keyName = keyData.name || 'Unknown'
-        return res.status(403).json({
-          error: 'API key is disabled',
-          message: `API Key "${keyName}" 已被禁用`,
-          keyName
-        })
+        return res.status(403).json(
+          withCode(
+            {
+              error: 'API key is disabled',
+              message: `API Key "${keyName}" 已被禁用`,
+              keyName
+            },
+            'STATS_API_KEY_DISABLED',
+            { name: keyName }
+          )
+        )
       }
 
       keyId = apiId
@@ -1384,10 +1531,15 @@ router.post('/api/user-model-stats', async (req, res) => {
       logger.security(
         `🔒 Missing API key or ID in user model stats query from ${req.ip || 'unknown'}`
       )
-      return res.status(400).json({
-        error: 'API Key or ID is required',
-        message: 'Please provide your API Key or API ID'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'API Key or ID is required',
+            message: 'Please provide your API Key or API ID'
+          },
+          'STATS_API_KEY_OR_ID_REQUIRED'
+        )
+      )
     }
 
     logger.api(
@@ -1501,10 +1653,15 @@ router.post('/api/user-model-stats', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to process user model stats query:', error)
-    return res.status(500).json({
-      error: 'Internal server error',
-      message: 'Failed to retrieve model statistics'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Internal server error',
+          message: 'Failed to retrieve model statistics'
+        },
+        'STATS_MODEL_STATS_FAILED'
+      )
+    )
   }
 })
 
@@ -1518,10 +1675,15 @@ router.get('/service-rates', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to get service rates:', error)
-    res.status(500).json({
-      error: 'Internal server error',
-      message: 'Failed to retrieve service rates'
-    })
+    res.status(500).json(
+      withCode(
+        {
+          error: 'Internal server error',
+          message: 'Failed to retrieve service rates'
+        },
+        'STATS_SERVICE_RATES_FAILED'
+      )
+    )
   }
 })
 
@@ -1539,10 +1701,15 @@ router.post('/api/redeem-card', async (req, res) => {
     const failCount = parseInt((await redis.client.get(failKey)) || '0')
     if (failCount >= 5) {
       logger.security(`🔒 Card redemption locked for IP: ${clientIP}`)
-      return res.status(403).json({
-        success: false,
-        error: '失败次数过多，请1小时后再试'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            success: false,
+            error: '失败次数过多，请1小时后再试'
+          },
+          'STATS_REDEEM_LOCKED'
+        )
+      )
     }
 
     // 防暴力破解：检查 IP 速率限制
@@ -1551,17 +1718,27 @@ router.post('/api/redeem-card', async (req, res) => {
     await redis.client.expire(ipKey, 3600)
     if (ipCount > 10) {
       logger.security(`🚨 Card redemption rate limit for IP: ${clientIP}`)
-      return res.status(429).json({
-        success: false,
-        error: '请求过于频繁，请稍后再试'
-      })
+      return res.status(429).json(
+        withCode(
+          {
+            success: false,
+            error: '请求过于频繁，请稍后再试'
+          },
+          'STATS_REDEEM_RATE_LIMITED'
+        )
+      )
     }
 
     if (!apiId || !code) {
-      return res.status(400).json({
-        success: false,
-        error: '请输入卡号'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: '请输入卡号'
+          },
+          'STATS_CARD_CODE_REQUIRED'
+        )
+      )
     }
 
     // 验证 apiId 格式
@@ -1569,26 +1746,41 @@ router.post('/api/redeem-card', async (req, res) => {
       typeof apiId !== 'string' ||
       !apiId.match(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i)
     ) {
-      return res.status(400).json({
-        success: false,
-        error: 'API ID 格式无效'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'API ID 格式无效'
+          },
+          'STATS_API_ID_INVALID_FORMAT'
+        )
+      )
     }
 
     // 验证 API Key 存在且有效
     const keyData = await redis.getApiKey(apiId)
     if (!keyData || Object.keys(keyData).length === 0) {
-      return res.status(404).json({
-        success: false,
-        error: 'API Key 不存在'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            error: 'API Key 不存在'
+          },
+          'STATS_API_KEY_NOT_FOUND'
+        )
+      )
     }
 
     if (keyData.isActive !== 'true') {
-      return res.status(403).json({
-        success: false,
-        error: 'API Key 已禁用'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            success: false,
+            error: 'API Key 已禁用'
+          },
+          'STATS_API_KEY_INACTIVE'
+        )
+      )
     }
 
     // 调用兑换服务
@@ -1613,10 +1805,7 @@ router.post('/api/redeem-card', async (req, res) => {
       .catch(() => {})
 
     logger.error('❌ Failed to redeem card:', error)
-    res.status(400).json({
-      success: false,
-      error: error.message
-    })
+    res.status(400).json(withCode({ success: false, error: error.message }, error))
   }
 })
 
@@ -1628,10 +1817,15 @@ router.get('/api/redemption-history', async (req, res) => {
     const { apiId, limit = 50, offset = 0 } = req.query
 
     if (!apiId) {
-      return res.status(400).json({
-        success: false,
-        error: '缺少 API ID'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: '缺少 API ID'
+          },
+          'STATS_API_ID_REQUIRED'
+        )
+      )
     }
 
     // 验证 apiId 格式
@@ -1639,19 +1833,29 @@ router.get('/api/redemption-history', async (req, res) => {
       typeof apiId !== 'string' ||
       !apiId.match(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i)
     ) {
-      return res.status(400).json({
-        success: false,
-        error: 'API ID 格式无效'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'API ID 格式无效'
+          },
+          'STATS_API_ID_INVALID_FORMAT'
+        )
+      )
     }
 
     // 验证 API Key 存在
     const keyData = await redis.getApiKey(apiId)
     if (!keyData || Object.keys(keyData).length === 0) {
-      return res.status(404).json({
-        success: false,
-        error: 'API Key 不存在'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            error: 'API Key 不存在'
+          },
+          'STATS_API_KEY_NOT_FOUND'
+        )
+      )
     }
 
     // 获取该 API Key 的兑换记录

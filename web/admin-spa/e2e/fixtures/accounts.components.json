@@ -1,0 +1,393 @@
+{
+  "path": "accounts",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service"
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/claude-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "claude-1",
+          "name": "Claude Main",
+          "platform": "claude",
+          "accountType": "shared",
+          "status": "active",
+          "isActive": true,
+          "schedulable": true,
+          "priority": 50,
+          "expiresAt": "2027-01-20T02:00:00.000Z",
+          "proxy": null,
+          "scopes": ["user:inference", "user:profile"],
+          "usage": {
+            "daily": {
+              "requests": 12,
+              "allTokens": 34000,
+              "cost": 1.23
+            }
+          },
+          "balanceInfo": {
+            "source": "cache",
+            "balance": null,
+            "statistics": {
+              "dailyCost": 1.234
+            },
+            "quota": {
+              "used": 40,
+              "remaining": 60,
+              "percentage": 40,
+              "resetAt": "2026-12-12T07:30:00.000Z"
+            },
+            "cacheExpiresAt": "2026-12-12T03:15:00.000Z",
+            "scriptEnabled": true,
+            "scriptConfigured": false
+          }
+        }
+      ]
+    },
+    "/admin/ccr-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "ccr-1",
+          "name": "CCR Relay",
+          "platform": "ccr",
+          "description": "Backup relay",
+          "apiUrl": "https://relay.example.com/v1/messages",
+          "priority": 50,
+          "status": "active",
+          "isActive": true,
+          "schedulable": true,
+          "rateLimitDuration": 60,
+          "dailyQuota": 10,
+          "quotaResetTime": "00:00",
+          "supportedModels": {
+            "claude-sonnet-4-5-20250929": "claude-sonnet-4-5"
+          },
+          "proxy": {
+            "enabled": true,
+            "type": "socks5",
+            "host": "127.0.0.1",
+            "port": "1080",
+            "username": "user",
+            "password": "pass"
+          },
+          "balanceInfo": {
+            "source": "local",
+            "balance": {
+              "formattedAmount": "$12.50"
+            },
+            "quota": {
+              "unlimited": true
+            }
+          }
+        }
+      ]
+    },
+    "/admin/droid-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "droid-1",
+          "name": "Droid Keys",
+          "platform": "droid",
+          "authenticationMethod": "api_key",
+          "status": "active",
+          "isActive": true,
+          "schedulable": true,
+          "apiKeyCount": 3,
+          "balanceInfo": {
+            "source": "api",
+            "balance": {
+              "formattedAmount": "$3.00"
+            }
+          }
+        }
+      ]
+    },
+    "/admin/droid-accounts/droid-1": {
+      "success": true,
+      "data": {
+        "id": "droid-1",
+        "name": "Droid Keys",
+        "apiKeys": [
+          {
+            "key": "fk-aaaaaaaaaaaaaaaa1111",
+            "usageCount": 42,
+            "status": "active",
+            "lastUsedAt": "2026-12-11T08:30:00.000Z"
+          },
+          {
+            "key": "fk-bbbbbbbbbbbbbbbb2222",
+            "usageCount": 7,
+            "status": "error",
+            "errorMessage": "401",
+            "lastUsedAt": "2026-12-10T08:30:00.000Z"
+          },
+          {
+            "key": "fk-cccccccccccccccc3333",
+            "usageCount": 0,
+            "status": "disabled"
+          }
+        ]
+      }
+    },
+    "/admin/account-groups": {
+      "success": true,
+      "data": [
+        {
+          "id": "g1",
+          "name": "Team A",
+          "platform": "claude",
+          "description": "Main team",
+          "memberCount": 2,
+          "createdAt": "2026-11-02T08:00:00.000Z"
+        },
+        {
+          "id": "g2",
+          "name": "Gemini pool",
+          "platform": "gemini",
+          "memberCount": 0,
+          "createdAt": "2026-11-20T08:00:00.000Z"
+        }
+      ]
+    },
+    "/admin/accounts/claude-1/usage-history": {
+      "success": true,
+      "data": {
+        "history": [
+          {
+            "date": "2026-12-10",
+            "label": "12/10",
+            "cost": 2.5,
+            "requests": 120,
+            "tokens": 300000
+          },
+          {
+            "date": "2026-12-11",
+            "label": "12/11",
+            "cost": 4.25,
+            "requests": 90,
+            "tokens": 420000
+          },
+          {
+            "date": "2026-12-12",
+            "label": "12/12",
+            "cost": 1.23,
+            "requests": 140,
+            "tokens": 120000
+          }
+        ],
+        "summary": {
+          "days": 30,
+          "actualDaysUsed": 3,
+          "totalCost": 7.98,
+          "totalCostFormatted": "$7.98",
+          "totalRequests": 350,
+          "totalTokens": 840000,
+          "avgDailyCost": 2.66,
+          "avgDailyRequests": 116.67,
+          "avgDailyTokens": 280000,
+          "today": {
+            "costFormatted": "$1.23",
+            "requests": 140,
+            "tokens": 120000
+          },
+          "highestCostDay": {
+            "date": "2026-12-11",
+            "formattedCost": "$4.25"
+          },
+          "highestRequestDay": {
+            "date": "2026-12-12",
+            "requests": 140
+          }
+        },
+        "rollingUsage": {
+          "fiveHour": {
+            "cost": 0.5,
+            "tokens": 20000,
+            "requests": 10
+          },
+          "oneDay": {
+            "cost": 1.23,
+            "tokens": 120000,
+            "requests": 140
+          },
+          "sevenDay": {
+            "cost": 7.98,
+            "tokens": 840000,
+            "requests": 350
+          },
+          "thirtyDay": {
+            "cost": 7.98,
+            "tokens": 840000,
+            "requests": 350
+          }
+        },
+        "overview": {
+          "total": {
+            "inputTokens": 500000,
+            "outputTokens": 340000
+          },
+          "averages": {
+            "rpm": 0.3,
+            "tpm": 520,
+            "dailyRequests": 116.67,
+            "dailyTokens": 280000
+          },
+          "daily": {
+            "requests": 140,
+            "allTokens": 120000,
+            "cost": 1.23
+          }
+        },
+        "generatedAt": "2026-12-12T02:00:00.000Z"
+      }
+    },
+    "/admin/accounts/claude-official/claude-1/error-history": {
+      "success": true,
+      "data": [
+        {
+          "status": 429,
+          "errorType": "rate_limit_error",
+          "time": "2026-12-12T01:00:00.000Z",
+          "context": {
+            "model": "claude-sonnet-4-5-20250929",
+            "path": "/v1/messages",
+            "apiKeyName": "dev-key",
+            "errorBody": "{\"type\":\"error\",\"error\":{\"type\":\"rate_limit_error\"}}"
+          }
+        },
+        {
+          "status": 529,
+          "time": "2026-12-11T09:00:00.000Z"
+        }
+      ]
+    },
+    "/admin/claude-accounts/claude-1/test-config": {
+      "success": true,
+      "data": {
+        "config": {
+          "enabled": true,
+          "cronExpression": "0 */6 * * *",
+          "model": "claude-sonnet-4-5-20250929"
+        }
+      }
+    },
+    "/admin/claude-accounts/claude-1/test-history": {
+      "success": true,
+      "data": {
+        "history": [
+          {
+            "success": true,
+            "timestamp": "2026-12-12T00:00:00.000Z",
+            "latencyMs": 812
+          },
+          {
+            "success": false,
+            "timestamp": "2026-12-11T18:00:00.000Z",
+            "error": "Upstream 529"
+          }
+        ]
+      }
+    },
+    "/apiStats/models": {
+      "success": true,
+      "data": {
+        "claude": ["claude-sonnet-4-5-20250929", "claude-opus-4-1-20250805"]
+      }
+    },
+    "/admin/accounts/claude-1/balance/script": {
+      "success": true,
+      "data": null
+    },
+    "/admin/accounts/claude-1/balance/script/test": {
+      "success": true,
+      "data": {
+        "mapped": {
+          "status": "success",
+          "balance": 12.5,
+          "currency": "USD",
+          "planName": "Pro",
+          "errorMessage": "quota low"
+        },
+        "extracted": {
+          "remaining": 12.5
+        },
+        "response": {
+          "success": true
+        }
+      }
+    },
+    "/admin/claude-accounts/generate-auth-url": {
+      "success": true,
+      "data": {
+        "authUrl": "https://claude.ai/oauth/authorize?client_id=test&code=true",
+        "sessionId": "s1"
+      }
+    },
+    "/admin/droid-accounts/generate-auth-url": {
+      "success": true,
+      "data": {
+        "verificationUri": "https://app.factory.ai/device",
+        "verificationUriComplete": "https://app.factory.ai/device?code=ABCD-1234",
+        "userCode": "ABCD-1234",
+        "expiresIn": 600,
+        "sessionId": "d1"
+      }
+    },
+    "/admin/grok-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "grok-1",
+          "name": "Grok Main",
+          "platform": "grok",
+          "status": "active",
+          "isActive": true,
+          "schedulable": true,
+          "balanceInfo": {
+            "source": "api",
+            "balance": {
+              "formattedAmount": "$5.00"
+            }
+          },
+          "grokUsage": {
+            "planLabel": "SuperGrok",
+            "headersObserved": true,
+            "tokens": {
+              "used": 12000,
+              "limit": 100000,
+              "utilization": 12
+            },
+            "requests": {
+              "used": 30,
+              "limit": 250,
+              "utilization": 12
+            }
+          }
+        }
+      ]
+    },
+    "/admin/accounts/grok-1/usage-history": {
+      "success": true,
+      "data": {
+        "history": [],
+        "summary": {
+          "days": 30
+        },
+        "overview": {}
+      }
+    }
+  }
+}

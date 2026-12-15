@@ -1,0 +1,41 @@
+{
+  "availableVariables": "可用變數：{variables}",
+  "baseUrl": "請求位址（baseUrl）",
+  "editor": {
+    "fields": "extractor 回傳欄位（選填）：{fields}",
+    "subtitle": "回傳物件需包含 request、extractor；支援範本變數替換",
+    "title": "擷取器程式碼",
+    "usePreset": "使用範例範本"
+  },
+  "interval": "自動查詢間隔(分鐘)",
+  "listSeparator": "、",
+  "messages": {
+    "saveFailed": "儲存失敗",
+    "testDone": "測試完成"
+  },
+  "reload": "重新載入",
+  "save": "儲存設定",
+  "subtitle": "使用自訂腳本 + 範本變數適配任意餘額介面",
+  "test": {
+    "accountId": "帳戶 ID",
+    "accountIdPlaceholder": "帳戶識別碼，選填",
+    "error": "錯誤: {value}",
+    "extra": "額外參數 (extra)",
+    "optional": "選填",
+    "plan": "方案: {value}",
+    "platform": "平台",
+    "platformPlaceholder": "例如 claude",
+    "quota": "配額: {value}",
+    "result": "測試結果",
+    "showExtractor": "檢視 extractor 輸出",
+    "showResponse": "檢視原始回應",
+    "subtitle": "填入帳戶上下文（選填），偵錯 extractor 輸出",
+    "testing": "測試中...",
+    "title": "測試腳本",
+    "unit": "單位: {value}"
+  },
+  "timeout": "逾時時間(秒)",
+  "title": "腳本餘額設定",
+  "token": "Token（選填）",
+  "variables": "範本變數"
+}

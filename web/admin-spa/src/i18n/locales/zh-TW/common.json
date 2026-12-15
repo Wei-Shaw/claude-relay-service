@@ -1,0 +1,180 @@
+{
+  "accountSelector": {
+    "dedicated": "{platform} 專屬帳戶",
+    "groupLabel": "{name} ({count} 個成員)",
+    "groups": "調度群組",
+    "memberCount": "{count} 個成員",
+    "noMatch": "找不到符合的帳戶",
+    "searchPlaceholder": "搜尋帳戶名稱...",
+    "sharedPool": "使用共用帳戶池"
+  },
+  "accountStatus": {
+    "error": "異常",
+    "pending": "待驗證",
+    "quotaExceeded": "額度超限",
+    "rateLimited": "限流中",
+    "tokenError": "權杖錯誤",
+    "unauthorized": "未授權"
+  },
+  "actions": {
+    "add": "新增",
+    "back": "返回",
+    "cancel": "取消",
+    "clickToCopy": "按一下以複製",
+    "close": "關閉",
+    "confirm": "確認",
+    "confirmDelete": "確定刪除",
+    "continue": "繼續",
+    "copy": "複製",
+    "create": "建立",
+    "delete": "刪除",
+    "deleteApiKey": "刪除 API Key",
+    "details": "詳情",
+    "edit": "編輯",
+    "exportCsv": "匯出 CSV",
+    "more": "更多操作",
+    "ok": "確定",
+    "refresh": "重新整理",
+    "reset": "重設",
+    "retry": "重試",
+    "save": "儲存",
+    "search": "搜尋",
+    "submit": "提交"
+  },
+  "appTitle": "{siteName} - 管理後台",
+  "dropdown": {
+    "placeholder": "請選擇",
+    "selectedCount": "已選 {count} 個"
+  },
+  "fields": {
+    "actions": "操作",
+    "adminPanel": "管理後台",
+    "allServices": "全部服務",
+    "apiKey": "API Key",
+    "balanceValue": "餘額: {value}",
+    "cacheCreate": "快取寫入",
+    "cacheRead": "快取讀取",
+    "cost": "費用",
+    "costValue": "費用：{value}",
+    "input": "輸入",
+    "inputTokens": "輸入 Token",
+    "inputValue": "輸入：{value}",
+    "lastUsed": "最後使用",
+    "model": "模型",
+    "name": "名稱",
+    "output": "輸出",
+    "outputTokens": "輸出 Token",
+    "outputValue": "輸出：{value}",
+    "platform": "平台類型",
+    "requests": "請求數",
+    "requestsShort": "請求",
+    "status": "狀態",
+    "tokens": "Token",
+    "totalCost": "總費用",
+    "unknownAccount": "未知帳戶",
+    "unknownChannel": "未知管道",
+    "username": "使用者名稱"
+  },
+  "filters": {
+    "all": "全部",
+    "allAccounts": "所有帳戶",
+    "allModels": "所有模型"
+  },
+  "language": {
+    "loadFailed": "語言載入失敗",
+    "select": "選擇語言"
+  },
+  "loading": "載入中...",
+  "logo": "Logo",
+  "messages": {
+    "csvExported": "匯出 CSV 成功",
+    "nothingToExport": "沒有可匯出的紀錄",
+    "settingsSaved": "設定已儲存",
+    "testFailed": "測試失敗",
+    "unknownError": "未知錯誤"
+  },
+  "modelSelector": {
+    "backToList": "返回清單",
+    "custom": "自訂模型...",
+    "placeholder": "輸入模型 ID..."
+  },
+  "no": "否",
+  "noData": "暫無資料",
+  "pagination": {
+    "total": "共 {count} 筆紀錄"
+  },
+  "saving": "儲存中...",
+  "states": {
+    "creating": "建立中...",
+    "neverExpires": "永不過期",
+    "refreshing": "重新整理中...",
+    "unlimited": "無限制",
+    "updating": "更新中..."
+  },
+  "status": {
+    "active": "活躍",
+    "disabled": "停用",
+    "enabled": "啟用",
+    "error": "錯誤",
+    "normal": "正常",
+    "success": "成功",
+    "unknown": "未知"
+  },
+  "testModal": {
+    "accountType": "帳戶類型",
+    "aiResponse": "AI 回應",
+    "chars": "{count} 字元",
+    "connectionFailed": "連線失敗",
+    "currentApiKey": "目前的 API Key",
+    "duration": "耗時 {seconds} 秒",
+    "endpoint": "測試端點",
+    "errorDescription": "無法連線到 {api}",
+    "idleAccount": "按一下下方按鈕開始測試帳戶連線",
+    "idleApiKey": "按一下下方按鈕開始測試 API Key 連線",
+    "maxTokens": "最大輸出 Token",
+    "model": "測試模型",
+    "prompt": "提示詞",
+    "promptPlaceholder": "輸入測試提示詞...",
+    "retest": "重新測試",
+    "service": "測試服務",
+    "start": "開始測試",
+    "status": {
+      "error": "測試失敗",
+      "idle": "準備就緒",
+      "success": "測試成功",
+      "testing": "正在測試..."
+    },
+    "successAccount": "帳戶可以正常存取 {api}",
+    "successApiKey": "API Key 可以正常存取服務",
+    "testing": "測試中...",
+    "testingDescription": "正在傳送測試請求並等待回應",
+    "titleAccount": "帳戶連線測試",
+    "titleApiKey": "API Key 端點測試",
+    "waiting": "等待回應中..."
+  },
+  "theme": {
+    "auto": "跟隨系統",
+    "autoShort": "自動",
+    "colorScheme": "色系: {name}",
+    "dark": "深色模式",
+    "darkShort": "深色",
+    "light": "淺色模式",
+    "lightShort": "淺色",
+    "schemes": {
+      "amber": "琥珀",
+      "celadon": "青瓷",
+      "cinnabar": "朱砂",
+      "indigo": "藏青",
+      "jade": "墨玉",
+      "purple": "預設紫",
+      "rouge": "胭脂"
+    },
+    "toggle": "切換主題",
+    "toggleTitle": "按一下切換主題 - {mode}"
+  },
+  "units": {
+    "days": "天",
+    "minutes": "{minutes}分鐘"
+  },
+  "yes": "是"
+}

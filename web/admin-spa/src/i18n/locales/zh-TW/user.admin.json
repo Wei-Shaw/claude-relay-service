@@ -1,0 +1,46 @@
+{
+  "changeRole": {
+    "admin": "管理員",
+    "adminDescription": "可完整管理使用者與系統",
+    "current": "目前：{role}",
+    "failed": "更新使用者角色失敗",
+    "newRole": "新角色",
+    "title": "變更使用者角色",
+    "update": "更新角色",
+    "updated": "使用者角色已更新為 {role}",
+    "user": "使用者",
+    "userDescription": "具有基本權限的一般使用者",
+    "warningGrant": "授予管理員權限後，此使用者將擁有系統的完整存取權，包括管理其他使用者及其 API Key。",
+    "warningRevoke": "移除管理員權限後，此使用者只能管理自己的 API Key 並檢視自己的使用統計。",
+    "warningTitle": "角色變更警告"
+  },
+  "userUsage": {
+    "active": "啟用",
+    "apiKeysUsage": "API Key 使用量",
+    "chartNote": "（可使用 Chart.js、D3.js 或類似函式庫整合圖表）",
+    "dailyTrends": "每日使用趨勢（期間：{period}）",
+    "disabled": "停用",
+    "in": "輸入：{value}",
+    "loadFailed": "載入使用統計失敗",
+    "loading": "正在載入使用統計...",
+    "never": "從未使用",
+    "noData": "暫無使用資料",
+    "noDataHint": "此使用者在所選期間內沒有任何 API 請求。",
+    "out": "輸出：{value}",
+    "periodWord": {
+      "day": "日",
+      "month": "月",
+      "quarter": "季",
+      "week": "週"
+    },
+    "periods": {
+      "day": "過去 24 小時",
+      "month": "過去 30 天",
+      "quarter": "過去 90 天",
+      "week": "過去 7 天"
+    },
+    "title": "使用統計 - {name}",
+    "usageChart": "使用量圖表",
+    "usageTrend": "使用趨勢"
+  }
+}

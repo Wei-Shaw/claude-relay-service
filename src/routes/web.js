@@ -6,6 +6,7 @@ const fs = require('fs')
 const redis = require('../models/redis')
 const logger = require('../utils/logger')
 const config = require('../../config/config')
+const { withCode } = require('../utils/errorCodes')
 
 const router = express.Router()
 
@@ -23,10 +24,15 @@ router.post('/auth/login', async (req, res) => {
     const { username, password } = req.body
 
     if (!username || !password) {
-      return res.status(400).json({
-        error: 'Missing credentials',
-        message: 'Username and password are required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Missing credentials',
+            message: 'Username and password are required'
+          },
+          'CREDENTIALS_REQUIRED'
+        )
+      )
     }
 
     // 从Redis获取管理员信息
@@ -56,16 +62,26 @@ router.post('/auth/login', async (req, res) => {
           logger.info('✅ Admin credentials reloaded from init.json')
         } catch (error) {
           logger.error('❌ Failed to reload admin credentials:', error)
-          return res.status(401).json({
-            error: 'Invalid credentials',
-            message: 'Invalid username or password'
-          })
+          return res.status(401).json(
+            withCode(
+              {
+                error: 'Invalid credentials',
+                message: 'Invalid username or password'
+              },
+              'INVALID_CREDENTIALS'
+            )
+          )
         }
       } else {
-        return res.status(401).json({
-          error: 'Invalid credentials',
-          message: 'Invalid username or password'
-        })
+        return res.status(401).json(
+          withCode(
+            {
+              error: 'Invalid credentials',
+              message: 'Invalid username or password'
+            },
+            'INVALID_CREDENTIALS'
+          )
+        )
       }
     }
 
@@ -75,10 +91,15 @@ router.post('/auth/login', async (req, res) => {
 
     if (!isValidUsername || !isValidPassword) {
       logger.security(`Failed login attempt for username: ${username}`)
-      return res.status(401).json({
-        error: 'Invalid credentials',
-        message: 'Invalid username or password'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid credentials',
+            message: 'Invalid username or password'
+          },
+          'INVALID_CREDENTIALS'
+        )
+      )
     }
 
     // 生成会话token
@@ -106,10 +127,15 @@ router.post('/auth/login', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Login error:', error)
-    return res.status(500).json({
-      error: 'Login failed',
-      message: 'Internal server error'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Login failed',
+          message: 'Internal server error'
+        },
+        'INTERNAL_ERROR'
+      )
+    )
   }
 })
 
@@ -126,10 +152,15 @@ router.post('/auth/logout', async (req, res) => {
     return res.json({ success: true, message: 'Logout successful' })
   } catch (error) {
     logger.error('❌ Logout error:', error)
-    return res.status(500).json({
-      error: 'Logout failed',
-      message: 'Internal server error'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Logout failed',
+          message: 'Internal server error'
+        },
+        'INTERNAL_ERROR'
+      )
+    )
   }
 })
 
@@ -139,27 +170,42 @@ router.post('/auth/change-password', async (req, res) => {
     const token = req.headers['authorization']?.replace('Bearer ', '') || req.cookies?.adminToken
 
     if (!token) {
-      return res.status(401).json({
-        error: 'No token provided',
-        message: 'Authentication required'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'No token provided',
+            message: 'Authentication required'
+          },
+          'AUTH_REQUIRED'
+        )
+      )
     }
 
     const { newUsername, currentPassword, newPassword } = req.body
 
     if (!currentPassword || !newPassword) {
-      return res.status(400).json({
-        error: 'Missing required fields',
-        message: 'Current password and new password are required'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Missing required fields',
+            message: 'Current password and new password are required'
+          },
+          'ADMIN_PASSWORDS_REQUIRED'
+        )
+      )
     }
 
     // 验证新密码长度
     if (newPassword.length < 8) {
-      return res.status(400).json({
-        error: 'Password too short',
-        message: 'New password must be at least 8 characters long'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Password too short',
+            message: 'New password must be at least 8 characters long'
+          },
+          'ADMIN_PASSWORD_TOO_SHORT'
+        )
+      )
     }
 
     // 获取当前会话
@@ -167,10 +213,15 @@ router.post('/auth/change-password', async (req, res) => {
 
     // 🔒 安全修复：检查空对象
     if (!sessionData || Object.keys(sessionData).length === 0) {
-      return res.status(401).json({
-        error: 'Invalid token',
-        message: 'Session expired or invalid'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid token',
+            message: 'Session expired or invalid'
+          },
+          'SESSION_INVALID'
+        )
+      )
     }
 
     // 🔒 安全修复：验证会话完整性
@@ -179,29 +230,44 @@ router.post('/auth/change-password', async (req, res) => {
         `🔒 Invalid session structure in /auth/change-password from ${req.ip || 'unknown'}`
       )
       await redis.deleteSession(token)
-      return res.status(401).json({
-        error: 'Invalid session',
-        message: 'Session data corrupted or incomplete'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid session',
+            message: 'Session data corrupted or incomplete'
+          },
+          'SESSION_CORRUPTED'
+        )
+      )
     }
 
     // 获取当前管理员信息
     const adminData = await redis.getSession('admin_credentials')
     if (!adminData) {
-      return res.status(500).json({
-        error: 'Admin data not found',
-        message: 'Administrator credentials not found'
-      })
+      return res.status(500).json(
+        withCode(
+          {
+            error: 'Admin data not found',
+            message: 'Administrator credentials not found'
+          },
+          'ADMIN_CREDENTIALS_NOT_FOUND'
+        )
+      )
     }
 
     // 验证当前密码
     const isValidPassword = await bcrypt.compare(currentPassword, adminData.passwordHash)
     if (!isValidPassword) {
       logger.security(`Invalid current password attempt for user: ${sessionData.username}`)
-      return res.status(401).json({
-        error: 'Invalid current password',
-        message: 'Current password is incorrect'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid current password',
+            message: 'Current password is incorrect'
+          },
+          'ADMIN_CURRENT_PASSWORD_INCORRECT'
+        )
+      )
     }
 
     // 准备更新的数据
@@ -211,10 +277,15 @@ router.post('/auth/change-password', async (req, res) => {
     // 先更新 init.json（唯一真实数据源）
     const initFilePath = path.join(__dirname, '../../data/init.json')
     if (!fs.existsSync(initFilePath)) {
-      return res.status(500).json({
-        error: 'Configuration file not found',
-        message: 'init.json file is missing'
-      })
+      return res.status(500).json(
+        withCode(
+          {
+            error: 'Configuration file not found',
+            message: 'init.json file is missing'
+          },
+          'ADMIN_INIT_FILE_MISSING'
+        )
+      )
     }
 
     try {
@@ -244,10 +315,15 @@ router.post('/auth/change-password', async (req, res) => {
       await redis.setSession('admin_credentials', updatedAdminData)
     } catch (fileError) {
       logger.error('❌ Failed to update init.json:', fileError)
-      return res.status(500).json({
-        error: 'Update failed',
-        message: 'Failed to update configuration file'
-      })
+      return res.status(500).json(
+        withCode(
+          {
+            error: 'Update failed',
+            message: 'Failed to update configuration file'
+          },
+          'ADMIN_CONFIG_UPDATE_FAILED'
+        )
+      )
     }
 
     // 清除当前会话（强制用户重新登录）
@@ -262,10 +338,15 @@ router.post('/auth/change-password', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Change password error:', error)
-    return res.status(500).json({
-      error: 'Change password failed',
-      message: 'Internal server error'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Change password failed',
+          message: 'Internal server error'
+        },
+        'INTERNAL_ERROR'
+      )
+    )
   }
 })
 
@@ -275,10 +356,15 @@ router.get('/auth/user', async (req, res) => {
     const token = req.headers['authorization']?.replace('Bearer ', '') || req.cookies?.adminToken
 
     if (!token) {
-      return res.status(401).json({
-        error: 'No token provided',
-        message: 'Authentication required'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'No token provided',
+            message: 'Authentication required'
+          },
+          'AUTH_REQUIRED'
+        )
+      )
     }
 
     // 获取当前会话
@@ -286,29 +372,44 @@ router.get('/auth/user', async (req, res) => {
 
     // 🔒 安全修复：检查空对象
     if (!sessionData || Object.keys(sessionData).length === 0) {
-      return res.status(401).json({
-        error: 'Invalid token',
-        message: 'Session expired or invalid'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid token',
+            message: 'Session expired or invalid'
+          },
+          'SESSION_INVALID'
+        )
+      )
     }
 
     // 🔒 安全修复：验证会话完整性
     if (!sessionData.username || !sessionData.loginTime) {
       logger.security(`Invalid session structure in /auth/user from ${req.ip || 'unknown'}`)
       await redis.deleteSession(token)
-      return res.status(401).json({
-        error: 'Invalid session',
-        message: 'Session data corrupted or incomplete'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid session',
+            message: 'Session data corrupted or incomplete'
+          },
+          'SESSION_CORRUPTED'
+        )
+      )
     }
 
     // 获取管理员信息
     const adminData = await redis.getSession('admin_credentials')
     if (!adminData) {
-      return res.status(500).json({
-        error: 'Admin data not found',
-        message: 'Administrator credentials not found'
-      })
+      return res.status(500).json(
+        withCode(
+          {
+            error: 'Admin data not found',
+            message: 'Administrator credentials not found'
+          },
+          'ADMIN_CREDENTIALS_NOT_FOUND'
+        )
+      )
     }
 
     return res.json({
@@ -321,10 +422,15 @@ router.get('/auth/user', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Get user info error:', error)
-    return res.status(500).json({
-      error: 'Get user info failed',
-      message: 'Internal server error'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Get user info failed',
+          message: 'Internal server error'
+        },
+        'INTERNAL_ERROR'
+      )
+    )
   }
 })
 
@@ -334,30 +440,45 @@ router.post('/auth/refresh', async (req, res) => {
     const token = req.headers['authorization']?.replace('Bearer ', '') || req.cookies?.adminToken
 
     if (!token) {
-      return res.status(401).json({
-        error: 'No token provided',
-        message: 'Authentication required'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'No token provided',
+            message: 'Authentication required'
+          },
+          'AUTH_REQUIRED'
+        )
+      )
     }
 
     const sessionData = await redis.getSession(token)
 
     // 🔒 安全修复：检查空对象（hgetall 对不存在的 key 返回 {}）
     if (!sessionData || Object.keys(sessionData).length === 0) {
-      return res.status(401).json({
-        error: 'Invalid token',
-        message: 'Session expired or invalid'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid token',
+            message: 'Session expired or invalid'
+          },
+          'SESSION_INVALID'
+        )
+      )
     }
 
     // 🔒 安全修复：验证会话完整性（必须有 username 和 loginTime）
     if (!sessionData.username || !sessionData.loginTime) {
       logger.security(`Invalid session structure detected from ${req.ip || 'unknown'}`)
       await redis.deleteSession(token) // 清理无效/伪造的会话
-      return res.status(401).json({
-        error: 'Invalid session',
-        message: 'Session data corrupted or incomplete'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid session',
+            message: 'Session data corrupted or incomplete'
+          },
+          'SESSION_CORRUPTED'
+        )
+      )
     }
 
     // 更新最后活动时间
@@ -371,10 +492,15 @@ router.post('/auth/refresh', async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Token refresh error:', error)
-    return res.status(500).json({
-      error: 'Token refresh failed',
-      message: 'Internal server error'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Token refresh failed',
+          message: 'Internal server error'
+        },
+        'INTERNAL_ERROR'
+      )
+    )
   }
 })
 
