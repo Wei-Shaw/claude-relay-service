@@ -1,0 +1,257 @@
+{
+  "aggregated": {
+    "multiOnly": "Usage share is only shown when querying several keys",
+    "otherKeys": "{count} other key | {count} other keys",
+    "title": "Usage share"
+  },
+  "allServices": "All services",
+  "clickToCopy": "Click to copy",
+  "copied": "Copied",
+  "duration": {
+    "days": "{d}d | {d}d",
+    "daysHours": "{d}d {h}h | {d}d {h}h",
+    "hours": "{h}h",
+    "hoursMinutes": "{h}h {m}min",
+    "minutes": "{m} min",
+    "seconds": "{s}s"
+  },
+  "errors": {
+    "allKeysInvalid": "All API keys are invalid",
+    "batchFailed": "Batch query failed",
+    "batchModelStatsFailed": "Failed to load batch model statistics",
+    "batchStatsFailed": "Failed to load batch statistics",
+    "enterKey": "Enter an API key",
+    "enterOneValidKey": "Enter at least one valid API key",
+    "invalidFormat": "Invalid API key format: the length must be between 10 and 512 characters",
+    "keyIdFailed": "Failed to get the API key ID",
+    "modelStatsFailed": "Failed to load model statistics",
+    "queryFailed": "Query failed",
+    "statsFailed": "Failed to load statistics",
+    "statsFailedCheckKey": "Failed to load statistics. Check that your API key is correct"
+  },
+  "input": {
+    "clear": "Clear input",
+    "description": "Look up the usage and statistics of your API key",
+    "labelMulti": "Enter your API keys (one per line or comma-separated)",
+    "labelSingle": "Enter your API key",
+    "multi": "Aggregate",
+    "multiModeTitle": "Aggregate mode",
+    "multiTip": "Tip: up to 30 API keys at once. Press Ctrl+Enter to query.",
+    "placeholderMulti": "Enter your API keys, in either format:\ncr_xxx\ncr_yyy\nor\ncr_xxx, cr_yyy",
+    "placeholderSingle": "Enter your API key (cr_...)",
+    "query": "Get statistics",
+    "querying": "Querying...",
+    "securityMulti": "Your API keys are only used to look up statistics and are not stored. In aggregate mode, some per-key details are not shown.",
+    "securitySingle": "Your API key is only used to look up your own statistics. It is not stored or used for anything else",
+    "single": "Single",
+    "singleModeTitle": "Single-key mode",
+    "title": "Usage statistics"
+  },
+  "limits": {
+    "activeKeys": "Active keys",
+    "allClients": "All clients allowed",
+    "allModels": "All models allowed",
+    "clients": "Client restrictions",
+    "concurrency": "Concurrency limit",
+    "dailyCost": "Daily cost limit",
+    "details": "Restriction details",
+    "invalidKeys": "{count} invalid API key | {count} invalid API keys",
+    "keysOverview": "API keys overview",
+    "models": "Model restrictions",
+    "orCost": "The request and cost limits apply separately: reaching either one triggers rate limiting",
+    "orTokens": "The request and token limits apply separately: reaching either one triggers rate limiting",
+    "perKeyNote": "Each API key has its own limits, which are not shown in aggregate mode",
+    "requestsOnly": "Only the number of requests is limited",
+    "restrictedClients": "{count} client allowed | {count} clients allowed",
+    "restrictedList": "Blocked models",
+    "restrictedModels": "{count} model blocked | {count} models blocked",
+    "restrictedNote": "This API key cannot access the models listed above",
+    "summary": "Aggregate summary",
+    "title": "Limits",
+    "titleAggregated": "Limits (aggregate mode)",
+    "totalCost": "Total cost limit",
+    "totalKeys": "Total keys",
+    "totalTokens": "Total tokens",
+    "weekdays": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "weeklyClaude": "Weekly Claude model cost limit",
+    "weeklyReset": "Resets every {day} at {time} (UTC+8)",
+    "window": "Time window limit"
+  },
+  "models": {
+    "billed": "Billed",
+    "copied": "Model name copied",
+    "empty": {
+      "alltime": "No model usage yet",
+      "daily": "No model usage today",
+      "monthly": "No model usage this month"
+    },
+    "loading": "Loading model statistics...",
+    "title": "Model usage",
+    "value": {
+      "cacheCreate": "Cache write: {value}",
+      "cacheRead": "Cache read: {value}",
+      "input": "In: {value}",
+      "output": "Out: {value}"
+    }
+  },
+  "officialApi": "Official API",
+  "overview": {
+    "batchSummary": "Batch query summary",
+    "createdAt": "Created",
+    "dedicatedAccount": "Dedicated account",
+    "dedicatedAccountOf": "{platform} dedicated account",
+    "dedicatedStatus": "Dedicated account status",
+    "expired": "Expired",
+    "expiresAfterDays": "Expires {count} day after first use | Expires {count} days after first use",
+    "expiresAfterHours": "Expires {count} hour after first use | Expires {count} hours after first use",
+    "expiresAt": "Expiration date",
+    "inactive": "Disabled",
+    "invalidKeys": "Invalid keys",
+    "keyCount": "{count} key | {count} keys",
+    "keyInfo": "API key details",
+    "liveUpdate": "Live",
+    "metrics": {
+      "cost": {
+        "daily": "Cost today",
+        "monthly": "Cost this month"
+      },
+      "inputTokens": {
+        "daily": "Input tokens today",
+        "monthly": "Input tokens this month"
+      },
+      "requests": {
+        "daily": "Requests today",
+        "monthly": "Requests this month"
+      },
+      "tokens": {
+        "daily": "Tokens today",
+        "monthly": "Tokens this month"
+      }
+    },
+    "name": "Name",
+    "neverExpires": "Never expires",
+    "noQuotaData": "No quota usage data",
+    "noWindowInfo": "No time window information",
+    "notActivated": "Not activated",
+    "notRateLimited": "Not rate limited",
+    "permissions": "Permissions",
+    "queriedKeys": "Keys queried",
+    "quotaWindow": "Quota window",
+    "rateLimited": "Rate limited",
+    "rateLimitedFor": "Rate limited · about {time} left",
+    "remaining": "{time} left",
+    "resetIn": "Resets in {time}",
+    "serviceRate": "{service}: {rate}x",
+    "serviceRates": "Service rates",
+    "sessionWindow": "Session window",
+    "status": "Status",
+    "statusUnknown": "Status unknown",
+    "topContributors": "Top 3 share",
+    "totalCost": "Total cost",
+    "totalRequests": "Total requests",
+    "totalTokens": "Total tokens",
+    "usageOverview": "Usage overview",
+    "validKeys": "Valid keys",
+    "weekly": "Week"
+  },
+  "page": {
+    "adminPanel": "Admin",
+    "notice": {
+      "dontShowAgain": "Don't show again this session",
+      "ok": "Got it",
+      "title": "Notice"
+    },
+    "periodTitle": "Statistics period",
+    "subtitle": "API key usage statistics",
+    "tabs": {
+      "quota": "Quota cards",
+      "stats": "Statistics",
+      "tutorial": "Tutorial"
+    },
+    "test": {
+      "availableServices": "Services available for this key: {services}",
+      "button": "Test",
+      "title": "Test the API"
+    },
+    "userLogin": "Sign in"
+  },
+  "perMillion": "{price}/M",
+  "period": {
+    "alltime": "All",
+    "daily": "Today",
+    "monthly": "Month"
+  },
+  "periodLabels": {
+    "alltime": "All time",
+    "daily": "Today",
+    "monthly": "This month"
+  },
+  "quota": {
+    "cardNumber": "Quota card number",
+    "cardNumberPlaceholder": "Enter the card number",
+    "currentKey": "Current API key: {name}",
+    "failed": "Redemption failed",
+    "goToKey": "Enter API key",
+    "history": {
+      "cardTypes": {
+        "combo": "Combo card",
+        "quota": "Quota card",
+        "time": "Time card"
+      },
+      "empty": "No redemptions yet",
+      "quota": "Quota +{amount}",
+      "revoked": "Revoked",
+      "time": "Validity +{amount}"
+    },
+    "historyTab": "Redemption history",
+    "needKey": "Enter your API key in the “Statistics” tab first",
+    "quotaAdded": "Quota added:",
+    "redeemNow": "Redeem now",
+    "redeemTab": "Redeem a card",
+    "redeeming": "Redeeming...",
+    "success": "Card redeemed",
+    "successMessage": "The quota card has been redeemed.",
+    "successPartial": "Card redeemed (partly truncated)",
+    "timeExtended": "Validity extended:",
+    "units": {
+      "days": "{n} day | {n} days",
+      "hours": "{n} hour | {n} hours",
+      "months": "{n} month | {n} months"
+    }
+  },
+  "requestCount": "{n} request | {n} requests",
+  "services": {
+    "billedCost": "Billed cost",
+    "formula": "Billed = official cost × global rate × key rate",
+    "globalRate": "Global {rate}x",
+    "globalRateTitle": "Global rate",
+    "keyRate": "Key {rate}x",
+    "keyRateTitle": "Key rate",
+    "title": "Cost by service"
+  },
+  "tokens": {
+    "cacheCreate": "Cache write tokens",
+    "cacheRead": "Cache read tokens",
+    "input": "Input tokens",
+    "output": "Output tokens",
+    "title": "Token usage breakdown",
+    "total": {
+      "daily": "Total today",
+      "monthly": "Total this month"
+    }
+  },
+  "usage": {
+    "cacheCreate": "Cache write",
+    "cacheRead": "Cache read",
+    "input": "Input",
+    "output": "Output"
+  }
+}

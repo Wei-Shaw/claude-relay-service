@@ -2,10 +2,45 @@
 // la liste sera remplacée par 'src/**' quand toutes les zones seront converties.
 const I18N_DONE = [
   'src/App.vue',
+  'src/components/apistats/**',
   'src/components/common/**',
   'src/components/layout/**',
+  'src/components/tutorial/**',
   'src/utils/request.js',
-  'src/utils/useTestState.js'
+  'src/utils/useTestState.js',
+  'src/views/DashboardView.vue',
+  'src/components/dashboard/**',
+  'src/stores/dashboard.js',
+  'src/utils/useChartConfig.js',
+  'src/utils/useTutorialUrls.js',
+  'src/views/TutorialView.vue',
+  'src/stores/apistats.js',
+  'src/utils/useTestState.js',
+  'src/views/ApiStatsView.vue',
+  'src/components/user/**',
+  'src/stores/auth.js',
+  'src/stores/user.js',
+  'src/utils/request.js',
+  'src/utils/useTestState.js',
+  'src/views/LoginView.vue',
+  'src/views/UserDashboardView.vue',
+  'src/views/UserLoginView.vue',
+  'src/views/UserManagementView.vue',
+  'src/views/QuotaCardsView.vue',
+  'src/views/BalanceScriptsView.vue',
+  'src/views/RequestDetailsView.vue',
+  'src/components/admin/**',
+  'src/main.js',
+  'src/router/**',
+  'src/stores/theme.js',
+  'src/utils/http_apis.js',
+  'src/utils/tools.js',
+  'src/components/settings/**',
+  'src/utils/request.js',
+  'src/utils/useTestState.js',
+  'src/views/SettingsView.vue',
+  'src/stores/settings.js',
+  'src/stores/clients.js'
 ]
 
 module.exports = {
@@ -69,7 +104,7 @@ module.exports = {
             '@intlify/vue-i18n/no-raw-text': [
               'error',
               {
-                ignorePattern: '^[\\s\\d\\p{P}$%/·:()…-]*$',
+                ignorePattern: '^[\\s\\d\\p{P}$%/·:()…+-]*$',
                 // Static text attributes too (title="…"), on every element and on Element Plus props
                 attributes: {
                   '/.+/': ['title', 'placeholder', 'alt', 'aria-label', 'label', 'content'],

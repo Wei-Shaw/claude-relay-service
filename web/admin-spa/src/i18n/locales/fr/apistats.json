@@ -1,0 +1,257 @@
+{
+  "aggregated": {
+    "multiOnly": "La part d'utilisation ne s'affiche qu'en recherche de plusieurs clés",
+    "otherKeys": "{count} autre clé | {count} autres clés",
+    "title": "Part d'utilisation"
+  },
+  "allServices": "Tous les services",
+  "clickToCopy": "Cliquer pour copier",
+  "copied": "Copié",
+  "duration": {
+    "days": "{d} j | {d} j",
+    "daysHours": "{d} j {h} h | {d} j {h} h",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m} min",
+    "minutes": "{m} min",
+    "seconds": "{s} s"
+  },
+  "errors": {
+    "allKeysInvalid": "Toutes les clés d'API sont invalides",
+    "batchFailed": "Échec de la recherche groupée",
+    "batchModelStatsFailed": "Échec du chargement des statistiques groupées par modèle",
+    "batchStatsFailed": "Échec du chargement des statistiques groupées",
+    "enterKey": "Saisissez une clé d'API",
+    "enterOneValidKey": "Saisissez au moins une clé d'API valide",
+    "invalidFormat": "Format de clé d'API invalide : la longueur doit être comprise entre 10 et 512 caractères",
+    "keyIdFailed": "Impossible d'obtenir l'ID de la clé d'API",
+    "modelStatsFailed": "Échec du chargement des statistiques par modèle",
+    "queryFailed": "Échec de la recherche",
+    "statsFailed": "Échec du chargement des statistiques",
+    "statsFailedCheckKey": "Échec du chargement des statistiques. Vérifiez votre clé d'API"
+  },
+  "input": {
+    "clear": "Effacer la saisie",
+    "description": "Consultez l'utilisation et les statistiques de votre clé d'API",
+    "labelMulti": "Saisissez vos clés d'API (une par ligne ou séparées par des virgules)",
+    "labelSingle": "Saisissez votre clé d'API",
+    "multi": "Agrégé",
+    "multiModeTitle": "Mode agrégé",
+    "multiTip": "Astuce : jusqu'à 30 clés d'API à la fois. Ctrl+Entrée lance la recherche.",
+    "placeholderMulti": "Saisissez vos clés d'API, formats acceptés :\ncr_xxx\ncr_yyy\nou\ncr_xxx, cr_yyy",
+    "placeholderSingle": "Saisissez votre clé d'API (cr_...)",
+    "query": "Afficher les statistiques",
+    "querying": "Recherche...",
+    "securityMulti": "Vos clés d'API servent uniquement à consulter les statistiques et ne sont pas enregistrées. En mode agrégé, certaines informations propres à chaque clé ne sont pas affichées.",
+    "securitySingle": "Votre clé d'API sert uniquement à consulter vos propres statistiques. Elle n'est ni enregistrée ni utilisée à d'autres fins",
+    "single": "Unique",
+    "singleModeTitle": "Mode clé unique",
+    "title": "Statistiques d'utilisation"
+  },
+  "limits": {
+    "activeKeys": "Clés actives",
+    "allClients": "Tous les clients autorisés",
+    "allModels": "Tous les modèles autorisés",
+    "clients": "Restrictions de client",
+    "concurrency": "Limite de requêtes simultanées",
+    "dailyCost": "Limite de coût quotidienne",
+    "details": "Détail des restrictions",
+    "invalidKeys": "{count} clé d'API invalide | {count} clés d'API invalides",
+    "keysOverview": "Aperçu des clés d'API",
+    "models": "Restrictions de modèles",
+    "orCost": "Les limites de requêtes et de coût s'appliquent séparément : la première atteinte déclenche la limite de débit",
+    "orTokens": "Les limites de requêtes et de jetons s'appliquent séparément : la première atteinte déclenche la limite de débit",
+    "perKeyNote": "Chaque clé d'API a ses propres limites, qui ne sont pas affichées en mode agrégé",
+    "requestsOnly": "Seul le nombre de requêtes est limité",
+    "restrictedClients": "{count} client autorisé | {count} clients autorisés",
+    "restrictedList": "Modèles bloqués",
+    "restrictedModels": "{count} modèle bloqué | {count} modèles bloqués",
+    "restrictedNote": "Cette clé d'API n'a pas accès aux modèles ci-dessus",
+    "summary": "Résumé agrégé",
+    "title": "Limites",
+    "titleAggregated": "Limites (mode agrégé)",
+    "totalCost": "Limite de coût totale",
+    "totalKeys": "Clés au total",
+    "totalTokens": "Total des jetons",
+    "weekdays": {
+      "1": "lundi",
+      "2": "mardi",
+      "3": "mercredi",
+      "4": "jeudi",
+      "5": "vendredi",
+      "6": "samedi",
+      "7": "dimanche"
+    },
+    "weeklyClaude": "Limite de coût hebdomadaire des modèles Claude",
+    "weeklyReset": "Réinitialisation chaque {day} à {time} (UTC+8)",
+    "window": "Limite par fenêtre temporelle"
+  },
+  "models": {
+    "billed": "Facturé",
+    "copied": "Nom du modèle copié",
+    "empty": {
+      "alltime": "Aucune utilisation de modèle",
+      "daily": "Aucune utilisation de modèle aujourd'hui",
+      "monthly": "Aucune utilisation de modèle ce mois-ci"
+    },
+    "loading": "Chargement des statistiques par modèle...",
+    "title": "Utilisation par modèle",
+    "value": {
+      "cacheCreate": "Écriture cache : {value}",
+      "cacheRead": "Lecture cache : {value}",
+      "input": "Entrée : {value}",
+      "output": "Sortie : {value}"
+    }
+  },
+  "officialApi": "API officielle",
+  "overview": {
+    "batchSummary": "Résumé de la recherche groupée",
+    "createdAt": "Date de création",
+    "dedicatedAccount": "Compte dédié",
+    "dedicatedAccountOf": "Compte dédié {platform}",
+    "dedicatedStatus": "État des comptes dédiés",
+    "expired": "Expirée",
+    "expiresAfterDays": "Expire {count} jour après la première utilisation | Expire {count} jours après la première utilisation",
+    "expiresAfterHours": "Expire {count} heure après la première utilisation | Expire {count} heures après la première utilisation",
+    "expiresAt": "Date d'expiration",
+    "inactive": "Désactivée",
+    "invalidKeys": "Clés invalides",
+    "keyCount": "{count} clé | {count} clés",
+    "keyInfo": "Clé d'API",
+    "liveUpdate": "En direct",
+    "metrics": {
+      "cost": {
+        "daily": "Coût du jour",
+        "monthly": "Coût du mois"
+      },
+      "inputTokens": {
+        "daily": "Jetons d'entrée du jour",
+        "monthly": "Jetons d'entrée du mois"
+      },
+      "requests": {
+        "daily": "Requêtes du jour",
+        "monthly": "Requêtes du mois"
+      },
+      "tokens": {
+        "daily": "Jetons du jour",
+        "monthly": "Jetons du mois"
+      }
+    },
+    "name": "Nom",
+    "neverExpires": "N'expire jamais",
+    "noQuotaData": "Aucune donnée d'utilisation du quota",
+    "noWindowInfo": "Aucune fenêtre temporelle",
+    "notActivated": "En attente d'activation",
+    "notRateLimited": "Débit normal",
+    "permissions": "Autorisations",
+    "queriedKeys": "Clés recherchées",
+    "quotaWindow": "Fenêtre de quota",
+    "rateLimited": "Débit limité",
+    "rateLimitedFor": "Débit limité · encore {time} environ",
+    "remaining": "Encore {time}",
+    "resetIn": "Réinitialisation dans {time}",
+    "serviceRate": "{service} : {rate}x",
+    "serviceRates": "Coefficients par service",
+    "sessionWindow": "Fenêtre de session",
+    "status": "Statut",
+    "statusUnknown": "Statut inconnu",
+    "topContributors": "Top 3 des contributions",
+    "totalCost": "Coût total",
+    "totalRequests": "Total des requêtes",
+    "totalTokens": "Total des jetons",
+    "usageOverview": "Aperçu de l'utilisation",
+    "validKeys": "Clés valides",
+    "weekly": "Semaine"
+  },
+  "page": {
+    "adminPanel": "Administration",
+    "notice": {
+      "dontShowAgain": "Ne plus afficher pendant cette session",
+      "ok": "J'ai compris",
+      "title": "Annonce"
+    },
+    "periodTitle": "Période des statistiques",
+    "subtitle": "Statistiques d'utilisation de la clé d'API",
+    "tabs": {
+      "quota": "Cartes de quota",
+      "stats": "Statistiques",
+      "tutorial": "Tutoriel"
+    },
+    "test": {
+      "availableServices": "Services disponibles pour cette clé : {services}",
+      "button": "Tester",
+      "title": "Tester l'API"
+    },
+    "userLogin": "Connexion"
+  },
+  "perMillion": "{price}/M",
+  "period": {
+    "alltime": "Tout",
+    "daily": "Jour",
+    "monthly": "Mois"
+  },
+  "periodLabels": {
+    "alltime": "Depuis le début",
+    "daily": "Aujourd'hui",
+    "monthly": "Ce mois-ci"
+  },
+  "quota": {
+    "cardNumber": "Numéro de la carte de quota",
+    "cardNumberPlaceholder": "Saisissez le numéro de la carte",
+    "currentKey": "Clé d'API actuelle : {name}",
+    "failed": "Échec de l'échange",
+    "goToKey": "Saisir la clé d'API",
+    "history": {
+      "cardTypes": {
+        "combo": "Carte combinée",
+        "quota": "Carte de quota",
+        "time": "Carte de durée"
+      },
+      "empty": "Aucun échange",
+      "quota": "Quota +{amount}",
+      "revoked": "Annulé",
+      "time": "Validité +{amount}"
+    },
+    "historyTab": "Historique des échanges",
+    "needKey": "Saisissez d'abord votre clé d'API dans l'onglet « Statistiques »",
+    "quotaAdded": "Quota ajouté :",
+    "redeemNow": "Échanger",
+    "redeemTab": "Échanger une carte",
+    "redeeming": "Échange en cours...",
+    "success": "Carte échangée",
+    "successMessage": "La carte de quota a été échangée.",
+    "successPartial": "Carte échangée (partiellement tronquée)",
+    "timeExtended": "Validité prolongée :",
+    "units": {
+      "days": "{n} jour | {n} jours",
+      "hours": "{n} heure | {n} heures",
+      "months": "{n} mois | {n} mois"
+    }
+  },
+  "requestCount": "{n} requête | {n} requêtes",
+  "services": {
+    "billedCost": "Coût facturé",
+    "formula": "Facturé = coût officiel × coefficient global × coefficient de la clé",
+    "globalRate": "Global {rate}x",
+    "globalRateTitle": "Coefficient global",
+    "keyRate": "Clé {rate}x",
+    "keyRateTitle": "Coefficient de la clé",
+    "title": "Coûts par service"
+  },
+  "tokens": {
+    "cacheCreate": "Jetons écrits en cache",
+    "cacheRead": "Jetons lus en cache",
+    "input": "Jetons d'entrée",
+    "output": "Jetons de sortie",
+    "title": "Répartition des jetons",
+    "total": {
+      "daily": "Total du jour",
+      "monthly": "Total du mois"
+    }
+  },
+  "usage": {
+    "cacheCreate": "Écriture du cache",
+    "cacheRead": "Lecture du cache",
+    "input": "Entrée",
+    "output": "Sortie"
+  }
+}

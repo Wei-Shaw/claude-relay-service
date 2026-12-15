@@ -1,0 +1,69 @@
+{
+  "path": "user-dashboard",
+  "auth": false,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/users/profile": {
+      "success": true,
+      "user": {
+        "username": "alice",
+        "displayName": "Alice Martin",
+        "email": "alice@example.com",
+        "role": "user",
+        "createdAt": "2026-01-05T10:00:00Z",
+        "lastLoginAt": "2026-12-01T08:30:00Z",
+        "totalUsage": { "requests": 1234, "inputTokens": 567890, "totalCost": 12.3456 }
+      },
+      "config": { "maxApiKeysPerUser": 5, "allowUserDeleteApiKeys": true }
+    },
+    "/users/api-keys": {
+      "success": true,
+      "apiKeys": [
+        {
+          "id": "k1",
+          "name": "Production",
+          "description": "Main key",
+          "keyPreview": "cr_ab12****",
+          "isActive": true,
+          "createdAt": "2026-02-01T09:00:00Z",
+          "lastUsedAt": "2026-12-10T18:20:00Z",
+          "expiresAt": "2027-02-01T09:00:00Z",
+          "usage": {
+            "requests": 1200,
+            "inputTokens": 500000,
+            "outputTokens": 120000,
+            "totalCost": 12.1
+          }
+        },
+        {
+          "id": "k2",
+          "name": "Old key",
+          "keyPreview": "cr_cd34****",
+          "isActive": false,
+          "isDeleted": "true",
+          "createdAt": "2026-01-10T09:00:00Z",
+          "deletedAt": "2026-11-01T00:00:00Z",
+          "usage": {
+            "requests": 34,
+            "inputTokens": 67890,
+            "outputTokens": 3456,
+            "totalCost": 0.2456
+          }
+        }
+      ]
+    },
+    "/users/usage-stats": {
+      "success": true,
+      "stats": {
+        "totalRequests": 1234,
+        "totalInputTokens": 567890,
+        "totalOutputTokens": 123456,
+        "totalCost": 12.3456,
+        "modelStats": [
+          { "name": "claude-sonnet-4-5", "requests": 1000, "cost": 10.5 },
+          { "name": "claude-haiku-4-5", "requests": 234, "cost": 1.8456 }
+        ]
+      }
+    }
+  }
+}

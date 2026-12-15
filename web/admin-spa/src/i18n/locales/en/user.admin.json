@@ -1,0 +1,59 @@
+{
+  "changeRole": {
+    "admin": "Administrator",
+    "adminDescription": "Full access to manage users and system",
+    "current": "Current: {role}",
+    "failed": "Failed to update user role",
+    "newRole": "New role",
+    "title": "Change user role",
+    "update": "Update role",
+    "updated": "User role updated to {role}",
+    "updating": "Updating...",
+    "user": "User",
+    "userDescription": "Regular user with basic permissions",
+    "warningGrant": "Granting admin privileges will give this user full access to the system, including the ability to manage other users and their API keys.",
+    "warningRevoke": "Removing admin privileges will restrict this user to only managing their own API keys and viewing their own usage statistics.",
+    "warningTitle": "Role change warning"
+  },
+  "userUsage": {
+    "active": "Active",
+    "apiKeysUsage": "API key usage",
+    "chartNote": "(Chart integration can be added with Chart.js, D3.js, or similar library)",
+    "columns": {
+      "apiKey": "API key",
+      "cost": "Cost",
+      "lastUsed": "Last used",
+      "requests": "Requests",
+      "status": "Status",
+      "tokens": "Tokens"
+    },
+    "dailyTrends": "Daily usage trends for {period} period",
+    "disabled": "Disabled",
+    "in": "In: {value}",
+    "inputTokens": "Input tokens",
+    "loadFailed": "Failed to load usage statistics",
+    "loading": "Loading usage statistics...",
+    "never": "Never",
+    "noData": "No usage data",
+    "noDataHint": "This user hasn't made any API requests in the selected period.",
+    "out": "Out: {value}",
+    "outputTokens": "Output tokens",
+    "periodWord": {
+      "day": "day",
+      "month": "month",
+      "quarter": "quarter",
+      "week": "week"
+    },
+    "periods": {
+      "day": "Last 24 hours",
+      "month": "Last 30 days",
+      "quarter": "Last 90 days",
+      "week": "Last 7 days"
+    },
+    "requests": "Requests",
+    "title": "Usage statistics - {name}",
+    "totalCost": "Total cost",
+    "usageChart": "Usage chart",
+    "usageTrend": "Usage trend"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "apiKey": "Chiave API",
+  "availableVariables": "Variabili disponibili: {variables}",
+  "baseUrl": "URL della richiesta (baseUrl)",
+  "editor": {
+    "fields": "Campi restituiti dall'extractor (facoltativi): {fields}",
+    "subtitle": "L'oggetto restituito deve contenere request ed extractor; le variabili di modello vengono sostituite",
+    "title": "Codice dell'extractor",
+    "usePreset": "Usa modello di esempio"
+  },
+  "interval": "Intervallo di interrogazione (min)",
+  "listSeparator": ", ",
+  "messages": {
+    "saveFailed": "Salvataggio non riuscito",
+    "saved": "Impostazioni salvate",
+    "testDone": "Test completato",
+    "testFailed": "Test non riuscito"
+  },
+  "reload": "Ricarica",
+  "save": "Salva impostazioni",
+  "subtitle": "Uno script personalizzato e variabili di modello permettono di usare qualsiasi API del saldo",
+  "test": {
+    "accountId": "ID account",
+    "accountIdPlaceholder": "Identificatore dell'account, facoltativo",
+    "balance": "Saldo: {value}",
+    "error": "Errore: {value}",
+    "extra": "Parametri aggiuntivi (extra)",
+    "optional": "Facoltativo",
+    "plan": "Piano: {value}",
+    "platform": "Piattaforma",
+    "platformPlaceholder": "es. claude",
+    "quota": "Quota: {value}",
+    "result": "Risultato del test",
+    "showExtractor": "Mostra output dell'extractor",
+    "showResponse": "Mostra risposta grezza",
+    "subtitle": "Inserire il contesto dell'account (facoltativo) per il debug dell'output dell'extractor",
+    "testing": "Test in corso...",
+    "title": "Prova script",
+    "unit": "Unità: {value}"
+  },
+  "timeout": "Timeout (s)",
+  "title": "Impostazioni script del saldo",
+  "token": "Token (facoltativo)",
+  "variables": "Variabili di modello"
+}

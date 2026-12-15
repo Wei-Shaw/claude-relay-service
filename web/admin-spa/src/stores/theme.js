@@ -11,7 +11,6 @@ export const ThemeMode = {
 // 中国传统色系预设
 export const ColorSchemes = {
   purple: {
-    name: '默认紫',
     nameEn: 'Purple',
     primary: '#667eea',
     secondary: '#764ba2',
@@ -33,7 +32,6 @@ export const ColorSchemes = {
     darkGlass: 'rgba(0, 0, 0, 0.2)'
   },
   celadon: {
-    name: '青瓷',
     nameEn: 'Celadon',
     primary: '#7faaaf',
     secondary: '#5d8a8e',
@@ -53,7 +51,6 @@ export const ColorSchemes = {
     darkGlass: 'rgba(0, 20, 20, 0.2)'
   },
   cinnabar: {
-    name: '朱砂',
     nameEn: 'Cinnabar',
     primary: '#c45a5a',
     secondary: '#8b3a3a',
@@ -73,7 +70,6 @@ export const ColorSchemes = {
     darkGlass: 'rgba(20, 0, 0, 0.2)'
   },
   jade: {
-    name: '墨玉',
     nameEn: 'Jade',
     primary: '#4a7c59',
     secondary: '#2d5a3d',
@@ -93,7 +89,6 @@ export const ColorSchemes = {
     darkGlass: 'rgba(0, 20, 10, 0.2)'
   },
   indigo: {
-    name: '藏蓝',
     nameEn: 'Indigo',
     primary: '#3a5a8c',
     secondary: '#2a4066',
@@ -113,7 +108,6 @@ export const ColorSchemes = {
     darkGlass: 'rgba(0, 0, 20, 0.2)'
   },
   amber: {
-    name: '琥珀',
     nameEn: 'Amber',
     primary: '#c49a3a',
     secondary: '#8b6914',
@@ -133,7 +127,6 @@ export const ColorSchemes = {
     darkGlass: 'rgba(20, 20, 0, 0.2)'
   },
   rouge: {
-    name: '胭脂',
     nameEn: 'Rouge',
     primary: '#b85a6a',
     secondary: '#8a3a4a',

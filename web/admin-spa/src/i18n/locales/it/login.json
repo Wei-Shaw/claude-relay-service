@@ -1,0 +1,27 @@
+{
+  "admin": {
+    "failed": "Accesso non riuscito",
+    "failedCheck": "Accesso non riuscito: verificare nome utente e password",
+    "password": "Password",
+    "passwordPlaceholder": "Inserire la password",
+    "submit": "Accedi",
+    "submitting": "Accesso in corso...",
+    "subtitle": "Amministrazione",
+    "username": "Nome utente",
+    "usernamePlaceholder": "Inserire il nome utente"
+  },
+  "user": {
+    "adminLink": "Accesso amministratore",
+    "failed": "Accesso non riuscito",
+    "missingFields": "Inserire nome utente e password",
+    "password": "Password",
+    "passwordPlaceholder": "Inserire la password",
+    "submit": "Accedi",
+    "submitting": "Accesso in corso...",
+    "subtitle": "Accedere per gestire le proprie chiavi API",
+    "success": "Accesso effettuato",
+    "title": "Accesso utente",
+    "username": "Nome utente",
+    "usernamePlaceholder": "Inserire il nome utente"
+  }
+}

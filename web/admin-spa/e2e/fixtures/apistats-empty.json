@@ -1,0 +1,96 @@
+{
+  "path": "api-stats",
+  "auth": false,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": { "siteName": "Claude Relay Service", "ldapEnabled": true }
+    },
+    "/apiStats/service-rates": {
+      "success": true,
+      "data": { "rates": { "claude": 1, "codex": 1.2, "gemini": 0.8 } }
+    },
+    "/apiStats/api/get-key-id": { "success": true, "data": { "id": "key-1" } },
+    "/apiStats/api/batch-stats": {
+      "success": true,
+      "data": {
+        "aggregated": {
+          "totalKeys": 7,
+          "activeKeys": 6,
+          "usage": { "requests": 4321, "allTokens": 9876543, "formattedCost": "$45.67" },
+          "dailyUsage": {
+            "requests": 321,
+            "inputTokens": 120000,
+            "outputTokens": 45000,
+            "cacheCreateTokens": 8000,
+            "cacheReadTokens": 230000,
+            "allTokens": 403000,
+            "cost": 10,
+            "formattedCost": "$10.00"
+          },
+          "monthlyUsage": {
+            "requests": 4321,
+            "allTokens": 9876543,
+            "cost": 45.67,
+            "formattedCost": "$45.67"
+          }
+        },
+        "individual": [
+          {
+            "apiId": "a1",
+            "name": "Team frontend",
+            "usage": { "allTokens": 4000000 },
+            "dailyUsage": { "requests": 120, "cost": 4, "formattedCost": "$4.00" }
+          },
+          {
+            "apiId": "a2",
+            "name": "Team backend",
+            "usage": { "allTokens": 3000000 },
+            "dailyUsage": { "requests": 90, "cost": 2.5, "formattedCost": "$2.50" }
+          },
+          {
+            "apiId": "a3",
+            "name": "CI",
+            "usage": { "allTokens": 1500000 },
+            "dailyUsage": { "requests": 50, "cost": 1.5, "formattedCost": "$1.50" }
+          },
+          {
+            "apiId": "a4",
+            "name": "Docs",
+            "usage": { "allTokens": 800000 },
+            "dailyUsage": { "requests": 30, "cost": 0.8, "formattedCost": "$0.80" }
+          },
+          {
+            "apiId": "a5",
+            "name": "Bot",
+            "usage": { "allTokens": 400000 },
+            "dailyUsage": { "requests": 20, "cost": 0.5, "formattedCost": "$0.50" }
+          },
+          {
+            "apiId": "a6",
+            "name": "Sandbox",
+            "usage": { "allTokens": 100000 },
+            "dailyUsage": { "requests": 11, "cost": 0.7, "formattedCost": "$0.70" }
+          }
+        ]
+      }
+    },
+    "/apiStats/api/batch-model-stats": {
+      "success": true,
+      "data": [
+        {
+          "model": "claude-sonnet-4-5",
+          "requests": 321,
+          "inputTokens": 120000,
+          "outputTokens": 45000,
+          "cacheCreateTokens": 8000,
+          "cacheReadTokens": 230000,
+          "allTokens": 403000,
+          "costs": { "total": 10, "real": 10 },
+          "formatted": { "total": "$10.00" },
+          "isLegacy": true
+        }
+      ]
+    }
+  }
+}

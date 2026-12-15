@@ -1,0 +1,169 @@
+{
+  "accountDisabled": "Votre compte a été désactivé",
+  "actions": {
+    "done": "Terminé"
+  },
+  "apiKeys": {
+    "created": "Création : {date}",
+    "delete": "Supprimer la clé d'API",
+    "deleteFailed": "Impossible de supprimer la clé d'API",
+    "deleteMessage": "Voulez-vous supprimer « {name} » ? Cette action est irréversible.",
+    "deleted": "Clé d'API supprimée",
+    "deletedAt": "Suppression : {date}",
+    "empty": "Aucune clé d'API",
+    "emptyHint": "Commencez par créer votre première clé d'API.",
+    "expires": "Expiration : {date}",
+    "lastUsed": "Dernière utilisation : {date}",
+    "limitReached": "Vous avez atteint le nombre maximal de clés d'API ({max}). Supprimez une clé existante pour en créer une nouvelle.",
+    "loadFailed": "Échec du chargement des clés d'API",
+    "loading": "Chargement des clés d'API...",
+    "neverUsed": "Jamais utilisée",
+    "noDescription": "Aucune description",
+    "subtitle": "Gérez vos clés d'API pour accéder aux services Claude Relay",
+    "title": "Mes clés d'API",
+    "view": "Voir la clé d'API"
+  },
+  "brand": "Claude Relay",
+  "copied": "Copié dans le presse-papiers",
+  "copyFailed": "Impossible de copier dans le presse-papiers",
+  "createKey": {
+    "copied": "Clé d'API copiée dans le presse-papiers",
+    "copyNow": "{important} Copiez votre clé d'API maintenant. Vous ne pourrez plus la consulter.",
+    "created": "Clé d'API créée",
+    "creating": "Création...",
+    "descriptionPlaceholder": "Description (facultatif)",
+    "failed": "Impossible de créer la clé d'API",
+    "important": "Important :",
+    "nameMissing": "Le nom de la clé d'API est obligatoire",
+    "namePlaceholder": "Nom de la clé d'API",
+    "nameRequired": "Nom *",
+    "submit": "Créer une clé d'API",
+    "success": "Clé d'API créée",
+    "title": "Créer une clé d'API"
+  },
+  "dashboard": {
+    "accountInfo": "Informations du compte",
+    "activeKeys": "Clés actives",
+    "deletedKeys": "Clés supprimées",
+    "displayName": "Nom affiché",
+    "email": "E-mail",
+    "lastLogin": "Dernière connexion",
+    "loggedOut": "Déconnexion réussie",
+    "logout": "Se déconnecter",
+    "logoutFailed": "Échec de la déconnexion",
+    "memberSince": "Membre depuis",
+    "profileFailed": "Échec du chargement du profil utilisateur",
+    "role": "Rôle",
+    "subtitle": "Bienvenue sur votre tableau de bord Claude Relay",
+    "tabs": {
+      "apiKeys": "Clés d'API",
+      "overview": "Vue d'ensemble",
+      "tutorial": "Tutoriel",
+      "usage": "Statistiques"
+    },
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue, {name}"
+  },
+  "fields": {
+    "apiKey": "Clé d'API",
+    "cost": "Coût",
+    "description": "Description",
+    "inputTokens": "Jetons d'entrée",
+    "name": "Nom",
+    "outputTokens": "Jetons de sortie",
+    "requests": "Requêtes",
+    "status": "Statut",
+    "totalCost": "Coût total",
+    "totalRequests": "Total des requêtes",
+    "username": "Nom d'utilisateur"
+  },
+  "management": {
+    "activeUsers": "Utilisateurs actifs",
+    "allRoles": "Tous les rôles",
+    "allStatus": "Tous les statuts",
+    "changeRole": "Modifier le rôle",
+    "countOf": "({shown} sur {total})",
+    "disable": {
+      "confirm": "Désactiver",
+      "message": "Voulez-vous désactiver l'utilisateur « {name} » ? Cet utilisateur ne pourra plus se connecter.",
+      "title": "Désactiver l'utilisateur"
+    },
+    "disableKeys": {
+      "confirm": "Désactiver les clés",
+      "message": "Voulez-vous désactiver {count} clé d'API de l'utilisateur « {name} » ? Cet utilisateur ne pourra plus utiliser le service. | Voulez-vous désactiver les {count} clés d'API de l'utilisateur « {name} » ? Cet utilisateur ne pourra plus utiliser le service.",
+      "title": "Désactiver toutes les clés d'API"
+    },
+    "disabled": "Utilisateur désactivé",
+    "empty": "Aucun utilisateur trouvé",
+    "enable": {
+      "confirm": "Activer",
+      "message": "Voulez-vous activer l'utilisateur « {name} » ?",
+      "title": "Activer l'utilisateur"
+    },
+    "enabled": "Utilisateur activé",
+    "failed": {
+      "disableKeys": "Impossible de désactiver les clés d'API",
+      "toggleStatus": "Impossible de modifier le statut de l'utilisateur"
+    },
+    "keyCount": "{count} clé d'API | {count} clés d'API",
+    "keysDisabled": "{count} clé d'API désactivée | {count} clés d'API désactivées",
+    "lastLogin": "Dernière connexion : {date}",
+    "loadFailed": "Échec du chargement des utilisateurs",
+    "loading": "Chargement des utilisateurs...",
+    "neverLoggedIn": "Jamais connecté",
+    "noMatch": "Aucun utilisateur ne correspond à vos critères de recherche.",
+    "noUsers": "Aucun utilisateur n'a encore été créé.",
+    "searchPlaceholder": "Rechercher des utilisateurs...",
+    "subtitle": "Gérez les utilisateurs et leurs clés d'API, et consultez les statistiques d'utilisation",
+    "title": "Gestion des utilisateurs",
+    "totalCost": "Coût total : {cost}",
+    "totalKeys": "Total des clés d'API",
+    "totalUsers": "Total des utilisateurs",
+    "users": "Utilisateurs",
+    "viewStats": "Voir les statistiques d'utilisation"
+  },
+  "notAvailable": "N/D",
+  "requests": "{count} requête | {count} requêtes",
+  "roles": {
+    "admin": "Admin",
+    "user": "Utilisateur"
+  },
+  "status": {
+    "deleted": "Supprimée"
+  },
+  "usage": {
+    "byKey": "Utilisation par clé d'API",
+    "byModel": "Utilisation par modèle",
+    "chart": "Graphique d'utilisation",
+    "chartHint": "La tendance d'utilisation quotidienne s'affichera ici",
+    "chartNote": "(Le graphique peut être intégré avec Chart.js, D3.js ou une bibliothèque similaire)",
+    "dailyTrend": "Tendance d'utilisation quotidienne",
+    "empty": "Aucune donnée d'utilisation",
+    "emptyHint": "Vous n'avez encore effectué aucune requête d'API. Créez une clé d'API et commencez à utiliser le service pour voir les statistiques d'utilisation.",
+    "loadFailed": "Échec du chargement des statistiques d'utilisation",
+    "loading": "Chargement des statistiques d'utilisation...",
+    "periods": {
+      "day": "Dernières 24 heures",
+      "month": "30 derniers jours",
+      "quarter": "90 derniers jours",
+      "week": "7 derniers jours"
+    },
+    "subtitle": "Consultez les statistiques d'utilisation et les coûts de votre API",
+    "title": "Statistiques d'utilisation"
+  },
+  "viewKey": {
+    "created": "Création :",
+    "expires": "Expiration :",
+    "fullKeyHint": "La clé d'API complète n'est affichée qu'à sa création ou à sa régénération",
+    "hide": "Masquer",
+    "inputTokens": "Jetons d'entrée :",
+    "lastUsed": "Dernière utilisation :",
+    "notAvailable": "Non disponible",
+    "outputTokens": "Jetons de sortie :",
+    "requests": "Requêtes :",
+    "show": "Afficher",
+    "title": "Détails de la clé d'API",
+    "totalCost": "Coût total :",
+    "usage": "Statistiques d'utilisation"
+  }
+}

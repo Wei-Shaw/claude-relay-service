@@ -1,0 +1,257 @@
+{
+  "aggregated": {
+    "multiOnly": "Der Nutzungsanteil wird nur bei Abfrage mehrerer Schlüssel angezeigt",
+    "otherKeys": "{count} weiterer Schlüssel | {count} weitere Schlüssel",
+    "title": "Nutzungsanteil"
+  },
+  "allServices": "Alle Dienste",
+  "clickToCopy": "Zum Kopieren klicken",
+  "copied": "Kopiert",
+  "duration": {
+    "days": "{d} Tag | {d} Tage",
+    "daysHours": "{d} Tag {h} Std. | {d} Tage {h} Std.",
+    "hours": "{h} Std.",
+    "hoursMinutes": "{h} Std. {m} Min.",
+    "minutes": "{m} Min.",
+    "seconds": "{s} Sek."
+  },
+  "errors": {
+    "allKeysInvalid": "Alle API-Schlüssel sind ungültig",
+    "batchFailed": "Sammelabfrage fehlgeschlagen",
+    "batchModelStatsFailed": "Sammel-Modellstatistik konnte nicht geladen werden",
+    "batchStatsFailed": "Sammelstatistik konnte nicht abgerufen werden",
+    "enterKey": "Geben Sie einen API-Schlüssel ein",
+    "enterOneValidKey": "Geben Sie mindestens einen gültigen API-Schlüssel ein",
+    "invalidFormat": "Ungültiges API-Schlüsselformat: Die Länge muss zwischen 10 und 512 Zeichen liegen",
+    "keyIdFailed": "API-Schlüssel-ID konnte nicht abgerufen werden",
+    "modelStatsFailed": "Modellstatistik konnte nicht geladen werden",
+    "queryFailed": "Abfrage fehlgeschlagen",
+    "statsFailed": "Statistik konnte nicht abgerufen werden",
+    "statsFailedCheckKey": "Statistik konnte nicht abgerufen werden. Prüfen Sie Ihren API-Schlüssel"
+  },
+  "input": {
+    "clear": "Eingabe löschen",
+    "description": "Nutzung und Statistiken Ihres API-Schlüssels abrufen",
+    "labelMulti": "Geben Sie Ihre API-Schlüssel ein (einer pro Zeile oder durch Kommas getrennt)",
+    "labelSingle": "Geben Sie Ihren API-Schlüssel ein",
+    "multi": "Aggregiert",
+    "multiModeTitle": "Aggregierter Modus",
+    "multiTip": "Tipp: bis zu 30 API-Schlüssel gleichzeitig. Mit Strg+Enter abfragen.",
+    "placeholderMulti": "API-Schlüssel eingeben, unterstützte Formate:\ncr_xxx\ncr_yyy\noder\ncr_xxx, cr_yyy",
+    "placeholderSingle": "API-Schlüssel eingeben (cr_...)",
+    "query": "Statistik abrufen",
+    "querying": "Wird abgefragt...",
+    "securityMulti": "Ihre API-Schlüssel dienen nur zum Abrufen der Statistik und werden nicht gespeichert. Im aggregierten Modus werden einige schlüsselbezogene Angaben nicht angezeigt.",
+    "securitySingle": "Ihr API-Schlüssel dient nur zum Abrufen Ihrer eigenen Statistik und wird weder gespeichert noch anderweitig verwendet",
+    "single": "Einzeln",
+    "singleModeTitle": "Einzelmodus",
+    "title": "Nutzungsstatistik"
+  },
+  "limits": {
+    "activeKeys": "Aktive Schlüssel",
+    "allClients": "Alle Clients erlaubt",
+    "allModels": "Alle Modelle erlaubt",
+    "clients": "Client-Beschränkungen",
+    "concurrency": "Max. gleichzeitige Anfragen",
+    "dailyCost": "Tägliches Kostenlimit",
+    "details": "Details der Beschränkungen",
+    "invalidKeys": "{count} ungültiger API-Schlüssel | {count} ungültige API-Schlüssel",
+    "keysOverview": "Übersicht API-Schlüssel",
+    "models": "Modellbeschränkungen",
+    "orCost": "Anfrage- und Kostenlimit gelten getrennt: Wird eines erreicht, greift das Ratenlimit",
+    "orTokens": "Anfrage- und Token-Limit gelten getrennt: Wird eines erreicht, greift das Ratenlimit",
+    "perKeyNote": "Jeder API-Schlüssel hat eigene Limits, die im aggregierten Modus nicht angezeigt werden",
+    "requestsOnly": "Nur die Anzahl der Anfragen ist begrenzt",
+    "restrictedClients": "{count} Client erlaubt | {count} Clients erlaubt",
+    "restrictedList": "Gesperrte Modelle",
+    "restrictedModels": "{count} Modell gesperrt | {count} Modelle gesperrt",
+    "restrictedNote": "Dieser API-Schlüssel hat keinen Zugriff auf die oben genannten Modelle",
+    "summary": "Aggregierte Übersicht",
+    "title": "Limits",
+    "titleAggregated": "Limits (aggregierter Modus)",
+    "totalCost": "Gesamtkostenlimit",
+    "totalKeys": "Schlüssel gesamt",
+    "totalTokens": "Tokens gesamt",
+    "weekdays": {
+      "1": "Montag",
+      "2": "Dienstag",
+      "3": "Mittwoch",
+      "4": "Donnerstag",
+      "5": "Freitag",
+      "6": "Samstag",
+      "7": "Sonntag"
+    },
+    "weeklyClaude": "Wöchentliches Kostenlimit für Claude-Modelle",
+    "weeklyReset": "Zurücksetzung jeden {day} um {time} (UTC+8)",
+    "window": "Zeitfensterlimit"
+  },
+  "models": {
+    "billed": "Abgerechnet",
+    "copied": "Modellname kopiert",
+    "empty": {
+      "alltime": "Noch keine Modellnutzung",
+      "daily": "Heute keine Modellnutzung",
+      "monthly": "Diesen Monat keine Modellnutzung"
+    },
+    "loading": "Modellstatistik wird geladen...",
+    "title": "Nutzung nach Modell",
+    "value": {
+      "cacheCreate": "Cache-Schreiben: {value}",
+      "cacheRead": "Cache-Lesen: {value}",
+      "input": "Ein: {value}",
+      "output": "Aus: {value}"
+    }
+  },
+  "officialApi": "Offizielle API",
+  "overview": {
+    "batchSummary": "Übersicht der Sammelabfrage",
+    "createdAt": "Erstellt am",
+    "dedicatedAccount": "Dediziertes Konto",
+    "dedicatedAccountOf": "Dediziertes {platform}-Konto",
+    "dedicatedStatus": "Status der dedizierten Konten",
+    "expired": "Abgelaufen",
+    "expiresAfterDays": "Läuft {count} Tag nach erster Nutzung ab | Läuft {count} Tage nach erster Nutzung ab",
+    "expiresAfterHours": "Läuft {count} Stunde nach erster Nutzung ab | Läuft {count} Stunden nach erster Nutzung ab",
+    "expiresAt": "Ablaufdatum",
+    "inactive": "Deaktiviert",
+    "invalidKeys": "Ungültige Schlüssel",
+    "keyCount": "{count} Schlüssel | {count} Schlüssel",
+    "keyInfo": "API-Schlüssel",
+    "liveUpdate": "Live",
+    "metrics": {
+      "cost": {
+        "daily": "Kosten heute",
+        "monthly": "Kosten diesen Monat"
+      },
+      "inputTokens": {
+        "daily": "Eingabetokens heute",
+        "monthly": "Eingabetokens diesen Monat"
+      },
+      "requests": {
+        "daily": "Anfragen heute",
+        "monthly": "Anfragen diesen Monat"
+      },
+      "tokens": {
+        "daily": "Tokens heute",
+        "monthly": "Tokens diesen Monat"
+      }
+    },
+    "name": "Name",
+    "neverExpires": "Kein Ablauf",
+    "noQuotaData": "Keine Kontingentdaten",
+    "noWindowInfo": "Keine Zeitfensterdaten",
+    "notActivated": "Noch nicht aktiviert",
+    "notRateLimited": "Kein Limit",
+    "permissions": "Berechtigungen",
+    "queriedKeys": "Abgefragte Schlüssel",
+    "quotaWindow": "Kontingentfenster",
+    "rateLimited": "Ratenlimit erreicht",
+    "rateLimitedFor": "Ratenlimit · noch ca. {time}",
+    "remaining": "Noch {time}",
+    "resetIn": "Zurücksetzung in {time}",
+    "serviceRate": "{service}: {rate}x",
+    "serviceRates": "Servicefaktoren",
+    "sessionWindow": "Sitzungsfenster",
+    "status": "Status",
+    "statusUnknown": "Status unbekannt",
+    "topContributors": "Top-3-Anteil",
+    "totalCost": "Kosten gesamt",
+    "totalRequests": "Anfragen gesamt",
+    "totalTokens": "Tokens gesamt",
+    "usageOverview": "Nutzungsübersicht",
+    "validKeys": "Gültige Schlüssel",
+    "weekly": "Woche"
+  },
+  "page": {
+    "adminPanel": "Verwaltung",
+    "notice": {
+      "dontShowAgain": "In dieser Sitzung nicht mehr anzeigen",
+      "ok": "Verstanden",
+      "title": "Hinweis"
+    },
+    "periodTitle": "Zeitraum",
+    "subtitle": "Nutzungsstatistik des API-Schlüssels",
+    "tabs": {
+      "quota": "Kontingentkarten",
+      "stats": "Statistiken",
+      "tutorial": "Anleitung"
+    },
+    "test": {
+      "availableServices": "Für diesen Schlüssel verfügbare Dienste: {services}",
+      "button": "Testen",
+      "title": "API testen"
+    },
+    "userLogin": "Anmelden"
+  },
+  "perMillion": "{price}/M",
+  "period": {
+    "alltime": "Alle",
+    "daily": "Heute",
+    "monthly": "Monat"
+  },
+  "periodLabels": {
+    "alltime": "Gesamter Zeitraum",
+    "daily": "Heute",
+    "monthly": "Dieser Monat"
+  },
+  "quota": {
+    "cardNumber": "Nummer der Kontingentkarte",
+    "cardNumberPlaceholder": "Kartennummer eingeben",
+    "currentKey": "Aktueller API-Schlüssel: {name}",
+    "failed": "Einlösung fehlgeschlagen",
+    "goToKey": "API-Schlüssel eingeben",
+    "history": {
+      "cardTypes": {
+        "combo": "Kombikarte",
+        "quota": "Kontingentkarte",
+        "time": "Zeitkarte"
+      },
+      "empty": "Keine Einlösungen",
+      "quota": "Kontingent +{amount}",
+      "revoked": "Widerrufen",
+      "time": "Gültigkeit +{amount}"
+    },
+    "historyTab": "Verlauf",
+    "needKey": "Geben Sie zuerst Ihren API-Schlüssel im Tab „Statistiken“ ein",
+    "quotaAdded": "Kontingent erhöht:",
+    "redeemNow": "Jetzt einlösen",
+    "redeemTab": "Karte einlösen",
+    "redeeming": "Wird eingelöst...",
+    "success": "Karte eingelöst",
+    "successMessage": "Die Kontingentkarte wurde eingelöst.",
+    "successPartial": "Karte eingelöst (teilweise gekürzt)",
+    "timeExtended": "Gültigkeit verlängert:",
+    "units": {
+      "days": "{n} Tag | {n} Tage",
+      "hours": "{n} Stunde | {n} Stunden",
+      "months": "{n} Monat | {n} Monate"
+    }
+  },
+  "requestCount": "{n} Anfrage | {n} Anfragen",
+  "services": {
+    "billedCost": "Abgerechnete Kosten",
+    "formula": "Abgerechnet = offizielle Kosten × globaler Faktor × Schlüsselfaktor",
+    "globalRate": "Global {rate}x",
+    "globalRateTitle": "Globaler Faktor",
+    "keyRate": "Schlüssel {rate}x",
+    "keyRateTitle": "Schlüsselfaktor",
+    "title": "Kosten nach Dienst"
+  },
+  "tokens": {
+    "cacheCreate": "Cache-Schreib-Tokens",
+    "cacheRead": "Cache-Lese-Tokens",
+    "input": "Eingabetokens",
+    "output": "Ausgabetokens",
+    "title": "Token-Verteilung",
+    "total": {
+      "daily": "Gesamt heute",
+      "monthly": "Gesamt diesen Monat"
+    }
+  },
+  "usage": {
+    "cacheCreate": "Cache-Schreiben",
+    "cacheRead": "Cache-Lesen",
+    "input": "Eingabe",
+    "output": "Ausgabe"
+  }
+}

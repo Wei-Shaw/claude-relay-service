@@ -12,11 +12,19 @@
             <i class="fas fa-coins text-xl" />
           </div>
           <div>
-            <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-              模型总数:
-              <span class="font-bold text-blue-600 dark:text-blue-400">{{ modelCount }}</span>
+            <i18n-t
+              class="text-sm font-medium text-gray-700 dark:text-gray-300"
+              keypath="settings.pricing.modelCount"
+              scope="global"
+              tag="p"
+            >
+              <template #count>
+                <span class="font-bold text-blue-600 dark:text-blue-400">{{ modelCount }}</span>
+              </template>
+            </i18n-t>
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              {{ t('settings.lastUpdatedAlt', { time: lastUpdated }) }}
             </p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">上次更新: {{ lastUpdated }}</p>
           </div>
         </div>
         <button
@@ -30,7 +38,7 @@
           @click="handleRefresh"
         >
           <i :class="['fas', refreshing ? 'fa-spinner fa-spin' : 'fa-sync-alt']" />
-          {{ refreshing ? '刷新中...' : '立即刷新' }}
+          {{ refreshing ? t('settings.pricing.refreshing') : t('settings.pricing.refreshNow') }}
         </button>
       </div>
     </div>
@@ -42,7 +50,7 @@
         <input
           v-model="searchQuery"
           class="w-full rounded-lg border border-gray-200 bg-white py-2 pl-9 pr-3 text-sm text-gray-700 placeholder-gray-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300"
-          placeholder="搜索模型名称..."
+          :placeholder="t('settings.pricing.searchPlaceholder')"
           type="text"
         />
       </div>
@@ -66,7 +74,7 @@
     <!-- 加载状态 -->
     <div v-if="loading" class="py-12 text-center">
       <i class="fas fa-spinner fa-spin mb-4 text-2xl text-blue-500" />
-      <p class="text-gray-500 dark:text-gray-400">加载价格数据中...</p>
+      <p class="text-gray-500 dark:text-gray-400">{{ t('settings.pricing.loading') }}</p>
     </div>
 
     <!-- 表格 -->
@@ -78,7 +86,7 @@
               class="cursor-pointer px-3 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
               @click="toggleSort('name')"
             >
-              模型名称
+              {{ t('settings.pricing.columns.name') }}
               <i
                 v-if="sortField === 'name'"
                 :class="['fas ml-1', sortAsc ? 'fa-sort-up' : 'fa-sort-down']"
@@ -88,7 +96,7 @@
               class="cursor-pointer px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
               @click="toggleSort('input')"
             >
-              输入 $/MTok
+              {{ t('settings.pricing.columns.input') }}
               <i
                 v-if="sortField === 'input'"
                 :class="['fas ml-1', sortAsc ? 'fa-sort-up' : 'fa-sort-down']"
@@ -98,7 +106,7 @@
               class="cursor-pointer px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
               @click="toggleSort('output')"
             >
-              输出 $/MTok
+              {{ t('settings.pricing.columns.output') }}
               <i
                 v-if="sortField === 'output'"
                 :class="['fas ml-1', sortAsc ? 'fa-sort-up' : 'fa-sort-down']"
@@ -107,17 +115,17 @@
             <th
               class="hidden px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 md:table-cell"
             >
-              缓存创建
+              {{ t('settings.pricing.columns.cacheCreate') }}
             </th>
             <th
               class="hidden px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 md:table-cell"
             >
-              缓存读取
+              {{ t('settings.pricing.columns.cacheRead') }}
             </th>
             <th
               class="hidden px-3 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 lg:table-cell"
             >
-              上下文窗口
+              {{ t('settings.pricing.columns.context') }}
             </th>
           </tr>
         </thead>
@@ -160,7 +168,7 @@
           <tr v-if="sortedModels.length === 0">
             <td class="px-3 py-8 text-center text-gray-500 dark:text-gray-400" colspan="6">
               <i class="fas fa-search mb-2 text-2xl text-gray-300 dark:text-gray-600" />
-              <p>没有匹配的模型</p>
+              <p>{{ t('settings.pricing.noMatch') }}</p>
             </td>
           </tr>
         </tbody>
@@ -169,19 +177,28 @@
 
     <!-- 模型数量统计 -->
     <div v-if="!loading" class="mt-3 text-right text-xs text-gray-400 dark:text-gray-500">
-      显示 {{ sortedModels.length }} / {{ allModels.length }} 个模型
+      {{
+        t(
+          'settings.pricing.showing',
+          { shown: sortedModels.length, count: allModels.length },
+          allModels.length
+        )
+      }}
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import {
   getModelPricingApi,
   getModelPricingStatusApi,
   refreshModelPricingApi
 } from '@/utils/http_apis'
 import { showToast } from '@/utils/tools'
+
+const { t, d, n } = useI18n()
 
 // ========== 状态 ==========
 const loading = ref(false)
@@ -193,20 +210,20 @@ const activePlatform = ref('all')
 const sortField = ref('name')
 const sortAsc = ref(true)
 
-const platformTabs = [
-  { key: 'all', label: '全部' },
+const platformTabs = computed(() => [
+  { key: 'all', label: t('settings.pricing.all') },
   { key: 'claude', label: 'Claude' },
   { key: 'gemini', label: 'Gemini' },
   { key: 'openai', label: 'OpenAI' },
-  { key: 'other', label: '其他' }
-]
+  { key: 'other', label: t('settings.pricing.other') }
+])
 
 // ========== 计算属性 ==========
 const modelCount = computed(() => Object.keys(pricingData.value).length)
 
 const lastUpdated = computed(() => {
-  if (!pricingStatus.value.lastUpdated) return '未知'
-  return new Date(pricingStatus.value.lastUpdated).toLocaleString('zh-CN')
+  if (!pricingStatus.value.lastUpdated) return t('common.status.unknown')
+  return d(new Date(pricingStatus.value.lastUpdated), 'medium')
 })
 
 const allModels = computed(() =>
@@ -297,9 +314,13 @@ const detectProvider = (name) => {
 
 const formatPrice = (price) => {
   if (!price || price === 0) return '-'
-  if (price < 0.01) return `$${price.toFixed(4)}`
-  if (price < 1) return `$${price.toFixed(3)}`
-  return `$${price.toFixed(2)}`
+  const digits = price < 0.01 ? 4 : price < 1 ? 3 : 2
+  return n(price, {
+    key: 'currency',
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: false
+  })
 }
 
 const formatContext = (tokens) => {
@@ -327,12 +348,12 @@ const loadData = async () => {
   if (pricingResult.success) {
     pricingData.value = pricingResult.data
   } else {
-    showToast(pricingResult.message || '加载模型价格失败', 'error')
+    showToast(pricingResult.message || t('settings.pricing.loadFailed'), 'error')
   }
   if (statusResult.success) {
     pricingStatus.value = statusResult.data
   } else {
-    showToast(statusResult.message || '获取价格状态失败', 'error')
+    showToast(statusResult.message || t('settings.pricing.statusFailed'), 'error')
   }
   loading.value = false
 }
@@ -341,10 +362,10 @@ const handleRefresh = async () => {
   refreshing.value = true
   const result = await refreshModelPricingApi()
   if (result.success) {
-    showToast('价格数据已刷新', 'success')
+    showToast(t('settings.pricing.refreshed'), 'success')
     await loadData()
   } else {
-    showToast(result.message || '刷新失败', 'error')
+    showToast(result.message || t('settings.pricing.refreshFailed'), 'error')
   }
   refreshing.value = false
 }

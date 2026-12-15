@@ -1,0 +1,133 @@
+{
+  "capture": {
+    "off": "采集已关闭",
+    "on": "采集已开启"
+  },
+  "columns": {
+    "account": "使用账户",
+    "actions": "操作",
+    "apiKey": "API Key",
+    "cacheCreate": "缓存创建",
+    "cacheHitRate": "缓存命中率",
+    "cacheRead": "缓存读取",
+    "cost": "费用",
+    "details": "详情",
+    "duration": "耗时",
+    "endpoint": "接口",
+    "input": "输入",
+    "model": "模型",
+    "output": "输出",
+    "reasoning": "推理",
+    "time": "统计时间"
+  },
+  "csv": {
+    "accountType": "消费类型",
+    "durationMs": "耗时(ms)",
+    "requestId": "Request ID"
+  },
+  "description": {
+    "preview": "搜索每次请求的 API Key、使用账户、模型、接口、Token、费用、耗时与脱敏后的请求快照",
+    "summary": "搜索每次请求的 API Key、使用账户、模型、接口、Token、费用、耗时与请求摘要"
+  },
+  "detail": {
+    "basicInfo": "基础信息",
+    "cacheHitFormula": "读 / (输入 + 读 + 建)",
+    "copied": "已复制请求快照",
+    "copyFailed": "复制失败，请手动复制",
+    "copyJson": "复制 JSON",
+    "costBreakdown": "费用拆分",
+    "estimatedCost": "估算成本",
+    "fallbackPricing": "unknown fallback",
+    "loadFailed": "加载请求详情失败",
+    "loadFailedWithError": "加载请求详情失败：{error}",
+    "longContext": "长上下文请求",
+    "noSnapshot": "未保存请求体快照",
+    "nonStream": "非流式请求",
+    "notFound": "未找到该请求详情",
+    "nothingToCopy": "没有可复制的快照",
+    "previewDisabled": "请求体预览已关闭，当前仅保留请求摘要字段，不展示请求体快照。",
+    "realCost": "真实成本",
+    "reasoningSource": "来源：{source}",
+    "requestId": "Request ID: {id}",
+    "snapshot": "Request Body 快照",
+    "standardContext": "标准上下文",
+    "stream": "流式请求",
+    "time": "时间",
+    "tokens": "Token 明细",
+    "total": "总计",
+    "totalTokens": "总 Token",
+    "unspecified": "未指定"
+  },
+  "disabled": {
+    "banner": "请求明细采集已关闭，当前展示的是仍在保留期内的历史记录；不会继续写入新的请求明细。",
+    "goToSettings": "前往系统设置",
+    "hint": "到系统设置开启“请求明细采集”后，后台会开始记录新的请求摘要。历史请求不会回填。",
+    "title": "请求明细采集尚未开启"
+  },
+  "empty": {
+    "default": "这里只展示开启请求明细采集之后的新请求记录。",
+    "filtered": "当前筛选条件下没有结果，请尝试放宽搜索条件。",
+    "title": "暂无请求明细"
+  },
+  "filters": {
+    "accountOption": "{name}（{type}）",
+    "allAccounts": "所有账户",
+    "allApiKeys": "所有 API Key",
+    "allEndpoints": "所有接口",
+    "allModels": "所有模型",
+    "asc": "时间升序",
+    "desc": "时间降序",
+    "end": "结束时间",
+    "export": "导出 CSV",
+    "keyword": "搜索 Request ID / API Key / 账户 / 模型 / 接口",
+    "reset": "重置筛选",
+    "sort": "时间排序",
+    "start": "开始时间"
+  },
+  "messages": {
+    "exportFailed": "导出失败：{error}",
+    "exportLimit": "数据量超过导出上限（已导出 {exported} 条，共 {total} 条），建议缩小筛选范围后重试",
+    "exported": "导出 CSV 成功",
+    "loadFailed": "加载请求明细失败",
+    "loadFailedWithError": "加载请求明细失败：{error}",
+    "noExport": "没有可导出的记录",
+    "unknownError": "未知错误"
+  },
+  "mobile": {
+    "account": "账户：{value}",
+    "apiKey": "API Key：{value}",
+    "cacheCreate": "缓存建：{value}",
+    "cacheRead": "缓存读：{value}",
+    "cost": "费用：{value}",
+    "duration": "耗时：{value}",
+    "hitRate": "命中率：{value}",
+    "input": "输入：{value}",
+    "output": "输出：{value}",
+    "reasoning": "推理：{value}"
+  },
+  "purge": {
+    "button": "清理历史预览",
+    "checkFailed": "检查历史请求体预览失败",
+    "confirm": "检测到当前仍有 {count} 条请求明细保存了请求体预览。\n清理后将仅移除历史请求体预览，保留请求明细摘要字段。\n\n是否继续？",
+    "done": "清理完毕",
+    "failed": "清理历史请求体预览失败",
+    "nothing": "暂无历史请求体预览需要清理",
+    "tooltip": "清理所有已保存的历史请求体预览数据；仅影响历史预览，不影响当前请求体预览开关设置"
+  },
+  "retention": {
+    "days": "{count} 天",
+    "daysAndHours": "{days} {hours}",
+    "hours": "{count} 小时",
+    "label": "保留 {duration}"
+  },
+  "summary": {
+    "avgDuration": "平均耗时",
+    "cacheHitFormula": "读 / (输入 + 读 + 建)：{numerator} / {denominator}",
+    "inputOutput": "输入 / 输出",
+    "output": "输出 {value}",
+    "totalCost": "总费用",
+    "totalRequests": "总请求"
+  },
+  "title": "请求明细",
+  "total": "共 {count} 条记录"
+}

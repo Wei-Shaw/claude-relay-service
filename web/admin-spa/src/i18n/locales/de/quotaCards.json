@@ -1,0 +1,107 @@
+{
+  "createCard": "Karte erstellen",
+  "createModal": {
+    "count": "Anzahl Karten",
+    "creating": "Wird erstellt...",
+    "note": "Notiz (optional)",
+    "notePlaceholder": "z. B. Neujahrsaktion",
+    "quotaAmount": "Kontingentbetrag ($)",
+    "timeAmount": "Dauer",
+    "title": "Kontingentkarten erstellen",
+    "type": "Kartentyp"
+  },
+  "duration": {
+    "days": "{count} Tag | {count} Tage",
+    "hours": "{count} Std. | {count} Std.",
+    "months": "{count} Monat | {count} Monate"
+  },
+  "limits": {
+    "days": "Tage",
+    "maxExpiry": "Max. Gültigkeit",
+    "maxQuota": "Max. Kontingent",
+    "protection": "Einlösungslimits"
+  },
+  "messages": {
+    "bulkDeleteConfirm": "Möchten Sie {count} ausgewählte Karte löschen? | Möchten Sie {count} ausgewählte Karten löschen?",
+    "bulkDeleted": "{count} Karte gelöscht | {count} Karten gelöscht",
+    "configSaved": "Einstellungen gespeichert",
+    "confirmDelete": "Löschen",
+    "copiedAll": "Alle Kartennummern kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "createFailed": "Karten konnten nicht erstellt werden",
+    "created": "{count} Karte erstellt | {count} Karten erstellt",
+    "deleteConfirm": "Möchten Sie die Karte {code} löschen?",
+    "deleteTitle": "Karte löschen",
+    "deleted": "Karte gelöscht",
+    "downloaded": "Kartendatei heruntergeladen",
+    "revoked": "Karteneinlösung widerrufen"
+  },
+  "pagination": {
+    "after": "Einträge",
+    "before": "Pro Seite",
+    "total": "{count} Eintrag | {count} Einträge"
+  },
+  "resultModal": {
+    "copyAll": "Alle kopieren",
+    "created": "{count} Karte erstellt | {count} Karten erstellt",
+    "download": "TXT herunterladen",
+    "title": "Karten erstellt",
+    "warning": "Laden Sie die Kartennummern jetzt herunter oder kopieren Sie sie: Nach dem Schließen kann die vollständige Liste nicht erneut angezeigt werden."
+  },
+  "revokeModal": {
+    "confirm": "Widerrufen",
+    "reason": "Grund (optional)",
+    "reasonPlaceholder": "Grund eingeben"
+  },
+  "selection": {
+    "bulkDelete": "Ausgewählte löschen",
+    "clear": "Auswahl aufheben",
+    "selected": "{count} Karte ausgewählt | {count} Karten ausgewählt"
+  },
+  "stats": {
+    "redeemed": "Eingelöst",
+    "revoked": "Widerrufen",
+    "total": "Gesamt",
+    "unused": "Offen"
+  },
+  "status": {
+    "active": "Gültig",
+    "redeemed": "Eingelöst",
+    "revoked": "Widerrufen",
+    "unused": "Nicht eingelöst"
+  },
+  "subtitle": "Kontingent- und Zeitkarten verwalten: Jede eingelöste Karte erhöht das Kontingent des Benutzers",
+  "table": {
+    "actions": "Aktionen",
+    "added": "Hinzugefügt",
+    "amount": "Kontingent/Zeit",
+    "apiKey": "API-Schlüssel",
+    "clickToCopy": "Zum Kopieren klicken",
+    "code": "Kartennummer",
+    "createdAt": "Erstellt am",
+    "noCards": "Keine Karten",
+    "noRedemptions": "Keine Karteneinlösungen",
+    "redeemedAt": "Eingelöst am",
+    "redeemedBy": "Eingelöst von",
+    "revoke": "Karteneinlösung widerrufen",
+    "status": "Status",
+    "type": "Typ",
+    "user": "Benutzer"
+  },
+  "tabs": {
+    "cards": "Karten",
+    "label": "Tabs",
+    "redemptions": "Karteneinlösungen"
+  },
+  "title": "Kontingentkarten verwalten",
+  "types": {
+    "combo": "Kombikarte",
+    "quota": "Kontingentkarte",
+    "time": "Zeitkarte"
+  },
+  "units": {
+    "days": "Tage",
+    "hours": "Stunden",
+    "months": "Monate"
+  }
+}

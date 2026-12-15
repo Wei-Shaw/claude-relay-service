@@ -1,0 +1,45 @@
+{
+  "apiKey": "API Key",
+  "availableVariables": "可用变量：{variables}",
+  "baseUrl": "请求地址（baseUrl）",
+  "editor": {
+    "fields": "extractor 返回字段（可选）：{fields}",
+    "subtitle": "返回对象需包含 request、extractor；支持模板变量替换",
+    "title": "提取器代码",
+    "usePreset": "使用示例模板"
+  },
+  "interval": "自动查询间隔(分钟)",
+  "listSeparator": "、",
+  "messages": {
+    "saveFailed": "保存失败",
+    "saved": "配置已保存",
+    "testDone": "测试完成",
+    "testFailed": "测试失败"
+  },
+  "reload": "重新加载",
+  "save": "保存配置",
+  "subtitle": "使用自定义脚本 + 模板变量适配任意余额接口",
+  "test": {
+    "accountId": "账号ID",
+    "accountIdPlaceholder": "账号标识，可选",
+    "balance": "余额: {value}",
+    "error": "错误: {value}",
+    "extra": "额外参数 (extra)",
+    "optional": "可选",
+    "plan": "套餐: {value}",
+    "platform": "平台",
+    "platformPlaceholder": "例如 claude",
+    "quota": "配额: {value}",
+    "result": "测试结果",
+    "showExtractor": "查看 extractor 输出",
+    "showResponse": "查看原始响应",
+    "subtitle": "填入账号上下文（可选），调试 extractor 输出",
+    "testing": "测试中...",
+    "title": "测试脚本",
+    "unit": "单位: {value}"
+  },
+  "timeout": "超时时间(秒)",
+  "title": "脚本余额配置",
+  "token": "Token（可选）",
+  "variables": "模板变量"
+}

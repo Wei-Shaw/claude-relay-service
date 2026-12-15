@@ -1,0 +1,133 @@
+{
+  "capture": {
+    "off": "Erfassung deaktiviert",
+    "on": "Erfassung aktiviert"
+  },
+  "columns": {
+    "account": "Konto",
+    "actions": "Aktionen",
+    "apiKey": "API-Schlüssel",
+    "cacheCreate": "Cache-Schreiben",
+    "cacheHitRate": "Cache-Trefferquote",
+    "cacheRead": "Cache-Lesen",
+    "cost": "Kosten",
+    "details": "Details",
+    "duration": "Dauer",
+    "endpoint": "Endpunkt",
+    "input": "Eingabe",
+    "model": "Modell",
+    "output": "Ausgabe",
+    "reasoning": "Reasoning",
+    "time": "Zeit"
+  },
+  "csv": {
+    "accountType": "Kontotyp",
+    "durationMs": "Dauer (ms)",
+    "requestId": "Anfrage-ID"
+  },
+  "description": {
+    "preview": "Durchsuchen Sie jede Anfrage nach API-Schlüssel, verwendetem Konto, Modell, Endpunkt, Tokens, Kosten, Dauer und maskiertem Anfrage-Snapshot",
+    "summary": "Durchsuchen Sie jede Anfrage nach API-Schlüssel, verwendetem Konto, Modell, Endpunkt, Tokens, Kosten, Dauer und Anfragezusammenfassung"
+  },
+  "detail": {
+    "basicInfo": "Allgemein",
+    "cacheHitFormula": "Lesen / (Eingabe + Lesen + Schreiben)",
+    "copied": "Anfrage-Snapshot kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen. Bitte kopieren Sie manuell.",
+    "copyJson": "JSON kopieren",
+    "costBreakdown": "Kostenaufschlüsselung",
+    "estimatedCost": "Geschätzte Kosten",
+    "fallbackPricing": "Ersatzpreis",
+    "loadFailed": "Details der Anfrage konnten nicht geladen werden",
+    "loadFailedWithError": "Details der Anfrage konnten nicht geladen werden: {error}",
+    "longContext": "Anfrage mit langem Kontext",
+    "noSnapshot": "Kein Snapshot des Anfrage-Bodys gespeichert",
+    "nonStream": "Anfrage ohne Streaming",
+    "notFound": "Anfragedetails nicht gefunden",
+    "nothingToCopy": "Kein Snapshot zum Kopieren",
+    "previewDisabled": "Die Body-Vorschau ist deaktiviert: Nur die Zusammenfassungsfelder werden gespeichert, es wird kein Body-Snapshot angezeigt.",
+    "realCost": "Tatsächliche Kosten",
+    "reasoningSource": "Quelle: {source}",
+    "requestId": "Anfrage-ID: {id}",
+    "snapshot": "Snapshot des Anfrage-Bodys",
+    "standardContext": "Standardkontext",
+    "stream": "Streaming-Anfrage",
+    "time": "Zeit",
+    "tokens": "Token-Aufschlüsselung",
+    "total": "Gesamt",
+    "totalTokens": "Tokens gesamt",
+    "unspecified": "Nicht angegeben"
+  },
+  "disabled": {
+    "banner": "Die Erfassung von Anfragedetails ist deaktiviert. Angezeigt werden frühere Einträge innerhalb der Aufbewahrungsdauer; neue Anfragedetails werden nicht mehr gespeichert.",
+    "goToSettings": "Zu den Einstellungen",
+    "hint": "Aktivieren Sie „Erfassung von Anfragedetails“ in den Systemeinstellungen, dann zeichnet der Dienst eine Zusammenfassung jeder neuen Anfrage auf. Frühere Anfragen werden nicht nachgetragen.",
+    "title": "Die Erfassung von Anfragedetails ist nicht aktiviert"
+  },
+  "empty": {
+    "default": "Hier werden nur Anfragen angezeigt, die nach dem Aktivieren der Erfassung eingegangen sind.",
+    "filtered": "Keine Ergebnisse für die aktuellen Filter. Versuchen Sie, die Suche zu erweitern.",
+    "title": "Keine Anfragedetails"
+  },
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "allAccounts": "Alle Konten",
+    "allApiKeys": "Alle API-Schlüssel",
+    "allEndpoints": "Alle Endpunkte",
+    "allModels": "Alle Modelle",
+    "asc": "Älteste zuerst",
+    "desc": "Neueste zuerst",
+    "end": "Ende",
+    "export": "CSV exportieren",
+    "keyword": "Suche: Anfrage-ID / API-Schlüssel / Konto / Modell / Endpunkt",
+    "reset": "Filter zurücksetzen",
+    "sort": "Nach Zeit sortieren",
+    "start": "Beginn"
+  },
+  "messages": {
+    "exportFailed": "Export fehlgeschlagen: {error}",
+    "exportLimit": "Zu viele Einträge für den Export ({exported} von {total} exportiert). Grenzen Sie die Filter ein und versuchen Sie es erneut.",
+    "exported": "CSV exportiert",
+    "loadFailed": "Anfragedetails konnten nicht geladen werden",
+    "loadFailedWithError": "Anfragedetails konnten nicht geladen werden: {error}",
+    "noExport": "Keine Einträge zum Exportieren",
+    "unknownError": "Unbekannter Fehler"
+  },
+  "mobile": {
+    "account": "Konto: {value}",
+    "apiKey": "API-Schlüssel: {value}",
+    "cacheCreate": "Cache-Schreiben: {value}",
+    "cacheRead": "Cache-Lesen: {value}",
+    "cost": "Kosten: {value}",
+    "duration": "Dauer: {value}",
+    "hitRate": "Trefferquote: {value}",
+    "input": "Eingabe: {value}",
+    "output": "Ausgabe: {value}",
+    "reasoning": "Reasoning: {value}"
+  },
+  "purge": {
+    "button": "Vorschauen löschen",
+    "checkFailed": "Vorschauen von Anfrage-Bodys konnten nicht geprüft werden",
+    "confirm": "{count} Anfragedetail enthält noch eine gespeicherte Body-Vorschau.\nBeim Löschen werden nur die früheren Vorschauen entfernt, die Zusammenfassungsfelder bleiben erhalten.\n\nMöchten Sie fortfahren? | {count} Anfragedetails enthalten noch eine gespeicherte Body-Vorschau.\nBeim Löschen werden nur die früheren Vorschauen entfernt, die Zusammenfassungsfelder bleiben erhalten.\n\nMöchten Sie fortfahren?",
+    "done": "Vorschauen gelöscht",
+    "failed": "Vorschauen von Anfrage-Bodys konnten nicht gelöscht werden",
+    "nothing": "Keine Vorschauen von Anfrage-Bodys zu löschen",
+    "tooltip": "Löscht alle gespeicherten Vorschauen von Anfrage-Bodys. Betrifft nur frühere Vorschauen; die Einstellung für die Body-Vorschau bleibt unverändert."
+  },
+  "retention": {
+    "days": "{count} Tag | {count} Tage",
+    "daysAndHours": "{days} {hours}",
+    "hours": "{count} Std. | {count} Std.",
+    "label": "Aufbewahrung: {duration}"
+  },
+  "summary": {
+    "avgDuration": "Durchschnittliche Dauer",
+    "cacheHitFormula": "Lesen / (Eingabe + Lesen + Schreiben): {numerator} / {denominator}",
+    "inputOutput": "Eingabe / Ausgabe",
+    "output": "Ausgabe {value}",
+    "totalCost": "Gesamtkosten",
+    "totalRequests": "Anfragen gesamt"
+  },
+  "title": "Anfragedetails",
+  "total": "{count} Eintrag | {count} Einträge"
+}

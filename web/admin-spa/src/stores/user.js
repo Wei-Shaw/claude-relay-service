@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import axios from 'axios'
 import { showToast } from '@/utils/tools'
 import { APP_CONFIG } from '@/utils/tools'
+import { i18n } from '@/i18n'
 
 const API_BASE = `${APP_CONFIG.apiPrefix}/users`
 
@@ -41,7 +42,7 @@ export const useUserStore = defineStore('user', {
 
           return response.data
         } else {
-          throw new Error(response.data.message || 'Login failed')
+          throw new Error(response.data.message || i18n.global.t('login.user.failed'))
         }
       } catch (error) {
         this.clearAuth()
@@ -203,7 +204,7 @@ export const useUserStore = defineStore('user', {
             const message = error.response.data?.message
             if (message && (message.includes('disabled') || message.includes('Account disabled'))) {
               this.clearAuth()
-              showToast(message, 'error')
+              showToast(i18n.global.t('user.accountDisabled'), 'error')
               // Redirect to login page
               if (window.location.pathname !== '/user-login') {
                 window.location.href = '/user-login'

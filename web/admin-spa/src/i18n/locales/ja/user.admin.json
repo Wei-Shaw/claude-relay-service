@@ -1,0 +1,59 @@
+{
+  "changeRole": {
+    "admin": "管理者",
+    "adminDescription": "ユーザーとシステムを管理するフルアクセス",
+    "current": "現在：{role}",
+    "failed": "ユーザーのロールの更新に失敗しました",
+    "newRole": "新しいロール",
+    "title": "ユーザーのロールを変更",
+    "update": "ロールを更新",
+    "updated": "ユーザーのロールを {role} に更新しました",
+    "updating": "更新中...",
+    "user": "ユーザー",
+    "userDescription": "基本的な権限を持つ一般ユーザー",
+    "warningGrant": "管理者権限を付与すると、このユーザーは他のユーザーとその API キーの管理を含め、システムへのフルアクセス権を持ちます。",
+    "warningRevoke": "管理者権限を外すと、このユーザーは自分の API キーの管理と自分の使用量の統計の閲覧のみに制限されます。",
+    "warningTitle": "ロール変更の注意"
+  },
+  "userUsage": {
+    "active": "有効",
+    "apiKeysUsage": "API キーの使用量",
+    "chartNote": "（Chart.js、D3.js などのライブラリでグラフを組み込めます）",
+    "columns": {
+      "apiKey": "API キー",
+      "cost": "コスト",
+      "lastUsed": "最終使用",
+      "requests": "リクエスト数",
+      "status": "ステータス",
+      "tokens": "トークン"
+    },
+    "dailyTrends": "日別の使用量の推移（期間：{period}）",
+    "disabled": "無効",
+    "in": "入力：{value}",
+    "inputTokens": "入力トークン",
+    "loadFailed": "使用量の統計の読み込みに失敗しました",
+    "loading": "使用量の統計を読み込み中...",
+    "never": "なし",
+    "noData": "使用データがありません",
+    "noDataHint": "このユーザーは選択した期間に API リクエストを行っていません。",
+    "out": "出力：{value}",
+    "outputTokens": "出力トークン",
+    "periodWord": {
+      "day": "日",
+      "month": "月",
+      "quarter": "四半期",
+      "week": "週"
+    },
+    "periods": {
+      "day": "過去 24 時間",
+      "month": "過去 30 日間",
+      "quarter": "過去 90 日間",
+      "week": "過去 7 日間"
+    },
+    "requests": "リクエスト数",
+    "title": "使用量の統計 - {name}",
+    "totalCost": "総コスト",
+    "usageChart": "使用量グラフ",
+    "usageTrend": "使用量の推移"
+  }
+}

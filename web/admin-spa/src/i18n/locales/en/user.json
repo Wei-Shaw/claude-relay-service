@@ -1,0 +1,169 @@
+{
+  "accountDisabled": "Your account has been disabled",
+  "actions": {
+    "done": "Done"
+  },
+  "apiKeys": {
+    "created": "Created: {date}",
+    "delete": "Delete API key",
+    "deleteFailed": "Failed to delete the API key",
+    "deleteMessage": "Delete “{name}”? This action cannot be undone.",
+    "deleted": "API key deleted",
+    "deletedAt": "Deleted: {date}",
+    "empty": "No API keys",
+    "emptyHint": "Get started by creating your first API key.",
+    "expires": "Expires: {date}",
+    "lastUsed": "Last used: {date}",
+    "limitReached": "You have reached the maximum number of API keys ({max}). Please delete an existing key to create a new one.",
+    "loadFailed": "Failed to load API keys",
+    "loading": "Loading API keys...",
+    "neverUsed": "Never used",
+    "noDescription": "No description",
+    "subtitle": "Manage your API keys to access Claude Relay services",
+    "title": "My API keys",
+    "view": "View API key"
+  },
+  "brand": "Claude Relay",
+  "copied": "Copied to clipboard",
+  "copyFailed": "Failed to copy to clipboard",
+  "createKey": {
+    "copied": "API key copied to clipboard",
+    "copyNow": "{important} Copy your API key now. You won't be able to see it again.",
+    "created": "API key created",
+    "creating": "Creating...",
+    "descriptionPlaceholder": "Optional description",
+    "failed": "Failed to create the API key",
+    "important": "Important:",
+    "nameMissing": "API key name is required",
+    "namePlaceholder": "Enter API key name",
+    "nameRequired": "Name *",
+    "submit": "Create API key",
+    "success": "API key created",
+    "title": "Create API key"
+  },
+  "dashboard": {
+    "accountInfo": "Account information",
+    "activeKeys": "Active API keys",
+    "deletedKeys": "Deleted API keys",
+    "displayName": "Display name",
+    "email": "Email",
+    "lastLogin": "Last sign-in",
+    "loggedOut": "Signed out",
+    "logout": "Sign out",
+    "logoutFailed": "Sign-out failed",
+    "memberSince": "Member since",
+    "profileFailed": "Failed to load the user profile",
+    "role": "Role",
+    "subtitle": "Welcome to your Claude Relay dashboard",
+    "tabs": {
+      "apiKeys": "API keys",
+      "overview": "Overview",
+      "tutorial": "Tutorial",
+      "usage": "Usage stats"
+    },
+    "title": "Dashboard overview",
+    "welcome": "Welcome, {name}"
+  },
+  "fields": {
+    "apiKey": "API key",
+    "cost": "Cost",
+    "description": "Description",
+    "inputTokens": "Input tokens",
+    "name": "Name",
+    "outputTokens": "Output tokens",
+    "requests": "Requests",
+    "status": "Status",
+    "totalCost": "Total cost",
+    "totalRequests": "Total requests",
+    "username": "Username"
+  },
+  "management": {
+    "activeUsers": "Active users",
+    "allRoles": "All roles",
+    "allStatus": "All statuses",
+    "changeRole": "Change role",
+    "countOf": "({shown} of {total})",
+    "disable": {
+      "confirm": "Disable",
+      "message": "Disable user “{name}”? They will no longer be able to sign in.",
+      "title": "Disable user"
+    },
+    "disableKeys": {
+      "confirm": "Disable keys",
+      "message": "Disable {count} API key of user “{name}”? They will no longer be able to use the service. | Disable all {count} API keys of user “{name}”? They will no longer be able to use the service.",
+      "title": "Disable all API keys"
+    },
+    "disabled": "User disabled",
+    "empty": "No users found",
+    "enable": {
+      "confirm": "Enable",
+      "message": "Enable user “{name}”?",
+      "title": "Enable user"
+    },
+    "enabled": "User enabled",
+    "failed": {
+      "disableKeys": "Failed to disable the API keys",
+      "toggleStatus": "Failed to change the user status"
+    },
+    "keyCount": "{count} API key | {count} API keys",
+    "keysDisabled": "{count} API key disabled | {count} API keys disabled",
+    "lastLogin": "Last sign-in: {date}",
+    "loadFailed": "Failed to load users",
+    "loading": "Loading users...",
+    "neverLoggedIn": "Never signed in",
+    "noMatch": "No users match your search criteria.",
+    "noUsers": "No users have been created yet.",
+    "searchPlaceholder": "Search users...",
+    "subtitle": "Manage users and their API keys, and view usage statistics",
+    "title": "User management",
+    "totalCost": "{cost} total cost",
+    "totalKeys": "Total API keys",
+    "totalUsers": "Total users",
+    "users": "Users",
+    "viewStats": "View usage stats"
+  },
+  "notAvailable": "N/A",
+  "requests": "{count} request | {count} requests",
+  "roles": {
+    "admin": "Admin",
+    "user": "User"
+  },
+  "status": {
+    "deleted": "Deleted"
+  },
+  "usage": {
+    "byKey": "Usage by API key",
+    "byModel": "Usage by model",
+    "chart": "Usage chart",
+    "chartHint": "Daily usage trends will be shown here",
+    "chartNote": "(Chart integration can be added with Chart.js, D3.js, or a similar library)",
+    "dailyTrend": "Daily usage trend",
+    "empty": "No usage data",
+    "emptyHint": "You haven't made any API requests yet. Create an API key and start using the service to see usage statistics.",
+    "loadFailed": "Failed to load usage statistics",
+    "loading": "Loading usage statistics...",
+    "periods": {
+      "day": "Last 24 hours",
+      "month": "Last 30 days",
+      "quarter": "Last 90 days",
+      "week": "Last 7 days"
+    },
+    "subtitle": "View your API usage statistics and costs",
+    "title": "Usage statistics"
+  },
+  "viewKey": {
+    "created": "Created:",
+    "expires": "Expires:",
+    "fullKeyHint": "The full API key is only shown when it is created or regenerated",
+    "hide": "Hide",
+    "inputTokens": "Input tokens:",
+    "lastUsed": "Last used:",
+    "notAvailable": "Not available",
+    "outputTokens": "Output tokens:",
+    "requests": "Requests:",
+    "show": "Show",
+    "title": "API key details",
+    "totalCost": "Total cost:",
+    "usage": "Usage statistics"
+  }
+}

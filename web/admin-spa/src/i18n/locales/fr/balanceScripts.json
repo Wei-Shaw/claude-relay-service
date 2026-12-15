@@ -1,0 +1,45 @@
+{
+  "apiKey": "Clé d'API",
+  "availableVariables": "Variables disponibles : {variables}",
+  "baseUrl": "URL de requête (baseUrl)",
+  "editor": {
+    "fields": "Champs renvoyés par l'extractor (facultatif) : {fields}",
+    "subtitle": "L'objet renvoyé doit contenir request et extractor ; les variables de modèle sont remplacées",
+    "title": "Code de l'extractor",
+    "usePreset": "Utiliser le modèle d'exemple"
+  },
+  "interval": "Intervalle d'interrogation auto (min)",
+  "listSeparator": ", ",
+  "messages": {
+    "saveFailed": "Échec de l'enregistrement",
+    "saved": "Paramètres enregistrés",
+    "testDone": "Test terminé",
+    "testFailed": "Échec du test"
+  },
+  "reload": "Recharger",
+  "save": "Enregistrer",
+  "subtitle": "Un script personnalisé et des variables de modèle permettent d'interroger n'importe quelle API de solde",
+  "test": {
+    "accountId": "ID du compte",
+    "accountIdPlaceholder": "Identifiant du compte, facultatif",
+    "balance": "Solde : {value}",
+    "error": "Erreur : {value}",
+    "extra": "Paramètres supplémentaires (extra)",
+    "optional": "Facultatif",
+    "plan": "Forfait : {value}",
+    "platform": "Plateforme",
+    "platformPlaceholder": "ex. claude",
+    "quota": "Quota : {value}",
+    "result": "Résultat du test",
+    "showExtractor": "Afficher la sortie de l'extractor",
+    "showResponse": "Afficher la réponse brute",
+    "subtitle": "Renseignez le contexte du compte (facultatif) pour déboguer la sortie de l'extractor",
+    "testing": "Test en cours...",
+    "title": "Tester le script",
+    "unit": "Unité : {value}"
+  },
+  "timeout": "Délai d'expiration (s)",
+  "title": "Paramètres du script de solde",
+  "token": "Jeton (facultatif)",
+  "variables": "Variables de modèle"
+}

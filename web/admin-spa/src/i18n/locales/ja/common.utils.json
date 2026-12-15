@@ -1,0 +1,10 @@
+{
+  "copied": "コピーしました",
+  "copyFailed": "コピーに失敗しました",
+  "relativeTime": {
+    "daysAgo": "{count}日前",
+    "hoursAgo": "{count}時間前",
+    "justNow": "たった今",
+    "minutesAgo": "{count}分前"
+  }
+}

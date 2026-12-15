@@ -1,0 +1,107 @@
+{
+  "createCard": "建立卡片",
+  "createModal": {
+    "count": "批次產生數量",
+    "creating": "建立中...",
+    "note": "備註（選填）",
+    "notePlaceholder": "例如：新年促銷卡",
+    "quotaAmount": "額度數量 (美元)",
+    "timeAmount": "時間數量",
+    "title": "建立額度卡",
+    "type": "卡片類型"
+  },
+  "duration": {
+    "days": "{count} 天",
+    "hours": "{count} 小時",
+    "months": "{count} 個月"
+  },
+  "limits": {
+    "days": "天",
+    "maxExpiry": "最大有效期",
+    "maxQuota": "最大額度",
+    "protection": "兌換上限保護"
+  },
+  "messages": {
+    "bulkDeleteConfirm": "確定刪除選取的 {count} 張卡片？",
+    "bulkDeleted": "已刪除 {count} 張卡片",
+    "configSaved": "設定已儲存",
+    "confirmDelete": "確定刪除",
+    "copiedAll": "已複製所有卡號",
+    "copyFailed": "複製失敗",
+    "createFailed": "建立卡片失敗",
+    "created": "成功建立 {count} 張卡片",
+    "deleteConfirm": "確定刪除卡片 {code}？",
+    "deleteTitle": "刪除卡片",
+    "deleted": "卡片已刪除",
+    "downloaded": "卡片檔案已下載",
+    "revoked": "核銷已撤銷"
+  },
+  "pagination": {
+    "after": "筆",
+    "before": "每頁",
+    "total": "共 {count} 筆紀錄"
+  },
+  "resultModal": {
+    "copyAll": "複製全部",
+    "created": "已建立 {count} 張卡片",
+    "download": "下載 TXT",
+    "title": "建立成功",
+    "warning": "請立即下載或複製卡號，關閉後將無法再次檢視完整卡號清單。"
+  },
+  "revokeModal": {
+    "confirm": "確認撤銷",
+    "reason": "撤銷原因（選填）",
+    "reasonPlaceholder": "請輸入撤銷原因"
+  },
+  "selection": {
+    "bulkDelete": "批次刪除",
+    "clear": "取消選擇",
+    "selected": "已選擇 {count} 張卡片"
+  },
+  "stats": {
+    "redeemed": "已核銷",
+    "revoked": "已撤銷",
+    "total": "總卡片數",
+    "unused": "未使用"
+  },
+  "status": {
+    "active": "有效",
+    "redeemed": "已核銷",
+    "revoked": "已撤銷",
+    "unused": "未使用"
+  },
+  "subtitle": "管理額度卡和時間卡，使用者可核銷以增加額度",
+  "table": {
+    "actions": "操作",
+    "added": "增加額度",
+    "amount": "額度/時間",
+    "apiKey": "API Key",
+    "clickToCopy": "點擊複製",
+    "code": "卡號",
+    "createdAt": "建立時間",
+    "noCards": "暫無卡片資料",
+    "noRedemptions": "暫無核銷紀錄",
+    "redeemedAt": "核銷時間",
+    "redeemedBy": "核銷使用者",
+    "revoke": "撤銷核銷",
+    "status": "狀態",
+    "type": "類型",
+    "user": "使用者"
+  },
+  "tabs": {
+    "cards": "卡片列表",
+    "label": "分頁",
+    "redemptions": "核銷紀錄"
+  },
+  "title": "額度卡管理",
+  "types": {
+    "combo": "組合卡",
+    "quota": "額度卡",
+    "time": "時間卡"
+  },
+  "units": {
+    "days": "天",
+    "hours": "小時",
+    "months": "個月"
+  }
+}

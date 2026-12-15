@@ -3,9 +3,11 @@
     <!-- Header -->
     <div class="sm:flex sm:items-center">
       <div class="sm:flex-auto">
-        <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">User Management</h1>
+        <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">
+          {{ t('user.management.title') }}
+        </h1>
         <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
-          Manage users, their API keys, and view usage statistics
+          {{ t('user.management.subtitle') }}
         </p>
       </div>
       <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
@@ -22,7 +24,7 @@
               stroke-width="2"
             />
           </svg>
-          Refresh
+          {{ t('common.actions.refresh') }}
         </button>
       </div>
     </div>
@@ -50,7 +52,7 @@
             <div class="ml-5 w-0 flex-1">
               <dl>
                 <dt class="truncate text-sm font-medium text-gray-500 dark:text-gray-400">
-                  Total Users
+                  {{ t('user.management.totalUsers') }}
                 </dt>
                 <dd class="text-lg font-medium text-gray-900 dark:text-white">
                   {{ userStats?.totalUsers || 0 }}
@@ -82,7 +84,7 @@
             <div class="ml-5 w-0 flex-1">
               <dl>
                 <dt class="truncate text-sm font-medium text-gray-500 dark:text-gray-400">
-                  Active Users
+                  {{ t('user.management.activeUsers') }}
                 </dt>
                 <dd class="text-lg font-medium text-gray-900 dark:text-white">
                   {{ userStats?.activeUsers || 0 }}
@@ -114,7 +116,7 @@
             <div class="ml-5 w-0 flex-1">
               <dl>
                 <dt class="truncate text-sm font-medium text-gray-500 dark:text-gray-400">
-                  Total API Keys
+                  {{ t('user.management.totalKeys') }}
                 </dt>
                 <dd class="text-lg font-medium text-gray-900 dark:text-white">
                   {{ userStats?.totalApiKeys || 0 }}
@@ -146,10 +148,10 @@
             <div class="ml-5 w-0 flex-1">
               <dl>
                 <dt class="truncate text-sm font-medium text-gray-500 dark:text-gray-400">
-                  Total Cost
+                  {{ t('user.fields.totalCost') }}
                 </dt>
                 <dd class="text-lg font-medium text-gray-900 dark:text-white">
-                  ${{ (userStats?.totalUsage?.totalCost || 0).toFixed(4) }}
+                  {{ cost(userStats?.totalUsage?.totalCost) }}
                 </dd>
               </dl>
             </div>
@@ -184,7 +186,7 @@
                 <input
                   v-model="searchQuery"
                   class="block w-full rounded-md border-gray-300 pl-10 focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white sm:text-sm"
-                  placeholder="Search users..."
+                  :placeholder="t('user.management.searchPlaceholder')"
                   type="search"
                   @input="debouncedSearch"
                 />
@@ -198,9 +200,9 @@
                 class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white sm:text-sm"
                 @change="loadUsers"
               >
-                <option value="">All Roles</option>
-                <option value="user">User</option>
-                <option value="admin">Admin</option>
+                <option value="">{{ t('user.management.allRoles') }}</option>
+                <option value="user">{{ t('user.roles.user') }}</option>
+                <option value="admin">{{ t('user.roles.admin') }}</option>
               </select>
             </div>
 
@@ -211,9 +213,9 @@
                 class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white sm:text-sm"
                 @change="loadUsers"
               >
-                <option value="">All Status</option>
-                <option value="true">Active</option>
-                <option value="false">Disabled</option>
+                <option value="">{{ t('user.management.allStatus') }}</option>
+                <option value="true">{{ t('common.status.enabled') }}</option>
+                <option value="false">{{ t('common.status.disabled') }}</option>
               </select>
             </div>
           </div>
@@ -225,10 +227,10 @@
     <div class="overflow-hidden bg-white shadow dark:bg-gray-800 sm:rounded-md">
       <div class="border-b border-gray-200 px-4 py-5 dark:border-gray-700 sm:px-6">
         <h3 class="text-lg font-medium leading-6 text-gray-900 dark:text-white">
-          Users
-          <span v-if="!loading" class="text-sm text-gray-500 dark:text-gray-400"
-            >({{ filteredUsers.length }} of {{ users.length }})</span
-          >
+          {{ t('user.management.users') }}
+          <span v-if="!loading" class="text-sm text-gray-500 dark:text-gray-400">{{
+            t('user.management.countOf', { shown: filteredUsers.length, total: users.length })
+          }}</span>
         </h3>
       </div>
 
@@ -254,7 +256,9 @@
             fill="currentColor"
           ></path>
         </svg>
-        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Loading users...</p>
+        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+          {{ t('user.management.loading') }}
+        </p>
       </div>
 
       <!-- Users List -->
@@ -299,7 +303,7 @@
                           : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
                       ]"
                     >
-                      {{ user.isActive ? 'Active' : 'Disabled' }}
+                      {{ user.isActive ? t('common.status.enabled') : t('common.status.disabled') }}
                     </span>
                     <span
                       :class="[
@@ -309,7 +313,7 @@
                           : 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
                       ]"
                     >
-                      {{ user.role }}
+                      {{ roleLabel(user.role) }}
                     </span>
                   </div>
                 </div>
@@ -318,18 +322,20 @@
                 >
                   <span>@{{ user.username }}</span>
                   <span v-if="user.email">{{ user.email }}</span>
-                  <span>{{ user.apiKeyCount || 0 }} API keys</span>
-                  <span v-if="user.lastLoginAt"
-                    >Last login: {{ formatDate(user.lastLoginAt) }}</span
-                  >
-                  <span v-else>Never logged in</span>
+                  <span>{{ t('user.management.keyCount', user.apiKeyCount || 0) }}</span>
+                  <span v-if="user.lastLoginAt">{{
+                    t('user.management.lastLogin', { date: formatDate(user.lastLoginAt) })
+                  }}</span>
+                  <span v-else>{{ t('user.management.neverLoggedIn') }}</span>
                 </div>
                 <div
                   v-if="user.totalUsage"
                   class="mt-1 flex items-center space-x-4 text-xs text-gray-400 dark:text-gray-500"
                 >
-                  <span>{{ formatNumber(user.totalUsage.requests || 0) }} requests</span>
-                  <span>${{ (user.totalUsage.totalCost || 0).toFixed(4) }} total cost</span>
+                  <span>{{ requests(user.totalUsage.requests) }}</span>
+                  <span>{{
+                    t('user.management.totalCost', { cost: cost(user.totalUsage.totalCost) })
+                  }}</span>
                 </div>
               </div>
             </div>
@@ -337,7 +343,7 @@
               <!-- View Usage Stats -->
               <button
                 class="inline-flex items-center rounded border border-transparent p-1 text-gray-400 hover:text-blue-600"
-                title="View Usage Stats"
+                :title="t('user.management.viewStats')"
                 @click="viewUserStats(user)"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -354,7 +360,7 @@
               <button
                 class="inline-flex items-center rounded border border-transparent p-1 text-gray-400 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
                 :disabled="user.apiKeyCount === 0"
-                title="Disable All API Keys"
+                :title="t('user.management.disableKeys.title')"
                 @click="disableUserApiKeys(user)"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -375,7 +381,11 @@
                     ? 'text-gray-400 hover:text-red-600'
                     : 'text-gray-400 hover:text-green-600'
                 ]"
-                :title="user.isActive ? 'Disable User' : 'Enable User'"
+                :title="
+                  user.isActive
+                    ? t('user.management.disable.title')
+                    : t('user.management.enable.title')
+                "
                 @click="toggleUserStatus(user)"
               >
                 <svg
@@ -405,7 +415,7 @@
               <!-- Change Role -->
               <button
                 class="inline-flex items-center rounded border border-transparent p-1 text-gray-400 hover:text-purple-600"
-                title="Change Role"
+                :title="t('user.management.changeRole')"
                 @click="changeUserRole(user)"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -437,11 +447,11 @@
             stroke-width="2"
           />
         </svg>
-        <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">No users found</h3>
+        <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">
+          {{ t('user.management.empty') }}
+        </h3>
         <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {{
-            searchQuery ? 'No users match your search criteria.' : 'No users have been created yet.'
-          }}
+          {{ searchQuery ? t('user.management.noMatch') : t('user.management.noUsers') }}
         </p>
       </div>
     </div>
@@ -456,10 +466,10 @@
     <!-- Confirm Modals -->
     <ConfirmModal
       :confirm-class="confirmAction.confirmClass"
-      :confirm-text="confirmAction.confirmText"
-      :message="confirmAction.message"
+      :confirm-text="confirmTexts.confirmText"
+      :message="confirmTexts.message"
       :show="showConfirmModal"
-      :title="confirmAction.title"
+      :title="confirmTexts.title"
       @cancel="showConfirmModal = false"
       @confirm="handleConfirmAction"
     />
@@ -476,13 +486,17 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { cost, requests, roleLabel } from '@/components/user/format'
 
 import * as httpApis from '@/utils/http_apis'
-import { showToast, formatNumber, formatDate } from '@/utils/tools'
+import { showToast, formatDate } from '@/utils/tools'
 import { debounce } from 'lodash-es'
 import UserUsageStatsModal from '@/components/admin/UserUsageStatsModal.vue'
 import ChangeRoleModal from '@/components/admin/ChangeRoleModal.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
+
+const { t } = useI18n()
 
 const loading = ref(true)
 const users = ref([])
@@ -496,12 +510,30 @@ const showConfirmModal = ref(false)
 const showRoleModal = ref(false)
 const selectedUser = ref(null)
 
+// Texts are computed from what was clicked, so they follow a language change
 const confirmAction = ref({
-  title: '',
-  message: '',
-  confirmText: '',
   confirmClass: '',
-  action: null
+  action: null,
+  isActive: false,
+  username: '',
+  keyCount: 0
+})
+
+const confirmTexts = computed(() => {
+  const { action, isActive, username, keyCount } = confirmAction.value
+  if (action === 'disableKeys') {
+    return {
+      title: t('user.management.disableKeys.title'),
+      message: t('user.management.disableKeys.message', { name: username }, keyCount),
+      confirmText: t('user.management.disableKeys.confirm')
+    }
+  }
+  const mode = isActive ? 'disable' : 'enable'
+  return {
+    title: t(`user.management.${mode}.title`),
+    message: t(`user.management.${mode}.message`, { name: username }),
+    confirmText: t(`user.management.${mode}.confirm`)
+  }
 })
 
 const filteredUsers = computed(() => {
@@ -558,7 +590,7 @@ const loadUsers = async () => {
     }
   } catch (error) {
     console.error('Failed to load users:', error)
-    showToast('Failed to load users', 'error')
+    showToast(t('user.management.loadFailed'), 'error')
   } finally {
     loading.value = false
   }
@@ -576,13 +608,11 @@ const viewUserStats = (user) => {
 const toggleUserStatus = (user) => {
   selectedUser.value = user
   confirmAction.value = {
-    title: user.isActive ? 'Disable User' : 'Enable User',
-    message: user.isActive
-      ? `Are you sure you want to disable user "${user.username}"? This will prevent them from logging in.`
-      : `Are you sure you want to enable user "${user.username}"?`,
-    confirmText: user.isActive ? 'Disable' : 'Enable',
     confirmClass: user.isActive ? 'bg-red-600 hover:bg-red-700' : 'bg-green-600 hover:bg-green-700',
-    action: 'toggleStatus'
+    action: 'toggleStatus',
+    isActive: user.isActive,
+    username: user.username,
+    keyCount: user.apiKeyCount
   }
   showConfirmModal.value = true
 }
@@ -592,11 +622,11 @@ const disableUserApiKeys = (user) => {
 
   selectedUser.value = user
   confirmAction.value = {
-    title: 'Disable All API Keys',
-    message: `Are you sure you want to disable all ${user.apiKeyCount} API keys for user "${user.username}"? This will prevent them from using the service.`,
-    confirmText: 'Disable Keys',
     confirmClass: 'bg-red-600 hover:bg-red-700',
-    action: 'disableKeys'
+    action: 'disableKeys',
+    isActive: user.isActive,
+    username: user.username,
+    keyCount: user.apiKeyCount
   }
   showConfirmModal.value = true
 }
@@ -621,19 +651,22 @@ const handleConfirmAction = async () => {
         if (userIndex !== -1) {
           users.value[userIndex].isActive = !user.isActive
         }
-        showToast(`User ${user.isActive ? 'disabled' : 'enabled'} successfully`, 'success')
+        showToast(
+          user.isActive ? t('user.management.disabled') : t('user.management.enabled'),
+          'success'
+        )
       }
     } else if (action === 'disableKeys') {
       const response = await httpApis.disableFrontUserKeysApi(user.id)
 
       if (response.success) {
-        showToast(`Disabled ${response.disabledCount} API keys`, 'success')
+        showToast(t('user.management.keysDisabled', response.disabledCount), 'success')
         await loadUsers() // Refresh to get updated counts
       }
     }
   } catch (error) {
     console.error(`Failed to ${action}:`, error)
-    showToast(`Failed to ${action}`, 'error')
+    showToast(t(`user.management.failed.${action}`), 'error')
   } finally {
     showConfirmModal.value = false
     selectedUser.value = null

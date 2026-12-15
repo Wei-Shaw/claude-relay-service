@@ -1,0 +1,27 @@
+{
+  "admin": {
+    "failed": "Échec de la connexion",
+    "failedCheck": "Échec de la connexion, vérifiez le nom d'utilisateur et le mot de passe",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion...",
+    "subtitle": "Administration",
+    "username": "Nom d'utilisateur",
+    "usernamePlaceholder": "Nom d'utilisateur"
+  },
+  "user": {
+    "adminLink": "Connexion administrateur",
+    "failed": "Échec de la connexion",
+    "missingFields": "Saisissez le nom d'utilisateur et le mot de passe",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion...",
+    "subtitle": "Connectez-vous pour gérer vos clés d'API",
+    "success": "Connexion réussie",
+    "title": "Connexion utilisateur",
+    "username": "Nom d'utilisateur",
+    "usernamePlaceholder": "Nom d'utilisateur"
+  }
+}

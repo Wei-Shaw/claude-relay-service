@@ -1,0 +1,27 @@
+{
+  "admin": {
+    "failed": "Sign-in failed",
+    "failedCheck": "Sign-in failed, please check your username and password",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "subtitle": "Admin",
+    "username": "Username",
+    "usernamePlaceholder": "Enter your username"
+  },
+  "user": {
+    "adminLink": "Admin sign-in",
+    "failed": "Sign-in failed",
+    "missingFields": "Please enter both username and password",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "subtitle": "Sign in to your account to manage your API keys",
+    "success": "Signed in",
+    "title": "User sign-in",
+    "username": "Username",
+    "usernamePlaceholder": "Enter your username"
+  }
+}

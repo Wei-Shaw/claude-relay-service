@@ -39,12 +39,25 @@ export async function openScreen(page, screen, locale = null) {
   await page.goto(auth ? 'login' : path)
   if (auth) {
     // The router guard runs before the session is restored (App onMounted), so a fresh load of
-    // an admin page lands on /login: navigate client-side once the app is up
-    await page.locator('#app #app').waitFor()
-    await page.evaluate((target) => {
-      history.pushState({}, '', target)
-      window.dispatchEvent(new PopStateEvent('popstate', { state: {} }))
-    }, `/admin-next/${path}`)
+    // an admin page lands on /login: navigate client-side once the app is up. vue-router listens
+    // to popstate only after its first navigation, so wait for the login form, then (re)send the
+    // popstate until the form is gone (pushState alone already changes the URL: not a signal)
+    const form = page.locator('#app input[type="password"]')
+    await form.waitFor()
+    const target = `/admin-next/${path}`
+    for (const attempt of [1, 2, 3]) {
+      await page.evaluate((to) => {
+        history.pushState({}, '', to)
+        window.dispatchEvent(new PopStateEvent('popstate', { state: {} }))
+      }, target)
+      try {
+        await form.waitFor({ state: 'detached', timeout: 4000 })
+        break
+      } catch (error) {
+        if (attempt === 3) throw error
+      }
+    }
+    await page.waitForURL((url) => url.pathname === target)
   }
 }
 

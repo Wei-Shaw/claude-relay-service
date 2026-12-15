@@ -1,0 +1,133 @@
+{
+  "capture": {
+    "off": "Raccolta disabilitata",
+    "on": "Raccolta abilitata"
+  },
+  "columns": {
+    "account": "Account",
+    "actions": "Azioni",
+    "apiKey": "Chiave API",
+    "cacheCreate": "Scrittura cache",
+    "cacheHitRate": "Percentuale di hit della cache",
+    "cacheRead": "Lettura cache",
+    "cost": "Costo",
+    "details": "Dettagli",
+    "duration": "Durata",
+    "endpoint": "Endpoint",
+    "input": "Input",
+    "model": "Modello",
+    "output": "Output",
+    "reasoning": "Ragionamento",
+    "time": "Data"
+  },
+  "csv": {
+    "accountType": "Tipo di account",
+    "durationMs": "Durata (ms)",
+    "requestId": "ID richiesta"
+  },
+  "description": {
+    "preview": "Ricerca di ogni richiesta per chiave API, account utilizzato, modello, endpoint, token, costo, durata e snapshot mascherato della richiesta",
+    "summary": "Ricerca di ogni richiesta per chiave API, account utilizzato, modello, endpoint, token, costo, durata e riepilogo della richiesta"
+  },
+  "detail": {
+    "basicInfo": "Informazioni generali",
+    "cacheHitFormula": "lettura / (input + lettura + scrittura)",
+    "copied": "Snapshot della richiesta copiato",
+    "copyFailed": "Copia non riuscita. Copiare manualmente.",
+    "copyJson": "Copia JSON",
+    "costBreakdown": "Ripartizione dei costi",
+    "estimatedCost": "Costo stimato",
+    "fallbackPricing": "prezzo di ripiego",
+    "loadFailed": "Impossibile caricare i dettagli della richiesta",
+    "loadFailedWithError": "Impossibile caricare i dettagli della richiesta: {error}",
+    "longContext": "Richiesta a contesto lungo",
+    "noSnapshot": "Nessuno snapshot del corpo della richiesta salvato",
+    "nonStream": "Richiesta non in streaming",
+    "notFound": "Dettagli della richiesta non trovati",
+    "nothingToCopy": "Nessuno snapshot da copiare",
+    "previewDisabled": "L'anteprima del corpo della richiesta è disabilitata: vengono conservati solo i campi di riepilogo e non viene mostrato alcuno snapshot.",
+    "realCost": "Costo effettivo",
+    "reasoningSource": "Fonte: {source}",
+    "requestId": "ID richiesta: {id}",
+    "snapshot": "Snapshot del corpo della richiesta",
+    "standardContext": "Contesto standard",
+    "stream": "Richiesta in streaming",
+    "time": "Data",
+    "tokens": "Dettaglio token",
+    "total": "Totale",
+    "totalTokens": "Token totali",
+    "unspecified": "Non specificato"
+  },
+  "disabled": {
+    "banner": "La raccolta dei dettagli delle richieste è disabilitata: sono mostrati i record precedenti ancora nel periodo di conservazione; non vengono registrati nuovi dettagli.",
+    "goToSettings": "Vai alle impostazioni",
+    "hint": "Abilitare «Raccolta dettagli richieste» nelle impostazioni di sistema: il servizio inizierà a registrare un riepilogo di ogni nuova richiesta. Le richieste precedenti non vengono recuperate.",
+    "title": "La raccolta dei dettagli delle richieste non è abilitata"
+  },
+  "empty": {
+    "default": "Qui sono mostrate solo le richieste ricevute dopo l'abilitazione della raccolta dei dettagli.",
+    "filtered": "Nessun risultato con i filtri attuali. Provare ad ampliare la ricerca.",
+    "title": "Nessun dettaglio di richiesta"
+  },
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "allAccounts": "Tutti gli account",
+    "allApiKeys": "Tutte le chiavi API",
+    "allEndpoints": "Tutti gli endpoint",
+    "allModels": "Tutti i modelli",
+    "asc": "Meno recenti prima",
+    "desc": "Più recenti prima",
+    "end": "Fine",
+    "export": "Esporta CSV",
+    "keyword": "Cerca ID richiesta / chiave API / account / modello / endpoint",
+    "reset": "Reimposta filtri",
+    "sort": "Ordina per data",
+    "start": "Inizio"
+  },
+  "messages": {
+    "exportFailed": "Esportazione non riuscita: {error}",
+    "exportLimit": "Troppi record da esportare ({exported} su {total} esportati). Restringere i filtri e riprovare.",
+    "exported": "CSV esportato",
+    "loadFailed": "Impossibile caricare i dettagli delle richieste",
+    "loadFailedWithError": "Impossibile caricare i dettagli delle richieste: {error}",
+    "noExport": "Nessun record da esportare",
+    "unknownError": "Errore sconosciuto"
+  },
+  "mobile": {
+    "account": "Account: {value}",
+    "apiKey": "Chiave API: {value}",
+    "cacheCreate": "Scrittura cache: {value}",
+    "cacheRead": "Lettura cache: {value}",
+    "cost": "Costo: {value}",
+    "duration": "Durata: {value}",
+    "hitRate": "Percentuale hit: {value}",
+    "input": "Input: {value}",
+    "output": "Output: {value}",
+    "reasoning": "Ragionamento: {value}"
+  },
+  "purge": {
+    "button": "Elimina anteprime",
+    "checkFailed": "Impossibile verificare le anteprime del corpo delle richieste",
+    "confirm": "{count} dettaglio di richiesta contiene ancora un'anteprima del corpo salvata.\nL'eliminazione rimuove solo le anteprime passate e mantiene i campi di riepilogo.\n\nContinuare? | {count} dettagli di richiesta contengono ancora un'anteprima del corpo salvata.\nL'eliminazione rimuove solo le anteprime passate e mantiene i campi di riepilogo.\n\nContinuare?",
+    "done": "Anteprime eliminate",
+    "failed": "Impossibile eliminare le anteprime del corpo delle richieste",
+    "nothing": "Nessuna anteprima del corpo delle richieste da eliminare",
+    "tooltip": "Elimina tutte le anteprime salvate del corpo delle richieste. Riguarda solo le anteprime passate; l'impostazione dell'anteprima del corpo non cambia."
+  },
+  "retention": {
+    "days": "{count} g | {count} g",
+    "daysAndHours": "{days} {hours}",
+    "hours": "{count} h | {count} h",
+    "label": "Conservazione: {duration}"
+  },
+  "summary": {
+    "avgDuration": "Durata media",
+    "cacheHitFormula": "lettura / (input + lettura + scrittura): {numerator} / {denominator}",
+    "inputOutput": "Input / output",
+    "output": "Output {value}",
+    "totalCost": "Costo totale",
+    "totalRequests": "Richieste totali"
+  },
+  "title": "Dettagli richieste",
+  "total": "{count} record | {count} record"
+}

@@ -1,0 +1,257 @@
+{
+  "aggregated": {
+    "multiOnly": "使用占比僅在多Key查詢時顯示",
+    "otherKeys": "其他 {count} 個Keys",
+    "title": "使用占比"
+  },
+  "allServices": "全部服務",
+  "clickToCopy": "點擊複製",
+  "copied": "已複製",
+  "duration": {
+    "days": "{d}天",
+    "daysHours": "{d}天{h}小時",
+    "hours": "{h}小時",
+    "hoursMinutes": "{h}小時{m}分鐘",
+    "minutes": "{m}分鐘",
+    "seconds": "{s}秒"
+  },
+  "errors": {
+    "allKeysInvalid": "所有 API Key 都無效",
+    "batchFailed": "批次查詢失敗",
+    "batchModelStatsFailed": "載入批次模型統計失敗",
+    "batchStatsFailed": "批次查詢統計資料失敗",
+    "enterKey": "請輸入 API Key",
+    "enterOneValidKey": "請輸入至少一個有效的 API Key",
+    "invalidFormat": "API Key 格式無效：長度應在 10-512 個字元之間",
+    "keyIdFailed": "取得 API Key ID 失敗",
+    "modelStatsFailed": "載入模型統計失敗",
+    "queryFailed": "查詢失敗",
+    "statsFailed": "查詢統計資料失敗",
+    "statsFailedCheckKey": "查詢統計資料失敗，請檢查您的 API Key 是否正確"
+  },
+  "input": {
+    "clear": "清除輸入",
+    "description": "查詢您的 API Key 使用情況和統計資料",
+    "labelMulti": "輸入您的 API Keys（每行一個或用逗號分隔）",
+    "labelSingle": "輸入您的 API Key",
+    "multi": "彙整",
+    "multiModeTitle": "彙整模式",
+    "multiTip": "提示：最多支援同時查詢 30 個 API Keys。使用 Ctrl+Enter 快速查詢。",
+    "placeholderMulti": "請輸入您的 API Keys，支援以下格式：\ncr_xxx\ncr_yyy\n或\ncr_xxx, cr_yyy",
+    "placeholderSingle": "請輸入您的 API Key (cr_...)",
+    "query": "查詢統計",
+    "querying": "查詢中...",
+    "securityMulti": "您的 API Keys 僅用於查詢統計資料，不會被儲存。彙整模式下部分個別資訊將不顯示。",
+    "securitySingle": "您的 API Key 僅用於查詢自己的統計資料，不會被儲存或用於其他用途",
+    "single": "單一",
+    "singleModeTitle": "單一模式",
+    "title": "使用統計查詢"
+  },
+  "limits": {
+    "activeKeys": "開通 Keys",
+    "allClients": "允許所有用戶端",
+    "allModels": "允許所有模型",
+    "clients": "用戶端限制",
+    "concurrency": "並行限制",
+    "dailyCost": "每日費用限制",
+    "details": "詳細限制資訊",
+    "invalidKeys": "{count} 個無效的 API Key",
+    "keysOverview": "API Keys 概況",
+    "models": "模型限制",
+    "orCost": "請求次數和費用限制為\"或\"的關係，任一達到限制即觸發限流",
+    "orTokens": "請求次數和Token使用量為\"或\"的關係，任一達到限制即觸發限流",
+    "perKeyNote": "每個 API Key 有獨立的限制設定，彙整模式下不顯示單個限制設定",
+    "requestsOnly": "僅限制請求次數",
+    "restrictedClients": "限 {count} 種用戶端使用",
+    "restrictedList": "受限模型清單",
+    "restrictedModels": "限制 {count} 個模型",
+    "restrictedNote": "此 API Key 不能存取以上列出的模型",
+    "summary": "彙整統計摘要",
+    "title": "限制設定",
+    "titleAggregated": "限制設定（彙整查詢模式）",
+    "totalCost": "總費用限制",
+    "totalKeys": "總計 Keys",
+    "totalTokens": "總 Tokens",
+    "weekdays": {
+      "1": "週一",
+      "2": "週二",
+      "3": "週三",
+      "4": "週四",
+      "5": "週五",
+      "6": "週六",
+      "7": "週日"
+    },
+    "weeklyClaude": "Claude 模型每週費用限制",
+    "weeklyReset": "每{day} {time} (UTC+8) 重設",
+    "window": "時間視窗限制"
+  },
+  "models": {
+    "billed": "計費",
+    "copied": "模型名稱已複製",
+    "empty": {
+      "alltime": "暫無所有時間模型使用資料",
+      "daily": "暫無今日模型使用資料",
+      "monthly": "暫無本月模型使用資料"
+    },
+    "loading": "載入模型統計資料中...",
+    "title": "模型使用統計",
+    "value": {
+      "cacheCreate": "快取寫入:{value}",
+      "cacheRead": "快取讀取:{value}",
+      "input": "輸入:{value}",
+      "output": "輸出:{value}"
+    }
+  },
+  "officialApi": "官方API",
+  "overview": {
+    "batchSummary": "批次查詢概要",
+    "createdAt": "建立時間",
+    "dedicatedAccount": "專屬帳戶",
+    "dedicatedAccountOf": "{platform} 專屬帳戶",
+    "dedicatedStatus": "專屬帳戶運行狀態",
+    "expired": "已過期",
+    "expiresAfterDays": "首次使用後 {count} 天過期",
+    "expiresAfterHours": "首次使用後 {count} 小時過期",
+    "expiresAt": "到期時間",
+    "inactive": "已停用",
+    "invalidKeys": "無效 Keys 數",
+    "keyCount": "{count} 個",
+    "keyInfo": "API Key 資訊",
+    "liveUpdate": "即時更新",
+    "metrics": {
+      "cost": {
+        "daily": "今日費用",
+        "monthly": "本月費用"
+      },
+      "inputTokens": {
+        "daily": "今日輸入 Token",
+        "monthly": "本月輸入 Token"
+      },
+      "requests": {
+        "daily": "今日請求數",
+        "monthly": "本月請求數"
+      },
+      "tokens": {
+        "daily": "今日Token 數",
+        "monthly": "本月Token 數"
+      }
+    },
+    "name": "名稱",
+    "neverExpires": "永不過期",
+    "noQuotaData": "暫無額度使用資料",
+    "noWindowInfo": "暫無時間視窗資訊",
+    "notActivated": "未開通",
+    "notRateLimited": "未限流",
+    "permissions": "權限",
+    "queriedKeys": "查詢 Keys 數",
+    "quotaWindow": "額度視窗",
+    "rateLimited": "限流中",
+    "rateLimitedFor": "限流中 · 剩餘約 {time}",
+    "remaining": "剩餘 {time}",
+    "resetIn": "重設剩餘 {time}",
+    "serviceRate": "{service}: {rate}x",
+    "serviceRates": "服務倍率",
+    "sessionWindow": "工作階段視窗",
+    "status": "狀態",
+    "statusUnknown": "狀態未知",
+    "topContributors": "Top 3 貢獻占比",
+    "totalCost": "總費用",
+    "totalRequests": "總請求數",
+    "totalTokens": "總 Token 數",
+    "usageOverview": "使用統計概覽",
+    "validKeys": "有效 Keys 數",
+    "weekly": "週限"
+  },
+  "page": {
+    "adminPanel": "管理後台",
+    "notice": {
+      "dontShowAgain": "本次工作階段不再顯示",
+      "ok": "知道了",
+      "title": "通知"
+    },
+    "periodTitle": "統計時間範圍",
+    "subtitle": "API Key 使用統計",
+    "tabs": {
+      "quota": "額度卡",
+      "stats": "統計查詢",
+      "tutorial": "使用教學"
+    },
+    "test": {
+      "availableServices": "目前 Key 可用服務: {services}",
+      "button": "測試",
+      "title": "測試 API"
+    },
+    "userLogin": "使用者登入"
+  },
+  "perMillion": "{price}/M",
+  "period": {
+    "alltime": "全部",
+    "daily": "今日",
+    "monthly": "本月"
+  },
+  "periodLabels": {
+    "alltime": "所有時間",
+    "daily": "今日",
+    "monthly": "本月"
+  },
+  "quota": {
+    "cardNumber": "額度卡卡號",
+    "cardNumberPlaceholder": "請輸入額度卡卡號",
+    "currentKey": "目前 API Key: {name}",
+    "failed": "兌換失敗",
+    "goToKey": "前往輸入 API Key",
+    "history": {
+      "cardTypes": {
+        "combo": "組合卡",
+        "quota": "額度卡",
+        "time": "時間卡"
+      },
+      "empty": "暫無兌換紀錄",
+      "quota": "額度 +{amount}",
+      "revoked": "已撤銷",
+      "time": "有效期 +{amount}"
+    },
+    "historyTab": "兌換紀錄",
+    "needKey": "請先在「統計查詢」頁面輸入您的 API Key",
+    "quotaAdded": "額度增加:",
+    "redeemNow": "立即兌換",
+    "redeemTab": "兌換額度卡",
+    "redeeming": "兌換中...",
+    "success": "兌換成功",
+    "successMessage": "額度卡兌換成功！",
+    "successPartial": "兌換成功（部分截斷）",
+    "timeExtended": "有效期延長:",
+    "units": {
+      "days": "{n}天",
+      "hours": "{n}小時",
+      "months": "{n}個月"
+    }
+  },
+  "requestCount": "{n}次",
+  "services": {
+    "billedCost": "計費費用",
+    "formula": "計費 = 官方費用 × 全域倍率 × Key倍率",
+    "globalRate": "全域 {rate}x",
+    "globalRateTitle": "全域倍率",
+    "keyRate": "Key {rate}x",
+    "keyRateTitle": "Key倍率",
+    "title": "服務費用統計"
+  },
+  "tokens": {
+    "cacheCreate": "快取寫入 Token",
+    "cacheRead": "快取讀取 Token",
+    "input": "輸入 Token",
+    "output": "輸出 Token",
+    "title": "Token 使用分布",
+    "total": {
+      "daily": "今日總計",
+      "monthly": "本月總計"
+    }
+  },
+  "usage": {
+    "cacheCreate": "快取寫入",
+    "cacheRead": "快取讀取",
+    "input": "輸入",
+    "output": "輸出"
+  }
+}

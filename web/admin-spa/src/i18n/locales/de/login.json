@@ -1,0 +1,27 @@
+{
+  "admin": {
+    "failed": "Anmeldung fehlgeschlagen",
+    "failedCheck": "Anmeldung fehlgeschlagen. Bitte prüfen Sie Benutzername und Passwort",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort eingeben",
+    "submit": "Anmelden",
+    "submitting": "Anmeldung...",
+    "subtitle": "Verwaltung",
+    "username": "Benutzername",
+    "usernamePlaceholder": "Benutzername eingeben"
+  },
+  "user": {
+    "adminLink": "Admin-Anmeldung",
+    "failed": "Anmeldung fehlgeschlagen",
+    "missingFields": "Bitte geben Sie Benutzername und Passwort ein",
+    "password": "Passwort",
+    "passwordPlaceholder": "Passwort eingeben",
+    "submit": "Anmelden",
+    "submitting": "Anmeldung...",
+    "subtitle": "Melden Sie sich an, um Ihre API-Schlüssel zu verwalten",
+    "success": "Anmeldung erfolgreich",
+    "title": "Benutzeranmeldung",
+    "username": "Benutzername",
+    "usernamePlaceholder": "Benutzername eingeben"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "path": "user-management",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } },
+    "/users": {
+      "success": true,
+      "users": [
+        {
+          "id": "u1",
+          "username": "alice",
+          "displayName": "Alice",
+          "email": "alice@example.com",
+          "role": "user",
+          "isActive": true,
+          "apiKeyCount": 1,
+          "totalUsage": { "requests": 10, "totalCost": 1.2 }
+        }
+      ]
+    },
+    "/users/stats/overview": {
+      "success": true,
+      "stats": { "totalUsers": 1, "activeUsers": 1, "totalApiKeys": 1, "totalUsage": {} }
+    },
+    "/users/u1/usage-stats": {
+      "success": true,
+      "stats": {
+        "totalRequests": 10,
+        "totalInputTokens": 12000,
+        "totalOutputTokens": 3400,
+        "totalCost": 1.2
+      }
+    },
+    "/users/u1": {
+      "success": true,
+      "user": {
+        "apiKeys": [
+          {
+            "id": "k1",
+            "name": "alice-key",
+            "keyPreview": "cr_ab12…",
+            "isActive": true,
+            "usage": { "requests": 10, "inputTokens": 12000, "outputTokens": 3400, "totalCost": 1.2 },
+            "lastUsedAt": "2026-12-10T08:30:00.000Z"
+          }
+        ]
+      }
+    }
+  }
+}

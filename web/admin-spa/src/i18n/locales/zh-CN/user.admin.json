@@ -1,0 +1,59 @@
+{
+  "changeRole": {
+    "admin": "管理员",
+    "adminDescription": "可完整管理用户和系统",
+    "current": "当前：{role}",
+    "failed": "更新用户角色失败",
+    "newRole": "新角色",
+    "title": "修改用户角色",
+    "update": "更新角色",
+    "updated": "用户角色已更新为 {role}",
+    "updating": "更新中...",
+    "user": "用户",
+    "userDescription": "具有基本权限的普通用户",
+    "warningGrant": "授予管理员权限后，该用户将拥有系统的完整访问权限，包括管理其他用户及其 API Key。",
+    "warningRevoke": "移除管理员权限后，该用户只能管理自己的 API Key 并查看自己的使用统计。",
+    "warningTitle": "角色变更提醒"
+  },
+  "userUsage": {
+    "active": "启用",
+    "apiKeysUsage": "API Key 使用情况",
+    "chartNote": "（可使用 Chart.js、D3.js 或类似的库集成图表）",
+    "columns": {
+      "apiKey": "API Key",
+      "cost": "费用",
+      "lastUsed": "最后使用",
+      "requests": "请求数",
+      "status": "状态",
+      "tokens": "Token"
+    },
+    "dailyTrends": "每日使用趋势（周期：{period}）",
+    "disabled": "禁用",
+    "in": "输入：{value}",
+    "inputTokens": "输入 Token",
+    "loadFailed": "加载使用统计失败",
+    "loading": "正在加载使用统计...",
+    "never": "从未使用",
+    "noData": "暂无使用数据",
+    "noDataHint": "该用户在所选时间段内没有任何 API 请求。",
+    "out": "输出：{value}",
+    "outputTokens": "输出 Token",
+    "periodWord": {
+      "day": "日",
+      "month": "月",
+      "quarter": "季度",
+      "week": "周"
+    },
+    "periods": {
+      "day": "最近 24 小时",
+      "month": "最近 30 天",
+      "quarter": "最近 90 天",
+      "week": "最近 7 天"
+    },
+    "requests": "请求数",
+    "title": "使用统计 - {name}",
+    "totalCost": "总费用",
+    "usageChart": "使用图表",
+    "usageTrend": "使用趋势"
+  }
+}
