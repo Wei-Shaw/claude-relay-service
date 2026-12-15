@@ -1,0 +1,300 @@
+{
+  "actions": {
+    "details": "詳情",
+    "disable": "停用",
+    "editExpiry": "編輯到期時間",
+    "enable": "啟用",
+    "models": "模型",
+    "permanentDelete": "徹底刪除",
+    "renew": "續期",
+    "restore": "恢復",
+    "viewDetails": "檢視詳情",
+    "viewDetailsTitle": "檢視詳細統計"
+  },
+  "binding": {
+    "apiDedicated": "🔒 API專屬-{name}",
+    "consoleMissing": "⚠️ Console帳戶不存在",
+    "dedicated": "🔒 專屬-{name}",
+    "group": "群組-{name}",
+    "missing": "⚠️ {name} (帳戶不存在)",
+    "unknownAccount": "未知帳戶"
+  },
+  "columns": {
+    "account": "所屬帳戶",
+    "actions": "操作",
+    "cost": "費用",
+    "createdAt": "建立時間",
+    "creator": "建立者",
+    "deletedAt": "刪除時間",
+    "deletedBy": "刪除者",
+    "expiresAt": "到期時間",
+    "indexUpdating": "索引更新中",
+    "lastUsed": "最後使用",
+    "limits": "限制",
+    "name": "名稱",
+    "requests": "請求數",
+    "status": "狀態",
+    "tags": "標籤",
+    "tokens": "Token"
+  },
+  "confirm": {
+    "batchDelete": {
+      "message": "確定要刪除選取的 {count} 個 API Key 嗎？此操作不可恢復。",
+      "title": "批次刪除 API Keys"
+    },
+    "clearAll": {
+      "confirm": "確定清空全部",
+      "message": "確定要徹底刪除全部 {count} 個已刪除的 API Keys 嗎？此操作不可恢復，所有相關資料將被永久刪除。",
+      "title": "清空所有已刪除的 API Keys"
+    },
+    "delete": {
+      "confirm": "確定刪除",
+      "message": "確定要刪除這個 API Key 嗎？此操作不可恢復。",
+      "title": "刪除 API Key"
+    },
+    "disable": {
+      "confirm": "確定停用",
+      "message": "確定要停用 API Key \"{name}\" 嗎？停用後所有使用此 Key 的請求將返回 401 錯誤。",
+      "title": "停用 API Key"
+    },
+    "permanentDelete": {
+      "confirm": "確定徹底刪除",
+      "message": "確定要徹底刪除這個 API Key 嗎？此操作不可恢復，所有相關資料將被永久刪除。",
+      "title": "徹底刪除 API Key"
+    },
+    "restore": {
+      "confirm": "確定恢復",
+      "message": "確定要恢復這個 API Key 嗎？恢復後可以重新使用。",
+      "title": "恢復 API Key"
+    }
+  },
+  "costSort": {
+    "calculating": "正在計算費用排序，可能需要幾秒鐘...",
+    "customHint": "點擊按費用排序（即時計算，可能需要幾秒鐘）",
+    "fallback": "目前時間範圍的費用排序索引未就緒，已切換到預設排序",
+    "notInitialized": "費用排序索引未初始化",
+    "ready": "點擊按費用排序（索引更新於: {time}）",
+    "unknown": "費用排序索引狀態未知",
+    "updating": "費用排序索引正在更新中...",
+    "updatingRetry": "費用排序索引正在更新中，請稍後重試"
+  },
+  "deleted": {
+    "admin": "管理員",
+    "clearAll": "清空所有已刪除 ({count})",
+    "empty": "暫無已刪除的 API Keys",
+    "emptyHint": "已刪除的 API Keys 會出現在這裡",
+    "loading": "正在載入已刪除的 API Keys...",
+    "permanentDeleteTitle": "徹底刪除 API Key",
+    "restoreTitle": "恢復 API Key"
+  },
+  "export": {
+    "allServices": "全部服務",
+    "columns": {
+      "activated": "已開通",
+      "activatedAt": "開通時間",
+      "activationDays": "開通期限",
+      "activationUnit": "開通單位",
+      "allowedClients": "允許的用戶端",
+      "apiKey": "API金鑰",
+      "azureOpenaiAccount": "Azure OpenAI專屬帳戶",
+      "bedrockAccount": "Bedrock專屬帳戶",
+      "claudeAccount": "Claude專屬帳戶",
+      "claudeConsoleAccount": "Claude控制台帳戶",
+      "clientRestriction": "啟用用戶端限制",
+      "concurrencyLimit": "並行限制",
+      "cost": "總費用($)",
+      "createdAt": "建立時間",
+      "createdBy": "建立者",
+      "dailyCostLimit": "日費用限制($)",
+      "description": "描述",
+      "droidAccount": "Droid專屬帳戶",
+      "expirationMode": "過期模式",
+      "expiresAt": "到期時間",
+      "geminiAccount": "Gemini專屬帳戶",
+      "grokAccount": "Grok專屬帳戶",
+      "inputTokens": "輸入Token",
+      "lastUsedAccount": "最後使用帳戶",
+      "lastUsedAt": "最後使用時間",
+      "lastUsedType": "最後使用類型",
+      "modelRestriction": "啟用模型限制",
+      "name": "名稱",
+      "openaiAccount": "OpenAI專屬帳戶",
+      "outputTokens": "輸出Token",
+      "permissions": "服務權限",
+      "rateLimitRequests": "速率請求限制",
+      "rateLimitWindow": "速率視窗(分鐘)",
+      "requests": "請求總數",
+      "restrictedModels": "限制的模型",
+      "status": "狀態",
+      "tags": "標籤",
+      "tokenLimit": "Token 限制",
+      "tokens": "Token數",
+      "totalCostLimit": "總費用限制($)",
+      "userId": "使用者ID",
+      "username": "使用者名稱"
+    },
+    "customRange": "自訂時間",
+    "expirationModes": {
+      "activation": "首次使用後開通",
+      "fixed": "固定時間"
+    },
+    "failed": "匯出失敗，請重試",
+    "fileName": "API_Keys_用量統計_{range}_{timestamp}.xlsx",
+    "modelColumns": {
+      "cost": "費用($)",
+      "inputTokens": "輸入Token",
+      "outputTokens": "輸出Token",
+      "requests": "請求數",
+      "tokens": "Token"
+    },
+    "none": "無",
+    "sheetName": "用量統計",
+    "success": "成功匯出 {count} 筆API Key用量資料",
+    "units": {
+      "days": "天",
+      "hours": "小時"
+    }
+  },
+  "filters": {
+    "allModels": "所有模型",
+    "allTags": "所有標籤",
+    "endDate": "結束日期",
+    "rangeSeparator": "至",
+    "searchAccount": "搜尋所屬帳戶...",
+    "searchModes": {
+      "apiKey": "按Key名稱",
+      "bindingAccount": "按所屬帳戶"
+    },
+    "searchName": "搜尋名稱...",
+    "searchNameOrOwner": "搜尋名稱或擁有者...",
+    "searchType": "選擇搜尋類型",
+    "startDate": "開始日期",
+    "timeRange": "選擇時間範圍"
+  },
+  "lastUsage": {
+    "deleted": "已刪除",
+    "other": "其他",
+    "unknown": "未知帳戶"
+  },
+  "limits": {
+    "daily": "每日限額",
+    "total": "總費用限制",
+    "unlimited": "無限制",
+    "weeklyClaude": "Claude 週限額",
+    "window": "視窗費用",
+    "windowMinutes": "{count}分鐘視窗",
+    "windowNotStarted": "未開始"
+  },
+  "list": {
+    "empty": "暫無 API Keys",
+    "emptyHint": "點擊上方按鈕建立您的第一個 API Key",
+    "loading": "正在載入 API Keys..."
+  },
+  "mobile": {
+    "account": "帳戶",
+    "cumulative": "累計統計",
+    "requests": "請求",
+    "todayUsage": "今日使用"
+  },
+  "modelStats": {
+    "cacheCreate": "快取寫入:",
+    "cacheRead": "快取讀取:",
+    "cost": "費用:",
+    "count": "{count} 個模型",
+    "empty": "暫無模型使用資料",
+    "emptyHint": "嘗試調整時間範圍或點擊重新整理重新載入資料",
+    "input": "輸入:",
+    "loading": "載入模型統計...",
+    "output": "輸出:",
+    "presets": {
+      "30days": "30天",
+      "7days": "7天",
+      "custom": "自訂",
+      "today": "今日"
+    },
+    "requests": "{count} 次請求",
+    "resetTitle": "重設篩選條件並重新整理",
+    "summary": "總計統計",
+    "title": "模型使用分佈",
+    "totalRequests": "總請求:",
+    "totalTokens": "總Token:"
+  },
+  "pagination": {
+    "perPage": "每頁顯示",
+    "perPageUnit": "筆",
+    "total": "共 {count} 筆紀錄"
+  },
+  "relative": {
+    "daysAgo": "{count} 天前",
+    "hoursAgo": "{count} 小時前",
+    "justNow": "剛剛",
+    "minutesAgo": "{count} 分鐘前"
+  },
+  "subtitle": "管理和監控您的 API 金鑰",
+  "table": {
+    "clickToCopy": "點擊複製",
+    "expired": "已過期",
+    "neverExpires": "永不過期",
+    "neverUsed": "從未使用",
+    "noTags": "無標籤",
+    "noUsageAccount": "暫無使用帳戶",
+    "notActivatedDays": "未開通 ( {count}天)",
+    "notActivatedHours": "未開通 ( {count}小時)",
+    "requestsUnit": "次",
+    "sharedPool": "共用池",
+    "stopped": "已停用",
+    "useSharedPool": "使用共用池"
+  },
+  "tabs": {
+    "active": "活躍 API Keys",
+    "deleted": "已刪除 API Keys",
+    "label": "分頁"
+  },
+  "timeRange": {
+    "30days": "最近30天",
+    "7days": "最近7天",
+    "all": "全部時間",
+    "custom": "自訂範圍",
+    "today": "今日"
+  },
+  "title": "API Keys 管理",
+  "toast": {
+    "activated": "API Key已開通",
+    "batchAllFailed": "所有 API Keys 刪除失敗",
+    "batchDeleteFailed": "批次刪除失敗",
+    "batchDeleted": "成功刪除 {count} 個 API Keys",
+    "batchPartialFailed": "{count} 個刪除失敗:\n{errors}",
+    "clearFailed": "清空失敗",
+    "clearPartialFailed": "{count} 個清空失敗",
+    "cleared": "已清空所有已刪除的 API Keys",
+    "deleteFailed": "刪除失敗",
+    "deleted": "API Key 已刪除",
+    "disabled": "API Key 已停用",
+    "enabled": "API Key 已啟用",
+    "expiryUpdated": "到期時間已更新",
+    "filtersReset": "已重設篩選條件並重新整理資料",
+    "loadDeletedFailed": "載入已刪除的 API Keys 失敗",
+    "loadFailed": "載入 API Keys 失敗",
+    "modelStatsFailed": "載入模型統計失敗",
+    "nothingToClear": "沒有需要清空的 API Keys",
+    "operationFailed": "操作失敗",
+    "permanentDeleteFailed": "徹底刪除失敗",
+    "permanentlyDeleted": "API Key 已徹底刪除",
+    "renewed": "API Key 續期成功",
+    "restoreFailed": "恢復失敗",
+    "restored": "API Key 已成功恢復",
+    "selectToDelete": "請先選擇要刪除的 API Keys",
+    "selectToEdit": "請先選擇要編輯的 API Keys",
+    "updateFailed": "更新失敗",
+    "updated": "API Key 更新成功"
+  },
+  "toolbar": {
+    "cancelSelect": "取消選擇",
+    "create": "建立新 Key",
+    "deleteSelected": "刪除選取 ({count})",
+    "editSelected": "編輯選取 ({count})",
+    "export": "匯出資料",
+    "manageTags": "管理標籤",
+    "select": "選擇"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "back": "← 戻る",
+  "columns": {
+    "account": "アカウント",
+    "cache": "キャッシュ（書込/読取）",
+    "cost": "コスト",
+    "input": "入力",
+    "model": "モデル",
+    "output": "出力",
+    "time": "日時"
+  },
+  "csv": {
+    "account": "アカウント",
+    "cacheCreateTokens": "キャッシュ書き込みトークン",
+    "cacheReadTokens": "キャッシュ読み取りトークン",
+    "channel": "チャネル",
+    "cost": "コスト",
+    "inputTokens": "入力トークン",
+    "model": "モデル",
+    "outputTokens": "出力トークン",
+    "time": "日時",
+    "totalTokens": "合計トークン"
+  },
+  "empty": "記録がありません",
+  "exportCsv": "CSV をエクスポート",
+  "filters": {
+    "accountOption": "{name}（{type}）",
+    "allAccounts": "すべてのアカウント",
+    "endTime": "終了日時",
+    "sort": "並べ替え",
+    "startTime": "開始日時",
+    "timeAsc": "古い順",
+    "timeDesc": "新しい順"
+  },
+  "keyId": "ID: {id}",
+  "mobile": {
+    "cache": "キャッシュ書込/読取：{create} / {read}",
+    "cost": "コスト：{value}",
+    "input": "入力：{value}",
+    "model": "モデル：{model}",
+    "output": "出力：{value}",
+    "totalTokens": "合計トークン：{value}"
+  },
+  "recentHint": "直近 {count} 件を表示",
+  "summary": {
+    "avgCost": "リクエストあたりの平均コスト",
+    "totalCost": "合計コスト",
+    "totalRequests": "合計リクエスト",
+    "totalTokens": "合計トークン"
+  },
+  "title": "API キーのリクエスト履歴",
+  "toast": {
+    "exportFailed": "エクスポートに失敗しました：{error}",
+    "exported": "CSV をエクスポートしました",
+    "loadFailed": "リクエスト履歴の読み込みに失敗しました：{error}",
+    "nothingToExport": "エクスポートできる記録がありません",
+    "unknownError": "不明なエラー"
+  },
+  "unknownAccount": "不明なアカウント",
+  "unknownChannel": "不明なチャネル"
+}

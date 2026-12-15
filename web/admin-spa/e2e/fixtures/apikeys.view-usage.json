@@ -1,0 +1,94 @@
+{
+  "path": "api-keys/key-1/usage-records",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service",
+        "ldapEnabled": true
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/api-keys/key-1/usage-records": {
+      "success": true,
+      "data": {
+        "records": [
+          {
+            "timestamp": "2026-12-12T09:15:00+08:00",
+            "model": "claude-sonnet-4-5-20250929",
+            "accountName": "Claude Main",
+            "accountTypeName": "Claude",
+            "inputTokens": 1200,
+            "outputTokens": 340,
+            "cacheCreateTokens": 0,
+            "cacheReadTokens": 0,
+            "totalTokens": 1540,
+            "cost": 0.0123
+          },
+          {
+            "timestamp": "2026-12-12T08:15:00+08:00",
+            "model": "claude-haiku-4-5",
+            "accountName": null,
+            "accountTypeName": null,
+            "inputTokens": 2400,
+            "outputTokens": 680,
+            "cacheCreateTokens": 100,
+            "cacheReadTokens": 2000,
+            "totalTokens": 5180,
+            "cost": 2.5
+          },
+          {
+            "timestamp": "2026-12-12T07:15:00+08:00",
+            "model": "claude-opus-4-1",
+            "accountName": "Droid One",
+            "accountTypeName": "Droid",
+            "inputTokens": 3600,
+            "outputTokens": 1020,
+            "cacheCreateTokens": 200,
+            "cacheReadTokens": 4000,
+            "totalTokens": 8820,
+            "cost": 0.0004
+          }
+        ],
+        "pagination": {
+          "currentPage": 1,
+          "pageSize": 50,
+          "totalRecords": 3,
+          "totalPages": 1
+        },
+        "filters": {
+          "sortOrder": "desc"
+        },
+        "summary": {
+          "totalRequests": 3,
+          "totalTokens": 10920,
+          "totalCost": 2.5127,
+          "avgCost": 0.8376
+        },
+        "apiKeyInfo": {
+          "id": "key-1",
+          "name": "prod-backend"
+        },
+        "availableFilters": {
+          "models": [
+            "claude-sonnet-4-5-20250929",
+            "claude-haiku-4-5"
+          ],
+          "accounts": [
+            {
+              "id": "acc-claude-1",
+              "name": "Claude Main",
+              "accountTypeName": "Claude"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

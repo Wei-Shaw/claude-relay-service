@@ -1,0 +1,61 @@
+{
+  "back": "← Retour",
+  "columns": {
+    "account": "Compte",
+    "cache": "Cache (écr./lect.)",
+    "cost": "Coût",
+    "input": "Entrée",
+    "model": "Modèle",
+    "output": "Sortie",
+    "time": "Date"
+  },
+  "csv": {
+    "account": "Compte",
+    "cacheCreateTokens": "Jetons d'écriture du cache",
+    "cacheReadTokens": "Jetons de lecture du cache",
+    "channel": "Canal",
+    "cost": "Coût",
+    "inputTokens": "Jetons d'entrée",
+    "model": "Modèle",
+    "outputTokens": "Jetons de sortie",
+    "time": "Date",
+    "totalTokens": "Total des jetons"
+  },
+  "empty": "Aucun enregistrement",
+  "exportCsv": "Exporter en CSV",
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "allAccounts": "Tous les comptes",
+    "endTime": "Date de fin",
+    "sort": "Tri",
+    "startTime": "Date de début",
+    "timeAsc": "Plus anciennes",
+    "timeDesc": "Plus récentes"
+  },
+  "keyId": "ID : {id}",
+  "mobile": {
+    "cache": "Cache écr./lect. : {create} / {read}",
+    "cost": "Coût : {value}",
+    "input": "Entrée : {value}",
+    "model": "Modèle : {model}",
+    "output": "Sortie : {value}",
+    "totalTokens": "Total des jetons : {value}"
+  },
+  "recentHint": "Affichage des {count} derniers enregistrements",
+  "summary": {
+    "avgCost": "Coût moyen par requête",
+    "totalCost": "Coût total",
+    "totalRequests": "Total des requêtes",
+    "totalTokens": "Total des jetons"
+  },
+  "title": "Chronologie des requêtes de la clé d'API",
+  "toast": {
+    "exportFailed": "Échec de l'exportation : {error}",
+    "exported": "CSV exporté",
+    "loadFailed": "Échec du chargement de l'historique des requêtes : {error}",
+    "nothingToExport": "Aucun enregistrement à exporter",
+    "unknownError": "Erreur inconnue"
+  },
+  "unknownAccount": "Compte inconnu",
+  "unknownChannel": "Canal inconnu"
+}

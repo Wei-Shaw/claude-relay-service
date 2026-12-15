@@ -18,9 +18,15 @@
               <i class="fas fa-clock text-white" />
             </div>
             <div>
-              <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">修改过期时间</h3>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">
+                {{ t('apikeys.components.expiry.title') }}
+              </h3>
               <p class="text-sm text-gray-600 dark:text-gray-400">
-                为 "{{ apiKey.name || 'API Key' }}" 设置新的过期时间
+                {{
+                  t('apikeys.components.expiry.subtitle', {
+                    name: apiKey.name || t('apikeys.components.newKey.apiKey')
+                  })
+                }}
               </p>
             </div>
           </div>
@@ -39,16 +45,16 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <p class="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">当前状态</p>
+                <p class="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">
+                  {{ t('apikeys.components.expiry.currentStatus') }}
+                </p>
                 <p class="text-sm font-semibold text-gray-800 dark:text-gray-200">
                   <!-- 未激活状态 -->
                   <template v-if="apiKey.expirationMode === 'activation' && !apiKey.isActivated">
                     <i class="fas fa-pause-circle mr-1 text-blue-500" />
-                    未激活
+                    {{ t('apikeys.components.form.notActivated') }}
                     <span class="ml-2 text-xs font-normal text-gray-600">
-                      (激活后
-                      {{ apiKey.activationDays || (apiKey.activationUnit === 'hours' ? 24 : 30) }}
-                      {{ apiKey.activationUnit === 'hours' ? '小时' : '天' }}过期)
+                      {{ t('apikeys.components.expiry.expiresAfterActivation', { period }) }}
                     </span>
                   </template>
                   <!-- 已设置过期时间 -->
@@ -65,7 +71,7 @@
                   <!-- 永不过期 -->
                   <template v-else>
                     <i class="fas fa-infinity mr-1 text-gray-500" />
-                    永不过期
+                    {{ t('apikeys.components.form.neverExpires') }}
                   </template>
                 </p>
               </div>
@@ -91,23 +97,19 @@
               @click="handleActivateNow"
             >
               <i class="fas fa-rocket mr-2" />
-              立即激活 (激活后
-              {{ apiKey.activationDays || (apiKey.activationUnit === 'hours' ? 24 : 30) }}
-              {{ apiKey.activationUnit === 'hours' ? '小时' : '天' }}过期)
+              {{ t('apikeys.components.expiry.activateNow', { period }) }}
             </button>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
               <i class="fas fa-info-circle mr-1" />
-              点击立即激活此 API Key，激活后将在
-              {{ apiKey.activationDays || (apiKey.activationUnit === 'hours' ? 24 : 30) }}
-              {{ apiKey.activationUnit === 'hours' ? '小时' : '天' }}后过期
+              {{ t('apikeys.components.expiry.activateHint', { period }) }}
             </p>
           </div>
 
           <!-- 快捷选项 -->
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >选择新的期限</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.expiry.chooseDuration')
+            }}</label>
             <div class="mb-3 grid grid-cols-3 gap-2">
               <button
                 v-for="option in quickOptions"
@@ -132,16 +134,16 @@
                 @click="selectQuickOption('custom')"
               >
                 <i class="fas fa-calendar-alt mr-1" />
-                自定义
+                {{ t('apikeys.components.expiry.custom') }}
               </button>
             </div>
           </div>
 
           <!-- 自定义日期选择 -->
           <div v-if="localForm.expireDuration === 'custom'" class="animate-fadeIn">
-            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >选择日期和时间</label
-            >
+            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.expiry.chooseDateTime')
+            }}</label>
             <input
               v-model="localForm.customExpireDate"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
@@ -150,7 +152,7 @@
               @change="updateCustomExpiryPreview"
             />
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              选择一个未来的日期和时间作为过期时间
+              {{ t('apikeys.components.expiry.chooseDateTimeHint') }}
             </p>
           </div>
 
@@ -163,7 +165,7 @@
               <div>
                 <p class="mb-1 text-xs font-medium text-blue-700 dark:text-blue-400">
                   <i class="fas fa-arrow-right mr-1" />
-                  新的过期时间
+                  {{ t('apikeys.components.expiry.newExpiry') }}
                 </p>
                 <p class="text-sm font-semibold text-blue-900 dark:text-blue-200">
                   <template v-if="localForm.expiresAt">
@@ -178,7 +180,7 @@
                   </template>
                   <template v-else>
                     <i class="fas fa-infinity mr-1" />
-                    永不过期
+                    {{ t('apikeys.components.form.neverExpires') }}
                   </template>
                 </p>
               </div>
@@ -196,7 +198,7 @@
               class="flex-1 rounded-lg bg-gray-100 px-4 py-2.5 font-semibold text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
               @click="$emit('close')"
             >
-              取消
+              {{ t('common.actions.cancel') }}
             </button>
             <button
               class="btn btn-primary flex-1 px-4 py-2.5 font-semibold"
@@ -205,7 +207,7 @@
             >
               <div v-if="saving" class="loading-spinner mr-2" />
               <i v-else class="fas fa-save mr-2" />
-              {{ saving ? '保存中...' : '保存更改' }}
+              {{ saving ? t('common.saving') : t('apikeys.components.expiry.saveChanges') }}
             </button>
           </div>
         </div>
@@ -228,7 +230,10 @@
 
 <script setup>
 import { ref, reactive, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
+
+const { t, d } = useI18n()
 
 const props = defineProps({
   show: {
@@ -250,17 +255,15 @@ const showConfirmModal = ref(false)
 const confirmModalConfig = ref({
   title: '',
   message: '',
-  type: 'primary',
-  confirmText: '确认',
-  cancelText: '取消'
+  type: 'primary'
 })
 const confirmResolve = ref(null)
 
 const showConfirm = (
   title,
   message,
-  confirmText = '确认',
-  cancelText = '取消',
+  confirmText = t('common.actions.confirm'),
+  cancelText = t('common.actions.cancel'),
   type = 'primary'
 ) => {
   return new Promise((resolve) => {
@@ -286,16 +289,22 @@ const localForm = reactive({
 })
 
 // 快捷选项
-const quickOptions = [
-  { value: '', label: '永不过期' },
-  { value: '1d', label: '1 天' },
-  { value: '7d', label: '7 天' },
-  { value: '30d', label: '30 天' },
-  { value: '90d', label: '90 天' },
-  { value: '180d', label: '180 天' },
-  { value: '365d', label: '1 年' },
-  { value: '730d', label: '2 年' }
-]
+const quickOptions = computed(() => [
+  { value: '', label: t('apikeys.components.form.neverExpires') },
+  ...[1, 7, 30, 90, 180].map((days) => ({
+    value: `${days}d`,
+    label: t('apikeys.components.expiry.daysOption', days)
+  })),
+  { value: '365d', label: t('apikeys.components.expiry.yearsOption', 1) },
+  { value: '730d', label: t('apikeys.components.expiry.yearsOption', 2) }
+])
+
+// Activation period of a key not yet activated ("30 天", "24 小时")
+const period = computed(() => {
+  const hours = props.apiKey.activationUnit === 'hours'
+  const count = props.apiKey.activationDays || (hours ? 24 : 30)
+  return t(`apikeys.components.expiry.${hours ? 'hoursCount' : 'daysCount'}`, count)
+})
 
 // 计算最小日期时间
 const minDateTime = computed(() => {
@@ -389,13 +398,16 @@ const updateCustomExpiryPreview = () => {
 const formatExpireDate = (dateString) => {
   if (!dateString) return ''
   const date = new Date(dateString)
-  return date.toLocaleString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit'
-  })
+  if (Number.isNaN(date.getTime())) {
+    return date.toLocaleString('zh-CN', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
+  }
+  return d(date, { key: 'long', second: undefined })
 }
 
 // 检查是否已过期
@@ -415,22 +427,22 @@ const getExpiryStatus = (expiresAt) => {
 
   if (diffMs < 0) {
     return {
-      text: '已过期',
+      text: t('apikeys.components.expiry.expired'),
       class: 'text-red-600'
     }
   } else if (diffDays <= 7) {
     return {
-      text: `${diffDays} 天后过期`,
+      text: t('apikeys.components.expiry.expiresInDays', diffDays),
       class: 'text-orange-600'
     }
   } else if (diffDays <= 30) {
     return {
-      text: `${diffDays} 天后过期`,
+      text: t('apikeys.components.expiry.expiresInDays', diffDays),
       class: 'text-yellow-600'
     }
   } else {
     return {
-      text: `${Math.ceil(diffDays / 30)} 个月后过期`,
+      text: t('apikeys.components.expiry.expiresInMonths', Math.ceil(diffDays / 30)),
       class: 'text-green-600'
     }
   }
@@ -448,10 +460,10 @@ const handleSave = () => {
 // 立即激活
 const handleActivateNow = async () => {
   const confirmed = await showConfirm(
-    '激活 API Key',
-    `确定要立即激活此 API Key 吗？激活后将在 ${props.apiKey.activationDays || (props.apiKey.activationUnit === 'hours' ? 24 : 30)} ${props.apiKey.activationUnit === 'hours' ? '小时' : '天'}后自动过期。`,
-    '确定激活',
-    '取消',
+    t('apikeys.components.expiry.activateTitle'),
+    t('apikeys.components.expiry.activateMessage', { period: period.value }),
+    t('apikeys.components.expiry.confirmActivate'),
+    t('common.actions.cancel'),
     'warning'
   )
 

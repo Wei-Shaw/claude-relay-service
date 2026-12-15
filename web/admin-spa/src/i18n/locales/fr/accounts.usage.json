@@ -1,0 +1,65 @@
+{
+  "back": "← Retour",
+  "card": {
+    "cache": "Cache écr./lect. : {create} / {read}",
+    "cost": "Coût : {value}",
+    "input": "Entrée : {value}",
+    "model": "Modèle : {value}",
+    "output": "Sortie : {value}",
+    "totalTokens": "Jetons au total : {value}"
+  },
+  "channel": "Canal : {name}",
+  "claudeOfficial": "Claude (officiel)",
+  "columns": {
+    "actions": "Actions",
+    "apiKey": "Clé d'API",
+    "cache": "Cache (écr./lect.)",
+    "cost": "Coût",
+    "input": "Entrée",
+    "model": "Modèle",
+    "output": "Sortie",
+    "time": "Heure",
+    "totalTokens": "Jetons au total"
+  },
+  "csv": {
+    "apiKey": "Clé d'API",
+    "cacheCreateTokens": "Jetons d'écriture du cache",
+    "cacheReadTokens": "Jetons de lecture du cache",
+    "cost": "Coût",
+    "inputTokens": "Jetons d'entrée",
+    "model": "Modèle",
+    "outputTokens": "Jetons de sortie",
+    "time": "Heure",
+    "totalTokens": "Jetons au total"
+  },
+  "details": "Détails",
+  "empty": "Aucun enregistrement",
+  "exportCsv": "Exporter en CSV",
+  "eyebrow": "Chronologie des requêtes du compte",
+  "filters": {
+    "allKeys": "Toutes les clés d'API",
+    "allModels": "Tous les modèles",
+    "end": "Fin",
+    "newest": "Plus récents",
+    "oldest": "Plus anciens",
+    "sort": "Tri",
+    "start": "Début"
+  },
+  "id": "ID : {id}",
+  "latestRecords": "Affichage des {count} derniers enregistrements",
+  "messages": {
+    "exportFailed": "Échec de l'export : {error}",
+    "exported": "CSV exporté",
+    "loadFailed": "Échec du chargement des enregistrements : {error}",
+    "nothingToExport": "Aucun enregistrement à exporter"
+  },
+  "summary": {
+    "avgCost": "Coût moyen/requête",
+    "cost": "Coût total",
+    "requests": "Requêtes au total",
+    "tokens": "Jetons au total"
+  },
+  "total": "{count} enregistrement | {count} enregistrements",
+  "unknownChannel": "Canal inconnu",
+  "unknownKey": "Clé inconnue"
+}

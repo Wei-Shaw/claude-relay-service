@@ -12,7 +12,7 @@
               <i class="fas fa-layer-group text-sm text-white sm:text-base" />
             </div>
             <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
-              账户分组管理
+              {{ t('accounts.components.groups.title') }}
             </h3>
           </div>
           <button
@@ -44,7 +44,7 @@
             ]"
             @click="activeTab = tab.key"
           >
-            {{ tab.label }}
+            {{ tab.label ?? t('accounts.components.groups.all') }}
             <span class="ml-1 text-xs opacity-70">({{ platformCounts[tab.key] }})</span>
           </button>
         </div>
@@ -53,7 +53,7 @@
         <div class="mb-6">
           <button class="btn btn-primary px-4 py-2" @click="openCreateForm">
             <i class="fas fa-plus mr-2" />
-            创建新分组
+            {{ t('accounts.components.groups.createNew') }}
           </button>
         </div>
 
@@ -61,7 +61,7 @@
         <div class="space-y-4">
           <div v-if="loading" class="py-8 text-center">
             <div class="loading-spinner-lg mx-auto mb-4" />
-            <p class="text-gray-500">加载中...</p>
+            <p class="text-gray-500">{{ t('common.loading') }}</p>
           </div>
 
           <div
@@ -69,7 +69,9 @@
             class="rounded-lg bg-gray-50 py-8 text-center dark:bg-gray-800"
           >
             <i class="fas fa-layer-group mb-4 text-4xl text-gray-300 dark:text-gray-600" />
-            <p class="text-gray-500 dark:text-gray-400">暂无分组</p>
+            <p class="text-gray-500 dark:text-gray-400">
+              {{ t('accounts.components.groups.empty') }}
+            </p>
           </div>
 
           <div v-else class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -84,7 +86,7 @@
                     {{ group.name }}
                   </h4>
                   <p class="mt-1 text-sm text-gray-500">
-                    {{ group.description || '暂无描述' }}
+                    {{ group.description || t('accounts.components.groups.noDescription') }}
                   </p>
                 </div>
                 <div class="ml-4 flex items-center gap-2">
@@ -102,17 +104,7 @@
                               : 'bg-cyan-100 text-cyan-700'
                     ]"
                   >
-                    {{
-                      group.platform === 'claude'
-                        ? 'Claude'
-                        : group.platform === 'gemini'
-                          ? 'Gemini'
-                          : group.platform === 'openai'
-                            ? 'OpenAI'
-                            : group.platform === 'grok'
-                              ? 'Grok'
-                              : 'Droid'
-                    }}
+                    {{ groupPlatformLabel(group.platform) }}
                   </span>
                 </div>
               </div>
@@ -121,7 +113,7 @@
                 <div class="flex items-center gap-4">
                   <span>
                     <i class="fas fa-users mr-1" />
-                    {{ group.memberCount || 0 }} 个成员
+                    {{ t('common.accountSelector.memberCount', group.memberCount || 0) }}
                   </span>
                   <span>
                     <i class="fas fa-clock mr-1" />
@@ -131,7 +123,7 @@
                 <div class="flex items-center gap-2">
                   <button
                     class="text-blue-600 transition-colors hover:text-blue-800"
-                    title="编辑"
+                    :title="t('common.actions.edit')"
                     @click="editGroup(group)"
                   >
                     <i class="fas fa-edit" />
@@ -139,7 +131,7 @@
                   <button
                     class="text-red-600 transition-colors hover:text-red-800"
                     :disabled="group.memberCount > 0"
-                    title="删除"
+                    :title="t('common.actions.delete')"
                     @click="deleteGroup(group)"
                   >
                     <i class="fas fa-trash" />
@@ -159,7 +151,9 @@
     >
       <div class="modal-content w-full max-w-lg p-4 sm:p-6">
         <div class="mb-4 flex items-center justify-between">
-          <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">编辑分组</h3>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">
+            {{ t('accounts.components.groups.editTitle') }}
+          </h3>
           <button class="text-gray-400 transition-colors hover:text-gray-600" @click="cancelEdit">
             <i class="fas fa-times" />
           </button>
@@ -167,35 +161,37 @@
 
         <div class="space-y-4">
           <div>
-            <label class="mb-2 block text-sm font-semibold text-gray-700">分组名称 *</label>
+            <label class="mb-2 block text-sm font-semibold text-gray-700">{{
+              t('accounts.components.groups.name')
+            }}</label>
             <input
               v-model="editForm.name"
               class="form-input w-full"
-              placeholder="输入分组名称"
+              :placeholder="t('accounts.components.groups.namePlaceholder')"
               type="text"
             />
           </div>
 
           <div>
-            <label class="mb-2 block text-sm font-semibold text-gray-700">平台类型</label>
+            <label class="mb-2 block text-sm font-semibold text-gray-700">{{
+              t('accounts.components.groups.platform')
+            }}</label>
             <div class="rounded-lg bg-gray-100 px-3 py-2 text-sm text-gray-600">
-              {{
-                editForm.platform === 'claude'
-                  ? 'Claude'
-                  : editForm.platform === 'gemini'
-                    ? 'Gemini'
-                    : 'OpenAI'
-              }}
-              <span class="ml-2 text-xs text-gray-500">(不可修改)</span>
+              {{ editPlatformLabel(editForm.platform) }}
+              <span class="ml-2 text-xs text-gray-500">{{
+                t('accounts.components.groups.readOnly')
+              }}</span>
             </div>
           </div>
 
           <div>
-            <label class="mb-2 block text-sm font-semibold text-gray-700">描述 (可选)</label>
+            <label class="mb-2 block text-sm font-semibold text-gray-700">{{
+              t('accounts.components.groups.description')
+            }}</label>
             <textarea
               v-model="editForm.description"
               class="form-input w-full resize-none"
-              placeholder="分组描述..."
+              :placeholder="t('accounts.components.groups.descriptionPlaceholder')"
               rows="2"
             />
           </div>
@@ -207,9 +203,15 @@
               @click="updateGroup"
             >
               <div v-if="updating" class="loading-spinner mr-2" />
-              {{ updating ? '更新中...' : '更新' }}
+              {{
+                updating
+                  ? t('accounts.components.groups.updating')
+                  : t('accounts.components.groups.update')
+              }}
             </button>
-            <button class="btn btn-secondary flex-1 px-4 py-2" @click="cancelEdit">取消</button>
+            <button class="btn btn-secondary flex-1 px-4 py-2" @click="cancelEdit">
+              {{ t('common.actions.cancel') }}
+            </button>
           </div>
         </div>
       </div>
@@ -222,7 +224,9 @@
     >
       <div class="modal-content w-full max-w-lg p-4 sm:p-6">
         <div class="mb-4 flex items-center justify-between">
-          <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">创建新分组</h3>
+          <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">
+            {{ t('accounts.components.groups.createNew') }}
+          </h3>
           <button
             class="text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-300"
             @click="cancelCreate"
@@ -233,53 +237,41 @@
 
         <div class="space-y-4">
           <div>
-            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >分组名称 *</label
-            >
+            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('accounts.components.groups.name')
+            }}</label>
             <input
               v-model="createForm.name"
               class="form-input w-full"
-              placeholder="输入分组名称"
+              :placeholder="t('accounts.components.groups.namePlaceholder')"
               type="text"
             />
           </div>
 
           <div>
-            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >平台类型 *</label
-            >
+            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('accounts.components.groups.platformRequired')
+            }}</label>
             <div class="flex flex-wrap gap-4">
-              <label class="flex cursor-pointer items-center">
-                <input v-model="createForm.platform" class="mr-2" type="radio" value="claude" />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Claude</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input v-model="createForm.platform" class="mr-2" type="radio" value="gemini" />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Gemini</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input v-model="createForm.platform" class="mr-2" type="radio" value="openai" />
-                <span class="text-sm text-gray-700 dark:text-gray-300">OpenAI</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input v-model="createForm.platform" class="mr-2" type="radio" value="droid" />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Droid</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input v-model="createForm.platform" class="mr-2" type="radio" value="grok" />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Grok</span>
+              <label
+                v-for="tab in platformTabs.slice(1)"
+                :key="tab.key"
+                class="flex cursor-pointer items-center"
+              >
+                <input v-model="createForm.platform" class="mr-2" type="radio" :value="tab.key" />
+                <span class="text-sm text-gray-700 dark:text-gray-300">{{ tab.label }}</span>
               </label>
             </div>
           </div>
 
           <div>
-            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >描述 (可选)</label
-            >
+            <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('accounts.components.groups.description')
+            }}</label>
             <textarea
               v-model="createForm.description"
               class="form-input w-full resize-none"
-              placeholder="分组描述..."
+              :placeholder="t('accounts.components.groups.descriptionPlaceholder')"
               rows="2"
             />
           </div>
@@ -291,9 +283,11 @@
               @click="createGroup"
             >
               <div v-if="creating" class="loading-spinner mr-2" />
-              {{ creating ? '创建中...' : '创建' }}
+              {{ creating ? t('accounts.components.groups.creating') : t('common.actions.create') }}
             </button>
-            <button class="btn btn-secondary flex-1 px-4 py-2" @click="cancelCreate">取消</button>
+            <button class="btn btn-secondary flex-1 px-4 py-2" @click="cancelCreate">
+              {{ t('common.actions.cancel') }}
+            </button>
           </div>
         </div>
       </div>
@@ -301,11 +295,11 @@
 
     <!-- 删除确认对话框 -->
     <ConfirmModal
-      cancel-text="取消"
-      confirm-text="确认删除"
-      :message="`确定要删除分组 &quot;${deletingGroup?.name}&quot; 吗？此操作不可撤销。`"
+      :cancel-text="t('common.actions.cancel')"
+      :confirm-text="t('accounts.components.groups.deleteConfirm')"
+      :message="t('accounts.components.groups.deleteMessage', { name: deletingGroup?.name })"
       :show="showDeleteConfirm"
-      title="确认删除"
+      :title="t('accounts.components.groups.deleteTitle')"
       type="danger"
       @cancel="cancelDelete"
       @confirm="confirmDelete"
@@ -315,12 +309,15 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast, formatDate } from '@/utils/tools'
 
 import * as httpApis from '@/utils/http_apis'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
 
 const emit = defineEmits(['close', 'refresh'])
+
+const { t } = useI18n()
 
 const show = ref(true)
 const loading = ref(false)
@@ -329,13 +326,19 @@ const groups = ref([])
 // Tab 切换
 const activeTab = ref('all')
 const platformTabs = [
-  { key: 'all', label: '全部', color: 'gray' },
+  { key: 'all', color: 'gray' }, // label: groups.all, translated in the template
   { key: 'claude', label: 'Claude', color: 'purple' },
   { key: 'gemini', label: 'Gemini', color: 'blue' },
   { key: 'openai', label: 'OpenAI', color: 'gray' },
   { key: 'droid', label: 'Droid', color: 'cyan' },
   { key: 'grok', label: 'Grok', color: 'zinc' }
 ]
+
+// Product names, not translated (same fallbacks as before: Droid in the list, OpenAI in the edit form)
+const tabLabel = (key) => platformTabs.find((tab) => tab.key === key)?.label
+const groupPlatformLabel = (platform) => (platform === 'all' ? null : tabLabel(platform)) ?? 'Droid'
+const editPlatformLabel = (platform) =>
+  ['claude', 'gemini'].includes(platform) ? tabLabel(platform) : 'OpenAI'
 
 // 各平台分组数量
 const platformCounts = computed(() => {
@@ -384,7 +387,7 @@ const loadGroups = async () => {
     const response = await httpApis.getAccountGroupsApi()
     groups.value = response.data || []
   } catch (error) {
-    showToast('加载分组列表失败', 'error')
+    showToast(t('accounts.components.groups.loadFailed'), 'error')
   } finally {
     loading.value = false
   }
@@ -393,7 +396,7 @@ const loadGroups = async () => {
 // 创建分组
 const createGroup = async () => {
   if (!createForm.value.name || !createForm.value.platform) {
-    showToast('请填写必填项', 'error')
+    showToast(t('accounts.components.groups.fillRequired'), 'error')
     return
   }
 
@@ -405,12 +408,12 @@ const createGroup = async () => {
       description: createForm.value.description
     })
 
-    showToast('分组创建成功', 'success')
+    showToast(t('accounts.components.groups.created'), 'success')
     cancelCreate()
     await loadGroups()
     emit('refresh')
   } catch (error) {
-    showToast(error.response?.data?.error || '创建分组失败', 'error')
+    showToast(error.response?.data?.error || t('accounts.components.groups.createFailed'), 'error')
   } finally {
     creating.value = false
   }
@@ -446,7 +449,7 @@ const editGroup = (group) => {
 // 更新分组
 const updateGroup = async () => {
   if (!editForm.value.name) {
-    showToast('请填写分组名称', 'error')
+    showToast(t('accounts.components.groups.nameMissing'), 'error')
     return
   }
 
@@ -457,12 +460,12 @@ const updateGroup = async () => {
       description: editForm.value.description
     })
 
-    showToast('分组更新成功', 'success')
+    showToast(t('accounts.components.groups.updated'), 'success')
     cancelEdit()
     await loadGroups()
     emit('refresh')
   } catch (error) {
-    showToast(error.response?.data?.error || '更新分组失败', 'error')
+    showToast(error.response?.data?.error || t('accounts.components.groups.updateFailed'), 'error')
   } finally {
     updating.value = false
   }
@@ -482,7 +485,7 @@ const cancelEdit = () => {
 // 删除分组 - 打开确认对话框
 const deleteGroup = (group) => {
   if (group.memberCount > 0) {
-    showToast('分组内还有成员，无法删除', 'error')
+    showToast(t('accounts.components.groups.hasMembers'), 'error')
     return
   }
   deletingGroup.value = group
@@ -494,12 +497,12 @@ const confirmDelete = async () => {
   if (!deletingGroup.value) return
   try {
     await httpApis.deleteAccountGroupApi(deletingGroup.value.id)
-    showToast('分组删除成功', 'success')
+    showToast(t('accounts.components.groups.deleted'), 'success')
     cancelDelete()
     await loadGroups()
     emit('refresh')
   } catch (error) {
-    showToast(error.response?.data?.error || '删除分组失败', 'error')
+    showToast(error.response?.data?.error || t('accounts.components.groups.deleteFailed'), 'error')
   }
 }
 

@@ -1,7 +1,11 @@
 // Globs des zones déjà traduites : chaque zone convertie y ajoute les siens,
 // la liste sera remplacée par 'src/**' quand toutes les zones seront converties.
 const I18N_DONE = [
+  'src/views/ApiKeysView.vue',
+  'src/views/ApiKeyUsageRecordsView.vue',
+  'src/utils/apiKeysExport.js',
   'src/App.vue',
+  'src/components/accounts/AccountForm.vue',
   'src/components/apistats/**',
   'src/components/common/**',
   'src/components/layout/**',
@@ -40,7 +44,24 @@ const I18N_DONE = [
   'src/utils/useTestState.js',
   'src/views/SettingsView.vue',
   'src/stores/settings.js',
-  'src/stores/clients.js'
+  'src/stores/clients.js',
+  'src/components/accounts/AccountBalanceScriptModal.vue',
+  'src/components/accounts/AccountErrorHistoryModal.vue',
+  'src/components/accounts/AccountExpiryEditModal.vue',
+  'src/components/accounts/AccountScheduledTestModal.vue',
+  'src/components/accounts/AccountUsageDetailModal.vue',
+  'src/components/accounts/ApiKeyManagementModal.vue',
+  'src/components/accounts/BalanceDisplay.vue',
+  'src/components/accounts/CcrAccountForm.vue',
+  'src/components/accounts/GroupManagementModal.vue',
+  'src/components/accounts/OAuthFlow.vue',
+  'src/components/accounts/ProxyConfig.vue',
+  'src/components/accounts/TempUnavailablePolicyFields.vue',
+  'src/stores/accounts.js',
+  'src/views/AccountsView.vue',
+  'src/views/AccountUsageRecordsView.vue',
+  'src/components/apikeys/**',
+  'src/stores/apiKeys.js'
 ]
 
 module.exports = {

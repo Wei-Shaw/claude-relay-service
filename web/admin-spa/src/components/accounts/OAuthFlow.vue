@@ -12,12 +12,14 @@
             <i class="fas fa-link text-white" />
           </div>
           <div class="flex-1">
-            <h4 class="mb-3 font-semibold text-blue-900 dark:text-blue-200">Claude 账户授权</h4>
+            <h4 class="mb-3 font-semibold text-blue-900 dark:text-blue-200">
+              {{ t('accounts.components.oauth.title', { platform: 'Claude' }) }}
+            </h4>
 
             <!-- 授权方式选择 -->
             <div class="mb-4">
               <label class="mb-2 block text-sm font-medium text-blue-800 dark:text-blue-300">
-                选择授权方式
+                {{ t('accounts.components.oauth.chooseMethod') }}
               </label>
               <div class="flex gap-4">
                 <label class="flex cursor-pointer items-center gap-2">
@@ -29,7 +31,9 @@
                     value="manual"
                     @change="onAuthMethodChange"
                   />
-                  <span class="text-sm text-blue-900 dark:text-blue-200">手动授权</span>
+                  <span class="text-sm text-blue-900 dark:text-blue-200">{{
+                    t('accounts.components.oauth.manual')
+                  }}</span>
                 </label>
                 <label class="flex cursor-pointer items-center gap-2">
                   <input
@@ -40,7 +44,9 @@
                     value="cookie"
                     @change="onAuthMethodChange"
                   />
-                  <span class="text-sm text-blue-900 dark:text-blue-200">Cookie自动授权</span>
+                  <span class="text-sm text-blue-900 dark:text-blue-200">{{
+                    t('accounts.components.oauth.cookie')
+                  }}</span>
                 </label>
               </div>
             </div>
@@ -51,7 +57,7 @@
                 class="rounded-lg border border-blue-300 bg-white/80 p-4 dark:border-blue-600 dark:bg-gray-800/80"
               >
                 <p class="mb-3 text-sm text-blue-700 dark:text-blue-300">
-                  使用 claude.ai 的 sessionKey 自动完成 OAuth 授权流程，无需手动打开浏览器。
+                  {{ t('accounts.components.oauth.cookieIntro') }}
                 </p>
 
                 <!-- sessionKey输入 -->
@@ -60,12 +66,14 @@
                     class="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-300"
                   >
                     <i class="fas fa-cookie text-blue-500" />
-                    sessionKey
+                    {{ SESSION_KEY }}
                     <span
                       v-if="parsedSessionKeyCount > 1"
                       class="rounded-full bg-blue-500 px-2 py-0.5 text-xs text-white"
                     >
-                      {{ parsedSessionKeyCount }} 个
+                      {{
+                        t('accounts.components.oauth.keyCount', { count: parsedSessionKeyCount })
+                      }}
                     </span>
                     <button
                       class="text-blue-500 hover:text-blue-600"
@@ -78,7 +86,11 @@
                   <textarea
                     v-model="sessionKey"
                     class="form-input w-full resize-y font-mono text-sm"
-                    placeholder="每行一个 sessionKey，例如：&#10;sk-ant-sid01-xxxxx...&#10;sk-ant-sid01-yyyyy..."
+                    :placeholder="
+                      t('accounts.components.oauth.sessionKeyPlaceholder', {
+                        examples: SESSION_KEY_EXAMPLES
+                      })
+                    "
                     rows="3"
                   />
                   <p
@@ -86,7 +98,7 @@
                     class="mt-1 text-xs text-blue-600 dark:text-blue-400"
                   >
                     <i class="fas fa-info-circle mr-1" />
-                    将批量创建 {{ parsedSessionKeyCount }} 个账户
+                    {{ t('accounts.components.oauth.batchHint', parsedSessionKeyCount) }}
                   </p>
                 </div>
 
@@ -96,29 +108,63 @@
                   class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-700 dark:bg-amber-900/30"
                 >
                   <h5 class="mb-2 font-semibold text-amber-800 dark:text-amber-200">
-                    <i class="fas fa-lightbulb mr-1" />如何获取 sessionKey
+                    <i class="fas fa-lightbulb mr-1" />{{
+                      t('accounts.components.oauth.helpTitle')
+                    }}
                   </h5>
                   <ol
                     class="list-inside list-decimal space-y-1 text-xs text-amber-700 dark:text-amber-300"
                   >
-                    <li>在浏览器中登录 <strong>claude.ai</strong></li>
-                    <li>
-                      按
-                      <kbd class="rounded bg-gray-200 px-1 dark:bg-gray-700">F12</kbd>
-                      打开开发者工具
-                    </li>
-                    <li>切换到 <strong>Application</strong>（应用）标签页</li>
-                    <li>
-                      在左侧找到 <strong>Cookies</strong> → <strong>https://claude.ai</strong>
-                    </li>
-                    <li>找到键为 <strong>sessionKey</strong> 的那一行</li>
-                    <li>复制其 <strong>Value</strong>（值）列的内容</li>
+                    <i18n-t keypath="accounts.components.oauth.helpLogin" scope="global" tag="li">
+                      <template #site>
+                        <strong>{{ HELP.site }}</strong>
+                      </template>
+                    </i18n-t>
+                    <i18n-t
+                      keypath="accounts.components.oauth.helpDevtools"
+                      scope="global"
+                      tag="li"
+                    >
+                      <template #key>
+                        <kbd class="rounded bg-gray-200 px-1 dark:bg-gray-700">{{
+                          HELP.devtools
+                        }}</kbd>
+                      </template>
+                    </i18n-t>
+                    <i18n-t keypath="accounts.components.oauth.helpTab" scope="global" tag="li">
+                      <template #tab>
+                        <strong>{{ HELP.tab }}</strong>
+                      </template>
+                    </i18n-t>
+                    <i18n-t keypath="accounts.components.oauth.helpCookies" scope="global" tag="li">
+                      <template #cookies>
+                        <strong>{{ HELP.cookies }}</strong>
+                      </template>
+                      <template #site>
+                        <strong>{{ HELP.siteUrl }}</strong>
+                      </template>
+                    </i18n-t>
+                    <i18n-t keypath="accounts.components.oauth.helpRow" scope="global" tag="li">
+                      <template #name>
+                        <strong>{{ SESSION_KEY }}</strong>
+                      </template>
+                    </i18n-t>
+                    <i18n-t keypath="accounts.components.oauth.helpCopy" scope="global" tag="li">
+                      <template #value>
+                        <strong>{{ HELP.value }}</strong>
+                      </template>
+                    </i18n-t>
                   </ol>
                   <p class="mt-2 text-xs text-amber-600 dark:text-amber-400">
-                    <i class="fas fa-info-circle mr-1" />
-                    sessionKey 通常以
-                    <code class="rounded bg-gray-200 px-1 dark:bg-gray-700">sk-ant-sid01-</code>
-                    开头
+                    <!-- the space after the icon, as in the text before (a line break would drop it) -->
+                    <i class="fas fa-info-circle mr-1" />{{ ' '
+                    }}<i18n-t keypath="accounts.components.oauth.helpPrefix" scope="global">
+                      <template #prefix>
+                        <code class="rounded bg-gray-200 px-1 dark:bg-gray-700">{{
+                          HELP.prefix
+                        }}</code>
+                      </template>
+                    </i18n-t>
                   </p>
                 </div>
 
@@ -142,11 +188,7 @@
                 >
                   <div v-if="cookieAuthLoading" class="loading-spinner mr-2" />
                   <i v-else class="fas fa-magic mr-2" />
-                  <template v-if="cookieAuthLoading && batchProgress.total > 1">
-                    正在授权 {{ batchProgress.current }}/{{ batchProgress.total }}...
-                  </template>
-                  <template v-else-if="cookieAuthLoading"> 正在授权... </template>
-                  <template v-else> 开始自动授权 </template>
+                  {{ cookieAuthButtonText }}
                 </button>
               </div>
             </div>
@@ -154,7 +196,7 @@
             <!-- 手动授权流程 -->
             <div v-else>
               <p class="mb-4 text-sm text-blue-800 dark:text-blue-300">
-                请按照以下步骤完成 Claude 账户的授权：
+                {{ t('accounts.components.oauth.stepsIntro', { platform: 'Claude' }) }}
               </p>
 
               <div class="space-y-4">
@@ -170,7 +212,7 @@
                     </div>
                     <div class="flex-1">
                       <p class="mb-2 font-medium text-blue-900 dark:text-blue-200">
-                        点击下方按钮生成授权链接
+                        {{ t('accounts.components.oauth.stepGenerate') }}
                       </p>
                       <button
                         v-if="!authUrl"
@@ -180,7 +222,11 @@
                       >
                         <i v-if="!loading" class="fas fa-link mr-2" />
                         <div v-else class="loading-spinner mr-2" />
-                        {{ loading ? '生成中...' : '生成授权链接' }}
+                        {{
+                          loading
+                            ? t('accounts.components.oauth.generating')
+                            : t('accounts.components.oauth.generate')
+                        }}
                       </button>
                       <div v-else class="space-y-3">
                         <div class="flex items-center gap-2">
@@ -192,7 +238,7 @@
                           />
                           <button
                             class="rounded-lg bg-gray-100 px-3 py-2 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                            title="复制链接"
+                            :title="t('accounts.components.oauth.copyLink')"
                             @click="copyAuthUrl"
                           >
                             <i :class="copied ? 'fas fa-check text-green-500' : 'fas fa-copy'" />
@@ -202,7 +248,9 @@
                           class="text-xs text-blue-600 hover:text-blue-700"
                           @click="regenerateAuthUrl"
                         >
-                          <i class="fas fa-sync-alt mr-1" />重新生成
+                          <i class="fas fa-sync-alt mr-1" />{{
+                            t('accounts.components.oauth.regenerate')
+                          }}
                         </button>
                       </div>
                     </div>
@@ -221,18 +269,18 @@
                     </div>
                     <div class="flex-1">
                       <p class="mb-2 font-medium text-blue-900 dark:text-blue-200">
-                        在浏览器中打开链接并完成授权
+                        {{ t('accounts.components.oauth.stepOpen') }}
                       </p>
                       <p class="mb-2 text-sm text-blue-700 dark:text-blue-300">
-                        请在新标签页中打开授权链接，登录您的 Claude 账户并授权。
+                        {{ t('accounts.components.oauth.stepOpenDesc', { platform: 'Claude' }) }}
                       </p>
                       <div
                         class="rounded border border-yellow-300 bg-yellow-50 p-3 dark:border-yellow-700 dark:bg-yellow-900/30"
                       >
                         <p class="text-xs text-yellow-800 dark:text-yellow-300">
                           <i class="fas fa-exclamation-triangle mr-1" />
-                          <strong>注意：</strong
-                          >如果您设置了代理，请确保浏览器也使用相同的代理访问授权页面。
+                          <strong>{{ t('accounts.components.noteLabel') }}</strong
+                          >{{ t('accounts.components.oauth.proxyNote') }}
                         </p>
                       </div>
                     </div>
@@ -251,29 +299,34 @@
                     </div>
                     <div class="flex-1">
                       <p class="mb-2 font-medium text-blue-900 dark:text-blue-200">
-                        输入 Authorization Code
+                        {{ t('accounts.components.oauth.stepCode', { code: AUTH_CODE }) }}
                       </p>
                       <p class="mb-3 text-sm text-blue-700 dark:text-blue-300">
-                        授权完成后，页面会显示一个
-                        <strong>Authorization Code</strong>，请将其复制并粘贴到下方输入框：
+                        <i18n-t keypath="accounts.components.oauth.stepCodeDesc" scope="global">
+                          <template #code>
+                            <strong>{{ AUTH_CODE }}</strong>
+                          </template>
+                        </i18n-t>
                       </p>
                       <div class="space-y-3">
                         <div>
                           <label
                             class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
                           >
-                            <i class="fas fa-key mr-2 text-blue-500" />Authorization Code
+                            <i class="fas fa-key mr-2 text-blue-500" />{{ AUTH_CODE }}
                           </label>
                           <textarea
                             v-model="authCode"
                             class="form-input w-full resize-none font-mono text-sm"
-                            placeholder="粘贴从Claude页面获取的Authorization Code..."
+                            :placeholder="
+                              t('accounts.components.oauth.codePlaceholder', { platform: 'Claude' })
+                            "
                             rows="3"
                           />
                         </div>
                         <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                           <i class="fas fa-info-circle mr-1" />
-                          请粘贴从Claude页面复制的Authorization Code
+                          {{ t('accounts.components.oauth.codeHint', { platform: 'Claude' }) }}
                         </p>
                       </div>
                     </div>
@@ -298,18 +351,19 @@
             <i class="fas fa-robot text-white" />
           </div>
           <div class="flex-1">
-            <h4 class="mb-3 font-semibold text-green-900 dark:text-green-200">Gemini 账户授权</h4>
+            <h4 class="mb-3 font-semibold text-green-900 dark:text-green-200">
+              {{ t('accounts.components.oauth.title', { platform: 'Gemini' }) }}
+            </h4>
             <p class="mb-4 text-sm text-green-800 dark:text-green-300">
-              请按照以下步骤完成 Gemini 账户的授权：
+              {{ t('accounts.components.oauth.stepsIntro', { platform: 'Gemini' }) }}
             </p>
 
             <!-- 授权来源显示（由平台类型决定） -->
             <div class="mb-4">
               <p class="text-sm text-green-800 dark:text-green-300">
                 <i class="fas fa-info-circle mr-1"></i>
-                授权类型：<span class="font-semibold">{{
-                  platform === 'gemini-antigravity' ? 'Antigravity OAuth' : 'Gemini CLI OAuth'
-                }}</span>
+                {{ t('accounts.components.oauth.authType')
+                }}<span class="font-semibold">{{ geminiAuthLabel }}</span>
               </p>
             </div>
 
@@ -326,7 +380,7 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-green-900 dark:text-green-200">
-                      点击下方按钮生成授权链接
+                      {{ t('accounts.components.oauth.stepGenerate') }}
                     </p>
                     <button
                       v-if="!authUrl"
@@ -336,7 +390,11 @@
                     >
                       <i v-if="!loading" class="fas fa-link mr-2" />
                       <div v-else class="loading-spinner mr-2" />
-                      {{ loading ? '生成中...' : '生成授权链接' }}
+                      {{
+                        loading
+                          ? t('accounts.components.oauth.generating')
+                          : t('accounts.components.oauth.generate')
+                      }}
                     </button>
                     <div v-else class="space-y-3">
                       <div class="flex items-center gap-2">
@@ -348,7 +406,7 @@
                         />
                         <button
                           class="rounded-lg bg-gray-100 px-3 py-2 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                          title="复制链接"
+                          :title="t('accounts.components.oauth.copyLink')"
                           @click="copyAuthUrl"
                         >
                           <i :class="copied ? 'fas fa-check text-green-500' : 'fas fa-copy'" />
@@ -358,7 +416,9 @@
                         class="text-xs text-green-600 hover:text-green-700"
                         @click="regenerateAuthUrl"
                       >
-                        <i class="fas fa-sync-alt mr-1" />重新生成
+                        <i class="fas fa-sync-alt mr-1" />{{
+                          t('accounts.components.oauth.regenerate')
+                        }}
                       </button>
                     </div>
                   </div>
@@ -377,18 +437,18 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-green-900 dark:text-green-200">
-                      在浏览器中打开链接并完成授权
+                      {{ t('accounts.components.oauth.stepOpen') }}
                     </p>
                     <p class="mb-2 text-sm text-green-700 dark:text-green-300">
-                      请在新标签页中打开授权链接，登录您的 Gemini 账户并授权。
+                      {{ t('accounts.components.oauth.stepOpenDesc', { platform: 'Gemini' }) }}
                     </p>
                     <div
                       class="rounded border border-yellow-300 bg-yellow-50 p-3 dark:border-yellow-700 dark:bg-yellow-900/30"
                     >
                       <p class="text-xs text-yellow-800 dark:text-yellow-300">
                         <i class="fas fa-exclamation-triangle mr-1" />
-                        <strong>注意：</strong
-                        >如果您设置了代理，请确保浏览器也使用相同的代理访问授权页面。
+                        <strong>{{ t('accounts.components.noteLabel') }}</strong
+                        >{{ t('accounts.components.oauth.proxyNote') }}
                       </p>
                     </div>
                   </div>
@@ -407,29 +467,31 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-green-900 dark:text-green-200">
-                      输入 Authorization Code
+                      {{ t('accounts.components.oauth.stepCode', { code: AUTH_CODE }) }}
                     </p>
                     <p class="mb-3 text-sm text-green-700 dark:text-green-300">
-                      授权完成后，页面会显示一个 Authorization Code，请将其复制并粘贴到下方输入框：
+                      {{ t('accounts.components.oauth.stepCodeDesc', { code: AUTH_CODE }) }}
                     </p>
                     <div class="space-y-3">
                       <div>
                         <label
                           class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
                         >
-                          <i class="fas fa-key mr-2 text-green-500" />Authorization Code
+                          <i class="fas fa-key mr-2 text-green-500" />{{ AUTH_CODE }}
                         </label>
                         <textarea
                           v-model="authCode"
                           class="form-input w-full resize-none font-mono text-sm"
-                          placeholder="粘贴从Gemini页面获取的Authorization Code..."
+                          :placeholder="
+                            t('accounts.components.oauth.codePlaceholder', { platform: 'Gemini' })
+                          "
                           rows="3"
                         />
                       </div>
                       <div class="mt-2 space-y-1">
                         <p class="text-xs text-gray-600 dark:text-gray-400">
                           <i class="fas fa-check-circle mr-1 text-green-500" />
-                          请粘贴从Gemini页面复制的Authorization Code
+                          {{ t('accounts.components.oauth.codeHint', { platform: 'Gemini' }) }}
                         </p>
                       </div>
                     </div>
@@ -455,10 +517,14 @@
           </div>
           <div class="flex-1">
             <h4 class="mb-3 font-semibold text-orange-900 dark:text-orange-200">
-              {{ platform === 'grok' ? 'Grok / xAI 账户授权' : 'OpenAI 账户授权' }}
+              {{
+                t('accounts.components.oauth.title', {
+                  platform: platform === 'grok' ? 'Grok / xAI' : 'OpenAI'
+                })
+              }}
             </h4>
             <p class="mb-4 text-sm text-orange-800 dark:text-orange-300">
-              请按照以下步骤完成 {{ platform === 'grok' ? 'xAI / Grok' : 'OpenAI' }} 账户的授权：
+              {{ t('accounts.components.oauth.stepsIntro', { platform: openaiLabel }) }}
             </p>
 
             <div class="space-y-4">
@@ -474,7 +540,7 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-orange-900 dark:text-orange-200">
-                      点击下方按钮生成授权链接
+                      {{ t('accounts.components.oauth.stepGenerate') }}
                     </p>
                     <button
                       v-if="!authUrl"
@@ -484,7 +550,11 @@
                     >
                       <i v-if="!loading" class="fas fa-link mr-2" />
                       <div v-else class="loading-spinner mr-2" />
-                      {{ loading ? '生成中...' : '生成授权链接' }}
+                      {{
+                        loading
+                          ? t('accounts.components.oauth.generating')
+                          : t('accounts.components.oauth.generate')
+                      }}
                     </button>
                     <div v-else class="space-y-3">
                       <div class="flex items-center gap-2">
@@ -496,7 +566,7 @@
                         />
                         <button
                           class="rounded-lg bg-gray-100 px-3 py-2 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                          title="复制链接"
+                          :title="t('accounts.components.oauth.copyLink')"
                           @click="copyAuthUrl"
                         >
                           <i :class="copied ? 'fas fa-check text-green-500' : 'fas fa-copy'" />
@@ -506,7 +576,9 @@
                         class="text-xs text-orange-600 hover:text-orange-700"
                         @click="regenerateAuthUrl"
                       >
-                        <i class="fas fa-sync-alt mr-1" />重新生成
+                        <i class="fas fa-sync-alt mr-1" />{{
+                          t('accounts.components.oauth.regenerate')
+                        }}
                       </button>
                     </div>
                   </div>
@@ -525,27 +597,25 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-orange-900 dark:text-orange-200">
-                      在浏览器中打开链接并完成授权
+                      {{ t('accounts.components.oauth.stepOpen') }}
                     </p>
                     <p class="mb-2 text-sm text-orange-700 dark:text-orange-300">
-                      请在新标签页中打开授权链接，登录您的
-                      {{ platform === 'grok' ? 'xAI / Grok' : 'OpenAI' }} 账户并授权。
+                      {{ t('accounts.components.oauth.stepOpenDesc', { platform: openaiLabel }) }}
                     </p>
                     <div
                       class="mb-3 rounded border border-amber-300 bg-amber-50 p-3 dark:border-amber-700 dark:bg-amber-900/30"
                     >
                       <p class="text-xs text-amber-800 dark:text-amber-300">
                         <i class="fas fa-clock mr-1" />
-                        <strong>重要提示：</strong>授权后页面可能会加载较长时间，请耐心等待。
+                        <strong>{{ t('accounts.components.oauth.importantLabel') }}</strong
+                        >{{ t('accounts.components.oauth.slowPage') }}
                       </p>
                       <p class="mt-2 text-xs text-amber-700 dark:text-amber-400">
-                        当浏览器地址栏变为
-                        <strong class="font-mono">{{
-                          platform === 'grok'
-                            ? 'http://127.0.0.1:56121/...'
-                            : 'http://localhost:1455/...'
-                        }}</strong>
-                        开头时，表示授权已完成。
+                        <i18n-t keypath="accounts.components.oauth.doneWhen" scope="global">
+                          <template #url>
+                            <strong class="font-mono">{{ callbackPrefix }}</strong>
+                          </template>
+                        </i18n-t>
                       </p>
                     </div>
                     <div
@@ -553,8 +623,8 @@
                     >
                       <p class="text-xs text-yellow-800 dark:text-yellow-300">
                         <i class="fas fa-exclamation-triangle mr-1" />
-                        <strong>注意：</strong
-                        >如果您设置了代理，请确保浏览器也使用相同的代理访问授权页面。
+                        <strong>{{ t('accounts.components.noteLabel') }}</strong
+                        >{{ t('accounts.components.oauth.proxyNote') }}
                       </p>
                     </div>
                   </div>
@@ -573,28 +643,32 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-orange-900 dark:text-orange-200">
-                      输入授权链接或 Code
+                      {{ t('accounts.components.oauth.stepLinkOrCode') }}
                     </p>
                     <p class="mb-3 text-sm text-orange-700 dark:text-orange-300">
-                      授权完成后，当页面地址变为
-                      <strong class="font-mono">{{
-                        platform === 'grok'
-                          ? 'http://127.0.0.1:56121/...'
-                          : 'http://localhost:1455/...'
-                      }}</strong>
-                      时：
+                      <i18n-t keypath="accounts.components.oauth.whenAddress" scope="global">
+                        <template #url>
+                          <strong class="font-mono">{{ callbackPrefix }}</strong>
+                        </template>
+                      </i18n-t>
                     </p>
                     <div class="space-y-3">
                       <div>
                         <label
                           class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
                         >
-                          <i class="fas fa-link mr-2 text-orange-500" />授权链接或 Code
+                          <i class="fas fa-link mr-2 text-orange-500" />{{
+                            t('accounts.components.oauth.linkOrCode')
+                          }}
                         </label>
                         <textarea
                           v-model="authCode"
                           class="form-input w-full resize-none font-mono text-sm"
-                          placeholder="方式1：复制完整的链接（http://localhost:1455/auth/callback?code=...）&#10;方式2：仅复制 code 参数的值&#10;系统会自动识别并提取所需信息"
+                          :placeholder="
+                            t('accounts.components.oauth.linkOrCodePlaceholder', {
+                              url: CALLBACK_EXAMPLE
+                            })
+                          "
                           rows="3"
                         />
                       </div>
@@ -603,18 +677,16 @@
                       >
                         <p class="text-xs text-blue-700 dark:text-blue-300">
                           <i class="fas fa-lightbulb mr-1" />
-                          <strong>提示：</strong>您可以直接复制整个链接或仅复制 code
-                          参数值，系统会自动识别。
+                          <strong>{{ t('accounts.components.tipLabel') }}</strong
+                          >{{ t('accounts.components.oauth.linkOrCodeTip') }}
                         </p>
                         <p class="mt-1 text-xs text-blue-600 dark:text-blue-400">
-                          • 完整链接示例：<span class="font-mono"
-                            >http://localhost:1455/auth/callback?code=ac_4hm8...</span
-                          >
+                          {{ t('accounts.components.oauth.fullLinkExample')
+                          }}<span class="font-mono">{{ CALLBACK_SAMPLE }}</span>
                         </p>
                         <p class="text-xs text-blue-600">
-                          • 仅 Code 示例：<span class="font-mono"
-                            >ac_4hm8iqmx9A2fzMy_cwye7U3W7...</span
-                          >
+                          {{ t('accounts.components.oauth.codeOnlyExample')
+                          }}<span class="font-mono">{{ CODE_SAMPLE }}</span>
                         </p>
                       </div>
                     </div>
@@ -639,9 +711,11 @@
             <i class="fas fa-robot text-white" />
           </div>
           <div class="flex-1">
-            <h4 class="mb-3 font-semibold text-cyan-900 dark:text-cyan-200">Droid 账户授权</h4>
+            <h4 class="mb-3 font-semibold text-cyan-900 dark:text-cyan-200">
+              {{ t('accounts.components.oauth.title', { platform: 'Droid' }) }}
+            </h4>
             <p class="mb-4 text-sm text-cyan-800 dark:text-cyan-300">
-              请按照以下步骤完成 Factory (Droid) 账户的授权：
+              {{ t('accounts.components.oauth.stepsIntro', { platform: 'Factory (Droid)' }) }}
             </p>
 
             <div class="space-y-4">
@@ -657,7 +731,7 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-cyan-900 dark:text-cyan-200">
-                      点击下方按钮生成授权链接
+                      {{ t('accounts.components.oauth.stepGenerate') }}
                     </p>
                     <button
                       v-if="!authUrl"
@@ -667,13 +741,17 @@
                     >
                       <i v-if="!loading" class="fas fa-link mr-2" />
                       <div v-else class="loading-spinner mr-2" />
-                      {{ loading ? '生成中...' : '生成授权链接' }}
+                      {{
+                        loading
+                          ? t('accounts.components.oauth.generating')
+                          : t('accounts.components.oauth.generate')
+                      }}
                     </button>
                     <div v-else class="space-y-4">
                       <div class="space-y-2">
-                        <label class="text-xs font-semibold text-gray-600 dark:text-gray-300"
-                          >授权链接</label
-                        >
+                        <label class="text-xs font-semibold text-gray-600 dark:text-gray-300">{{
+                          t('accounts.components.oauth.authLink')
+                        }}</label>
                         <div
                           class="flex flex-col gap-2 rounded-md border border-cyan-200 bg-white p-3 dark:border-cyan-700 dark:bg-gray-800"
                         >
@@ -686,7 +764,7 @@
                             />
                             <button
                               class="rounded-lg bg-gray-100 px-3 py-2 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                              title="复制链接"
+                              :title="t('accounts.components.oauth.copyLink')"
                               @click="copyAuthUrl"
                             >
                               <i :class="copied ? 'fas fa-check text-green-500' : 'fas fa-copy'" />
@@ -697,21 +775,24 @@
                               class="inline-flex items-center gap-1 rounded-md border border-cyan-200 bg-white px-3 py-1.5 text-xs font-medium text-cyan-600 shadow-sm transition-colors hover:border-cyan-300 hover:bg-cyan-50 dark:border-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-200 dark:hover:border-cyan-500 dark:hover:bg-cyan-900/60"
                               @click="openVerificationPage"
                             >
-                              <i class="fas fa-external-link-alt text-xs" /> 在新标签中打开
+                              <i class="fas fa-external-link-alt text-xs" />
+                              {{ t('accounts.components.oauth.openInTab') }}
                             </button>
                             <button
                               class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-cyan-600 transition-colors hover:text-cyan-700 dark:text-cyan-300 dark:hover:text-cyan-200"
                               @click="regenerateAuthUrl"
                             >
-                              <i class="fas fa-sync-alt text-xs" />重新生成
+                              <i class="fas fa-sync-alt text-xs" />{{
+                                t('accounts.components.oauth.regenerate')
+                              }}
                             </button>
                           </div>
                         </div>
                       </div>
                       <div class="space-y-2">
-                        <label class="text-xs font-semibold text-gray-600 dark:text-gray-300"
-                          >授权验证码</label
-                        >
+                        <label class="text-xs font-semibold text-gray-600 dark:text-gray-300">{{
+                          t('accounts.components.oauth.userCode')
+                        }}</label>
                         <div
                           class="flex items-center justify-between rounded-md border border-cyan-200 bg-cyan-50 px-4 py-3 dark:border-cyan-700 dark:bg-cyan-900/30"
                         >
@@ -724,7 +805,7 @@
                             class="rounded-lg bg-white px-3 py-1 text-sm text-cyan-600 transition-colors hover:bg-cyan-100 dark:bg-cyan-800 dark:text-cyan-200 dark:hover:bg-cyan-700"
                             @click="copyUserCode"
                           >
-                            <i class="fas fa-copy mr-1" />复制
+                            <i class="fas fa-copy mr-1" />{{ t('common.actions.copy') }}
                           </button>
                         </div>
                       </div>
@@ -733,7 +814,9 @@
                       >
                         <span>
                           <i class="fas fa-hourglass-half mr-1 text-cyan-500" />
-                          剩余有效期：{{ formattedCountdown }}
+                          {{
+                            t('accounts.components.oauth.remaining', { time: formattedCountdown })
+                          }}
                         </span>
                       </div>
                     </div>
@@ -753,12 +836,11 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-cyan-900 dark:text-cyan-200">
-                      在浏览器中打开链接并完成授权
+                      {{ t('accounts.components.oauth.stepOpen') }}
                     </p>
                     <div class="space-y-2 text-sm text-cyan-700 dark:text-cyan-300">
                       <p>
-                        在浏览器中打开授权页面，输入上方验证码并登录 Factory / Droid
-                        账户，最后点击允许授权。
+                        {{ t('accounts.components.oauth.droidOpenDesc') }}
                       </p>
                     </div>
                   </div>
@@ -777,10 +859,10 @@
                   </div>
                   <div class="flex-1">
                     <p class="mb-2 font-medium text-cyan-900 dark:text-cyan-200">
-                      完成授权后点击下方“完成授权”按钮，系统会自动获取访问令牌。
+                      {{ t('accounts.components.oauth.droidFinish') }}
                     </p>
                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                      若提示授权仍在等待确认，请稍候片刻后系统会自动重试。
+                      {{ t('accounts.components.oauth.droidPending') }}
                     </p>
                   </div>
                 </div>
@@ -797,7 +879,7 @@
         type="button"
         @click="$emit('back')"
       >
-        上一步
+        {{ t('accounts.components.oauth.back') }}
       </button>
       <!-- Cookie自动授权模式不显示此按钮（Claude平台） -->
       <button
@@ -808,7 +890,11 @@
         @click="exchangeCode"
       >
         <div v-if="exchanging" class="loading-spinner mr-2" />
-        {{ exchanging ? '验证中...' : '完成授权' }}
+        {{
+          exchanging
+            ? t('accounts.components.oauth.verifying')
+            : t('accounts.components.oauth.complete')
+        }}
       </button>
     </div>
   </div>
@@ -816,6 +902,7 @@
 
 <script setup>
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast } from '@/utils/tools'
 import { useAccountsStore } from '@/stores/accounts'
 
@@ -833,6 +920,42 @@ const props = defineProps({
 const emit = defineEmits(['success', 'back'])
 
 const accountsStore = useAccountsStore()
+const { t } = useI18n()
+
+// Field, header and URL names shown as is (not translated)
+const SESSION_KEY = 'sessionKey'
+const SESSION_KEY_EXAMPLES = 'sk-ant-sid01-xxxxx...\nsk-ant-sid01-yyyyy...'
+const AUTH_CODE = 'Authorization Code'
+const HELP = {
+  site: 'claude.ai',
+  devtools: 'F12',
+  tab: 'Application',
+  cookies: 'Cookies',
+  siteUrl: 'https://claude.ai',
+  value: 'Value',
+  prefix: 'sk-ant-sid01-'
+}
+const CALLBACK_EXAMPLE = 'http://localhost:1455/auth/callback?code=...'
+const CALLBACK_SAMPLE = 'http://localhost:1455/auth/callback?code=ac_4hm8...'
+const CODE_SAMPLE = 'ac_4hm8iqmx9A2fzMy_cwye7U3W7...'
+const cookieAuthButtonText = computed(() => {
+  if (cookieAuthLoading.value && batchProgress.value.total > 1) {
+    return t('accounts.components.oauth.authorizingBatch', {
+      current: batchProgress.value.current,
+      total: batchProgress.value.total
+    })
+  }
+  return cookieAuthLoading.value
+    ? t('accounts.components.oauth.authorizing')
+    : t('accounts.components.oauth.startAuto')
+})
+const geminiAuthLabel = computed(() =>
+  props.platform === 'gemini-antigravity' ? 'Antigravity OAuth' : 'Gemini CLI OAuth'
+)
+const openaiLabel = computed(() => (props.platform === 'grok' ? 'xAI / Grok' : 'OpenAI'))
+const callbackPrefix = computed(() =>
+  props.platform === 'grok' ? 'http://127.0.0.1:56121/...' : 'http://localhost:1455/...'
+)
 
 // 状态
 const loading = ref(false)
@@ -940,16 +1063,16 @@ watch(authCode, (newValue) => {
         if (code) {
           // 成功提取授权码
           authCode.value = code
-          showToast('成功提取授权码！', 'success')
+          showToast(t('accounts.components.oauth.codeExtracted'), 'success')
           console.log('Successfully extracted authorization code from URL')
         } else {
           // URL 中没有 code 参数
-          showToast('URL 中未找到授权码参数，请检查链接是否正确', 'error')
+          showToast(t('accounts.components.oauth.noCodeInUrl'), 'error')
         }
       } catch (error) {
         // URL 解析失败
         console.error('Failed to parse URL:', error)
-        showToast('链接格式错误，请检查是否为完整的 URL', 'error')
+        showToast(t('accounts.components.oauth.badUrl'), 'error')
       }
     } else if (
       props.platform === 'gemini' ||
@@ -965,14 +1088,20 @@ watch(authCode, (newValue) => {
 
         if (code) {
           authCode.value = code
-          showToast('成功提取授权码！', 'success')
+          showToast(t('accounts.components.oauth.codeExtracted'), 'success')
         }
       } catch (error) {
         // 不是有效的URL，保持原值
       }
     } else {
       // 错误的 URL（不是正确的 localhost 回调地址）
-      showToast('请粘贴以 http://localhost:1455 或 http://localhost:45462 开头的链接', 'error')
+      showToast(
+        t('accounts.components.oauth.wrongCallback', {
+          first: 'http://localhost:1455',
+          second: 'http://localhost:45462'
+        }),
+        'error'
+      )
     }
   }
   // 如果不是 URL，保持原值（兼容直接输入授权码）
@@ -1032,7 +1161,7 @@ const generateAuthUrl = async () => {
       sessionId.value = result.sessionId
     }
   } catch (error) {
-    showToast(error.message || '生成授权链接失败', 'error')
+    showToast(error.message || t('accounts.components.oauth.generateFailed'), 'error')
   } finally {
     loading.value = false
   }
@@ -1056,13 +1185,13 @@ const regenerateAuthUrl = () => {
 // 复制授权URL
 const copyAuthUrl = async () => {
   if (!authUrl.value) {
-    showToast('请先生成授权链接', 'warning')
+    showToast(t('accounts.components.oauth.generateFirst'), 'warning')
     return
   }
   try {
     await navigator.clipboard.writeText(authUrl.value)
     copied.value = true
-    showToast('链接已复制', 'success')
+    showToast(t('accounts.components.oauth.linkCopied'), 'success')
     setTimeout(() => {
       copied.value = false
     }, 2000)
@@ -1075,7 +1204,7 @@ const copyAuthUrl = async () => {
     document.execCommand('copy')
     document.body.removeChild(input)
     copied.value = true
-    showToast('链接已复制', 'success')
+    showToast(t('accounts.components.oauth.linkCopied'), 'success')
     setTimeout(() => {
       copied.value = false
     }, 2000)
@@ -1084,12 +1213,12 @@ const copyAuthUrl = async () => {
 
 const copyUserCode = async () => {
   if (!userCode.value) {
-    showToast('请先生成授权验证码', 'warning')
+    showToast(t('accounts.components.oauth.codeFirst'), 'warning')
     return
   }
   try {
     await navigator.clipboard.writeText(userCode.value)
-    showToast('验证码已复制', 'success')
+    showToast(t('accounts.components.oauth.userCodeCopied'), 'success')
   } catch (error) {
     const input = document.createElement('input')
     input.value = userCode.value
@@ -1097,7 +1226,7 @@ const copyUserCode = async () => {
     input.select()
     document.execCommand('copy')
     document.body.removeChild(input)
-    showToast('验证码已复制', 'success')
+    showToast(t('accounts.components.oauth.userCodeCopied'), 'success')
   }
 }
 
@@ -1170,27 +1299,27 @@ const exchangeCode = async () => {
       const response = await accountsStore.exchangeDroidCode(data)
       if (!response.success) {
         if (response.pending) {
-          const message = response.message || '授权尚未完成，请在浏览器确认后稍候再次尝试。'
+          const message = response.message || t('accounts.components.oauth.notYet')
           showToast(message, 'info')
           if (typeof response.expiresIn === 'number' && response.expiresIn >= 0) {
             startCountdown(response.expiresIn)
           }
           return
         }
-        throw new Error(response.message || '授权失败，请重试')
+        throw new Error(response.message || t('accounts.components.oauth.failedRetry'))
       }
       tokenInfo = response.data
       stopCountdown()
     }
 
     if (!tokenInfo) {
-      showToast('授权码交换失败，请重新生成授权链接并重试', 'error')
+      showToast(t('accounts.components.oauth.exchangeFailed'), 'error')
       return
     }
 
     emit('success', tokenInfo)
   } catch (error) {
-    showToast(error.message || '授权失败，请检查授权码是否正确', 'error')
+    showToast(error.message || t('accounts.components.oauth.failedCheckCode'), 'error')
   } finally {
     exchanging.value = false
   }
@@ -1209,7 +1338,7 @@ const handleCookieAuth = async () => {
     .filter((s) => s.length > 0)
 
   if (sessionKeys.length === 0) {
-    cookieAuthError.value = '请输入至少一个 sessionKey'
+    cookieAuthError.value = t('accounts.components.oauth.enterSessionKey')
     return
   }
 
@@ -1262,9 +1391,9 @@ const handleCookieAuth = async () => {
   }
 
   if (errors.length > 0 && results.length === 0) {
-    cookieAuthError.value = '全部授权失败，请检查 sessionKey 是否有效'
+    cookieAuthError.value = t('accounts.components.oauth.allFailed')
   } else if (errors.length > 0) {
-    cookieAuthError.value = `${errors.length} 个授权失败`
+    cookieAuthError.value = t('accounts.components.oauth.someFailed', errors.length)
   }
 }
 

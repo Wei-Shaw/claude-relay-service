@@ -1,0 +1,61 @@
+{
+  "back": "← Zurück",
+  "columns": {
+    "account": "Konto",
+    "cache": "Cache (Schr./Les.)",
+    "cost": "Kosten",
+    "input": "Eingabe",
+    "model": "Modell",
+    "output": "Ausgabe",
+    "time": "Zeit"
+  },
+  "csv": {
+    "account": "Konto",
+    "cacheCreateTokens": "Cache-Schreib-Tokens",
+    "cacheReadTokens": "Cache-Lese-Tokens",
+    "channel": "Kanal",
+    "cost": "Kosten",
+    "inputTokens": "Eingabetokens",
+    "model": "Modell",
+    "outputTokens": "Ausgabetokens",
+    "time": "Zeit",
+    "totalTokens": "Tokens gesamt"
+  },
+  "empty": "Keine Einträge",
+  "exportCsv": "CSV exportieren",
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "allAccounts": "Alle Konten",
+    "endTime": "Endzeit",
+    "sort": "Sortierung",
+    "startTime": "Startzeit",
+    "timeAsc": "Älteste",
+    "timeDesc": "Neueste"
+  },
+  "keyId": "ID: {id}",
+  "mobile": {
+    "cache": "Cache Schr./Les.: {create} / {read}",
+    "cost": "Kosten: {value}",
+    "input": "Eingabe: {value}",
+    "model": "Modell: {model}",
+    "output": "Ausgabe: {value}",
+    "totalTokens": "Tokens gesamt: {value}"
+  },
+  "recentHint": "Die letzten {count} Einträge werden angezeigt",
+  "summary": {
+    "avgCost": "Durchschnittskosten pro Anfrage",
+    "totalCost": "Gesamtkosten",
+    "totalRequests": "Anfragen gesamt",
+    "totalTokens": "Tokens gesamt"
+  },
+  "title": "Anfrageverlauf des API-Schlüssels",
+  "toast": {
+    "exportFailed": "Export fehlgeschlagen: {error}",
+    "exported": "CSV exportiert",
+    "loadFailed": "Anfrageverlauf konnte nicht geladen werden: {error}",
+    "nothingToExport": "Keine Einträge zum Exportieren",
+    "unknownError": "Unbekannter Fehler"
+  },
+  "unknownAccount": "Unbekanntes Konto",
+  "unknownChannel": "Unbekannter Kanal"
+}

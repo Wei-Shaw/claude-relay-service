@@ -1,0 +1,300 @@
+{
+  "actions": {
+    "details": "Détails",
+    "disable": "Désactiver",
+    "editExpiry": "Modifier la date d'expiration",
+    "enable": "Activer",
+    "models": "Modèles",
+    "permanentDelete": "Supprimer définitivement",
+    "renew": "Renouveler",
+    "restore": "Restaurer",
+    "viewDetails": "Voir les détails",
+    "viewDetailsTitle": "Voir les statistiques détaillées"
+  },
+  "binding": {
+    "apiDedicated": "🔒 API dédié-{name}",
+    "consoleMissing": "⚠️ Compte Console introuvable",
+    "dedicated": "🔒 Dédié-{name}",
+    "group": "Groupe-{name}",
+    "missing": "⚠️ {name} (compte introuvable)",
+    "unknownAccount": "Compte inconnu"
+  },
+  "columns": {
+    "account": "Compte",
+    "actions": "Actions",
+    "cost": "Coût",
+    "createdAt": "Création",
+    "creator": "Créateur",
+    "deletedAt": "Suppression",
+    "deletedBy": "Supprimée par",
+    "expiresAt": "Date d'expiration",
+    "indexUpdating": "Mise à jour de l'index",
+    "lastUsed": "Dernière utilisation",
+    "limits": "Limites",
+    "name": "Nom",
+    "requests": "Requêtes",
+    "status": "Statut",
+    "tags": "Étiquettes",
+    "tokens": "Jetons"
+  },
+  "confirm": {
+    "batchDelete": {
+      "message": "Voulez-vous supprimer {count} clé d'API sélectionnée ? Cette action est irréversible. | Voulez-vous supprimer les {count} clés d'API sélectionnées ? Cette action est irréversible.",
+      "title": "Supprimer les clés d'API sélectionnées"
+    },
+    "clearAll": {
+      "confirm": "Tout effacer",
+      "message": "Voulez-vous supprimer définitivement {count} clé d'API supprimée ? Cette action est irréversible : toutes les données associées seront définitivement supprimées. | Voulez-vous supprimer définitivement les {count} clés d'API supprimées ? Cette action est irréversible : toutes les données associées seront définitivement supprimées.",
+      "title": "Effacer toutes les clés d'API supprimées"
+    },
+    "delete": {
+      "confirm": "Supprimer",
+      "message": "Voulez-vous supprimer cette clé d'API ? Cette action est irréversible.",
+      "title": "Supprimer la clé d'API"
+    },
+    "disable": {
+      "confirm": "Désactiver",
+      "message": "Voulez-vous désactiver la clé d'API « {name} » ? Toutes les requêtes qui utilisent cette clé renverront alors une erreur 401.",
+      "title": "Désactiver la clé d'API"
+    },
+    "permanentDelete": {
+      "confirm": "Supprimer définitivement",
+      "message": "Voulez-vous supprimer définitivement cette clé d'API ? Cette action est irréversible : toutes les données associées seront définitivement supprimées.",
+      "title": "Supprimer définitivement la clé d'API"
+    },
+    "restore": {
+      "confirm": "Restaurer",
+      "message": "Voulez-vous restaurer cette clé d'API ? Elle pourra de nouveau être utilisée.",
+      "title": "Restaurer la clé d'API"
+    }
+  },
+  "costSort": {
+    "calculating": "Tri par coût en cours, cela peut prendre quelques secondes...",
+    "customHint": "Cliquer pour trier par coût (calcul en direct, quelques secondes possibles)",
+    "fallback": "L'index de tri par coût de cette période n'est pas prêt : retour au tri par défaut.",
+    "notInitialized": "Index de tri par coût non initialisé",
+    "ready": "Cliquer pour trier par coût (index mis à jour le {time})",
+    "unknown": "État de l'index de tri par coût inconnu",
+    "updating": "Mise à jour de l'index de tri par coût...",
+    "updatingRetry": "L'index de tri par coût est en cours de mise à jour. Réessayez plus tard."
+  },
+  "deleted": {
+    "admin": "Admin",
+    "clearAll": "Effacer toutes les clés supprimées ({count})",
+    "empty": "Aucune clé d'API supprimée",
+    "emptyHint": "Les clés d'API supprimées apparaissent ici.",
+    "loading": "Chargement des clés d'API supprimées...",
+    "permanentDeleteTitle": "Supprimer définitivement la clé d'API",
+    "restoreTitle": "Restaurer la clé d'API"
+  },
+  "export": {
+    "allServices": "Tous les services",
+    "columns": {
+      "activated": "Activée",
+      "activatedAt": "Date d'activation",
+      "activationDays": "Durée d'activation",
+      "activationUnit": "Unité d'activation",
+      "allowedClients": "Clients autorisés",
+      "apiKey": "Clé d'API",
+      "azureOpenaiAccount": "Compte Azure OpenAI dédié",
+      "bedrockAccount": "Compte Bedrock dédié",
+      "claudeAccount": "Compte Claude dédié",
+      "claudeConsoleAccount": "Compte Claude Console",
+      "clientRestriction": "Restrictions de client activées",
+      "concurrencyLimit": "Limite de requêtes simultanées",
+      "cost": "Coût total ($)",
+      "createdAt": "Date de création",
+      "createdBy": "Créateur",
+      "dailyCostLimit": "Limite de coût quotidienne ($)",
+      "description": "Description",
+      "droidAccount": "Compte Droid dédié",
+      "expirationMode": "Mode d'expiration",
+      "expiresAt": "Date d'expiration",
+      "geminiAccount": "Compte Gemini dédié",
+      "grokAccount": "Compte Grok dédié",
+      "inputTokens": "Jetons d'entrée",
+      "lastUsedAccount": "Dernier compte utilisé",
+      "lastUsedAt": "Dernière utilisation",
+      "lastUsedType": "Type du dernier compte",
+      "modelRestriction": "Restrictions de modèles activées",
+      "name": "Nom",
+      "openaiAccount": "Compte OpenAI dédié",
+      "outputTokens": "Jetons de sortie",
+      "permissions": "Autorisations de service",
+      "rateLimitRequests": "Requêtes par fenêtre",
+      "rateLimitWindow": "Fenêtre de limite de débit (minutes)",
+      "requests": "Total des requêtes",
+      "restrictedModels": "Modèles restreints",
+      "status": "Statut",
+      "tags": "Étiquettes",
+      "tokenLimit": "Limite de jetons",
+      "tokens": "Jetons",
+      "totalCostLimit": "Limite de coût totale ($)",
+      "userId": "ID utilisateur",
+      "username": "Nom d'utilisateur"
+    },
+    "customRange": "Période personnalisée",
+    "expirationModes": {
+      "activation": "Activation à la première utilisation",
+      "fixed": "Date fixe"
+    },
+    "failed": "Échec de l'exportation. Réessayez.",
+    "fileName": "API_Keys_utilisation_{range}_{timestamp}.xlsx",
+    "modelColumns": {
+      "cost": "Coût ($)",
+      "inputTokens": "Jetons d'entrée",
+      "outputTokens": "Jetons de sortie",
+      "requests": "Requêtes",
+      "tokens": "Jetons"
+    },
+    "none": "Aucun",
+    "sheetName": "Statistiques d'utilisation",
+    "success": "Données d'utilisation exportées pour {count} clé d'API | Données d'utilisation exportées pour {count} clés d'API",
+    "units": {
+      "days": "jours",
+      "hours": "heures"
+    }
+  },
+  "filters": {
+    "allModels": "Tous les modèles",
+    "allTags": "Toutes les étiquettes",
+    "endDate": "Date de fin",
+    "rangeSeparator": "à",
+    "searchAccount": "Compte associé...",
+    "searchModes": {
+      "apiKey": "Nom de clé",
+      "bindingAccount": "Compte associé"
+    },
+    "searchName": "Rechercher un nom...",
+    "searchNameOrOwner": "Nom ou propriétaire...",
+    "searchType": "Type de recherche",
+    "startDate": "Date de début",
+    "timeRange": "Choisir la période"
+  },
+  "lastUsage": {
+    "deleted": "Supprimé",
+    "other": "Autre",
+    "unknown": "Compte inconnu"
+  },
+  "limits": {
+    "daily": "Limite quotidienne",
+    "total": "Limite de coût totale",
+    "unlimited": "Illimité",
+    "weeklyClaude": "Limite hebdo. Claude",
+    "window": "Coût de la fenêtre",
+    "windowMinutes": "Fenêtre de {count} min",
+    "windowNotStarted": "Non démarrée"
+  },
+  "list": {
+    "empty": "Aucune clé d'API",
+    "emptyHint": "Cliquez sur le bouton ci-dessus pour créer votre première clé d'API.",
+    "loading": "Chargement des clés d'API..."
+  },
+  "mobile": {
+    "account": "Compte",
+    "cumulative": "Utilisation cumulée",
+    "requests": "Requêtes",
+    "todayUsage": "Utilisation du jour"
+  },
+  "modelStats": {
+    "cacheCreate": "Écriture cache :",
+    "cacheRead": "Lecture cache :",
+    "cost": "Coût :",
+    "count": "{count} modèle | {count} modèles",
+    "empty": "Aucune donnée d'utilisation par modèle",
+    "emptyHint": "Essayez une autre période ou cliquez sur Actualiser pour recharger les données.",
+    "input": "Entrée :",
+    "loading": "Chargement des statistiques par modèle...",
+    "output": "Sortie :",
+    "presets": {
+      "30days": "30 j",
+      "7days": "7 j",
+      "custom": "Personnalisé",
+      "today": "Aujourd'hui"
+    },
+    "requests": "{count} requête | {count} requêtes",
+    "resetTitle": "Réinitialiser les filtres et actualiser",
+    "summary": "Totaux",
+    "title": "Utilisation par modèle",
+    "totalRequests": "Total des requêtes :",
+    "totalTokens": "Total des jetons :"
+  },
+  "pagination": {
+    "perPage": "Afficher",
+    "perPageUnit": "par page",
+    "total": "{count} enregistrement | {count} enregistrements"
+  },
+  "relative": {
+    "daysAgo": "il y a {count} jour | il y a {count} jours",
+    "hoursAgo": "il y a {count} heure | il y a {count} heures",
+    "justNow": "À l'instant",
+    "minutesAgo": "il y a {count} minute | il y a {count} minutes"
+  },
+  "subtitle": "Gérez et surveillez vos clés d'API",
+  "table": {
+    "clickToCopy": "Cliquer pour copier",
+    "expired": "Expirée",
+    "neverExpires": "N'expire jamais",
+    "neverUsed": "Jamais utilisée",
+    "noTags": "Aucune étiquette",
+    "noUsageAccount": "Aucun compte utilisé",
+    "notActivatedDays": "En attente d'activation ({count} j) | En attente d'activation ({count} j)",
+    "notActivatedHours": "En attente d'activation ({count} h) | En attente d'activation ({count} h)",
+    "requestsUnit": "req.",
+    "sharedPool": "Pool partagé",
+    "stopped": "Désactivée",
+    "useSharedPool": "Utilise le pool partagé"
+  },
+  "tabs": {
+    "active": "Actives",
+    "deleted": "Supprimées",
+    "label": "Onglets"
+  },
+  "timeRange": {
+    "30days": "30 derniers jours",
+    "7days": "7 derniers jours",
+    "all": "Toute la période",
+    "custom": "Période personnalisée",
+    "today": "Aujourd'hui"
+  },
+  "title": "Gestion des clés d'API",
+  "toast": {
+    "activated": "Activation de la clé d'API effectuée",
+    "batchAllFailed": "Aucune clé d'API n'a pu être supprimée",
+    "batchDeleteFailed": "Échec de la suppression groupée",
+    "batchDeleted": "{count} clé d'API supprimée | {count} clés d'API supprimées",
+    "batchPartialFailed": "{count} clé n'a pas pu être supprimée :\n{errors} | {count} clés n'ont pas pu être supprimées :\n{errors}",
+    "clearFailed": "Échec de l'effacement",
+    "clearPartialFailed": "{count} clé n'a pas pu être effacée | {count} clés n'ont pas pu être effacées",
+    "cleared": "Toutes les clés d'API supprimées ont été effacées",
+    "deleteFailed": "Échec de la suppression",
+    "deleted": "Clé d'API supprimée",
+    "disabled": "Clé d'API désactivée",
+    "enabled": "Clé d'API activée",
+    "expiryUpdated": "Date d'expiration mise à jour",
+    "filtersReset": "Filtres réinitialisés et données actualisées",
+    "loadDeletedFailed": "Échec du chargement des clés d'API supprimées",
+    "loadFailed": "Échec du chargement des clés d'API",
+    "modelStatsFailed": "Échec du chargement des statistiques par modèle",
+    "nothingToClear": "Aucune clé d'API à effacer",
+    "operationFailed": "Échec de l'opération",
+    "permanentDeleteFailed": "Échec de la suppression définitive",
+    "permanentlyDeleted": "Clé d'API supprimée définitivement",
+    "renewed": "Clé d'API renouvelée",
+    "restoreFailed": "Échec de la restauration",
+    "restored": "Clé d'API restaurée",
+    "selectToDelete": "Sélectionnez d'abord les clés d'API à supprimer",
+    "selectToEdit": "Sélectionnez d'abord les clés d'API à modifier",
+    "updateFailed": "Échec de la mise à jour",
+    "updated": "Clé d'API mise à jour"
+  },
+  "toolbar": {
+    "cancelSelect": "Annuler la sélection",
+    "create": "Créer une clé",
+    "deleteSelected": "Supprimer la sélection ({count})",
+    "editSelected": "Modifier la sélection ({count})",
+    "export": "Exporter les données",
+    "manageTags": "Gérer les étiquettes",
+    "select": "Sélectionner"
+  }
+}

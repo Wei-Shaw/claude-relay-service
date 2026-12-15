@@ -12,7 +12,7 @@
               <i class="fas fa-edit text-sm text-white sm:text-base" />
             </div>
             <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
-              编辑 API Key
+              {{ t('apikeys.components.edit.title') }}
             </h3>
           </div>
           <button
@@ -30,20 +30,20 @@
           <div>
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
-              >名称</label
+              >{{ t('apikeys.components.form.name') }}</label
             >
             <div>
               <input
                 v-model="form.name"
                 class="form-input flex-1 border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 maxlength="100"
-                placeholder="请输入API Key名称"
+                :placeholder="t('apikeys.components.form.enterName')"
                 required
                 type="text"
               />
             </div>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 sm:mt-2">
-              用于识别此 API Key 的用途
+              {{ t('apikeys.components.edit.nameHint') }}
             </p>
           </div>
 
@@ -63,11 +63,11 @@
                   class="cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                   for="editEnableServiceRates"
                 >
-                  自定义服务倍率
+                  {{ t('apikeys.components.form.serviceRates') }}
                 </label>
               </div>
               <span class="text-xs text-gray-500 dark:text-gray-400">
-                与全局倍率相乘，用于 VIP 折扣等（如全局1.5 × Key倍率0.8 = 1.2）
+                {{ t('apikeys.components.form.serviceRatesHint') }}
               </span>
             </div>
             <div v-if="enableServiceRates" class="mt-3 space-y-2">
@@ -87,7 +87,9 @@
                   step="0.1"
                   type="number"
                 />
-                <span class="text-xs text-gray-400">默认 1.0</span>
+                <span class="text-xs text-gray-400">{{
+                  t('apikeys.components.form.defaultRate')
+                }}</span>
               </div>
             </div>
           </div>
@@ -96,7 +98,7 @@
           <div>
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
-              >所有者</label
+              >{{ t('apikeys.components.edit.owner') }}</label
             >
             <select
               v-model="form.ownerId"
@@ -104,11 +106,13 @@
             >
               <option v-for="user in availableUsers" :key="user.id" :value="user.id">
                 {{ user.displayName }} ({{ user.username }})
-                <span v-if="user.role === 'admin'" class="text-gray-500">- 管理员</span>
+                <span v-if="user.role === 'admin'" class="text-gray-500">{{
+                  t('apikeys.components.edit.adminSuffix')
+                }}</span>
               </option>
             </select>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 sm:mt-2">
-              分配此 API Key 给指定用户或管理员，管理员分配时不受用户 API Key 数量限制
+              {{ t('apikeys.components.edit.ownerHint') }}
             </p>
           </div>
 
@@ -116,13 +120,13 @@
           <div>
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
-              >标签</label
+              >{{ t('apikeys.components.form.tags') }}</label
             >
             <div class="space-y-4">
               <!-- 已选择的标签 -->
               <div v-if="form.tags.length > 0">
                 <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                  已选择的标签:
+                  {{ t('apikeys.components.form.selectedTags') }}
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <span
@@ -145,7 +149,7 @@
               <!-- 可选择的已有标签 -->
               <div v-if="unselectedTags.length > 0">
                 <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                  点击选择已有标签:
+                  {{ t('apikeys.components.form.pickExistingTags') }}
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <button
@@ -164,13 +168,13 @@
               <!-- 创建新标签 -->
               <div>
                 <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                  创建新标签:
+                  {{ t('apikeys.components.form.createTag') }}
                 </div>
                 <div class="flex gap-2">
                   <input
                     v-model="newTag"
                     class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                    placeholder="输入新标签名称"
+                    :placeholder="t('apikeys.components.tags.newTagPlaceholder')"
                     type="text"
                     @keypress.enter.prevent="addTag"
                   />
@@ -185,7 +189,7 @@
               </div>
 
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                用于标记不同团队或用途，方便筛选管理
+                {{ t('apikeys.components.form.tagsHint') }}
               </p>
             </div>
           </div>
@@ -201,68 +205,85 @@
                 <i class="fas fa-tachometer-alt text-xs text-white" />
               </div>
               <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
-                速率限制设置 (可选)
+                {{ t('apikeys.components.form.rateLimits.titleOptional') }}
               </h4>
             </div>
 
             <div class="space-y-2">
               <div class="grid grid-cols-1 gap-2 lg:grid-cols-3">
                 <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >时间窗口 (分钟)</label
-                  >
+                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.form.rateLimits.window')
+                  }}</label>
                   <input
                     v-model="form.rateLimitWindow"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    placeholder="无限制"
+                    :placeholder="t('apikeys.components.limit.unlimited')"
                     type="number"
                   />
-                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">时间段单位</p>
+                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    {{ t('apikeys.components.form.rateLimits.windowHint') }}
+                  </p>
                 </div>
 
                 <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >请求次数限制</label
-                  >
+                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.form.rateLimits.requests')
+                  }}</label>
                   <input
                     v-model="form.rateLimitRequests"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    placeholder="无限制"
+                    :placeholder="t('apikeys.components.limit.unlimited')"
                     type="number"
                   />
-                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">窗口内最大请求</p>
+                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    {{ t('apikeys.components.form.rateLimits.requestsHint') }}
+                  </p>
                 </div>
 
                 <div>
-                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >费用限制 (美元)</label
-                  >
+                  <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">{{
+                    t('apikeys.components.form.rateLimits.cost')
+                  }}</label>
                   <input
                     v-model="form.rateLimitCost"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="0"
-                    placeholder="无限制"
+                    :placeholder="t('apikeys.components.limit.unlimited')"
                     step="0.01"
                     type="number"
                   />
-                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">窗口内最大费用</p>
+                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    {{ t('apikeys.components.form.rateLimits.costHint') }}
+                  </p>
                 </div>
               </div>
 
               <!-- 示例说明 -->
               <div class="rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
                 <h5 class="mb-1 text-xs font-semibold text-blue-800 dark:text-blue-400">
-                  💡 使用示例
+                  {{ t('apikeys.components.form.rateLimits.examples') }}
                 </h5>
                 <div class="space-y-0.5 text-xs text-blue-700 dark:text-blue-300">
                   <div>
-                    <strong>示例1:</strong> 时间窗口=60，请求次数=1000 → 每60分钟最多1000次请求
+                    <strong>{{
+                      t('apikeys.components.form.rateLimits.exampleLabel', { n: 1 })
+                    }}</strong>
+                    {{ t('apikeys.components.form.rateLimits.example1') }}
                   </div>
-                  <div><strong>示例2:</strong> 时间窗口=1，费用=0.1 → 每分钟最多$0.1费用</div>
                   <div>
-                    <strong>示例3:</strong> 窗口=30，请求=50，费用=5 → 每30分钟50次请求且不超$5费用
+                    <strong>{{
+                      t('apikeys.components.form.rateLimits.exampleLabel', { n: 2 })
+                    }}</strong>
+                    {{ t('apikeys.components.form.rateLimits.example2') }}
+                  </div>
+                  <div>
+                    <strong>{{
+                      t('apikeys.components.form.rateLimits.exampleLabel', { n: 3 })
+                    }}</strong>
+                    {{ t('apikeys.components.form.rateLimits.example3') }}
                   </div>
                 </div>
               </div>
@@ -270,9 +291,9 @@
           </div>
 
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >每日费用限制 (美元)</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.form.dailyCostLimitUsd')
+            }}</label>
             <div class="space-y-3">
               <div class="flex gap-2">
                 <button
@@ -301,27 +322,27 @@
                   type="button"
                   @click="form.dailyCostLimit = ''"
                 >
-                  自定义
+                  {{ t('apikeys.components.form.custom') }}
                 </button>
               </div>
               <input
                 v-model="form.dailyCostLimit"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 min="0"
-                placeholder="0 表示无限制"
+                :placeholder="t('apikeys.components.form.zeroUnlimited')"
                 step="0.01"
                 type="number"
               />
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                设置此 API Key 每日的费用限制，超过限制将拒绝请求，0 或留空表示无限制
+                {{ t('apikeys.components.form.dailyCostHint') }}
               </p>
             </div>
           </div>
 
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >总费用限制 (美元)</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.form.totalCostLimitUsd')
+            }}</label>
             <div class="space-y-3">
               <div class="flex gap-2">
                 <button
@@ -350,27 +371,27 @@
                   type="button"
                   @click="form.totalCostLimit = ''"
                 >
-                  自定义
+                  {{ t('apikeys.components.form.custom') }}
                 </button>
               </div>
               <input
                 v-model="form.totalCostLimit"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 min="0"
-                placeholder="0 表示无限制"
+                :placeholder="t('apikeys.components.form.zeroUnlimited')"
                 step="0.01"
                 type="number"
               />
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                设置此 API Key 的累计总费用限制，达到限制后将拒绝所有后续请求，0 或留空表示无限制
+                {{ t('apikeys.components.form.totalCostHint') }}
               </p>
             </div>
           </div>
 
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >Claude 模型周费用限制 (美元)</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.form.weeklyOpusLimitUsd')
+            }}</label>
             <div class="space-y-3">
               <div class="flex gap-2">
                 <button
@@ -399,45 +420,45 @@
                   type="button"
                   @click="form.weeklyOpusCostLimit = ''"
                 >
-                  自定义
+                  {{ t('apikeys.components.form.custom') }}
                 </button>
               </div>
               <input
                 v-model="form.weeklyOpusCostLimit"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 min="0"
-                placeholder="0 表示无限制"
+                :placeholder="t('apikeys.components.form.zeroUnlimited')"
                 step="0.01"
                 type="number"
               />
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                设置 Claude 模型的周费用限制，仅对 Claude 模型请求生效，0 或留空表示无限制
+                {{ t('apikeys.components.form.weeklyOpusHint') }}
               </p>
               <div
                 v-if="form.weeklyOpusCostLimit && Number(form.weeklyOpusCostLimit) > 0"
                 class="mt-3 flex gap-3"
               >
                 <div class="flex-1">
-                  <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
-                    >重置日</label
-                  >
+                  <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">{{
+                    t('apikeys.components.form.resetDay')
+                  }}</label>
                   <select
                     v-model="form.weeklyResetDay"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                   >
-                    <option :value="1">周一</option>
-                    <option :value="2">周二</option>
-                    <option :value="3">周三</option>
-                    <option :value="4">周四</option>
-                    <option :value="5">周五</option>
-                    <option :value="6">周六</option>
-                    <option :value="7">周日</option>
+                    <option :value="1">{{ t('apikeys.components.form.weekday1') }}</option>
+                    <option :value="2">{{ t('apikeys.components.form.weekday2') }}</option>
+                    <option :value="3">{{ t('apikeys.components.form.weekday3') }}</option>
+                    <option :value="4">{{ t('apikeys.components.form.weekday4') }}</option>
+                    <option :value="5">{{ t('apikeys.components.form.weekday5') }}</option>
+                    <option :value="6">{{ t('apikeys.components.form.weekday6') }}</option>
+                    <option :value="7">{{ t('apikeys.components.form.weekday7') }}</option>
                   </select>
                 </div>
                 <div class="flex-1">
-                  <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
-                    >重置时间 (UTC+8)</label
-                  >
+                  <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">{{
+                    t('apikeys.components.form.resetTime')
+                  }}</label>
                   <select
                     v-model="form.weeklyResetHour"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
@@ -452,18 +473,18 @@
           </div>
 
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >并发限制</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.form.concurrencyLimit')
+            }}</label>
             <input
               v-model="form.concurrencyLimit"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
               min="0"
-              placeholder="0 表示无限制"
+              :placeholder="t('apikeys.components.form.zeroUnlimited')"
               type="number"
             />
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              设置此 API Key 可同时处理的最大请求数
+              {{ t('apikeys.components.form.concurrencyHintShort') }}
             </p>
           </div>
 
@@ -480,72 +501,36 @@
                 class="ml-2 cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                 for="editIsActive"
               >
-                激活账号
+                {{ t('apikeys.components.edit.isActive') }}
               </label>
             </div>
             <p class="mb-4 text-xs text-gray-500 dark:text-gray-400">
-              取消勾选将禁用此 API Key，暂停所有请求，客户端返回 401 错误
+              {{ t('apikeys.components.edit.isActiveHint') }}
             </p>
           </div>
 
           <div>
-            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >服务权限</label
-            >
+            <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+              t('apikeys.components.form.servicePermissions')
+            }}</label>
             <div class="flex flex-wrap gap-4">
-              <label class="flex cursor-pointer items-center">
+              <label
+                v-for="service in PERMISSION_SERVICES"
+                :key="service.value"
+                class="flex cursor-pointer items-center"
+              >
                 <input
                   v-model="form.permissions"
                   class="mr-2 rounded text-blue-600 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700"
                   type="checkbox"
-                  value="claude"
+                  :value="service.value"
                   @change="updatePermissions"
                 />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Claude</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input
-                  v-model="form.permissions"
-                  class="mr-2 rounded text-blue-600 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700"
-                  type="checkbox"
-                  value="gemini"
-                  @change="updatePermissions"
-                />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Gemini</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input
-                  v-model="form.permissions"
-                  class="mr-2 rounded text-blue-600 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700"
-                  type="checkbox"
-                  value="openai"
-                  @change="updatePermissions"
-                />
-                <span class="text-sm text-gray-700 dark:text-gray-300">OpenAI</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input
-                  v-model="form.permissions"
-                  class="mr-2 rounded text-blue-600 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700"
-                  type="checkbox"
-                  value="droid"
-                  @change="updatePermissions"
-                />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Droid</span>
-              </label>
-              <label class="flex cursor-pointer items-center">
-                <input
-                  v-model="form.permissions"
-                  class="mr-2 rounded text-blue-600 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700"
-                  type="checkbox"
-                  value="grok"
-                  @change="updatePermissions"
-                />
-                <span class="text-sm text-gray-700 dark:text-gray-300">Grok</span>
+                <span class="text-sm text-gray-700 dark:text-gray-300">{{ service.label }}</span>
               </label>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              不选择任何服务表示允许访问全部服务
+              {{ t('apikeys.components.form.permissionsHint') }}
             </p>
           </div>
 
@@ -559,7 +544,7 @@
                 <i class="fas fa-sliders-h text-xs text-white" />
               </div>
               <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
-                OpenAI Responses 请求处理
+                {{ t('apikeys.components.edit.responses.title') }}
               </h4>
             </div>
 
@@ -573,18 +558,16 @@
                 <span class="flex-1">
                   <span class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <span class="inline-flex items-center gap-1">
-                      <span>非 Codex 请求兼容为 Codex 风格</span>
+                      <span>{{ t('apikeys.components.edit.responses.codexAdaptation') }}</span>
                       <el-tooltip placement="top">
                         <template #content>
                           <div class="w-[250px] space-y-2 text-xs leading-relaxed">
-                            <div>只对 `/openai/responses` 和 `/openai/v1/responses` 生效。</div>
+                            <div>{{ t('apikeys.components.edit.responses.codexScope') }}</div>
                             <div>
-                              关闭后不再做 Codex 风格字段改写，会保留原始 `text`、`service_tier`
-                              等字段。
+                              {{ t('apikeys.components.edit.responses.codexOff') }}
                             </div>
                             <div>
-                              普通 OpenAI 账号仍会保留必要的 `gpt-5-*` 模型名兼容，
-                              方便调度和上游请求继续命中 `gpt-5`。
+                              {{ t('apikeys.components.edit.responses.codexModels') }}
                             </div>
                           </div>
                         </template>
@@ -608,12 +591,16 @@
                 <span class="flex-1">
                   <span class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <span class="inline-flex items-center gap-1">
-                      <span>启用 Payload 规则</span>
+                      <span>{{ t('apikeys.components.edit.responses.enablePayloadRules') }}</span>
                       <el-tooltip placement="top">
                         <template #content>
                           <div class="w-[240px] space-y-2 text-xs leading-relaxed">
-                            <div>开启后会按顺序写入字段。</div>
-                            <div>只填字段不填值时，会把该字段写成空字符串。</div>
+                            <div>
+                              {{ t('apikeys.components.edit.responses.payloadRulesOrder') }}
+                            </div>
+                            <div>
+                              {{ t('apikeys.components.edit.responses.payloadRulesEmpty') }}
+                            </div>
                           </div>
                         </template>
                         <span class="inline-flex" @click.stop.prevent>
@@ -635,12 +622,14 @@
                   <div
                     class="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300"
                   >
-                    <span>Payload 规则</span>
+                    <span>{{ t('apikeys.components.edit.responses.payloadRules') }}</span>
                     <el-tooltip placement="top">
                       <template #content>
                         <div class="w-[240px] space-y-2 text-xs leading-relaxed">
-                          <div>规则会按列表顺序依次执行，后面的规则可以覆盖前面的结果。</div>
-                          <div>两个开关都开启时，先做 Codex 风格兼容，再应用这里的规则。</div>
+                          <div>
+                            {{ t('apikeys.components.edit.responses.payloadRulesSequence') }}
+                          </div>
+                          <div>{{ t('apikeys.components.edit.responses.payloadRulesBoth') }}</div>
                         </div>
                       </template>
                       <span class="inline-flex" @click.stop.prevent>
@@ -656,7 +645,7 @@
                     @click="addPayloadRule"
                   >
                     <i class="fas fa-plus mr-1" />
-                    新增规则
+                    {{ t('apikeys.components.edit.responses.addRule') }}
                   </button>
                 </div>
 
@@ -668,7 +657,7 @@
                   >
                     <div class="mb-3 flex items-center justify-between">
                       <span class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                        规则 {{ index + 1 }}
+                        {{ t('apikeys.components.edit.responses.rule', { n: index + 1 }) }}
                       </span>
                       <button
                         class="text-sm text-red-500 transition-colors hover:text-red-600"
@@ -684,12 +673,16 @@
                         <label
                           class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
                         >
-                          字段路径
+                          {{ t('apikeys.components.edit.responses.fieldPath') }}
                         </label>
                         <input
                           v-model="rule.path"
                           class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                          placeholder="例如 text.format.type"
+                          :placeholder="
+                            t('apikeys.components.edit.responses.example', {
+                              example: 'text.format.type'
+                            })
+                          "
                           type="text"
                         />
                       </div>
@@ -698,7 +691,7 @@
                         <label
                           class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
                         >
-                          值类型
+                          {{ t('apikeys.components.edit.responses.valueType') }}
                         </label>
                         <select
                           v-model="rule.valueType"
@@ -719,13 +712,17 @@
                       <label
                         class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
                       >
-                        值
+                        {{ t('apikeys.components.edit.responses.value') }}
                       </label>
                       <textarea
                         v-if="rule.valueType === 'json'"
                         v-model="rule.value"
                         class="form-input w-full resize-y border-gray-300 font-mono text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                        placeholder='例如 {"type":"json_schema"}'
+                        :placeholder="
+                          t('apikeys.components.edit.responses.example', {
+                            example: '{&quot;type&quot;:&quot;json_schema&quot;}'
+                          })
+                        "
                         rows="4"
                       />
                       <input
@@ -734,10 +731,10 @@
                         class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                         :placeholder="
                           rule.valueType === 'boolean'
-                            ? 'true 或 false'
+                            ? t('apikeys.components.edit.responses.trueOrFalse')
                             : rule.valueType === 'number'
-                              ? '例如 123'
-                              : '留空则写入空字符串'
+                              ? t('apikeys.components.edit.responses.example', { example: '123' })
+                              : t('apikeys.components.edit.responses.emptyString')
                         "
                         type="text"
                       />
@@ -748,7 +745,7 @@
                     v-if="form.openaiResponsesPayloadRules.length === 0"
                     class="rounded-lg border border-dashed border-emerald-200 px-4 py-6 text-center text-sm text-gray-500 dark:border-emerald-800 dark:text-gray-400"
                   >
-                    还没有规则，点右上角新增一条。
+                    {{ t('apikeys.components.edit.responses.noRules') }}
                   </div>
                 </div>
               </div>
@@ -757,13 +754,13 @@
 
           <div>
             <div class="mb-3 flex items-center justify-between">
-              <label class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >专属账号绑定</label
-              >
+              <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{
+                t('apikeys.components.form.dedicatedAccounts')
+              }}</label>
               <button
                 class="flex items-center gap-1 text-sm text-blue-600 transition-colors hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"
                 :disabled="accountsLoading"
-                title="刷新账号列表"
+                :title="t('apikeys.components.form.refreshAccountsList')"
                 type="button"
                 @click="refreshAccounts"
               >
@@ -774,97 +771,89 @@
                     'text-xs'
                   ]"
                 />
-                <span>{{ accountsLoading ? '刷新中...' : '刷新账号' }}</span>
+                <span>{{
+                  accountsLoading
+                    ? t('apikeys.components.form.refreshing')
+                    : t('apikeys.components.form.refreshAccounts')
+                }}</span>
               </button>
             </div>
             <div class="grid grid-cols-1 gap-3">
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Claude 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Claude' })
+                }}</label>
                 <AccountSelector
                   v-model="form.claudeAccountId"
                   :accounts="localAccounts.claude"
-                  default-option-text="使用共享账号池"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('claude')"
                   :groups="localAccounts.claudeGroups"
-                  placeholder="请选择Claude账号"
                   platform="claude"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Gemini 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Gemini' })
+                }}</label>
                 <AccountSelector
                   v-model="form.geminiAccountId"
                   :accounts="localAccounts.gemini"
-                  default-option-text="使用共享账号池"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('gemini')"
                   :groups="localAccounts.geminiGroups"
-                  placeholder="请选择Gemini账号"
                   platform="gemini"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >OpenAI 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'OpenAI' })
+                }}</label>
                 <AccountSelector
                   v-model="form.openaiAccountId"
                   :accounts="localAccounts.openai"
-                  default-option-text="使用共享账号池"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('openai')"
                   :groups="localAccounts.openaiGroups"
-                  placeholder="请选择OpenAI账号"
                   platform="openai"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Bedrock 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Bedrock' })
+                }}</label>
                 <AccountSelector
                   v-model="form.bedrockAccountId"
                   :accounts="localAccounts.bedrock"
-                  default-option-text="使用共享账号池"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('claude')"
                   :groups="[]"
-                  placeholder="请选择Bedrock账号"
                   platform="bedrock"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Droid 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Droid' })
+                }}</label>
                 <AccountSelector
                   v-model="form.droidAccountId"
                   :accounts="localAccounts.droid"
-                  default-option-text="使用共享账号池"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('droid')"
                   :groups="localAccounts.droidGroups"
-                  placeholder="请选择Droid账号"
                   platform="droid"
                 />
               </div>
               <div>
-                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Grok 专属账号</label
-                >
+                <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('common.accountSelector.dedicated', { platform: 'Grok' })
+                }}</label>
                 <AccountSelector
                   v-model="form.grokAccountId"
                   :accounts="localAccounts.grok"
-                  default-option-text="使用共享账号池"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('grok')"
                   :groups="localAccounts.grokGroups"
-                  placeholder="请选择Grok账号"
                   platform="grok"
                 />
               </div>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              修改绑定账号将影响此API Key的请求路由
+              {{ t('apikeys.components.form.dedicatedHintEdit') }}
             </p>
           </div>
 
@@ -880,15 +869,15 @@
                 class="ml-2 cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                 for="editEnableModelRestriction"
               >
-                启用模型限制
+                {{ t('apikeys.components.form.enableModelRestriction') }}
               </label>
             </div>
 
             <div v-if="form.enableModelRestriction" class="space-y-3">
               <div>
-                <label class="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >限制的模型列表</label
-                >
+                <label class="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('apikeys.components.form.restrictedModels')
+                }}</label>
                 <div
                   class="mb-3 flex min-h-[32px] flex-wrap gap-2 rounded-lg border border-gray-200 bg-gray-50 p-2 dark:border-gray-600 dark:bg-gray-700"
                 >
@@ -910,7 +899,7 @@
                     v-if="form.restrictedModels.length === 0"
                     class="text-sm text-gray-400 dark:text-gray-500"
                   >
-                    暂无限制的模型
+                    {{ t('apikeys.components.form.noRestrictedModels') }}
                   </span>
                 </div>
                 <div class="space-y-3">
@@ -929,7 +918,7 @@
                       v-if="availableQuickModels.length === 0"
                       class="text-sm italic text-gray-400 dark:text-gray-500"
                     >
-                      所有常用模型已在限制列表中
+                      {{ t('apikeys.components.form.allQuickModelsAdded') }}
                     </span>
                   </div>
 
@@ -938,7 +927,7 @@
                     <input
                       v-model="form.modelInput"
                       class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                      placeholder="输入模型名称，按回车添加"
+                      :placeholder="t('apikeys.components.form.modelInputPlaceholder')"
                       type="text"
                       @keydown.enter.prevent="addRestrictedModel"
                     />
@@ -952,7 +941,7 @@
                   </div>
                 </div>
                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                  设置此API Key无法访问的模型，例如：claude-opus-4-20250514
+                  {{ t('apikeys.components.form.restrictedModelsHint') }}
                 </p>
               </div>
             </div>
@@ -971,17 +960,17 @@
                 class="ml-2 cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                 for="editEnableClientRestriction"
               >
-                启用客户端限制
+                {{ t('apikeys.components.form.enableClientRestriction') }}
               </label>
             </div>
 
             <div v-if="form.enableClientRestriction" class="space-y-3">
               <div>
-                <label class="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >允许的客户端</label
-                >
+                <label class="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-400">{{
+                  t('apikeys.components.form.allowedClients')
+                }}</label>
                 <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                  勾选允许使用此API Key的客户端
+                  {{ t('apikeys.components.form.allowedClientsHint') }}
                 </p>
                 <div class="space-y-2">
                   <div v-for="client in supportedClients" :key="client.id" class="flex items-start">
@@ -1012,7 +1001,7 @@
               type="button"
               @click="$emit('close')"
             >
-              取消
+              {{ t('common.actions.cancel') }}
             </button>
             <button
               class="btn btn-primary flex-1 px-6 py-3 font-semibold"
@@ -1021,7 +1010,7 @@
             >
               <div v-if="loading" class="loading-spinner mr-2" />
               <i v-else class="fas fa-save mr-2" />
-              {{ loading ? '保存中...' : '保存修改' }}
+              {{ loading ? t('common.saving') : t('apikeys.components.edit.saveChanges') }}
             </button>
           </div>
         </form>
@@ -1044,12 +1033,24 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast } from '@/utils/tools'
 import { useClientsStore } from '@/stores/clients'
 import { useApiKeysStore } from '@/stores/apiKeys'
 import * as httpApis from '@/utils/http_apis'
 import AccountSelector from '@/components/common/AccountSelector.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
+
+const { t } = useI18n()
+
+// Product names, not translated
+const PERMISSION_SERVICES = [
+  { value: 'claude', label: 'Claude' },
+  { value: 'gemini', label: 'Gemini' },
+  { value: 'openai', label: 'OpenAI' },
+  { value: 'droid', label: 'Droid' },
+  { value: 'grok', label: 'Grok' }
+]
 
 const props = defineProps({
   apiKey: {
@@ -1087,16 +1088,16 @@ const confirmModalConfig = ref({
   title: '',
   message: '',
   type: 'primary',
-  confirmText: '确认',
-  cancelText: '取消'
+  confirmText: t('common.actions.confirm'),
+  cancelText: t('common.actions.cancel')
 })
 const confirmResolve = ref(null)
 
 const showConfirm = (
   title,
   message,
-  confirmText = '确认',
-  cancelText = '取消',
+  confirmText = t('common.actions.confirm'),
+  cancelText = t('common.actions.cancel'),
   type = 'primary'
 ) => {
   return new Promise((resolve) => {
@@ -1155,12 +1156,12 @@ const availableServices = [
   { key: 'ccr', label: 'CCR' }
 ]
 
-const payloadRuleValueTypeOptions = [
-  { value: 'string', label: '字符串' },
-  { value: 'number', label: '数字' },
-  { value: 'boolean', label: '布尔' },
-  { value: 'json', label: 'JSON' }
-]
+const payloadRuleValueTypeOptions = computed(() => [
+  { value: 'string', label: t('apikeys.components.edit.responses.typeString') },
+  { value: 'number', label: t('apikeys.components.edit.responses.typeNumber') },
+  { value: 'boolean', label: t('apikeys.components.edit.responses.typeBoolean') },
+  { value: 'json', label: t('apikeys.components.edit.responses.typeJson') }
+])
 
 const createEmptyPayloadRule = () => ({
   path: '',
@@ -1268,7 +1269,7 @@ const normalizePayloadRule = (rule = {}) => ({
   path: typeof rule.path === 'string' ? rule.path.trim() : '',
   valueType:
     typeof rule.valueType === 'string' &&
-    payloadRuleValueTypeOptions.some((option) => option.value === rule.valueType)
+    payloadRuleValueTypeOptions.value.some((option) => option.value === rule.valueType)
       ? rule.valueType
       : 'string',
   value: rule.value === undefined || rule.value === null ? '' : String(rule.value)
@@ -1286,7 +1287,10 @@ const buildPayloadRulesForSubmit = () => {
 
     if (rule.valueType === 'number') {
       if (!Number.isFinite(Number(rule.value))) {
-        showToast(`字段 ${rule.path} 的值不是合法数字`, 'error')
+        showToast(
+          t('apikeys.components.edit.responses.invalidNumber', { path: rule.path }),
+          'error'
+        )
         return null
       }
       continue
@@ -1295,7 +1299,10 @@ const buildPayloadRulesForSubmit = () => {
     if (rule.valueType === 'boolean') {
       const normalized = rule.value.trim().toLowerCase()
       if (normalized !== 'true' && normalized !== 'false') {
-        showToast(`字段 ${rule.path} 的值必须是 true 或 false`, 'error')
+        showToast(
+          t('apikeys.components.edit.responses.invalidBoolean', { path: rule.path }),
+          'error'
+        )
         return null
       }
       continue
@@ -1305,7 +1312,7 @@ const buildPayloadRulesForSubmit = () => {
       try {
         JSON.parse(rule.value)
       } catch (error) {
-        showToast(`字段 ${rule.path} 的值不是合法 JSON`, 'error')
+        showToast(t('apikeys.components.edit.responses.invalidJson', { path: rule.path }), 'error')
         return null
       }
     }
@@ -1328,10 +1335,10 @@ const updateApiKey = async () => {
   // 检查是否设置了时间窗口但费用限制为0
   if (form.rateLimitWindow && (!form.rateLimitCost || parseFloat(form.rateLimitCost) === 0)) {
     const confirmed = await showConfirm(
-      '费用限制提醒',
-      '您设置了时间窗口但费用限制为0，这意味着不会有费用限制。\n\n是否继续？',
-      '继续保存',
-      '返回修改',
+      t('apikeys.components.form.costLimitWarningTitle'),
+      t('apikeys.components.form.costLimitWarningMessage'),
+      t('apikeys.components.edit.continueSave'),
+      t('apikeys.components.form.backToEdit'),
       'warning'
     )
     if (!confirmed) {
@@ -1477,10 +1484,10 @@ const updateApiKey = async () => {
       emit('success')
       emit('close')
     } else {
-      showToast(result.message || '更新失败', 'error')
+      showToast(result.message || t('apikeys.components.edit.updateFailed'), 'error')
     }
   } catch (error) {
-    showToast('更新失败', 'error')
+    showToast(t('apikeys.components.edit.updateFailed'), 'error')
   } finally {
     loading.value = false
   }
@@ -1622,9 +1629,9 @@ const refreshAccounts = async () => {
       localAccounts.value.grokGroups = allGroups.filter((g) => g.platform === 'grok')
     }
 
-    showToast('账号列表已刷新', 'success')
+    showToast(t('apikeys.components.form.accountsRefreshed'), 'success')
   } catch (error) {
-    showToast('刷新账号列表失败', 'error')
+    showToast(t('apikeys.components.form.accountsRefreshFailed'), 'error')
   } finally {
     accountsLoading.value = false
   }

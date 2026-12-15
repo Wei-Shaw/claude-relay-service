@@ -1,0 +1,61 @@
+{
+  "back": "← 返回",
+  "columns": {
+    "account": "帳戶",
+    "cache": "快取(寫/讀)",
+    "cost": "費用",
+    "input": "輸入",
+    "model": "模型",
+    "output": "輸出",
+    "time": "時間"
+  },
+  "csv": {
+    "account": "帳戶",
+    "cacheCreateTokens": "快取寫入Token",
+    "cacheReadTokens": "快取讀取Token",
+    "channel": "管道",
+    "cost": "費用",
+    "inputTokens": "輸入Token",
+    "model": "模型",
+    "outputTokens": "輸出Token",
+    "time": "時間",
+    "totalTokens": "總Token"
+  },
+  "empty": "暫無紀錄",
+  "exportCsv": "匯出 CSV",
+  "filters": {
+    "accountOption": "{name}（{type}）",
+    "allAccounts": "所有帳戶",
+    "endTime": "結束時間",
+    "sort": "排序",
+    "startTime": "開始時間",
+    "timeAsc": "時間升序",
+    "timeDesc": "時間降序"
+  },
+  "keyId": "ID: {id}",
+  "mobile": {
+    "cache": "快取寫/讀：{create} / {read}",
+    "cost": "費用：{value}",
+    "input": "輸入：{value}",
+    "model": "模型：{model}",
+    "output": "輸出：{value}",
+    "totalTokens": "總 Token：{value}"
+  },
+  "recentHint": "顯示近 {count} 筆紀錄",
+  "summary": {
+    "avgCost": "平均費用/次",
+    "totalCost": "總費用",
+    "totalRequests": "總請求",
+    "totalTokens": "總 Token"
+  },
+  "title": "API Key 請求詳情時間軸",
+  "toast": {
+    "exportFailed": "匯出失敗：{error}",
+    "exported": "匯出 CSV 成功",
+    "loadFailed": "載入請求紀錄失敗：{error}",
+    "nothingToExport": "沒有可匯出的紀錄",
+    "unknownError": "未知錯誤"
+  },
+  "unknownAccount": "未知帳戶",
+  "unknownChannel": "未知管道"
+}
