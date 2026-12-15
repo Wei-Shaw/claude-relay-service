@@ -40,7 +40,8 @@
     "priority": "Priority",
     "proxy": "Proxy",
     "sessionWindow": "Session window",
-    "todayUsage": "Usage today"
+    "todayUsage": "Usage today",
+    "rotation": "Usage switch"
   },
   "confirm": {
     "autoShared": "After deletion, these API keys will switch to the shared pool automatically.",

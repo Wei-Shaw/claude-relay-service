@@ -53,5 +53,7 @@
   "GROUP_PLATFORM_IMMUTABLE": "La plateforme d'un groupe ne peut pas être modifiée",
   "GROUP_PLATFORM_MISMATCH": "La plateforme du compte ne correspond pas à celle du groupe",
   "GROUP_HAS_ACCOUNTS": "Le groupe contient encore des comptes et ne peut pas être supprimé",
-  "GROUP_USED_BY_API_KEYS": "Des clés d'API utilisent encore ce groupe, il ne peut pas être supprimé"
+  "GROUP_USED_BY_API_KEYS": "Des clés d'API utilisent encore ce groupe, il ne peut pas être supprimé",
+  "ACCOUNT_SWITCH_AT_INVALID": "Le seuil de bascule doit être un entier de 1 à 100, ou vide",
+  "ACCOUNT_ROTATION_FAILED": "Impossible de lire les états de bascule"
 }

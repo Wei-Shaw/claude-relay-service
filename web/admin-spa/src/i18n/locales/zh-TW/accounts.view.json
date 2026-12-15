@@ -40,7 +40,8 @@
     "priority": "優先順序",
     "proxy": "代理",
     "sessionWindow": "工作階段視窗",
-    "todayUsage": "今日使用"
+    "todayUsage": "今日使用",
+    "rotation": "用量切換"
   },
   "confirm": {
     "autoShared": "刪除後，這些 API Key 將自動切換為共用池模式。",

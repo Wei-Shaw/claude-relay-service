@@ -53,5 +53,7 @@
   "GROUP_PLATFORM_IMMUTABLE": "Die Plattform einer Gruppe kann nicht geändert werden",
   "GROUP_PLATFORM_MISMATCH": "Die Plattform des Kontos passt nicht zur Plattform der Gruppe",
   "GROUP_HAS_ACCOUNTS": "Die Gruppe enthält noch Konten und kann nicht gelöscht werden",
-  "GROUP_USED_BY_API_KEYS": "Dieser Gruppe sind noch API-Schlüssel zugeordnet, sie kann nicht gelöscht werden"
+  "GROUP_USED_BY_API_KEYS": "Dieser Gruppe sind noch API-Schlüssel zugeordnet, sie kann nicht gelöscht werden",
+  "ACCOUNT_SWITCH_AT_INVALID": "Die Wechselschwelle muss eine ganze Zahl von 1 bis 100 sein oder leer bleiben",
+  "ACCOUNT_ROTATION_FAILED": "Wechselstatus konnte nicht gelesen werden"
 }

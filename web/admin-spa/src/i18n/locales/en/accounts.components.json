@@ -361,5 +361,24 @@
     "chartRequests": "Requests",
     "chartValue": "{label}: {value}",
     "chartRequestsValue": "{label}: {value} request | {label}: {value} requests"
+  },
+  "rotation": {
+    "states": {
+      "normal": "OK",
+      "deprioritized": "Over pace",
+      "excluded": "Paused"
+    },
+    "threshold": "Switch at {value}",
+    "thresholdTitle": "Switch threshold: {value}",
+    "windows": {
+      "fiveHour": "5h",
+      "sevenDay": "Week",
+      "daily": "Day"
+    },
+    "reason": {
+      "excluded": "{window} at {percent}",
+      "excludedUntil": "{window} at {percent}, back {time}",
+      "deprioritized": "{window} on pace for {percent}"
+    }
   }
 }

@@ -53,5 +53,7 @@
   "GROUP_PLATFORM_IMMUTABLE": "不能修改群組的平台類型",
   "GROUP_PLATFORM_MISMATCH": "帳戶平台與群組平台不相符",
   "GROUP_HAS_ACCOUNTS": "群組內還有帳戶，無法刪除",
-  "GROUP_USED_BY_API_KEYS": "還有 API Key 使用此群組，無法刪除"
+  "GROUP_USED_BY_API_KEYS": "還有 API Key 使用此群組，無法刪除",
+  "ACCOUNT_SWITCH_AT_INVALID": "切換閾值必須是 1 到 100 的整數，或留空",
+  "ACCOUNT_ROTATION_FAILED": "無法讀取用量切換狀態"
 }

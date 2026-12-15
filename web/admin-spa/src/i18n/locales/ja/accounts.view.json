@@ -40,7 +40,8 @@
     "priority": "優先度",
     "proxy": "プロキシ",
     "sessionWindow": "セッション枠",
-    "todayUsage": "今日の使用量"
+    "todayUsage": "今日の使用量",
+    "rotation": "使用量による切替"
   },
   "confirm": {
     "autoShared": "削除後、これらの API キーは自動的に共有プールに切り替わります。",

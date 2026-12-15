@@ -40,7 +40,8 @@
     "priority": "Priorità",
     "proxy": "Proxy",
     "sessionWindow": "Finestra di sessione",
-    "todayUsage": "Utilizzo di oggi"
+    "todayUsage": "Utilizzo di oggi",
+    "rotation": "Cambio per utilizzo"
   },
   "confirm": {
     "autoShared": "Dopo l'eliminazione, queste chiavi API passeranno automaticamente al pool condiviso.",

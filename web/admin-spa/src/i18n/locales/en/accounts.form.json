@@ -405,5 +405,12 @@
     "noPauseHint": "When checked, upstream errors such as 401/400/429/529 are only logged and passed through; the account is not disabled or rate limited automatically"
   },
   "verifying": "Verifying...",
-  "zeroUnlimited": "0 means unlimited"
+  "zeroUnlimited": "0 means unlimited",
+  "switchAt": {
+    "label": "Switch at usage",
+    "off": "Off",
+    "custom": "Custom",
+    "customLabel": "Custom threshold (1 to 100 %)",
+    "hint": "When a quota window (5h, week, daily quota) reaches this share, new requests go to other accounts until it resets. It is a ceiling: if every account is above its threshold, requests fail as when no account is available. Off: scheduling is unchanged."
+  }
 }

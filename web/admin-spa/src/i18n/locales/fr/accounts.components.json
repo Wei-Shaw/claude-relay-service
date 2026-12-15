@@ -361,5 +361,24 @@
     "chartRequests": "Requêtes",
     "chartValue": "{label} : {value}",
     "chartRequestsValue": "{label} : {value} requête | {label} : {value} requêtes"
+  },
+  "rotation": {
+    "states": {
+      "normal": "Normal",
+      "deprioritized": "En avance",
+      "excluded": "Écarté"
+    },
+    "threshold": "Bascule à {value}",
+    "thresholdTitle": "Seuil de bascule : {value}",
+    "windows": {
+      "fiveHour": "5 h",
+      "sevenDay": "Semaine",
+      "daily": "Jour"
+    },
+    "reason": {
+      "excluded": "{window} à {percent}",
+      "excludedUntil": "{window} à {percent}, retour {time}",
+      "deprioritized": "{window} finirait à {percent}"
+    }
   }
 }

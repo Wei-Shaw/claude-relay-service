@@ -405,5 +405,12 @@
     "noPauseHint": "Se selezionato, gli errori upstream come 401/400/429/529 vengono solo registrati e inoltrati; l'account non viene disabilitato né limitato automaticamente"
   },
   "verifying": "Verifica...",
-  "zeroUnlimited": "0 = illimitato"
+  "zeroUnlimited": "0 = illimitato",
+  "switchAt": {
+    "label": "Cambio in base all'utilizzo",
+    "off": "Disattivato",
+    "custom": "Personalizzato",
+    "customLabel": "Soglia personalizzata (da 1 a 100 %)",
+    "hint": "Quando una finestra di quota (5 ore, settimana, quota giornaliera) raggiunge questa quota, le nuove richieste passano ad altri account fino all'azzeramento. È un tetto: se tutti gli account lo hanno raggiunto, le richieste falliscono come quando nessun account è disponibile. Disattivato: la pianificazione non cambia."
+  }
 }

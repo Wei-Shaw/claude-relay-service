@@ -271,6 +271,19 @@ Priority order (high to low):
 
 In Accounts view, "Routing blocked reason" shows error type, HTTP status, total cooldown, remaining time, and recovery time. Use `Reset Status` to clear abnormal state and restore routing eligibility.
 
+### 2.2 Switch Accounts at a Usage Percentage (optional)
+
+For **Claude official (OAuth) and Claude Console accounts**, the account form has a "Switch at usage" field: off (default), 80 %, 90 %, 100 % or a custom value from 1 to 100.
+
+- When one quota window of the account reaches the threshold, new requests go to the other accounts until that window resets (+30 s). Windows: 5h and week (per-model weekly limits only for that model family) for OAuth accounts, the daily quota for Console accounts (reset at midnight in the configured time zone).
+- The week is judged against its pace: from day 2, an account on pace to use more than 100 % before its reset is tried after the others, but stays usable.
+- The threshold is a ceiling, not a preference: when every account has reached it, requests fail with the usual "no available account" error instead of using an account above its threshold.
+- Sticky sessions on a paused account move to another account (a session on a deprioritized account stays). An API key bound to a dedicated account, and a forced session binding, keep their account.
+- The Accounts view gets a "Usage switch" column (state, reason, gauges) as soon as one account has a threshold.
+- The quota of OAuth accounts with a threshold is read every 5 minutes (`api/oauth/usage`, one account at a time).
+
+With no threshold set, nothing changes: the scheduler orders accounts as before and the quota refresh does not run.
+
 ### 3. Create API Key
 
 Assign a key to each user:

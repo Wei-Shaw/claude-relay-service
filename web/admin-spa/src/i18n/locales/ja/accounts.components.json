@@ -361,5 +361,24 @@
     "chartRequests": "リクエスト数",
     "chartValue": "{label}: {value}",
     "chartRequestsValue": "{label}: {value} 回"
+  },
+  "rotation": {
+    "states": {
+      "normal": "正常",
+      "deprioritized": "消費ペース超過",
+      "excluded": "停止中"
+    },
+    "threshold": "{value} で切替",
+    "thresholdTitle": "切替しきい値：{value}",
+    "windows": {
+      "fiveHour": "5時間",
+      "sevenDay": "週",
+      "daily": "日"
+    },
+    "reason": {
+      "excluded": "{window} {percent}",
+      "excludedUntil": "{window} {percent}、{time} に復帰",
+      "deprioritized": "{window} は現在のペースで {percent} に到達"
+    }
   }
 }

@@ -53,5 +53,7 @@
   "GROUP_PLATFORM_IMMUTABLE": "不能修改分组的平台类型",
   "GROUP_PLATFORM_MISMATCH": "账户平台与分组平台不匹配",
   "GROUP_HAS_ACCOUNTS": "分组内还有账户，无法删除",
-  "GROUP_USED_BY_API_KEYS": "还有API Key使用此分组，无法删除"
+  "GROUP_USED_BY_API_KEYS": "还有API Key使用此分组，无法删除",
+  "ACCOUNT_SWITCH_AT_INVALID": "切换阈值必须是 1 到 100 的整数，或留空",
+  "ACCOUNT_ROTATION_FAILED": "无法读取用量切换状态"
 }

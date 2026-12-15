@@ -2042,6 +2042,14 @@
               </label>
             </div>
 
+            <!-- 用量切换阈值（Claude 官方与 Console；Setup Token 无法读取配额，不显示） -->
+            <SwitchAtField
+              v-if="form.addType !== 'setup-token'"
+              v-model="form.switchAt"
+              class="mt-4"
+              :platform="form.platform"
+            />
+
             <!-- Claude 账户级串行队列开关 -->
             <div v-if="form.platform === 'claude'" class="mt-4">
               <label class="flex items-start">
@@ -3272,6 +3280,14 @@
               </div>
             </label>
           </div>
+
+          <!-- 用量切换阈值（编辑模式；Setup Token 无法读取配额，不显示） -->
+          <SwitchAtField
+            v-if="props.account?.authType !== 'setup-token'"
+            v-model="form.switchAt"
+            class="mt-4"
+            :platform="form.platform"
+          />
 
           <!-- Claude 账户级串行队列开关（编辑模式） -->
           <div v-if="form.platform === 'claude'" class="mt-4">
@@ -4573,6 +4589,7 @@ import TempUnavailablePolicyFields from './TempUnavailablePolicyFields.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
 import GroupManagementModal from './GroupManagementModal.vue'
 import ApiKeyManagementModal from './ApiKeyManagementModal.vue'
+import SwitchAtField from './SwitchAtField.vue'
 
 const props = defineProps({
   account: {
@@ -4974,6 +4991,7 @@ const form = ref({
   authenticationMethod: props.account?.authenticationMethod || '',
   subscriptionType: 'claude_max', // 默认为 Claude Max，兼容旧数据
   autoStopOnWarning: props.account?.autoStopOnWarning || false, // 5小时限制自动停止调度
+  switchAt: props.account?.switchAt || null, // 用量切换阈值，null 表示关闭
   useUnifiedUserAgent: props.account?.useUnifiedUserAgent || false, // 使用统一Claude Code版本
   useUnifiedClientId: props.account?.useUnifiedClientId || false, // 使用统一的客户端标识
   unifiedClientId: props.account?.unifiedClientId || '', // 统一的客户端标识
@@ -5595,6 +5613,7 @@ const buildClaudeAccountData = (tokenInfo, accountName, clientId) => {
     claudeAiOauth: claudeOauthPayload,
     priority: form.value.priority || 50,
     autoStopOnWarning: form.value.autoStopOnWarning || false,
+    switchAt: form.value.addType === 'setup-token' ? null : form.value.switchAt,
     interceptWarmup: form.value.interceptWarmup || false,
     useUnifiedUserAgent: form.value.useUnifiedUserAgent || false,
     useUnifiedClientId: form.value.useUnifiedClientId || false,
@@ -5847,6 +5866,7 @@ const handleOAuthSuccess = async (tokenInfoOrList) => {
 
     let result
     if (currentPlatform === 'claude') {
+      data.switchAt = form.value.addType === 'setup-token' ? null : form.value.switchAt
       result = await accountsStore.createClaudeAccount(data)
     } else if (currentPlatform === 'gemini') {
       result = await accountsStore.createGeminiAccount(data)
@@ -6287,6 +6307,11 @@ const createAccount = async () => {
       data.disableAutoProtection = !!form.value.disableAutoProtection
     }
 
+    // 用量切换阈值（Claude 官方与 Console）
+    if (form.value.platform === 'claude' || form.value.platform === 'claude-console') {
+      data.switchAt = form.value.addType === 'setup-token' ? null : form.value.switchAt
+    }
+
     let result
     if (form.value.platform === 'claude') {
       result = await accountsStore.createClaudeAccount(data)
@@ -6686,6 +6711,11 @@ const updateAccount = async () => {
     // 支持 disableAutoProtection 的平台才写入
     if (autoProtectionPlatforms.includes(props.account.platform)) {
       data.disableAutoProtection = !!form.value.disableAutoProtection
+    }
+
+    // 用量切换阈值（Claude 官方与 Console）
+    if (props.account.platform === 'claude' || props.account.platform === 'claude-console') {
+      data.switchAt = form.value.switchAt
     }
 
     if (props.account.platform === 'claude') {
@@ -7207,6 +7237,7 @@ watch(
         accountType: newAccount.accountType || 'shared',
         subscriptionType: subscriptionType,
         autoStopOnWarning: newAccount.autoStopOnWarning || false,
+        switchAt: newAccount.switchAt || null,
         interceptWarmup:
           newAccount.interceptWarmup === true || newAccount.interceptWarmup === 'true',
         useUnifiedUserAgent: newAccount.useUnifiedUserAgent || false,

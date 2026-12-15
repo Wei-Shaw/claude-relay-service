@@ -40,7 +40,8 @@
     "priority": "Priorität",
     "proxy": "Proxy",
     "sessionWindow": "Sitzungsfenster",
-    "todayUsage": "Nutzung heute"
+    "todayUsage": "Nutzung heute",
+    "rotation": "Nutzungswechsel"
   },
   "confirm": {
     "autoShared": "Nach dem Löschen nutzen diese API-Schlüssel automatisch den gemeinsamen Pool.",

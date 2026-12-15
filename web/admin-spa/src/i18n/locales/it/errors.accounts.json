@@ -53,5 +53,7 @@
   "GROUP_PLATFORM_IMMUTABLE": "La piattaforma di un gruppo non può essere modificata",
   "GROUP_PLATFORM_MISMATCH": "La piattaforma dell'account non corrisponde a quella del gruppo",
   "GROUP_HAS_ACCOUNTS": "Il gruppo contiene ancora account e non può essere eliminato",
-  "GROUP_USED_BY_API_KEYS": "Alcune chiavi API usano ancora questo gruppo, non può essere eliminato"
+  "GROUP_USED_BY_API_KEYS": "Alcune chiavi API usano ancora questo gruppo, non può essere eliminato",
+  "ACCOUNT_SWITCH_AT_INVALID": "La soglia di cambio deve essere un intero da 1 a 100, oppure vuota",
+  "ACCOUNT_ROTATION_FAILED": "Impossibile leggere gli stati di cambio"
 }

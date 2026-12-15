@@ -53,5 +53,7 @@
   "GROUP_PLATFORM_IMMUTABLE": "グループのプラットフォームは変更できません",
   "GROUP_PLATFORM_MISMATCH": "アカウントのプラットフォームがグループのプラットフォームと一致しません",
   "GROUP_HAS_ACCOUNTS": "グループにアカウントが残っているため削除できません",
-  "GROUP_USED_BY_API_KEYS": "このグループを使用している API キーがあるため削除できません"
+  "GROUP_USED_BY_API_KEYS": "このグループを使用している API キーがあるため削除できません",
+  "ACCOUNT_SWITCH_AT_INVALID": "切替しきい値は 1〜100 の整数、または空にしてください",
+  "ACCOUNT_ROTATION_FAILED": "切替状態を読み取れませんでした"
 }

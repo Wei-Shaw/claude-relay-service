@@ -405,5 +405,12 @@
     "noPauseHint": "Wenn aktiviert, werden Upstream-Fehler wie 401/400/429/529 nur protokolliert und weitergeleitet; das Konto wird nicht automatisch deaktiviert oder begrenzt"
   },
   "verifying": "Wird geprüft...",
-  "zeroUnlimited": "0 = unbegrenzt"
+  "zeroUnlimited": "0 = unbegrenzt",
+  "switchAt": {
+    "label": "Wechsel nach Nutzung",
+    "off": "Aus",
+    "custom": "Eigener Wert",
+    "customLabel": "Eigene Schwelle (1 bis 100 %)",
+    "hint": "Erreicht ein Kontingentfenster (5 Std., Woche, Tageskontingent) diesen Anteil, gehen neue Anfragen bis zum Zurücksetzen an andere Konten. Die Schwelle ist eine Obergrenze: Haben alle Konten sie erreicht, schlagen Anfragen fehl wie ohne verfügbares Konto. Aus: Das Scheduling bleibt unverändert."
+  }
 }

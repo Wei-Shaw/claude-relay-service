@@ -53,5 +53,7 @@
   "GROUP_PLATFORM_IMMUTABLE": "A group's platform cannot be changed",
   "GROUP_PLATFORM_MISMATCH": "The account's platform does not match the group's platform",
   "GROUP_HAS_ACCOUNTS": "The group still has accounts and cannot be deleted",
-  "GROUP_USED_BY_API_KEYS": "API keys still use this group, so it cannot be deleted"
+  "GROUP_USED_BY_API_KEYS": "API keys still use this group, so it cannot be deleted",
+  "ACCOUNT_SWITCH_AT_INVALID": "The switch threshold must be a whole number from 1 to 100, or off",
+  "ACCOUNT_ROTATION_FAILED": "Could not read the usage switch states"
 }

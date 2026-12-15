@@ -361,5 +361,24 @@
     "chartRequests": "請求次數",
     "chartValue": "{label}: {value}",
     "chartRequestsValue": "{label}: {value} 次"
+  },
+  "rotation": {
+    "states": {
+      "normal": "正常",
+      "deprioritized": "消耗過快",
+      "excluded": "已暫停"
+    },
+    "threshold": "閾值 {value}",
+    "thresholdTitle": "切換閾值：{value}",
+    "windows": {
+      "fiveHour": "5小時",
+      "sevenDay": "每週",
+      "daily": "每日"
+    },
+    "reason": {
+      "excluded": "{window}已用 {percent}",
+      "excludedUntil": "{window}已用 {percent}，{time} 恢復",
+      "deprioritized": "{window}依目前速度將達 {percent}"
+    }
   }
 }

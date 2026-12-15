@@ -405,5 +405,12 @@
     "noPauseHint": "Si cochée, les erreurs en amont (401/400/429/529…) sont seulement journalisées et transmises telles quelles ; le compte n'est ni désactivé ni limité automatiquement"
   },
   "verifying": "Vérification...",
-  "zeroUnlimited": "0 = illimité"
+  "zeroUnlimited": "0 = illimité",
+  "switchAt": {
+    "label": "Bascule à l'usage",
+    "off": "Désactivée",
+    "custom": "Autre",
+    "customLabel": "Seuil personnalisé (1 à 100 %)",
+    "hint": "Quand une fenêtre de quota (5 h, semaine, quota du jour) atteint cette part, les nouvelles requêtes passent sur d'autres comptes jusqu'à sa réinitialisation. C'est un plafond : si tous les comptes l'ont atteint, les requêtes échouent comme quand aucun compte n'est disponible. Désactivée : la planification ne change pas."
+  }
 }

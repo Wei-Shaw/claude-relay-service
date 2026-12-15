@@ -361,5 +361,24 @@
     "chartRequests": "Anfragen",
     "chartValue": "{label}: {value}",
     "chartRequestsValue": "{label}: {value} Anfrage | {label}: {value} Anfragen"
+  },
+  "rotation": {
+    "states": {
+      "normal": "OK",
+      "deprioritized": "Zu schnell",
+      "excluded": "Pausiert"
+    },
+    "threshold": "Wechsel bei {value}",
+    "thresholdTitle": "Wechselschwelle: {value}",
+    "windows": {
+      "fiveHour": "5 Std.",
+      "sevenDay": "Woche",
+      "daily": "Tag"
+    },
+    "reason": {
+      "excluded": "{window} bei {percent}",
+      "excludedUntil": "{window} bei {percent}, zurück {time}",
+      "deprioritized": "{window} läuft auf {percent} zu"
+    }
   }
 }

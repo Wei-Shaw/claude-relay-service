@@ -312,6 +312,13 @@
                   />
                   <i v-else class="fas fa-sort ml-1 text-gray-400" />
                 </th>
+                <!-- 用量切换（仅当有账户设置了 switchAt 时显示） -->
+                <th
+                  v-if="hasRotation"
+                  class="min-w-[170px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
+                >
+                  {{ t('accounts.view.columns.rotation') }}
+                </th>
                 <th
                   class="min-w-[150px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
@@ -916,6 +923,9 @@
                       {{ t('accounts.view.status.boundKeys', account.boundApiKeysCount || 0) }}
                     </span>
                   </div>
+                </td>
+                <td v-if="hasRotation" class="px-3 py-4">
+                  <RotationCell :rotation="rotation[account.id]" />
                 </td>
                 <td class="whitespace-nowrap px-3 py-4 text-sm">
                   <div v-if="account.usage && account.usage.daily" class="space-y-1">
@@ -2272,6 +2282,9 @@
               </div>
             </div>
 
+            <!-- 用量切换 -->
+            <RotationCell :rotation="rotation[account.id]" />
+
             <!-- 最后使用时间 -->
             <div class="flex items-center justify-between text-xs">
               <span class="text-gray-500 dark:text-gray-400">{{
@@ -2752,6 +2765,8 @@ import ActionDropdown from '@/components/common/ActionDropdown.vue'
 import GroupManagementModal from '@/components/accounts/GroupManagementModal.vue'
 import BalanceDisplay from '@/components/accounts/BalanceDisplay.vue'
 import AccountBalanceScriptModal from '@/components/accounts/AccountBalanceScriptModal.vue'
+import RotationCell from '@/components/accounts/RotationCell.vue'
+import { useRotation } from '@/composables/useRotation'
 
 const { t, d } = useI18n()
 
@@ -5990,6 +6005,10 @@ const checkHorizontalScroll = () => {
       tableContainerRef.value.scrollWidth > tableContainerRef.value.clientWidth
   }
 }
+
+// 用量切换状态：{ [accountId]: { state, switchAt, windows, ... } }
+const rotation = useRotation(accounts)
+const hasRotation = computed(() => Object.keys(rotation.value).length > 0)
 
 // 窗口大小变化时重新检测
 let resizeObserver = null
