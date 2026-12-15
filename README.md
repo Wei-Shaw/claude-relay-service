@@ -82,6 +82,7 @@
 - 📊 **监控面板**: Web界面查看所有数据
 - 🛡️ **安全控制**: 访问限制、速率控制、客户端限制
 - 🌐 **代理支持**: 支持HTTP/SOCKS5代理
+- 🧩 **Claude SDK 模式（可选）**: 按 API Key 改走官方 `claude` CLI，见 [docs/claude-sdk.md](docs/claude-sdk.md)
 
 ---
 

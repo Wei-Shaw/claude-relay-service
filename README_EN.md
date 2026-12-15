@@ -95,6 +95,7 @@ If you have any of these concerns, this project might be suitable for you.
 - 📊 **Monitoring Dashboard**: Web interface to view all data
 - 🛡️ **Security Control**: Access restrictions, rate limiting
 - 🌐 **Proxy Support**: Support for HTTP/SOCKS5 proxies
+- 🧩 **Claude SDK mode (optional)**: per API key, go through the official `claude` CLI, see [docs/claude-sdk_EN.md](docs/claude-sdk_EN.md)
 
 ---
 
