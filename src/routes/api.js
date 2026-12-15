@@ -3,6 +3,7 @@ const claudeRelayService = require('../services/relay/claudeRelayService')
 const claudeConsoleRelayService = require('../services/relay/claudeConsoleRelayService')
 const bedrockRelayService = require('../services/relay/bedrockRelayService')
 const ccrRelayService = require('../services/relay/ccrRelayService')
+const claudeSdkRelayService = require('../services/relay/claudeSdkRelayService')
 const bedrockAccountService = require('../services/account/bedrockAccountService')
 const unifiedClaudeScheduler = require('../services/scheduler/unifiedClaudeScheduler')
 const apiKeyService = require('../services/apiKeyService')
@@ -789,6 +790,16 @@ async function handleMessagesRequest(req, res) {
           }
           return undefined
         }
+      } else if (accountType === 'claude-sdk') {
+        // Claude SDK 账户：转发到 claude-sdk 容器，usage 由 claudeSdkRelayService 记录
+        await claudeSdkRelayService.relayStream({
+          body: req.body,
+          apiKey: req.apiKey,
+          accountId,
+          res,
+          req
+        })
+        usageDataCaptured = true
       } else if (accountType === 'ccr') {
         // CCR账号使用CCR转发服务（需要传递accountId）
         // 🧹 内存优化：提取需要的值
@@ -1192,6 +1203,13 @@ async function handleMessagesRequest(req, res) {
             accountId
           }
         }
+      } else if (accountType === 'claude-sdk') {
+        // Claude SDK 账户：usage 由下方通用逻辑记录
+        response = await claudeSdkRelayService.relayRequest({
+          body: _requestBodyNonStream,
+          accountId,
+          req
+        })
       } else if (accountType === 'ccr') {
         // CCR账号使用CCR转发服务
         logger.debug(`[DEBUG] Calling ccrRelayService.relayRequest with accountId: ${accountId}`)
@@ -1740,6 +1758,10 @@ router.post('/v1/messages/count_tokens', authenticateApiKey, async (req, res) =>
       sessionHash,
       requestedModel
     )
+
+    if (accountType === 'claude-sdk') {
+      throw claudeSdkRelayService.countTokensUnsupported()
+    }
 
     if (accountType === 'ccr') {
       throw Object.assign(new Error('Token counting is not supported for CCR accounts'), {

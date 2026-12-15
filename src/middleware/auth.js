@@ -11,6 +11,7 @@ const claudeRelayConfigService = require('../services/claudeRelayConfigService')
 const { calculateWaitTimeStats } = require('../utils/statsHelper')
 const { isClaudeFamilyModel } = require('../utils/modelHelper')
 const { withCode } = require('../utils/errorCodes')
+const { runWithClaudeMode } = require('../utils/claudeSdkHelper')
 
 // 工具函数
 function sleep(ms) {
@@ -1301,6 +1302,7 @@ const authenticateApiKey = async (req, res, next) => {
       tokenLimit: validation.keyData.tokenLimit,
       claudeAccountId: validation.keyData.claudeAccountId,
       claudeConsoleAccountId: validation.keyData.claudeConsoleAccountId, // 添加 Claude Console 账号ID
+      claudeMode: validation.keyData.claudeMode, // Claude 模式：direct | sdk
       geminiAccountId: validation.keyData.geminiAccountId,
       openaiAccountId: validation.keyData.openaiAccountId, // 添加 OpenAI 账号ID
       bedrockAccountId: validation.keyData.bedrockAccountId, // 添加 Bedrock 账号ID
@@ -1330,7 +1332,8 @@ const authenticateApiKey = async (req, res, next) => {
     )
     logger.api(`   User-Agent: "${userAgent}"`)
 
-    return next()
+    // sdk 模式的 Key 为后续调度建立请求上下文；direct Key 直接 next()
+    return runWithClaudeMode(req, next)
   } catch (error) {
     authErrored = true
     const authDuration = Date.now() - startTime

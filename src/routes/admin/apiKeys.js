@@ -7,6 +7,7 @@ const CostCalculator = require('../../utils/costCalculator')
 const config = require('../../../config/config')
 const requestBodyRuleService = require('../../services/requestBodyRuleService')
 const { withCode } = require('../../utils/errorCodes')
+const { isValidClaudeMode } = require('../../utils/claudeSdkHelper')
 
 const router = express.Router()
 
@@ -1523,6 +1524,11 @@ router.post('/api-keys/batch-last-usage', authenticateAdmin, async (req, res) =>
 // 创建新的API Key
 router.post('/api-keys', authenticateAdmin, async (req, res) => {
   try {
+    if (!isValidClaudeMode(req.body?.claudeMode)) {
+      return res
+        .status(400)
+        .json(withCode({ error: 'Claude mode must be direct or sdk' }, 'CLAUDE_MODE_INVALID'))
+    }
     const {
       name,
       description,
@@ -1844,6 +1850,7 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
     const newKey = await apiKeyService.generateApiKey({
       name,
       description,
+      claudeMode: req.body.claudeMode,
       tokenLimit,
       expiresAt,
       claudeAccountId,
@@ -2301,6 +2308,11 @@ router.put('/api-keys/batch', authenticateAdmin, async (req, res) => {
 // 更新API Key
 router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
   try {
+    if (!isValidClaudeMode(req.body?.claudeMode)) {
+      return res
+        .status(400)
+        .json(withCode({ error: 'Claude mode must be direct or sdk' }, 'CLAUDE_MODE_INVALID'))
+    }
     const { keyId } = req.params
     const {
       name, // 添加名称字段
@@ -2742,6 +2754,10 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
         updates.userUsername = ''
         updates.createdBy = 'admin'
       }
+    }
+
+    if (req.body.claudeMode !== undefined) {
+      updates.claudeMode = req.body.claudeMode
     }
 
     await apiKeyService.updateApiKey(keyId, updates)
