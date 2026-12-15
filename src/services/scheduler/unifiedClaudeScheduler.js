@@ -13,6 +13,7 @@ const {
 const { isSchedulable, sortAccountsByPriority } = require('../../utils/commonHelper')
 const upstreamErrorHelper = require('../../utils/upstreamErrorHelper')
 const config = require('../../../config/config')
+const accountRotationService = require('../accountRotationService')
 
 /**
  * Check if account is Pro (not Max)
@@ -468,7 +469,14 @@ class UnifiedClaudeScheduler {
         false // 仅前缀才走 CCR：默认池不包含 CCR 账户
       )
 
-      if (availableAccounts.length === 0) {
+      // 去掉达到用量切换阈值的账户，再按优先级和最后使用时间排序
+      // （没有账户设置 switchAt 时等同于 sortAccountsByPriority）
+      const sortedAccounts = await accountRotationService.orderAccounts(
+        availableAccounts,
+        effectiveModel
+      )
+
+      if (sortedAccounts.length === 0) {
         // 提供更详细的错误信息
         if (effectiveModel) {
           throw new Error(
@@ -478,9 +486,6 @@ class UnifiedClaudeScheduler {
           throw new Error('No available Claude accounts (neither official nor console)')
         }
       }
-
-      // 按优先级和最后使用时间排序
-      const sortedAccounts = sortAccountsByPriority(availableAccounts)
 
       // 选择第一个账户
       const selectedAccount = sortedAccounts[0]
@@ -1100,6 +1105,11 @@ class UnifiedClaudeScheduler {
           }
         }
 
+        // 检查是否达到用量切换阈值（未设置 switchAt 时不检查）
+        if (await accountRotationService.isExcluded(account, 'claude-official', requestedModel)) {
+          return false
+        }
+
         return true
       } else if (accountType === 'claude-console') {
         const account = await claudeConsoleAccountService.getAccount(accountId)
@@ -1175,6 +1185,11 @@ class UnifiedClaudeScheduler {
             )
             return false
           }
+        }
+
+        // 检查是否达到用量切换阈值（未设置 switchAt 时不检查）
+        if (await accountRotationService.isExcluded(account, 'claude-console', requestedModel)) {
+          return false
         }
 
         return true
@@ -1683,12 +1698,15 @@ class UnifiedClaudeScheduler {
         }
       }
 
-      if (availableAccounts.length === 0) {
+      // 去掉达到用量切换阈值的账户，再使用现有的优先级排序逻辑
+      const sortedAccounts = await accountRotationService.orderAccounts(
+        availableAccounts,
+        requestedModel
+      )
+
+      if (sortedAccounts.length === 0) {
         throw new Error(`No available accounts in group ${group.name}`)
       }
-
-      // 使用现有的优先级排序逻辑
-      const sortedAccounts = sortAccountsByPriority(availableAccounts)
 
       // 选择第一个账户
       const selectedAccount = sortedAccounts[0]

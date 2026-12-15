@@ -189,6 +189,26 @@ const cases = [
     'ACCOUNT_PRIORITY_INVALID'
   ],
   [
+    'claude switchAt',
+    'claude',
+    'post',
+    '/claude-accounts',
+    { name: 'a', switchAt: 101 },
+    400,
+    { error: 'switchAt must be an integer between 1 and 100, or empty' },
+    'ACCOUNT_SWITCH_AT_INVALID'
+  ],
+  [
+    'claude console switchAt',
+    'claudeConsole',
+    'put',
+    '/claude-console-accounts/c1',
+    { switchAt: 85.5 },
+    400,
+    { error: 'switchAt must be an integer between 1 and 100, or empty' },
+    'ACCOUNT_SWITCH_AT_INVALID'
+  ],
+  [
     'ccr required fields',
     'ccr',
     'post',

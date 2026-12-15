@@ -24,6 +24,9 @@ const {
   normalizeOptionalNonNegativeInteger
 } = require('../../utils/tempUnavailablePolicy')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
+const accountRotationService = require('../../services/accountRotationService')
+const usageRefreshService = require('../../services/usageRefreshService')
+const { isValidSwitchAt, formatSwitchAt, hasSwitchAt } = require('../../utils/switchAtHelper')
 
 const TEMP_UNAVAILABLE_TTL_FIELDS = ['tempUnavailable503TtlSeconds', 'tempUnavailable5xxTtlSeconds']
 
@@ -644,6 +647,24 @@ router.get('/claude-accounts/usage', authenticateAdmin, async (req, res) => {
   }
 })
 
+// 获取设置了用量切换阈值（switchAt）的 Claude 账户状态（官方 OAuth 与 Console）
+router.get('/claude-accounts/rotation', authenticateAdmin, async (req, res) => {
+  try {
+    const data = await accountRotationService.getRotationStates()
+    return res.json({ success: true, data })
+  } catch (error) {
+    logger.error('❌ Failed to get Claude account rotation states:', error)
+    return res
+      .status(500)
+      .json(
+        withCode(
+          { error: 'Failed to get rotation states', message: error.message },
+          'ACCOUNT_ROTATION_FAILED'
+        )
+      )
+  }
+})
+
 // 创建新的Claude账户
 router.post('/claude-accounts', authenticateAdmin, async (req, res) => {
   try {
@@ -670,7 +691,8 @@ router.post('/claude-accounts', authenticateAdmin, async (req, res) => {
       interceptWarmup,
       disableTempUnavailable,
       tempUnavailable503TtlSeconds,
-      tempUnavailable5xxTtlSeconds
+      tempUnavailable5xxTtlSeconds,
+      switchAt
     } = req.body
 
     if (!name) {
@@ -697,6 +719,18 @@ router.post('/claude-accounts', authenticateAdmin, async (req, res) => {
           withCode(
             { error: 'Group ID or Group IDs are required for group type accounts' },
             'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
+    }
+
+    // 验证用量切换阈值（1-100 的整数，空表示关闭）
+    if (!isValidSwitchAt(switchAt)) {
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'switchAt must be an integer between 1 and 100, or empty' },
+            'ACCOUNT_SWITCH_AT_INVALID'
           )
         )
     }
@@ -754,8 +788,12 @@ router.post('/claude-accounts', authenticateAdmin, async (req, res) => {
       interceptWarmup: interceptWarmup === true, // 拦截预热请求：默认为false
       disableTempUnavailable: normalizedTempUnavailablePolicy.disableTempUnavailable,
       tempUnavailable503TtlSeconds: normalizedTempUnavailablePolicy.tempUnavailable503TtlSeconds,
-      tempUnavailable5xxTtlSeconds: normalizedTempUnavailablePolicy.tempUnavailable5xxTtlSeconds
+      tempUnavailable5xxTtlSeconds: normalizedTempUnavailablePolicy.tempUnavailable5xxTtlSeconds,
+      switchAt: formatSwitchAt(switchAt)
     })
+    if (hasSwitchAt(req.body)) {
+      usageRefreshService.start()
+    }
 
     // 如果是分组类型，将账户添加到分组
     if (accountType === 'group') {
@@ -787,6 +825,22 @@ router.put('/claude-accounts/:accountId', authenticateAdmin, async (req, res) =>
 
     // ✅ 【修改】映射字段名：前端的 expiresAt -> 后端的 subscriptionExpiresAt（提前到参数验证之前）
     const mappedUpdates = mapExpiryField(updates, 'Claude', accountId)
+
+    // 验证用量切换阈值（1-100 的整数，空表示关闭）
+    if (!isValidSwitchAt(mappedUpdates.switchAt)) {
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'switchAt must be an integer between 1 and 100, or empty' },
+            'ACCOUNT_SWITCH_AT_INVALID'
+          )
+        )
+    }
+
+    if (mappedUpdates.switchAt !== undefined) {
+      mappedUpdates.switchAt = formatSwitchAt(mappedUpdates.switchAt)
+    }
 
     // 验证priority的有效性
     if (
@@ -882,6 +936,9 @@ router.put('/claude-accounts/:accountId', authenticateAdmin, async (req, res) =>
     }
 
     await claudeAccountService.updateAccount(accountId, mappedUpdates)
+    if (hasSwitchAt(mappedUpdates)) {
+      usageRefreshService.start()
+    }
 
     logger.success(`📝 Admin updated Claude account: ${accountId}`)
     return res.json({ success: true, message: 'Claude account updated successfully' })

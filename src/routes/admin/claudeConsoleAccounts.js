@@ -16,6 +16,7 @@ const logger = require('../../utils/logger')
 const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
+const { isValidSwitchAt, formatSwitchAt } = require('../../utils/switchAtHelper')
 
 // 获取所有Claude Console账户
 router.get('/claude-console-accounts', authenticateAdmin, async (req, res) => {
@@ -134,7 +135,8 @@ router.post('/claude-console-accounts', authenticateAdmin, async (req, res) => {
       quotaResetTime,
       maxConcurrentTasks,
       disableAutoProtection,
-      interceptWarmup
+      interceptWarmup,
+      switchAt
     } = req.body
 
     if (!name || !apiUrl || !apiKey) {
@@ -144,6 +146,18 @@ router.post('/claude-console-accounts', authenticateAdmin, async (req, res) => {
           withCode(
             { error: 'Name, API URL and API Key are required' },
             'ACCOUNT_NAME_URL_KEY_REQUIRED'
+          )
+        )
+    }
+
+    // 验证用量切换阈值（1-100 的整数，空表示关闭）
+    if (!isValidSwitchAt(switchAt)) {
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'switchAt must be an integer between 1 and 100, or empty' },
+            'ACCOUNT_SWITCH_AT_INVALID'
           )
         )
     }
@@ -218,7 +232,8 @@ router.post('/claude-console-accounts', authenticateAdmin, async (req, res) => {
           ? Number(maxConcurrentTasks)
           : 0,
       disableAutoProtection: normalizedDisableAutoProtection,
-      interceptWarmup: interceptWarmup === true || interceptWarmup === 'true'
+      interceptWarmup: interceptWarmup === true || interceptWarmup === 'true',
+      switchAt: formatSwitchAt(switchAt)
     })
 
     // 如果是分组类型，将账户添加到分组（CCR 归属 Claude 平台分组）
@@ -250,6 +265,22 @@ router.put('/claude-console-accounts/:accountId', authenticateAdmin, async (req,
 
     // ✅ 【新增】映射字段名：前端的 expiresAt -> 后端的 subscriptionExpiresAt
     const mappedUpdates = mapExpiryField(updates, 'Claude Console', accountId)
+
+    // 验证用量切换阈值（1-100 的整数，空表示关闭）
+    if (!isValidSwitchAt(mappedUpdates.switchAt)) {
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'switchAt must be an integer between 1 and 100, or empty' },
+            'ACCOUNT_SWITCH_AT_INVALID'
+          )
+        )
+    }
+
+    if (mappedUpdates.switchAt !== undefined) {
+      mappedUpdates.switchAt = formatSwitchAt(mappedUpdates.switchAt)
+    }
 
     // 验证priority的有效性（1-100）
     if (

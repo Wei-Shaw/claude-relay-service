@@ -829,6 +829,11 @@ class Application {
     } else {
       logger.info('🧪 Account test scheduler service disabled')
     }
+
+    // 📊 用量切换：仅当有 Claude 账户设置了 switchAt 时，才定期读取配额
+    require('./services/usageRefreshService')
+      .startIfNeeded()
+      .catch((error) => logger.error('❌ Failed to start usage refresh:', error))
   }
 
   setupGracefulShutdown() {
