@@ -49,6 +49,14 @@ class Application {
 
   async initialize() {
     try {
+      // 🔐 公开的默认密钥无法保护存储的令牌（非 Docker 启动没有 entrypoint 检查）
+      const { getDefaultSecretNames } = require('./utils/commonHelper')
+      for (const name of getDefaultSecretNames()) {
+        logger.warn(
+          `⚠️ security.${name} uses the public default value: set ENCRYPTION_KEY / JWT_SECRET`
+        )
+      }
+
       // 🔗 连接Redis
       logger.info('🔄 Connecting to Redis...')
       await redis.connect()

@@ -93,6 +93,13 @@ const getEncryptionKey = defaultEncryptor.getKey
 const clearDecryptCache = defaultEncryptor.clearCache
 const getDecryptCacheStats = defaultEncryptor.getStats
 
+// 返回仍使用缺省/公开默认值的密钥配置项（config.example.js 中的 CHANGE-THIS 占位值）
+const getDefaultSecretNames = (securityConfig = config.security) =>
+  ['encryptionKey', 'jwtSecret'].filter((name) => {
+    const value = securityConfig?.[name]
+    return !value || String(value).startsWith('CHANGE-THIS')
+  })
+
 // ============================================
 // 布尔值处理
 // ============================================
@@ -370,6 +377,7 @@ module.exports = {
   getEncryptionKey,
   clearDecryptCache,
   getDecryptCacheStats,
+  getDefaultSecretNames,
   // 布尔值
   toBoolean,
   isTruthy,
