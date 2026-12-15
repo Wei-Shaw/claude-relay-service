@@ -13,10 +13,11 @@ const upstreamErrorHelper = require('../../utils/upstreamErrorHelper')
 const userMessageQueueService = require('../userMessageQueueService')
 const { isStreamWritable } = require('../../utils/streamHelper')
 const { filterForClaude } = require('../../utils/headerFilter')
+const { getDefaultClaudeCodeUserAgent } = require('../../utils/claudeCodeUserAgent')
 
 class ClaudeConsoleRelayService {
   constructor() {
-    this.defaultUserAgent = 'claude-cli/2.0.52 (external, cli)'
+    this.defaultUserAgent = getDefaultClaudeCodeUserAgent()
   }
 
   // 🚀 转发请求到Claude Console API

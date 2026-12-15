@@ -16,6 +16,7 @@ const ClaudeCodeValidator = require('../../validators/clients/claudeCodeValidato
 const { formatDateWithTimezone } = require('../../utils/dateHelper')
 const requestIdentityService = require('../requestIdentityService')
 const { createClaudeTestPayload } = require('../../utils/testPayloadHelper')
+const { getDefaultClaudeCodeUserAgent } = require('../../utils/claudeCodeUserAgent')
 const userMessageQueueService = require('../userMessageQueueService')
 const { isStreamWritable } = require('../../utils/streamHelper')
 const upstreamErrorHelper = require('../../utils/upstreamErrorHelper')
@@ -1671,7 +1672,7 @@ class ClaudeRelayService {
     headers['accept-encoding'] = 'identity'
 
     // 使用统一 User-Agent 或客户端提供的，最后使用默认值
-    const userAgent = unifiedUA || headers['user-agent'] || 'claude-cli/1.0.119 (external, cli)'
+    const userAgent = unifiedUA || headers['user-agent'] || getDefaultClaudeCodeUserAgent()
     const acceptHeader = headers['accept'] || 'application/json'
     delete headers['user-agent']
     delete headers['accept']

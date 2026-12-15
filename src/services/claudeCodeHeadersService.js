@@ -5,6 +5,7 @@
 
 const redis = require('../models/redis')
 const logger = require('../utils/logger')
+const { getDefaultClaudeCodeUserAgent } = require('../utils/claudeCodeUserAgent')
 const {
   getCachedConfig,
   setCachedConfig,
@@ -24,7 +25,7 @@ class ClaudeCodeHeadersService {
       'x-stainless-runtime-version': 'v20.19.2',
       'anthropic-dangerous-direct-browser-access': 'true',
       'x-app': 'cli',
-      'user-agent': 'claude-cli/1.0.57 (external, cli)',
+      'user-agent': getDefaultClaudeCodeUserAgent(),
       'accept-language': '*',
       'sec-fetch-mode': 'cors'
     }
