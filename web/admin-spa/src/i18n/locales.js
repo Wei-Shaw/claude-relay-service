@@ -1,11 +1,11 @@
 // Supported UI languages, each label written in its own language (shown as-is in the switcher)
 export const LOCALES = [
-  { code: 'fr', label: 'Français' },
-  { code: 'en', label: 'English' },
   { code: 'zh-CN', label: '简体中文' },
   { code: 'zh-TW', label: '繁體中文' },
+  { code: 'en', label: 'English' },
   { code: 'ja', label: '日本語' },
   { code: 'de', label: 'Deutsch' },
+  { code: 'fr', label: 'Français' },
   { code: 'it', label: 'Italiano' }
 ]
 

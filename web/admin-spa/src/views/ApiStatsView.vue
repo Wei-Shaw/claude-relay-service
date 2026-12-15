@@ -5,7 +5,7 @@
   >
     <!-- 顶部导航 -->
     <div
-      class="glass-strong mb-4 rounded-2xl p-3 shadow-xl sm:mb-6 sm:rounded-3xl sm:p-4 md:mb-8 md:p-6"
+      class="glass-strong top-nav mb-4 rounded-2xl p-3 shadow-xl sm:mb-6 sm:rounded-3xl sm:p-4 md:mb-8 md:p-6"
     >
       <div class="flex flex-col items-center justify-between gap-3 sm:gap-4 md:flex-row">
         <LogoTitle
@@ -928,6 +928,11 @@ watch(apiKey, (newValue) => {
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   position: relative;
   z-index: 1;
+}
+
+/* 顶部导航须高于下方卡片，语言下拉菜单才不会被遮住 */
+.glass-strong.top-nav {
+  z-index: 20;
 }
 
 /* 暗色模式的玻璃态效果 */

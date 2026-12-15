@@ -62,9 +62,9 @@ test('clavier : flèches, Entrée, Échap', async ({ page }) => {
   await expect(page.getByRole('listbox')).toHaveCount(0)
   await expect(button).toBeFocused()
   await page.keyboard.press('ArrowDown')
-  await page.keyboard.press('ArrowDown') // fr -> en
+  await page.keyboard.press('ArrowDown') // fr -> it
   await page.keyboard.press('Enter')
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it')
 })
 
 // Every language loads its texts: the switcher's own label is translated (no raw key)
