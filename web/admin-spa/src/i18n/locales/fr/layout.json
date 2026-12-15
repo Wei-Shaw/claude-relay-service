@@ -1,0 +1,71 @@
+{
+  "accountModal": {
+    "accountUpdated": "Compte modifié, veuillez vous reconnecter",
+    "changeFailed": "Échec du changement de mot de passe",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
+    "confirmPasswordPlaceholder": "Répétez le mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "currentPasswordPlaceholder": "Mot de passe actuel",
+    "currentUsername": "Nom d'utilisateur actuel",
+    "currentUsernameHint": "Nom d'utilisateur actuel ; saisissez-en un nouveau pour le modifier.",
+    "mismatch": "Les mots de passe ne correspondent pas",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordPlaceholder": "Nouveau mot de passe",
+    "newUsername": "Nouveau nom d'utilisateur",
+    "newUsernameHint": "Laissez vide pour conserver le nom d'utilisateur.",
+    "newUsernamePlaceholder": "Vide pour conserver",
+    "passwordHint": "Au moins {min} caractères.",
+    "passwordUpdated": "Mot de passe modifié, veuillez vous reconnecter",
+    "saveChanges": "Enregistrer les modifications",
+    "tooShort": "Le nouveau mot de passe doit contenir au moins {min} caractères",
+    "updateFailed": "Échec de la modification"
+  },
+  "header": {
+    "checkUpdate": "Rechercher des mises à jour",
+    "checkingUpdate": "Recherche de mises à jour...",
+    "currentVersion": "Version actuelle",
+    "editAccount": "Modifier le compte",
+    "logout": "Se déconnecter",
+    "newVersion": "Nouvelle version",
+    "newVersionAvailable": "Nouvelle version disponible",
+    "upToDate": "Vous avez la dernière version",
+    "updateAvailable": "Nouvelle version",
+    "version": "v{version}",
+    "viewUpdate": "Voir la mise à jour"
+  },
+  "logout": {
+    "confirm": "Se déconnecter",
+    "done": "Vous êtes déconnecté",
+    "message": "Voulez-vous vraiment vous déconnecter ?"
+  },
+  "tabs": {
+    "accounts": {
+      "name": "Comptes",
+      "short": "Comptes"
+    },
+    "apiKeys": {
+      "name": "Clés d'API",
+      "short": "API"
+    },
+    "dashboard": {
+      "name": "Tableau de bord",
+      "short": "Tableau de bord"
+    },
+    "quotaCards": {
+      "name": "Cartes de quota",
+      "short": "Cartes"
+    },
+    "requestDetails": {
+      "name": "Détails des requêtes",
+      "short": "Détails"
+    },
+    "settings": {
+      "name": "Paramètres",
+      "short": "Paramètres"
+    },
+    "userManagement": {
+      "name": "Utilisateurs",
+      "short": "Utilisateurs"
+    }
+  }
+}

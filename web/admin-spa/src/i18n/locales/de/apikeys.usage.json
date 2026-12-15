@@ -1,0 +1,47 @@
+{
+  "back": "← Zurück",
+  "columns": {
+    "account": "Konto",
+    "cache": "Cache (Schr./Les.)",
+    "time": "Zeit"
+  },
+  "csv": {
+    "account": "Konto",
+    "cacheCreateTokens": "Cache-Schreib-Tokens",
+    "cacheReadTokens": "Cache-Lese-Tokens",
+    "channel": "Kanal",
+    "cost": "Kosten",
+    "inputTokens": "Eingabetokens",
+    "model": "Modell",
+    "outputTokens": "Ausgabetokens",
+    "time": "Zeit",
+    "totalTokens": "Tokens gesamt"
+  },
+  "empty": "Keine Einträge",
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "endTime": "Ende",
+    "sort": "Sortierung",
+    "startTime": "Beginn",
+    "timeAsc": "Älteste zuerst",
+    "timeDesc": "Neueste zuerst"
+  },
+  "keyId": "ID: {id}",
+  "mobile": {
+    "cache": "Cache Schr./Les.: {create} / {read}",
+    "model": "Modell: {model}",
+    "totalTokens": "Tokens gesamt: {value}"
+  },
+  "recentHint": "Die letzten {count} Einträge",
+  "summary": {
+    "avgCost": "Ø Kosten pro Anfrage",
+    "totalCost": "Gesamtkosten",
+    "totalRequests": "Anfragen gesamt",
+    "totalTokens": "Tokens gesamt"
+  },
+  "title": "Anfrageverlauf des API-Schlüssels",
+  "toast": {
+    "exportFailed": "Export fehlgeschlagen: {error}",
+    "loadFailed": "Anfrageeinträge konnten nicht geladen werden: {error}"
+  }
+}

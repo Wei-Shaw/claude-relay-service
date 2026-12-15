@@ -1,27 +1,29 @@
 <template>
   <div class="space-y-1">
     <div class="flex items-center justify-between text-xs">
-      <span class="text-gray-500">{{ label }}</span>
+      <span class="text-gray-500">{{ label ?? t('apikeys.components.window.limit') }}</span>
       <span v-if="windowState === 'active'" class="font-medium text-gray-700">
         <i class="fas fa-clock mr-1 text-blue-500" />
         {{ formatTime(remainingSeconds) }}
       </span>
       <span v-else-if="windowState === 'expired'" class="font-medium text-orange-600">
         <i class="fas fa-sync-alt mr-1" />
-        窗口已过期
+        {{ t('apikeys.components.window.expired') }}
       </span>
       <span v-else-if="windowState === 'notStarted'" class="font-medium text-gray-500">
         <i class="fas fa-pause-circle mr-1" />
-        窗口未激活
+        {{ t('apikeys.components.window.notStarted') }}
       </span>
-      <span v-else class="font-medium text-gray-400"> {{ rateLimitWindow }} 分钟 </span>
+      <span v-else class="font-medium text-gray-400">
+        {{ t('apikeys.components.window.minutes', { minutes: rateLimitWindow }) }}
+      </span>
     </div>
 
     <!-- 进度条（仅在有限制时显示） -->
     <div v-if="showProgress" class="space-y-0.5">
       <div v-if="hasRequestLimit" class="space-y-0.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-gray-400">请求</span>
+          <span class="text-gray-400">{{ t('common.fields.requestsShort') }}</span>
           <span class="text-gray-600"> {{ currentRequests || 0 }}/{{ requestLimit }} </span>
         </div>
         <div class="h-1 w-full rounded-full bg-gray-200">
@@ -36,7 +38,7 @@
       <!-- Token限制（向后兼容） -->
       <div v-if="hasTokenLimit" class="space-y-0.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-gray-400">Token</span>
+          <span class="text-gray-400">{{ t('common.fields.tokens') }}</span>
           <span class="text-gray-600">
             {{ formatTokenCount(currentTokens || 0) }}/{{ formatTokenCount(tokenLimit) }}
           </span>
@@ -53,7 +55,7 @@
       <!-- 费用限制（新功能） -->
       <div v-if="hasCostLimit" class="space-y-0.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-gray-400">费用</span>
+          <span class="text-gray-400">{{ t('common.fields.cost') }}</span>
           <span class="text-gray-600">
             ${{ (currentCost || 0).toFixed(2) }}/${{ costLimit.toFixed(2) }}
           </span>
@@ -71,22 +73,27 @@
     <!-- 额外提示信息 -->
     <div v-if="windowState === 'active' && showTooltip" class="text-xs text-gray-500">
       <i class="fas fa-info-circle mr-1" />
-      <span v-if="remainingSeconds < 60">即将重置</span>
-      <span v-else-if="remainingSeconds < 300"
-        >{{ Math.ceil(remainingSeconds / 60) }} 分钟后重置</span
-      >
-      <span v-else>{{ formatDetailedTime(remainingSeconds) }}后重置</span>
+      <span v-if="remainingSeconds < 60">{{ t('apikeys.components.window.resetSoon') }}</span>
+      <span v-else-if="remainingSeconds < 300">{{
+        t('apikeys.components.window.resetInMinutes', { minutes: Math.ceil(remainingSeconds / 60) })
+      }}</span>
+      <span v-else>{{
+        t('apikeys.components.window.resetIn', { time: formatDetailedTime(remainingSeconds) })
+      }}</span>
     </div>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   label: {
     type: String,
-    default: '窗口限制'
+    default: undefined
   },
   rateLimitWindow: {
     type: Number,
@@ -182,9 +189,9 @@ const formatDetailedTime = (seconds) => {
   const minutes = Math.floor((seconds % 3600) / 60)
 
   if (hours > 0) {
-    return `${hours}小时${minutes}分钟`
+    return t('apikeys.components.window.hoursMinutes', { hours, minutes })
   } else {
-    return `${minutes}分钟`
+    return t('common.units.minutes', { minutes })
   }
 }
 

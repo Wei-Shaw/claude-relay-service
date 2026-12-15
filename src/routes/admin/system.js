@@ -8,6 +8,7 @@ const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
 const config = require('../../../config/config')
+const { withCode } = require('../../utils/errorCodes')
 
 const router = express.Router()
 
@@ -305,17 +306,28 @@ router.put('/oem-settings', authenticateAdmin, async (req, res) => {
 
     // 验证输入
     if (!siteName || typeof siteName !== 'string' || siteName.trim().length === 0) {
-      return res.status(400).json({ error: 'Site name is required' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Site name is required' }, 'OEM_SITE_NAME_REQUIRED'))
     }
 
     if (siteName.length > 100) {
-      return res.status(400).json({ error: 'Site name must be less than 100 characters' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Site name must be less than 100 characters' },
+            'OEM_SITE_NAME_TOO_LONG'
+          )
+        )
     }
 
     // 验证图标数据大小（如果是base64）
     if (siteIconData && siteIconData.length > 500000) {
       // 约375KB
-      return res.status(400).json({ error: 'Icon file must be less than 350KB' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Icon file must be less than 350KB' }, 'OEM_ICON_TOO_LARGE'))
     }
 
     // 验证图标URL（如果提供）
@@ -324,7 +336,9 @@ router.put('/oem-settings', authenticateAdmin, async (req, res) => {
       try {
         new URL(siteIcon)
       } catch (err) {
-        return res.status(400).json({ error: 'Invalid icon URL format' })
+        return res
+          .status(400)
+          .json(withCode({ error: 'Invalid icon URL format' }, 'OEM_ICON_URL_INVALID'))
       }
     }
 
@@ -376,11 +390,14 @@ router.get('/claude-code-version', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Get unified Claude Code User-Agent error:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to get User-Agent information',
-      error: error.message
-    })
+    res
+      .status(500)
+      .json(
+        withCode(
+          { success: false, message: 'Failed to get User-Agent information', error: error.message },
+          'USER_AGENT_INFO_FAILED'
+        )
+      )
   }
 })
 
@@ -400,11 +417,14 @@ router.post('/claude-code-version/clear', authenticateAdmin, async (req, res) =>
     })
   } catch (error) {
     logger.error('❌ Clear unified User-Agent cache error:', error)
-    res.status(500).json({
-      success: false,
-      message: 'Failed to clear cache',
-      error: error.message
-    })
+    res
+      .status(500)
+      .json(
+        withCode(
+          { success: false, message: 'Failed to clear cache', error: error.message },
+          'USER_AGENT_CACHE_CLEAR_FAILED'
+        )
+      )
   }
 })
 

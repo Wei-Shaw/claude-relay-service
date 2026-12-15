@@ -6,6 +6,7 @@ const apiKeyService = require('../../services/apiKeyService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const {
   startDeviceAuthorization,
   pollDeviceAuthorization,
@@ -69,24 +70,40 @@ router.post('/droid-accounts/exchange-code', authenticateAdmin, async (req, res)
   const { sessionId, proxy } = req.body || {}
   try {
     if (!sessionId) {
-      return res.status(400).json({ error: 'Session ID is required' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Session ID is required' }, 'OAUTH_SESSION_ID_REQUIRED'))
     }
 
     const oauthSession = await redis.getOAuthSession(sessionId)
     if (!oauthSession) {
-      return res.status(400).json({ error: 'Invalid or expired OAuth session' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Invalid or expired OAuth session' }, 'OAUTH_SESSION_INVALID'))
     }
 
     if (oauthSession.expiresAt && new Date() > new Date(oauthSession.expiresAt)) {
       await redis.deleteOAuthSession(sessionId)
       return res
         .status(400)
-        .json({ error: 'OAuth session has expired, please generate a new authorization URL' })
+        .json(
+          withCode(
+            { error: 'OAuth session has expired, please generate a new authorization URL' },
+            'OAUTH_SESSION_EXPIRED'
+          )
+        )
     }
 
     if (!oauthSession.deviceCode) {
       await redis.deleteOAuthSession(sessionId)
-      return res.status(400).json({ error: 'OAuth session missing device code, please retry' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'OAuth session missing device code, please retry' },
+            'OAUTH_DEVICE_CODE_MISSING'
+          )
+        )
     }
 
     const proxyConfig = proxy || oauthSession.proxy || null
@@ -118,10 +135,15 @@ router.post('/droid-accounts/exchange-code', authenticateAdmin, async (req, res)
 
       if (error.code === 'expired_token') {
         await redis.deleteOAuthSession(sessionId)
-        return res.status(400).json({
-          error: 'Device code expired',
-          message: '授权已过期，请重新生成设备码并再次授权'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error: 'Device code expired',
+              message: '授权已过期，请重新生成设备码并再次授权'
+            },
+            'OAUTH_DEVICE_AUTH_EXPIRED'
+          )
+        )
       }
 
       logger.error('❌ Droid 授权失败:', error.message)
@@ -297,7 +319,11 @@ router.post('/droid-accounts', authenticateAdmin, async (req, res) => {
     const normalizedAccountType = rawAccountType || 'shared'
 
     if (!['shared', 'dedicated', 'group'].includes(normalizedAccountType)) {
-      return res.status(400).json({ error: '账户类型必须是 shared、dedicated 或 group' })
+      return res
+        .status(400)
+        .json(
+          withCode({ error: '账户类型必须是 shared、dedicated 或 group' }, 'ACCOUNT_TYPE_INVALID')
+        )
     }
 
     const normalizedGroupIds = Array.isArray(groupIds)
@@ -309,7 +335,9 @@ router.post('/droid-accounts', authenticateAdmin, async (req, res) => {
       normalizedGroupIds.length === 0 &&
       (!groupId || typeof groupId !== 'string' || !groupId.trim())
     ) {
-      return res.status(400).json({ error: '分组调度账户必须至少选择一个分组' })
+      return res
+        .status(400)
+        .json(withCode({ error: '分组调度账户必须至少选择一个分组' }, 'ACCOUNT_GROUP_REQUIRED'))
     }
 
     const accountPayload = {
@@ -331,10 +359,14 @@ router.post('/droid-accounts', authenticateAdmin, async (req, res) => {
         }
       } catch (groupError) {
         logger.error(`Failed to attach Droid account ${account.id} to groups:`, groupError)
-        return res.status(500).json({
-          error: 'Failed to bind Droid account to groups',
-          message: groupError.message
-        })
+        return res
+          .status(500)
+          .json(
+            withCode(
+              { error: 'Failed to bind Droid account to groups', message: groupError.message },
+              groupError
+            )
+          )
       }
     }
 
@@ -343,7 +375,9 @@ router.post('/droid-accounts', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: formattedAccount })
   } catch (error) {
     logger.error('Failed to create Droid account:', error)
-    return res.status(500).json({ error: 'Failed to create Droid account', message: error.message })
+    return res
+      .status(500)
+      .json(withCode({ error: 'Failed to create Droid account', message: error.message }, error))
   }
 })
 
@@ -359,7 +393,11 @@ router.put('/droid-accounts/:id', authenticateAdmin, async (req, res) => {
     const { accountType: rawAccountType, groupId, groupIds } = mappedUpdates
 
     if (rawAccountType && !['shared', 'dedicated', 'group'].includes(rawAccountType)) {
-      return res.status(400).json({ error: '账户类型必须是 shared、dedicated 或 group' })
+      return res
+        .status(400)
+        .json(
+          withCode({ error: '账户类型必须是 shared、dedicated 或 group' }, 'ACCOUNT_TYPE_INVALID')
+        )
     }
 
     if (
@@ -367,12 +405,16 @@ router.put('/droid-accounts/:id', authenticateAdmin, async (req, res) => {
       (!groupId || typeof groupId !== 'string' || !groupId.trim()) &&
       (!Array.isArray(groupIds) || groupIds.length === 0)
     ) {
-      return res.status(400).json({ error: '分组调度账户必须至少选择一个分组' })
+      return res
+        .status(400)
+        .json(withCode({ error: '分组调度账户必须至少选择一个分组' }, 'ACCOUNT_GROUP_REQUIRED'))
     }
 
     const currentAccount = await droidAccountService.getAccount(id)
     if (!currentAccount) {
-      return res.status(404).json({ error: 'Droid account not found' })
+      return res
+        .status(404)
+        .json(withCode({ error: 'Droid account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const normalizedGroupIds = Array.isArray(groupIds)
@@ -407,10 +449,14 @@ router.put('/droid-accounts/:id', authenticateAdmin, async (req, res) => {
       }
     } catch (groupError) {
       logger.error(`Failed to update Droid account ${id} groups:`, groupError)
-      return res.status(500).json({
-        error: 'Failed to update Droid account groups',
-        message: groupError.message
-      })
+      return res
+        .status(500)
+        .json(
+          withCode(
+            { error: 'Failed to update Droid account groups', message: groupError.message },
+            groupError
+          )
+        )
     }
 
     if (targetAccountType === 'group') {
@@ -424,7 +470,9 @@ router.put('/droid-accounts/:id', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: account })
   } catch (error) {
     logger.error(`Failed to update Droid account ${req.params.id}:`, error)
-    return res.status(500).json({ error: 'Failed to update Droid account', message: error.message })
+    return res
+      .status(500)
+      .json(withCode({ error: 'Failed to update Droid account', message: error.message }, error))
   }
 })
 
@@ -435,7 +483,9 @@ router.put('/droid-accounts/:id/toggle-schedulable', authenticateAdmin, async (r
 
     const account = await droidAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({ error: 'Droid account not found' })
+      return res
+        .status(404)
+        .json(withCode({ error: 'Droid account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const currentSchedulable = account.schedulable === true || account.schedulable === 'true'
@@ -483,10 +533,15 @@ router.get('/droid-accounts/:id', authenticateAdmin, async (req, res) => {
     // 获取账户基本信息
     const account = await droidAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({
-        error: 'Not Found',
-        message: 'Droid account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            error: 'Not Found',
+            message: 'Droid account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // 获取使用统计信息
@@ -612,7 +667,7 @@ router.post('/droid-accounts/:accountId/test', authenticateAdmin, async (req, re
     // 获取账户信息
     const account = await droidAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 确保 token 有效

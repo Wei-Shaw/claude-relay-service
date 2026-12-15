@@ -1,0 +1,24 @@
+{
+  "admin": {
+    "failed": "ログインに失敗しました",
+    "failedCheck": "ログインに失敗しました。ユーザー名とパスワードを確認してください",
+    "password": "パスワード",
+    "passwordPlaceholder": "パスワードを入力",
+    "submit": "ログイン",
+    "submitting": "ログイン中...",
+    "usernamePlaceholder": "ユーザー名を入力"
+  },
+  "user": {
+    "adminLink": "管理者ログイン",
+    "failed": "ログインに失敗しました",
+    "missingFields": "ユーザー名とパスワードを入力してください",
+    "password": "パスワード",
+    "passwordPlaceholder": "パスワードを入力",
+    "submit": "ログイン",
+    "submitting": "ログイン中...",
+    "subtitle": "ログインして API キーを管理します",
+    "success": "ログインしました",
+    "title": "ユーザーログイン",
+    "usernamePlaceholder": "ユーザー名を入力"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "accountSelector": {
+    "dedicated": "{platform} dedicated accounts",
+    "groupLabel": "{name} ({count} member) | {name} ({count} members)",
+    "groups": "Scheduling groups",
+    "memberCount": "{count} member | {count} members",
+    "noMatch": "No matching accounts found",
+    "searchPlaceholder": "Search account name...",
+    "sharedPool": "Use shared account pool"
+  },
+  "accountStatus": {
+    "error": "Error",
+    "pending": "Pending verification",
+    "quotaExceeded": "Quota exceeded",
+    "rateLimited": "Rate limited",
+    "tokenError": "Token error",
+    "unauthorized": "Unauthorized"
+  },
+  "actions": {
+    "add": "Add",
+    "back": "Back",
+    "cancel": "Cancel",
+    "clickToCopy": "Click to copy",
+    "close": "Close",
+    "confirm": "Confirm",
+    "confirmDelete": "Delete",
+    "continue": "Continue",
+    "copy": "Copy",
+    "create": "Create",
+    "delete": "Delete",
+    "deleteApiKey": "Delete API key",
+    "details": "Details",
+    "edit": "Edit",
+    "exportCsv": "Export CSV",
+    "more": "More actions",
+    "ok": "OK",
+    "refresh": "Refresh",
+    "reset": "Reset",
+    "retry": "Retry",
+    "save": "Save",
+    "search": "Search",
+    "submit": "Submit"
+  },
+  "appTitle": "{siteName} - Admin",
+  "dropdown": {
+    "placeholder": "Select",
+    "selectedCount": "{count} selected | {count} selected"
+  },
+  "fields": {
+    "actions": "Actions",
+    "adminPanel": "Admin",
+    "allServices": "All services",
+    "apiKey": "API key",
+    "balanceValue": "Balance: {value}",
+    "cacheCreate": "Cache write",
+    "cacheRead": "Cache read",
+    "cost": "Cost",
+    "costValue": "Cost: {value}",
+    "input": "Input",
+    "inputTokens": "Input tokens",
+    "inputValue": "Input: {value}",
+    "lastUsed": "Last used",
+    "model": "Model",
+    "name": "Name",
+    "output": "Output",
+    "outputTokens": "Output tokens",
+    "outputValue": "Output: {value}",
+    "platform": "Platform",
+    "requests": "Requests",
+    "requestsShort": "Requests",
+    "status": "Status",
+    "tokens": "Tokens",
+    "totalCost": "Total cost",
+    "unknownAccount": "Unknown account",
+    "unknownChannel": "Unknown channel",
+    "username": "Username"
+  },
+  "filters": {
+    "all": "All",
+    "allAccounts": "All accounts",
+    "allModels": "All models"
+  },
+  "language": {
+    "loadFailed": "Failed to load the language",
+    "select": "Select language"
+  },
+  "loading": "Loading...",
+  "logo": "Logo",
+  "messages": {
+    "csvExported": "CSV exported",
+    "nothingToExport": "No records to export",
+    "settingsSaved": "Settings saved",
+    "testFailed": "Test failed",
+    "unknownError": "Unknown error"
+  },
+  "modelSelector": {
+    "backToList": "Back to list",
+    "custom": "Custom model...",
+    "placeholder": "Enter model ID..."
+  },
+  "no": "No",
+  "noData": "No data",
+  "pagination": {
+    "total": "{count} record | {count} records"
+  },
+  "saving": "Saving...",
+  "states": {
+    "creating": "Creating...",
+    "neverExpires": "Never expires",
+    "refreshing": "Refreshing...",
+    "unlimited": "Unlimited",
+    "updating": "Updating..."
+  },
+  "status": {
+    "active": "Active",
+    "disabled": "Disabled",
+    "enabled": "Enabled",
+    "error": "Error",
+    "normal": "Normal",
+    "success": "Success",
+    "unknown": "Unknown"
+  },
+  "testModal": {
+    "accountType": "Account type",
+    "aiResponse": "AI response",
+    "chars": "{count} character | {count} characters",
+    "connectionFailed": "Connection failed",
+    "currentApiKey": "Current API key",
+    "duration": "Took {seconds} s",
+    "endpoint": "Test endpoint",
+    "errorDescription": "Cannot connect to {api}",
+    "idleAccount": "Click the button below to test the account connectivity.",
+    "idleApiKey": "Click the button below to test the API key connectivity.",
+    "maxTokens": "Max output tokens",
+    "model": "Test model",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Enter test prompt...",
+    "retest": "Test again",
+    "service": "Test service",
+    "start": "Start test",
+    "status": {
+      "error": "Test failed",
+      "idle": "Ready",
+      "success": "Test succeeded",
+      "testing": "Testing..."
+    },
+    "successAccount": "The account can reach {api}.",
+    "successApiKey": "The API key can reach the service.",
+    "testing": "Testing...",
+    "testingDescription": "Sending the test request and waiting for the response",
+    "titleAccount": "Account connectivity test",
+    "titleApiKey": "API key endpoint test",
+    "waiting": "Waiting for response..."
+  },
+  "theme": {
+    "auto": "Use system setting",
+    "autoShort": "Auto",
+    "colorScheme": "Color scheme: {name}",
+    "dark": "Dark mode",
+    "darkShort": "Dark",
+    "light": "Light mode",
+    "lightShort": "Light",
+    "schemes": {
+      "amber": "Amber",
+      "celadon": "Celadon",
+      "cinnabar": "Cinnabar",
+      "indigo": "Navy",
+      "jade": "Jade",
+      "purple": "Default",
+      "rouge": "Carmine"
+    },
+    "toggle": "Toggle theme",
+    "toggleTitle": "Click to change theme - {mode}"
+  },
+  "units": {
+    "days": "Days",
+    "minutes": "{minutes} min"
+  },
+  "yes": "Yes"
+}

@@ -1,0 +1,9 @@
+{
+  "requestFailed": "Richiesta non riuscita",
+  "http": {
+    "401": "Non autorizzato, accedere di nuovo",
+    "403": "Accesso negato",
+    "404": "La risorsa richiesta non esiste",
+    "500": "Errore interno del server"
+  }
+}

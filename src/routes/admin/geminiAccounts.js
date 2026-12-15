@@ -5,6 +5,7 @@ const apiKeyService = require('../../services/apiKeyService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
 
@@ -68,7 +69,9 @@ router.post('/poll-auth-status', authenticateAdmin, async (req, res) => {
     const { sessionId } = req.body
 
     if (!sessionId) {
-      return res.status(400).json({ error: 'Session ID is required' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Session ID is required' }, 'OAUTH_SESSION_ID_REQUIRED'))
     }
 
     const result = await geminiAccountService.pollAuthorizationStatus(sessionId)
@@ -92,7 +95,9 @@ router.post('/exchange-code', authenticateAdmin, async (req, res) => {
     let resolvedOauthProvider = oauthProvider
 
     if (!code) {
-      return res.status(400).json({ error: 'Authorization code is required' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Authorization code is required' }, 'OAUTH_CODE_REQUIRED'))
     }
 
     let redirectUri = getDefaultRedirectUri(resolvedOauthProvider)
@@ -250,7 +255,9 @@ router.post('/', authenticateAdmin, async (req, res) => {
 
     // 输入验证
     if (!accountData.name) {
-      return res.status(400).json({ error: 'Account name is required' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Account name is required' }, 'ACCOUNT_NAME_REQUIRED'))
     }
 
     // 验证accountType的有效性
@@ -260,7 +267,12 @@ router.post('/', authenticateAdmin, async (req, res) => {
     ) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果是分组类型，验证groupId或groupIds
@@ -269,7 +281,14 @@ router.post('/', authenticateAdmin, async (req, res) => {
       !accountData.groupId &&
       (!accountData.groupIds || accountData.groupIds.length === 0)
     ) {
-      return res.status(400).json({ error: 'Group ID is required for group type accounts' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Group ID is required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     const newAccount = await geminiAccountService.createAccount(accountData)
@@ -293,7 +312,9 @@ router.post('/', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: formattedAccount })
   } catch (error) {
     logger.error('❌ Failed to create Gemini account:', error)
-    return res.status(500).json({ error: 'Failed to create account', message: error.message })
+    return res
+      .status(500)
+      .json(withCode({ error: 'Failed to create account', message: error.message }, error))
   }
 })
 
@@ -307,7 +328,12 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
     if (updates.accountType && !['shared', 'dedicated', 'group'].includes(updates.accountType)) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果更新为分组类型，验证groupId或groupIds
@@ -316,13 +342,20 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
       !updates.groupId &&
       (!updates.groupIds || updates.groupIds.length === 0)
     ) {
-      return res.status(400).json({ error: 'Group ID is required for group type accounts' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Group ID is required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     // 获取账户当前信息以处理分组变更
     const currentAccount = await geminiAccountService.getAccount(accountId)
     if (!currentAccount) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // ✅ 【新增】映射字段名：前端的 expiresAt -> 后端的 subscriptionExpiresAt
@@ -361,7 +394,9 @@ router.put('/:accountId', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: updatedAccount })
   } catch (error) {
     logger.error('❌ Failed to update Gemini account:', error)
-    return res.status(500).json({ error: 'Failed to update account', message: error.message })
+    return res
+      .status(500)
+      .json(withCode({ error: 'Failed to update account', message: error.message }, error))
   }
 })
 
@@ -423,7 +458,7 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
 
     const account = await geminiAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 现在 account.schedulable 已经是布尔值了，直接取反即可
@@ -517,7 +552,7 @@ router.post('/:accountId/test', authenticateAdmin, async (req, res) => {
     // 获取账户信息
     const account = await geminiAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 确保 token 有效

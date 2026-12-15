@@ -213,6 +213,25 @@ Browser visit: `http://your-server-IP:3000/web`
 
 Default admin account: Look in data/init.json
 
+### 1.1 Languages
+
+The admin interface is available in 7 languages: 简体中文, 繁體中文, English, 日本語, Deutsch, Français, Italiano.
+
+- On first visit the language follows the browser; a browser language that is not in this list gets English
+- The language switcher at the top of the page (admin, login, API stats and user pages) changes it at any time; the choice is saved in the browser (localStorage)
+- Simplified Chinese texts are unchanged; the user pages (user login, user dashboard), English-only until now, are now also in Chinese
+- Server errors carry a stable `code` field that the interface shows in the selected language; the existing Chinese `message` is unchanged and relay API routes are not affected
+
+To add a language:
+
+1. Copy `web/admin-spa/src/i18n/locales/en/` to `locales/<code>/` and translate the JSON files
+2. Add the language to `LOCALES` in `web/admin-spa/src/i18n/locales.js`
+3. Add its dayjs and Element Plus locale loaders in `web/admin-spa/src/i18n/index.js`
+4. Add the code to `CODES` in `web/admin-spa/scripts/i18n-check.mjs`
+5. Run `cd web/admin-spa && npm run i18n:check`: it checks that every language has the same keys, parameters and plural forms
+
+Terms are listed in `web/admin-spa/src/i18n/glossary.md`.
+
 ### 2. Add Claude Account
 
 This step is quite important, requires OAuth authorization:
@@ -259,8 +278,20 @@ Assign a key to each user:
 1. Click "API Keys" tab
 2. Click "Create New Key"
 3. Give the key a name, like "Zhang San's Key"
-4. Set usage limits (optional)
+4. Set usage limits (optional), including the max effort below
 5. Save, note down the generated key
+
+**Max effort**: each key can be limited to `low`, `medium`, `high`, `xhigh` or `max` (default: no limit). Before the request is relayed, an `output_config.effort` above that level is lowered to it (`high` instead of `xhigh` for older models that do not accept `xhigh`). Only a request that sends an effort is limited; one that sends none keeps the model default. For models that still use `thinking.type: 'enabled'`, `thinking.budget_tokens` is capped too:
+
+| Max effort | `thinking.budget_tokens` cap |
+|------|------|
+| `low` | 2048 |
+| `medium` | 8192 |
+| `high` | 16384 |
+| `xhigh` | 32768 |
+| `max` | no cap |
+
+Useful to bound reasoning cost for some users. Without a limit the request body is relayed unchanged.
 
 ### 4. Start Using Claude Code and Gemini CLI
 

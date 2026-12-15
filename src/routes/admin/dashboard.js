@@ -14,6 +14,7 @@ const logger = require('../../utils/logger')
 const CostCalculator = require('../../utils/costCalculator')
 const upstreamErrorHelper = require('../../utils/upstreamErrorHelper')
 const config = require('../../../config/config')
+const { withCode } = require('../../utils/errorCodes')
 
 const router = express.Router()
 
@@ -378,7 +379,14 @@ router.get('/temp-unavailable', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: statuses })
   } catch (error) {
     logger.error('❌ Failed to get temp unavailable statuses:', error)
-    return res.status(500).json({ error: 'Failed to get temp unavailable statuses' })
+    return res
+      .status(500)
+      .json(
+        withCode(
+          { error: 'Failed to get temp unavailable statuses' },
+          'TEMP_UNAVAILABLE_STATUS_FAILED'
+        )
+      )
   }
 })
 
@@ -427,12 +435,21 @@ router.get('/model-stats', authenticateAdmin, async (req, res) => {
       const end = new Date(endDate)
 
       if (start > end) {
-        return res.status(400).json({ error: 'Start date must be before or equal to end date' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Start date must be before or equal to end date' },
+              'DATE_RANGE_START_AFTER_END'
+            )
+          )
       }
 
       const daysDiff = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1
       if (daysDiff > 365) {
-        return res.status(400).json({ error: 'Date range cannot exceed 365 days' })
+        return res
+          .status(400)
+          .json(withCode({ error: 'Date range cannot exceed 365 days' }, 'DATE_RANGE_TOO_LARGE'))
       }
 
       const currentDate = new Date(start)

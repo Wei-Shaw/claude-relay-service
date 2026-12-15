@@ -1,0 +1,113 @@
+{
+  "path": "api-keys/key-1/usage-records",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service"
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/claude-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-1",
+          "name": "claude-main",
+          "platform": "claude",
+          "accountType": "dedicated",
+          "status": "active",
+          "isActive": true
+        }
+      ]
+    },
+    "/admin/claude-console-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-api-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-responses-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/bedrock-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/droid-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/grok-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/account-groups": {
+      "success": true,
+      "data": []
+    },
+    "/admin/api-keys/key-1/usage-records": {
+      "success": true,
+      "data": {
+        "records": [
+          {
+            "timestamp": "2026-12-12T02:05:09.000Z",
+            "model": "claude-sonnet-4-5-20250929",
+            "accountName": "claude-main",
+            "accountTypeName": "Claude 官方",
+            "inputTokens": 1200,
+            "outputTokens": 800,
+            "cacheCreateTokens": 3000,
+            "cacheReadTokens": 12000,
+            "totalTokens": 17000,
+            "cost": 0.0421,
+            "costBreakdown": {
+              "input": 0.0036,
+              "output": 0.012,
+              "cacheCreate": 0.01125,
+              "cacheRead": 0.0036,
+              "total": 0.0421
+            }
+          }
+        ],
+        "pagination": {
+          "currentPage": 1,
+          "pageSize": 20,
+          "totalRecords": 1,
+          "totalPages": 1
+        },
+        "summary": {
+          "totalRequests": 1,
+          "totalTokens": 17000,
+          "totalCost": 0.0421,
+          "avgCost": 0.0421
+        },
+        "apiKeyInfo": {
+          "id": "key-1",
+          "name": "team-key-1"
+        },
+        "availableFilters": {
+          "models": [],
+          "accounts": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "accountDisabled": "Ihr Konto wurde deaktiviert",
+  "actions": {
+    "done": "Fertig"
+  },
+  "apiKeys": {
+    "created": "Erstellt: {date}",
+    "deleteFailed": "API-Schlüssel konnte nicht gelöscht werden",
+    "deleteMessage": "Möchten Sie „{name}“ löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
+    "deleted": "API-Schlüssel gelöscht",
+    "deletedAt": "Gelöscht: {date}",
+    "empty": "Keine API-Schlüssel",
+    "emptyHint": "Erstellen Sie zunächst Ihren ersten API-Schlüssel.",
+    "expires": "Läuft ab: {date}",
+    "lastUsed": "Zuletzt verwendet: {date}",
+    "limitReached": "Sie haben die maximale Anzahl an API-Schlüsseln ({max}) erreicht. Löschen Sie einen vorhandenen Schlüssel, um einen neuen zu erstellen.",
+    "loadFailed": "API-Schlüssel konnten nicht geladen werden",
+    "loading": "API-Schlüssel werden geladen...",
+    "neverUsed": "Nie verwendet",
+    "noDescription": "Keine Beschreibung",
+    "subtitle": "Verwalten Sie Ihre API-Schlüssel für den Zugriff auf Claude Relay",
+    "title": "Meine API-Schlüssel",
+    "view": "API-Schlüssel anzeigen"
+  },
+  "brand": "Claude Relay",
+  "copied": "In die Zwischenablage kopiert",
+  "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen",
+  "createKey": {
+    "copied": "API-Schlüssel in die Zwischenablage kopiert",
+    "copyNow": "{important} Kopieren Sie Ihren API-Schlüssel jetzt. Er wird nicht erneut angezeigt.",
+    "created": "API-Schlüssel erstellt",
+    "descriptionPlaceholder": "Beschreibung (optional)",
+    "failed": "API-Schlüssel konnte nicht erstellt werden",
+    "important": "Wichtig:",
+    "nameMissing": "Der Name des API-Schlüssels ist erforderlich",
+    "namePlaceholder": "Name des API-Schlüssels",
+    "nameRequired": "Name *",
+    "submit": "API-Schlüssel erstellen",
+    "success": "API-Schlüssel erstellt",
+    "title": "Neuen API-Schlüssel erstellen"
+  },
+  "dashboard": {
+    "accountInfo": "Kontoinformationen",
+    "activeKeys": "Aktive Schlüssel",
+    "deletedKeys": "Gelöschte Schlüssel",
+    "displayName": "Anzeigename",
+    "email": "E-Mail",
+    "lastLogin": "Letzte Anmeldung",
+    "loggedOut": "Sie wurden abgemeldet",
+    "logout": "Abmelden",
+    "logoutFailed": "Abmeldung fehlgeschlagen",
+    "memberSince": "Mitglied seit",
+    "profileFailed": "Benutzerprofil konnte nicht geladen werden",
+    "role": "Rolle",
+    "subtitle": "Willkommen in Ihrem Claude-Relay-Dashboard",
+    "tabs": {
+      "apiKeys": "API-Schlüssel",
+      "overview": "Übersicht",
+      "tutorial": "Anleitung",
+      "usage": "Statistiken"
+    },
+    "title": "Dashboard-Übersicht",
+    "welcome": "Willkommen, {name}"
+  },
+  "fields": {
+    "description": "Beschreibung",
+    "requests": "Anfragen",
+    "totalCost": "Gesamtkosten",
+    "totalRequests": "Anfragen gesamt"
+  },
+  "management": {
+    "activeUsers": "Aktive Benutzer",
+    "allRoles": "Alle Rollen",
+    "allStatus": "Alle Status",
+    "changeRole": "Rolle ändern",
+    "countOf": "({shown} von {total})",
+    "disable": {
+      "confirm": "Deaktivieren",
+      "message": "Möchten Sie den Benutzer „{name}“ deaktivieren? Dieser Benutzer kann sich dann nicht mehr anmelden.",
+      "title": "Benutzer deaktivieren"
+    },
+    "disableKeys": {
+      "confirm": "Schlüssel deaktivieren",
+      "message": "Möchten Sie {count} API-Schlüssel des Benutzers „{name}“ deaktivieren? Dieser Benutzer kann den Dienst dann nicht mehr nutzen. | Möchten Sie alle {count} API-Schlüssel des Benutzers „{name}“ deaktivieren? Dieser Benutzer kann den Dienst dann nicht mehr nutzen.",
+      "title": "Alle API-Schlüssel deaktivieren"
+    },
+    "disabled": "Benutzer deaktiviert",
+    "empty": "Keine Benutzer gefunden",
+    "enable": {
+      "confirm": "Aktivieren",
+      "message": "Möchten Sie den Benutzer „{name}“ aktivieren?",
+      "title": "Benutzer aktivieren"
+    },
+    "enabled": "Benutzer aktiviert",
+    "failed": {
+      "disableKeys": "API-Schlüssel konnten nicht deaktiviert werden",
+      "toggleStatus": "Benutzerstatus konnte nicht geändert werden"
+    },
+    "keyCount": "{count} API-Schlüssel | {count} API-Schlüssel",
+    "keysDisabled": "{count} API-Schlüssel deaktiviert | {count} API-Schlüssel deaktiviert",
+    "lastLogin": "Letzte Anmeldung: {date}",
+    "loadFailed": "Benutzer konnten nicht geladen werden",
+    "loading": "Benutzer werden geladen...",
+    "neverLoggedIn": "Nie angemeldet",
+    "noMatch": "Keine Benutzer entsprechen Ihren Suchkriterien.",
+    "noUsers": "Es wurden noch keine Benutzer erstellt.",
+    "searchPlaceholder": "Benutzer suchen...",
+    "subtitle": "Verwalten Sie Benutzer und ihre API-Schlüssel und sehen Sie Nutzungsstatistiken ein",
+    "title": "Benutzerverwaltung",
+    "totalCost": "Gesamtkosten: {cost}",
+    "totalKeys": "API-Schlüssel gesamt",
+    "totalUsers": "Benutzer gesamt",
+    "users": "Benutzer",
+    "viewStats": "Nutzungsstatistiken anzeigen"
+  },
+  "notAvailable": "k. A.",
+  "requests": "{count} Anfrage | {count} Anfragen",
+  "roles": {
+    "admin": "Admin",
+    "user": "Benutzer"
+  },
+  "status": {
+    "deleted": "Gelöscht"
+  },
+  "usage": {
+    "byKey": "Nutzung nach API-Schlüssel",
+    "byModel": "Nutzung nach Modell",
+    "chart": "Nutzungsdiagramm",
+    "chartHint": "Hier wird der tägliche Nutzungstrend angezeigt",
+    "chartNote": "(Ein Diagramm kann mit Chart.js, D3.js oder einer ähnlichen Bibliothek eingebunden werden)",
+    "dailyTrend": "Täglicher Nutzungstrend",
+    "empty": "Keine Nutzungsdaten",
+    "emptyHint": "Sie haben noch keine API-Anfragen gestellt. Erstellen Sie einen API-Schlüssel und nutzen Sie den Dienst, um Nutzungsstatistiken zu sehen.",
+    "loadFailed": "Nutzungsstatistiken konnten nicht geladen werden",
+    "loading": "Nutzungsstatistiken werden geladen...",
+    "periods": {
+      "day": "Letzte 24 Stunden",
+      "month": "Letzte 30 Tage",
+      "quarter": "Letzte 90 Tage",
+      "week": "Letzte 7 Tage"
+    },
+    "status": {
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "deleted": "Gelöscht"
+    },
+    "subtitle": "Sehen Sie Ihre API-Nutzungsstatistiken und Kosten ein",
+    "title": "Nutzungsstatistiken"
+  },
+  "viewKey": {
+    "created": "Erstellt:",
+    "expires": "Läuft ab:",
+    "fullKeyHint": "Der vollständige API-Schlüssel wird nur bei der Erstellung oder Neugenerierung angezeigt",
+    "hide": "Ausblenden",
+    "inputTokens": "Eingabetokens:",
+    "lastUsed": "Zuletzt verwendet:",
+    "notAvailable": "Nicht verfügbar",
+    "outputTokens": "Ausgabetokens:",
+    "requests": "Anfragen:",
+    "show": "Anzeigen",
+    "title": "API-Schlüssel-Details",
+    "totalCost": "Gesamtkosten:",
+    "usage": "Nutzungsstatistiken"
+  }
+}

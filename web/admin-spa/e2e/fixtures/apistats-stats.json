@@ -1,0 +1,151 @@
+{
+  "path": "api-stats?apiId=11111111-2222-3333-4444-555555555555",
+  "auth": false,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service",
+        "apiStatsNotice": {
+          "enabled": true,
+          "content": "Maintenance window: Sunday 02:00-03:00 UTC."
+        }
+      }
+    },
+    "/apiStats/service-rates": {
+      "success": true,
+      "data": { "rates": { "claude": 1, "codex": 1.2, "gemini": 0.8 } }
+    },
+    "/apiStats/api/user-stats": {
+      "success": true,
+      "data": {
+        "name": "Team frontend",
+        "isActive": true,
+        "permissions": "[\"claude\",\"codex\"]",
+        "serviceRates": { "claude": 1.5 },
+        "createdAt": "2026-01-15T08:30:00Z",
+        "expiresAt": "2026-12-15T10:00:00Z",
+        "limits": {
+          "dailyCostLimit": 20,
+          "currentDailyCost": 12.3456,
+          "totalCostLimit": 0,
+          "currentTotalCost": 345.6789,
+          "weeklyOpusCostLimit": 100,
+          "weeklyOpusCost": 42.5,
+          "weeklyResetDay": 1,
+          "weeklyResetHour": 9,
+          "rateLimitWindow": 60,
+          "rateLimitRequests": 100,
+          "tokenLimit": 0,
+          "rateLimitCost": 5,
+          "currentWindowRequests": 40,
+          "currentWindowTokens": 120000,
+          "currentWindowCost": 1.25,
+          "windowStartTime": 1797069600000,
+          "windowEndTime": 1797073200000,
+          "windowRemainingSeconds": 1800,
+          "concurrencyLimit": 5
+        },
+        "restrictions": {
+          "enableModelRestriction": true,
+          "restrictedModels": ["claude-opus-4-1", "gpt-5-codex"],
+          "enableClientRestriction": true,
+          "allowedClients": ["claude_code", "gemini_cli"]
+        },
+        "accounts": {
+          "details": {
+            "claude": {
+              "id": "c1",
+              "accountType": "dedicated",
+              "platform": "claude",
+              "rateLimitStatus": { "isRateLimited": true, "minutesRemaining": 135 },
+              "sessionWindow": {
+                "windowStart": "2026-12-12T08:00:00Z",
+                "windowEnd": "2026-12-12T13:00:00Z",
+                "progress": 64,
+                "remainingTime": 95,
+                "sessionWindowStatus": "allowed_warning"
+              }
+            },
+            "openai": {
+              "id": "o1",
+              "accountType": "dedicated",
+              "platform": "openai",
+              "rateLimitStatus": { "isRateLimited": false },
+              "codexUsage": {
+                "primary": { "usedPercent": 37.5, "remainingSeconds": 5400 },
+                "secondary": { "usedPercent": 81, "remainingSeconds": 200000 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apiStats/api/user-model-stats": {
+      "success": true,
+      "data": [
+        {
+          "model": "claude-sonnet-4-5",
+          "requests": 321,
+          "inputTokens": 120000,
+          "outputTokens": 45000,
+          "cacheCreateTokens": 8000,
+          "cacheReadTokens": 230000,
+          "allTokens": 403000,
+          "costs": { "total": 6.5, "real": 6.5, "rated": 9.75 },
+          "formatted": { "total": "$6.50" },
+          "pricing": { "input": 3, "output": 15, "cacheCreate": 3.75, "cacheRead": 0.3 },
+          "isLegacy": false
+        },
+        {
+          "model": "gpt-5-codex",
+          "requests": 88,
+          "inputTokens": 54000,
+          "outputTokens": 12000,
+          "cacheCreateTokens": 0,
+          "cacheReadTokens": 0,
+          "allTokens": 66000,
+          "costs": { "total": 0.0042, "real": 0.0042 },
+          "formatted": { "total": "$0.0042" },
+          "pricing": { "input": 1.25, "output": 10 },
+          "isLegacy": true
+        }
+      ]
+    },
+    "/apiStats/api/redeem-card": {
+      "success": true,
+      "data": { "quotaAdded": 50, "timeAdded": 30, "timeUnit": "days", "warnings": [] }
+    },
+    "/apiStats/api/redemption-history": {
+      "success": true,
+      "data": {
+        "records": [
+          {
+            "id": "r1",
+            "cardType": "quota",
+            "quotaAdded": 50,
+            "redeemedAt": "2026-12-10T09:15:00Z"
+          },
+          {
+            "id": "r2",
+            "cardType": "time",
+            "timeAdded": true,
+            "timeAmount": 30,
+            "timeUnit": "days",
+            "redeemedAt": "2026-11-02T18:40:00Z"
+          },
+          {
+            "id": "r3",
+            "cardType": "combo",
+            "quotaAdded": 20,
+            "timeAdded": true,
+            "timeAmount": 12,
+            "timeUnit": "hours",
+            "status": "revoked",
+            "redeemedAt": "2026-10-01T07:00:00Z"
+          }
+        ]
+      }
+    }
+  }
+}

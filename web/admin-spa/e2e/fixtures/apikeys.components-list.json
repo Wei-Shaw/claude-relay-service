@@ -1,0 +1,268 @@
+{
+  "path": "api-keys",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service"
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/claude-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-1",
+          "name": "claude-main",
+          "platform": "claude",
+          "accountType": "dedicated",
+          "status": "active",
+          "isActive": true
+        }
+      ]
+    },
+    "/admin/claude-console-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-api-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-responses-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/bedrock-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/droid-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/grok-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/account-groups": {
+      "success": true,
+      "data": []
+    },
+    "/admin/api-keys": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "key-1",
+            "name": "team-key-1",
+            "description": "",
+            "tags": ["team-a"],
+            "isActive": true,
+            "permissions": [],
+            "createdAt": "2026-11-01T08:00:00.000Z",
+            "lastUsedAt": "2026-12-12T01:00:00.000Z",
+            "expiresAt": null,
+            "expirationMode": "fixed",
+            "isActivated": true,
+            "activationDays": 30,
+            "activationUnit": "days",
+            "dailyCostLimit": 20,
+            "totalCostLimit": 500,
+            "weeklyOpusCostLimit": 100,
+            "weeklyResetDay": 1,
+            "weeklyResetHour": 0,
+            "concurrencyLimit": 5,
+            "currentConcurrency": 1,
+            "rateLimitWindow": 60,
+            "rateLimitRequests": 1000,
+            "rateLimitCost": 5,
+            "currentWindowRequests": 120,
+            "currentWindowCost": 1.25,
+            "currentWindowTokens": 0,
+            "tokenLimit": 0,
+            "windowStartTime": null,
+            "windowEndTime": null,
+            "windowRemainingSeconds": null,
+            "enableModelRestriction": true,
+            "restrictedModels": ["claude-opus-4-20250514"],
+            "enableClientRestriction": true,
+            "allowedClients": ["claude_code"],
+            "dailyCost": 3.5,
+            "weeklyOpusCost": 12.4,
+            "totalCost": 42.1,
+            "ownerId": "admin",
+            "serviceRates": {},
+            "usage": {
+              "total": {
+                "requests": 15234,
+                "tokens": 45231000,
+                "inputTokens": 1200000,
+                "outputTokens": 800000,
+                "cacheCreateTokens": 2000000,
+                "cacheReadTokens": 41231000,
+                "cost": 42.1
+              },
+              "daily": {
+                "requests": 321,
+                "tokens": 1200000,
+                "cost": 3.5
+              },
+              "averages": {
+                "rpm": 2.4,
+                "tpm": 3120
+              }
+            }
+          },
+          {
+            "id": "key-2",
+            "name": "sales-key",
+            "description": "",
+            "tags": [],
+            "isActive": true,
+            "permissions": [],
+            "createdAt": "2026-11-01T08:00:00.000Z",
+            "lastUsedAt": "2026-12-12T01:00:00.000Z",
+            "expiresAt": "2026-12-15T08:00:00.000Z",
+            "expirationMode": "fixed",
+            "isActivated": true,
+            "activationDays": 30,
+            "activationUnit": "days",
+            "dailyCostLimit": 20,
+            "totalCostLimit": 500,
+            "weeklyOpusCostLimit": 100,
+            "weeklyResetDay": 1,
+            "weeklyResetHour": 0,
+            "concurrencyLimit": 5,
+            "currentConcurrency": 1,
+            "rateLimitWindow": 60,
+            "rateLimitRequests": 1000,
+            "rateLimitCost": 5,
+            "currentWindowRequests": 120,
+            "currentWindowCost": 1.25,
+            "currentWindowTokens": 0,
+            "tokenLimit": 0,
+            "windowStartTime": null,
+            "windowEndTime": null,
+            "windowRemainingSeconds": null,
+            "enableModelRestriction": false,
+            "restrictedModels": ["claude-opus-4-20250514"],
+            "enableClientRestriction": false,
+            "allowedClients": ["claude_code"],
+            "dailyCost": 3.5,
+            "weeklyOpusCost": 12.4,
+            "totalCost": 42.1,
+            "ownerId": "admin",
+            "serviceRates": {},
+            "usage": {
+              "total": {
+                "requests": 15234,
+                "tokens": 45231000,
+                "inputTokens": 1200000,
+                "outputTokens": 800000,
+                "cacheCreateTokens": 2000000,
+                "cacheReadTokens": 41231000,
+                "cost": 42.1
+              },
+              "daily": {
+                "requests": 321,
+                "tokens": 1200000,
+                "cost": 3.5
+              },
+              "averages": {
+                "rpm": 2.4,
+                "tpm": 3120
+              }
+            }
+          }
+        ],
+        "pagination": {
+          "currentPage": 1,
+          "pageSize": 20,
+          "total": 2,
+          "totalPages": 1
+        },
+        "availableTags": ["team-a", "team-b"]
+      }
+    },
+    "/admin/api-keys/tags": {
+      "success": true,
+      "data": ["team-a", "team-b"]
+    },
+    "/admin/api-keys/tags/details": {
+      "success": true,
+      "data": [
+        {
+          "name": "team-a",
+          "count": 3
+        },
+        {
+          "name": "team-b",
+          "count": 1
+        }
+      ]
+    },
+    "/admin/supported-clients": {
+      "success": true,
+      "data": [
+        {
+          "id": "claude_code",
+          "name": "Claude Code",
+          "description": "Claude Code CLI"
+        },
+        {
+          "id": "gemini_cli",
+          "name": "Gemini CLI",
+          "description": "Gemini CLI"
+        }
+      ]
+    },
+    "/admin/users": {
+      "success": true,
+      "data": [
+        {
+          "id": "admin",
+          "username": "admin",
+          "displayName": "Admin",
+          "role": "admin"
+        }
+      ]
+    },
+    "/admin/api-keys/used-models": {
+      "success": true,
+      "data": []
+    },
+    "/admin/api-keys/batch-stats": {
+      "success": true,
+      "data": {}
+    },
+    "/admin/api-keys/batch-last-usage": {
+      "success": true,
+      "data": {}
+    },
+    "/admin/api-keys/cost-sort-status": {
+      "success": true,
+      "data": {
+        "ready": true
+      }
+    },
+    "/admin/api-keys/deleted": {
+      "success": true,
+      "apiKeys": []
+    }
+  }
+}

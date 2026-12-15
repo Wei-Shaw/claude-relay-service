@@ -6,8 +6,21 @@ const logger = require('../../utils/logger')
 const CostCalculator = require('../../utils/costCalculator')
 const config = require('../../../config/config')
 const requestBodyRuleService = require('../../services/requestBodyRuleService')
+const { withCode } = require('../../utils/errorCodes')
+const { isValidMaxEffort } = require('../../utils/effortLimiter')
 
 const router = express.Router()
+
+// 最大推理强度不合法时的 400 响应
+const sendMaxEffortInvalid = (res) =>
+  res
+    .status(400)
+    .json(
+      withCode(
+        { error: 'Max effort must be one of low, medium, high, xhigh or max' },
+        'MAX_EFFORT_INVALID'
+      )
+    )
 
 // 有效的权限值列表
 const VALID_PERMISSIONS = ['claude', 'gemini', 'openai', 'droid', 'grok']
@@ -244,39 +257,55 @@ router.get('/api-keys', authenticateAdmin, async (req, res) => {
       if (effectiveCostTimeRange === 'custom') {
         // 验证日期参数
         if (!costStartDate || !costEndDate) {
-          return res.status(400).json({
-            success: false,
-            error: 'INVALID_DATE_RANGE',
-            message: '自定义时间范围需要提供 costStartDate 和 costEndDate 参数'
-          })
+          return res.status(400).json(
+            withCode(
+              {
+                success: false,
+                error: 'INVALID_DATE_RANGE',
+                message: '自定义时间范围需要提供 costStartDate 和 costEndDate 参数'
+              },
+              'API_KEYS_COST_DATES_REQUIRED'
+            )
+          )
         }
 
         const start = new Date(costStartDate)
         const end = new Date(costEndDate)
         if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-          return res.status(400).json({
-            success: false,
-            error: 'INVALID_DATE_FORMAT',
-            message: '日期格式无效'
-          })
+          return res
+            .status(400)
+            .json(
+              withCode(
+                { success: false, error: 'INVALID_DATE_FORMAT', message: '日期格式无效' },
+                'INVALID_DATE_FORMAT'
+              )
+            )
         }
 
         if (start > end) {
-          return res.status(400).json({
-            success: false,
-            error: 'INVALID_DATE_RANGE',
-            message: '开始日期不能晚于结束日期'
-          })
+          return res.status(400).json(
+            withCode(
+              {
+                success: false,
+                error: 'INVALID_DATE_RANGE',
+                message: '开始日期不能晚于结束日期'
+              },
+              'DATE_RANGE_START_AFTER_END'
+            )
+          )
         }
 
         // 限制最大范围为 365 天
         const daysDiff = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1
         if (daysDiff > 365) {
-          return res.status(400).json({
-            success: false,
-            error: 'DATE_RANGE_TOO_LARGE',
-            message: '日期范围不能超过365天'
-          })
+          return res
+            .status(400)
+            .json(
+              withCode(
+                { success: false, error: 'DATE_RANGE_TOO_LARGE', message: '日期范围不能超过365天' },
+                'DATE_RANGE_TOO_LARGE'
+              )
+            )
         }
 
         logger.info(`📊 Cost sort with custom range: ${costStartDate} to ${costEndDate}`)
@@ -306,12 +335,18 @@ router.get('/api-keys', authenticateAdmin, async (req, res) => {
 
         // 检查索引是否就绪
         if (!costSortStatus || costSortStatus.status !== 'ready') {
-          return res.status(503).json({
-            success: false,
-            error: 'RANK_NOT_READY',
-            message: `费用排序索引 (${effectiveCostTimeRange}) 正在更新中，请稍后重试`,
-            costSortStatus: costSortStatus || { status: 'unknown' }
-          })
+          return res.status(503).json(
+            withCode(
+              {
+                success: false,
+                error: 'RANK_NOT_READY',
+                message: `费用排序索引 (${effectiveCostTimeRange}) 正在更新中，请稍后重试`,
+                costSortStatus: costSortStatus || { status: 'unknown' }
+              },
+              'API_KEYS_COST_RANK_NOT_READY',
+              { range: effectiveCostTimeRange }
+            )
+          )
         }
 
         logger.info(`📊 Cost sort using precomputed index: ${effectiveCostTimeRange}`)
@@ -661,12 +696,17 @@ router.post('/api-keys/index-rebuild', authenticateAdmin, async (req, res) => {
     const status = await apiKeyIndexService.getStatus()
 
     if (status.building) {
-      return res.status(409).json({
-        success: false,
-        error: 'INDEX_BUILDING',
-        message: '索引正在重建中，请稍后再试',
-        progress: status.progress
-      })
+      return res.status(409).json(
+        withCode(
+          {
+            success: false,
+            error: 'INDEX_BUILDING',
+            message: '索引正在重建中，请稍后再试',
+            progress: status.progress
+          },
+          'API_KEYS_INDEX_BUILDING'
+        )
+      )
     }
 
     // 异步重建，不等待完成
@@ -698,11 +738,16 @@ router.post('/api-keys/cost-sort-refresh', authenticateAdmin, async (req, res) =
     if (timeRange) {
       const validTimeRanges = ['today', '7days', '30days', 'all']
       if (!validTimeRanges.includes(timeRange)) {
-        return res.status(400).json({
-          success: false,
-          error: 'INVALID_TIME_RANGE',
-          message: '无效的时间范围，可选值：today, 7days, 30days, all'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              success: false,
+              error: 'INVALID_TIME_RANGE',
+              message: '无效的时间范围，可选值：today, 7days, 30days, all'
+            },
+            'INVALID_TIME_RANGE'
+          )
+        )
       }
     }
 
@@ -780,7 +825,7 @@ router.post('/api-keys/tags', authenticateAdmin, async (req, res) => {
   try {
     const { name } = req.body
     if (!name || !name.trim()) {
-      return res.status(400).json({ error: '标签名称不能为空' })
+      return res.status(400).json(withCode({ error: '标签名称不能为空' }, 'TAG_NAME_REQUIRED'))
     }
 
     const result = await apiKeyService.createTag(name.trim())
@@ -801,7 +846,7 @@ router.delete('/api-keys/tags/:tagName', authenticateAdmin, async (req, res) => 
   try {
     const { tagName } = req.params
     if (!tagName) {
-      return res.status(400).json({ error: 'Tag name is required' })
+      return res.status(400).json(withCode({ error: 'Tag name is required' }, 'TAG_NAME_REQUIRED'))
     }
 
     const decodedTagName = decodeURIComponent(tagName)
@@ -825,7 +870,9 @@ router.put('/api-keys/tags/:tagName', authenticateAdmin, async (req, res) => {
     const { tagName } = req.params
     const { newName } = req.body
     if (!tagName || !newName || !newName.trim()) {
-      return res.status(400).json({ error: 'Tag name and new name are required' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Tag name and new name are required' }, 'TAG_NAMES_REQUIRED'))
     }
 
     const decodedTagName = decodeURIComponent(tagName)
@@ -967,49 +1014,63 @@ router.post('/api-keys/batch-stats', authenticateAdmin, async (req, res) => {
 
     // 参数验证
     if (!Array.isArray(keyIds) || keyIds.length === 0) {
-      return res.status(400).json({
-        success: false,
-        error: 'keyIds is required and must be a non-empty array'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: 'keyIds is required and must be a non-empty array' },
+            'KEY_IDS_REQUIRED'
+          )
+        )
     }
 
     // 限制单次最多处理 100 个 Key
     if (keyIds.length > 100) {
-      return res.status(400).json({
-        success: false,
-        error: 'Max 100 keys per request'
-      })
+      return res
+        .status(400)
+        .json(withCode({ success: false, error: 'Max 100 keys per request' }, 'API_KEYS_TOO_MANY'))
     }
 
     // 验证 custom 时间范围的参数
     if (timeRange === 'custom') {
       if (!startDate || !endDate) {
-        return res.status(400).json({
-          success: false,
-          error: 'startDate and endDate are required for custom time range'
-        })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { success: false, error: 'startDate and endDate are required for custom time range' },
+              'CUSTOM_RANGE_DATES_REQUIRED'
+            )
+          )
       }
       const start = new Date(startDate)
       const end = new Date(endDate)
       if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-        return res.status(400).json({
-          success: false,
-          error: 'Invalid date format'
-        })
+        return res
+          .status(400)
+          .json(withCode({ success: false, error: 'Invalid date format' }, 'INVALID_DATE_FORMAT'))
       }
       if (start > end) {
-        return res.status(400).json({
-          success: false,
-          error: 'startDate must be before or equal to endDate'
-        })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { success: false, error: 'startDate must be before or equal to endDate' },
+              'DATE_RANGE_START_AFTER_END'
+            )
+          )
       }
       // 限制最大范围为 365 天
       const daysDiff = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1
       if (daysDiff > 365) {
-        return res.status(400).json({
-          success: false,
-          error: 'Date range cannot exceed 365 days'
-        })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { success: false, error: 'Date range cannot exceed 365 days' },
+              'DATE_RANGE_TOO_LARGE'
+            )
+          )
       }
     }
 
@@ -1386,18 +1447,21 @@ router.post('/api-keys/batch-last-usage', authenticateAdmin, async (req, res) =>
 
     // 参数验证
     if (!Array.isArray(keyIds) || keyIds.length === 0) {
-      return res.status(400).json({
-        success: false,
-        error: 'keyIds is required and must be a non-empty array'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: 'keyIds is required and must be a non-empty array' },
+            'KEY_IDS_REQUIRED'
+          )
+        )
     }
 
     // 限制单次最多处理 100 个 Key
     if (keyIds.length > 100) {
-      return res.status(400).json({
-        success: false,
-        error: 'Max 100 keys per request'
-      })
+      return res
+        .status(400)
+        .json(withCode({ success: false, error: 'Max 100 keys per request' }, 'API_KEYS_TOO_MANY'))
     }
 
     logger.debug(`📊 Batch last-usage request: ${keyIds.length} keys`)
@@ -1505,26 +1569,49 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
       weeklyResetHour, // 周费用重置时 (0-23)
       enableOpenAIResponsesCodexAdaptation,
       enableOpenAIResponsesPayloadRules,
-      openaiResponsesPayloadRules
+      openaiResponsesPayloadRules,
+      maxEffort // 最大推理强度
     } = req.body
 
     // 输入验证
     if (!name || typeof name !== 'string' || name.trim().length === 0) {
-      return res.status(400).json({ error: 'Name is required and must be a non-empty string' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Name is required and must be a non-empty string' },
+            'API_KEY_NAME_REQUIRED'
+          )
+        )
     }
 
     if (name.length > 100) {
-      return res.status(400).json({ error: 'Name must be less than 100 characters' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Name must be less than 100 characters' }, 'API_KEY_NAME_TOO_LONG'))
     }
 
     if (description && (typeof description !== 'string' || description.length > 500)) {
       return res
         .status(400)
-        .json({ error: 'Description must be a string with less than 500 characters' })
+        .json(
+          withCode(
+            { error: 'Description must be a string with less than 500 characters' },
+            'API_KEY_DESCRIPTION_INVALID'
+          )
+        )
+    }
+
+    if (!isValidMaxEffort(maxEffort)) {
+      return sendMaxEffortInvalid(res)
     }
 
     if (tokenLimit && (!Number.isInteger(Number(tokenLimit)) || Number(tokenLimit) < 0)) {
-      return res.status(400).json({ error: 'Token limit must be a non-negative integer' })
+      return res
+        .status(400)
+        .json(
+          withCode({ error: 'Token limit must be a non-negative integer' }, 'TOKEN_LIMIT_INVALID')
+        )
     }
 
     if (
@@ -1533,7 +1620,14 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
       concurrencyLimit !== '' &&
       (!Number.isInteger(Number(concurrencyLimit)) || Number(concurrencyLimit) < 0)
     ) {
-      return res.status(400).json({ error: 'Concurrency limit must be a non-negative integer' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Concurrency limit must be a non-negative integer' },
+            'CONCURRENCY_LIMIT_INVALID'
+          )
+        )
     }
 
     if (
@@ -1544,7 +1638,12 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
     ) {
       return res
         .status(400)
-        .json({ error: 'Rate limit window must be a positive integer (minutes)' })
+        .json(
+          withCode(
+            { error: 'Rate limit window must be a positive integer (minutes)' },
+            'RATE_LIMIT_WINDOW_NOT_POSITIVE'
+          )
+        )
     }
 
     if (
@@ -1553,34 +1652,63 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
       rateLimitRequests !== '' &&
       (!Number.isInteger(Number(rateLimitRequests)) || Number(rateLimitRequests) < 1)
     ) {
-      return res.status(400).json({ error: 'Rate limit requests must be a positive integer' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Rate limit requests must be a positive integer' },
+            'RATE_LIMIT_REQUESTS_NOT_POSITIVE'
+          )
+        )
     }
 
     // 验证模型限制字段
     if (enableModelRestriction !== undefined && typeof enableModelRestriction !== 'boolean') {
-      return res.status(400).json({ error: 'Enable model restriction must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Enable model restriction must be a boolean' },
+            'MODEL_RESTRICTION_FLAG_INVALID'
+          )
+        )
     }
 
     if (restrictedModels !== undefined && !Array.isArray(restrictedModels)) {
-      return res.status(400).json({ error: 'Restricted models must be an array' })
+      return res
+        .status(400)
+        .json(
+          withCode({ error: 'Restricted models must be an array' }, 'RESTRICTED_MODELS_INVALID')
+        )
     }
 
     // 验证客户端限制字段
     if (enableClientRestriction !== undefined && typeof enableClientRestriction !== 'boolean') {
-      return res.status(400).json({ error: 'Enable client restriction must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Enable client restriction must be a boolean' },
+            'CLIENT_RESTRICTION_FLAG_INVALID'
+          )
+        )
     }
 
     if (allowedClients !== undefined && !Array.isArray(allowedClients)) {
-      return res.status(400).json({ error: 'Allowed clients must be an array' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Allowed clients must be an array' }, 'ALLOWED_CLIENTS_INVALID'))
     }
 
     // 验证标签字段
     if (tags !== undefined && !Array.isArray(tags)) {
-      return res.status(400).json({ error: 'Tags must be an array' })
+      return res.status(400).json(withCode({ error: 'Tags must be an array' }, 'TAGS_INVALID'))
     }
 
     if (tags && tags.some((tag) => typeof tag !== 'string' || tag.trim().length === 0)) {
-      return res.status(400).json({ error: 'All tags must be non-empty strings' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'All tags must be non-empty strings' }, 'TAGS_EMPTY_VALUE'))
     }
 
     if (
@@ -1589,22 +1717,39 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
       totalCostLimit !== '' &&
       (Number.isNaN(Number(totalCostLimit)) || Number(totalCostLimit) < 0)
     ) {
-      return res.status(400).json({ error: 'Total cost limit must be a non-negative number' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Total cost limit must be a non-negative number' },
+            'TOTAL_COST_LIMIT_INVALID'
+          )
+        )
     }
 
     // 验证激活相关字段
     if (expirationMode && !['fixed', 'activation'].includes(expirationMode)) {
       return res
         .status(400)
-        .json({ error: 'Expiration mode must be either "fixed" or "activation"' })
+        .json(
+          withCode(
+            { error: 'Expiration mode must be either "fixed" or "activation"' },
+            'EXPIRATION_MODE_INVALID'
+          )
+        )
     }
 
     if (expirationMode === 'activation') {
       // 验证激活时间单位
       if (!activationUnit || !['hours', 'days'].includes(activationUnit)) {
-        return res.status(400).json({
-          error: 'Activation unit must be either "hours" or "days" when using activation mode'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error: 'Activation unit must be either "hours" or "days" when using activation mode'
+            },
+            'ACTIVATION_UNIT_INVALID'
+          )
+        )
       }
 
       // 验证激活时间数值
@@ -1614,15 +1759,25 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
         Number(activationDays) < 1
       ) {
         const unitText = activationUnit === 'hours' ? 'hours' : 'days'
-        return res.status(400).json({
-          error: `Activation ${unitText} must be a positive integer when using activation mode`
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error: `Activation ${unitText} must be a positive integer when using activation mode`
+            },
+            unitText === 'hours' ? 'ACTIVATION_HOURS_INVALID' : 'ACTIVATION_DAYS_INVALID'
+          )
+        )
       }
       // 激活模式下不应该设置固定过期时间
       if (expiresAt) {
         return res
           .status(400)
-          .json({ error: 'Cannot set fixed expiration date when using activation mode' })
+          .json(
+            withCode(
+              { error: 'Cannot set fixed expiration date when using activation mode' },
+              'EXPIRATION_DATE_WITH_ACTIVATION'
+            )
+          )
       }
     }
 
@@ -1644,14 +1799,28 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
     ) {
       return res
         .status(400)
-        .json({ error: 'enableOpenAIResponsesCodexAdaptation must be a boolean' })
+        .json(
+          withCode(
+            { error: 'enableOpenAIResponsesCodexAdaptation must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'enableOpenAIResponsesCodexAdaptation' }
+          )
+        )
     }
 
     if (
       enableOpenAIResponsesPayloadRules !== undefined &&
       typeof enableOpenAIResponsesPayloadRules !== 'boolean'
     ) {
-      return res.status(400).json({ error: 'enableOpenAIResponsesPayloadRules must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'enableOpenAIResponsesPayloadRules must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'enableOpenAIResponsesPayloadRules' }
+          )
+        )
     }
 
     const payloadRulesValidation = requestBodyRuleService.validateAndNormalizeRules(
@@ -1667,13 +1836,25 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
       if (!Number.isInteger(day) || day < 1 || day > 7) {
         return res
           .status(400)
-          .json({ error: 'Weekly reset day must be an integer from 1 (Mon) to 7 (Sun)' })
+          .json(
+            withCode(
+              { error: 'Weekly reset day must be an integer from 1 (Mon) to 7 (Sun)' },
+              'WEEKLY_RESET_DAY_INVALID'
+            )
+          )
       }
     }
     if (weeklyResetHour !== undefined && weeklyResetHour !== null && weeklyResetHour !== '') {
       const hour = Number(weeklyResetHour)
       if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
-        return res.status(400).json({ error: 'Weekly reset hour must be an integer from 0 to 23' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Weekly reset hour must be an integer from 0 to 23' },
+              'WEEKLY_RESET_HOUR_INVALID'
+            )
+          )
       }
     }
 
@@ -1721,7 +1902,8 @@ router.post('/api-keys', authenticateAdmin, async (req, res) => {
           : true,
       enableOpenAIResponsesPayloadRules:
         enableOpenAIResponsesPayloadRules !== undefined ? enableOpenAIResponsesPayloadRules : false,
-      openaiResponsesPayloadRules: payloadRulesValidation.rules
+      openaiResponsesPayloadRules: payloadRulesValidation.rules,
+      maxEffort
     })
 
     logger.success(`🔑 Admin created new API key: ${name}`)
@@ -1765,22 +1947,46 @@ router.post('/api-keys/batch', authenticateAdmin, async (req, res) => {
       activationUnit,
       expirationMode,
       icon,
-      serviceRates
+      serviceRates,
+      maxEffort // 最大推理强度
     } = req.body
 
     // 输入验证
     if (!baseName || typeof baseName !== 'string' || baseName.trim().length === 0) {
-      return res.status(400).json({ error: 'Base name is required and must be a non-empty string' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Base name is required and must be a non-empty string' },
+            'API_KEY_BASE_NAME_REQUIRED'
+          )
+        )
     }
 
     if (!count || !Number.isInteger(count) || count < 2 || count > 500) {
-      return res.status(400).json({ error: 'Count must be an integer between 2 and 500' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Count must be an integer between 2 and 500' },
+            'API_KEY_BATCH_COUNT_INVALID'
+          )
+        )
     }
 
     if (baseName.length > 90) {
       return res
         .status(400)
-        .json({ error: 'Base name must be less than 90 characters to allow for numbering' })
+        .json(
+          withCode(
+            { error: 'Base name must be less than 90 characters to allow for numbering' },
+            'API_KEY_BASE_NAME_TOO_LONG'
+          )
+        )
+    }
+
+    if (!isValidMaxEffort(maxEffort)) {
+      return sendMaxEffortInvalid(res)
     }
 
     // 验证服务权限字段（支持数组格式）
@@ -1831,7 +2037,8 @@ router.post('/api-keys/batch', authenticateAdmin, async (req, res) => {
           activationUnit,
           expirationMode,
           icon,
-          serviceRates
+          serviceRates,
+          maxEffort
         })
 
         // 保留原始 API Key 供返回
@@ -1850,11 +2057,14 @@ router.post('/api-keys/batch', authenticateAdmin, async (req, res) => {
 
     // 如果有部分失败，返回部分成功的结果
     if (errors.length > 0 && createdKeys.length === 0) {
-      return res.status(400).json({
-        success: false,
-        error: 'Failed to create any API keys',
-        errors
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: 'Failed to create any API keys', errors },
+            'API_KEY_BATCH_CREATE_FAILED'
+          )
+        )
     }
 
     // 返回创建的keys（包含完整的apiKey）
@@ -1884,17 +2094,25 @@ router.put('/api-keys/batch', authenticateAdmin, async (req, res) => {
     const { keyIds, updates } = req.body
 
     if (!keyIds || !Array.isArray(keyIds) || keyIds.length === 0) {
-      return res.status(400).json({
-        error: 'Invalid input',
-        message: 'keyIds must be a non-empty array'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Invalid input', message: 'keyIds must be a non-empty array' },
+            'KEY_IDS_REQUIRED'
+          )
+        )
     }
 
     if (!updates || typeof updates !== 'object') {
-      return res.status(400).json({
-        error: 'Invalid input',
-        message: 'updates must be an object'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Invalid input', message: 'updates must be an object' },
+            'BATCH_UPDATES_INVALID'
+          )
+        )
     }
 
     // 验证服务权限字段（支持数组格式）
@@ -2139,7 +2357,8 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
       weeklyResetHour, // 周费用重置时 (0-23)
       enableOpenAIResponsesCodexAdaptation,
       enableOpenAIResponsesPayloadRules,
-      openaiResponsesPayloadRules
+      openaiResponsesPayloadRules,
+      maxEffort // 最大推理强度，空字符串 = 取消限制
     } = req.body
 
     // 只允许更新指定字段
@@ -2149,24 +2368,51 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     if (name !== undefined && name !== null && name !== '') {
       const trimmedName = name.toString().trim()
       if (trimmedName.length === 0) {
-        return res.status(400).json({ error: 'API Key name cannot be empty' })
+        return res
+          .status(400)
+          .json(withCode({ error: 'API Key name cannot be empty' }, 'API_KEY_NAME_REQUIRED'))
       }
       if (trimmedName.length > 100) {
-        return res.status(400).json({ error: 'API Key name must be less than 100 characters' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'API Key name must be less than 100 characters' },
+              'API_KEY_NAME_TOO_LONG'
+            )
+          )
       }
       updates.name = trimmedName
     }
 
     if (tokenLimit !== undefined && tokenLimit !== null && tokenLimit !== '') {
       if (!Number.isInteger(Number(tokenLimit)) || Number(tokenLimit) < 0) {
-        return res.status(400).json({ error: 'Token limit must be a non-negative integer' })
+        return res
+          .status(400)
+          .json(
+            withCode({ error: 'Token limit must be a non-negative integer' }, 'TOKEN_LIMIT_INVALID')
+          )
       }
       updates.tokenLimit = Number(tokenLimit)
     }
 
+    if (maxEffort !== undefined) {
+      if (!isValidMaxEffort(maxEffort)) {
+        return sendMaxEffortInvalid(res)
+      }
+      updates.maxEffort = maxEffort || ''
+    }
+
     if (concurrencyLimit !== undefined && concurrencyLimit !== null && concurrencyLimit !== '') {
       if (!Number.isInteger(Number(concurrencyLimit)) || Number(concurrencyLimit) < 0) {
-        return res.status(400).json({ error: 'Concurrency limit must be a non-negative integer' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Concurrency limit must be a non-negative integer' },
+              'CONCURRENCY_LIMIT_INVALID'
+            )
+          )
       }
       updates.concurrencyLimit = Number(concurrencyLimit)
     }
@@ -2175,14 +2421,26 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
       if (!Number.isInteger(Number(rateLimitWindow)) || Number(rateLimitWindow) < 0) {
         return res
           .status(400)
-          .json({ error: 'Rate limit window must be a non-negative integer (minutes)' })
+          .json(
+            withCode(
+              { error: 'Rate limit window must be a non-negative integer (minutes)' },
+              'RATE_LIMIT_WINDOW_NEGATIVE'
+            )
+          )
       }
       updates.rateLimitWindow = Number(rateLimitWindow)
     }
 
     if (rateLimitRequests !== undefined && rateLimitRequests !== null && rateLimitRequests !== '') {
       if (!Number.isInteger(Number(rateLimitRequests)) || Number(rateLimitRequests) < 0) {
-        return res.status(400).json({ error: 'Rate limit requests must be a non-negative integer' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Rate limit requests must be a non-negative integer' },
+              'RATE_LIMIT_REQUESTS_NEGATIVE'
+            )
+          )
       }
       updates.rateLimitRequests = Number(rateLimitRequests)
     }
@@ -2190,7 +2448,14 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     if (rateLimitCost !== undefined && rateLimitCost !== null && rateLimitCost !== '') {
       const cost = Number(rateLimitCost)
       if (isNaN(cost) || cost < 0) {
-        return res.status(400).json({ error: 'Rate limit cost must be a non-negative number' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Rate limit cost must be a non-negative number' },
+              'RATE_LIMIT_COST_INVALID'
+            )
+          )
       }
       updates.rateLimitCost = cost
     }
@@ -2241,14 +2506,25 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     // 处理模型限制字段
     if (enableModelRestriction !== undefined) {
       if (typeof enableModelRestriction !== 'boolean') {
-        return res.status(400).json({ error: 'Enable model restriction must be a boolean' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Enable model restriction must be a boolean' },
+              'MODEL_RESTRICTION_FLAG_INVALID'
+            )
+          )
       }
       updates.enableModelRestriction = enableModelRestriction
     }
 
     if (restrictedModels !== undefined) {
       if (!Array.isArray(restrictedModels)) {
-        return res.status(400).json({ error: 'Restricted models must be an array' })
+        return res
+          .status(400)
+          .json(
+            withCode({ error: 'Restricted models must be an array' }, 'RESTRICTED_MODELS_INVALID')
+          )
       }
       updates.restrictedModels = restrictedModels
     }
@@ -2256,14 +2532,23 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     // 处理客户端限制字段
     if (enableClientRestriction !== undefined) {
       if (typeof enableClientRestriction !== 'boolean') {
-        return res.status(400).json({ error: 'Enable client restriction must be a boolean' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Enable client restriction must be a boolean' },
+              'CLIENT_RESTRICTION_FLAG_INVALID'
+            )
+          )
       }
       updates.enableClientRestriction = enableClientRestriction
     }
 
     if (allowedClients !== undefined) {
       if (!Array.isArray(allowedClients)) {
-        return res.status(400).json({ error: 'Allowed clients must be an array' })
+        return res
+          .status(400)
+          .json(withCode({ error: 'Allowed clients must be an array' }, 'ALLOWED_CLIENTS_INVALID'))
       }
       updates.allowedClients = allowedClients
     }
@@ -2278,7 +2563,9 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
         // 验证日期格式
         const expireDate = new Date(expiresAt)
         if (isNaN(expireDate.getTime())) {
-          return res.status(400).json({ error: 'Invalid expiration date format' })
+          return res
+            .status(400)
+            .json(withCode({ error: 'Invalid expiration date format' }, 'EXPIRATION_DATE_INVALID'))
         }
         updates.expiresAt = expiresAt
         updates.isActive = expireDate > new Date() // 如果过期时间在当前时间之后，则设置为激活状态
@@ -2289,7 +2576,14 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     if (dailyCostLimit !== undefined && dailyCostLimit !== null && dailyCostLimit !== '') {
       const costLimit = Number(dailyCostLimit)
       if (isNaN(costLimit) || costLimit < 0) {
-        return res.status(400).json({ error: 'Daily cost limit must be a non-negative number' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Daily cost limit must be a non-negative number' },
+              'DAILY_COST_LIMIT_INVALID'
+            )
+          )
       }
       updates.dailyCostLimit = costLimit
     }
@@ -2297,7 +2591,14 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     if (totalCostLimit !== undefined && totalCostLimit !== null && totalCostLimit !== '') {
       const costLimit = Number(totalCostLimit)
       if (isNaN(costLimit) || costLimit < 0) {
-        return res.status(400).json({ error: 'Total cost limit must be a non-negative number' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Total cost limit must be a non-negative number' },
+              'TOTAL_COST_LIMIT_INVALID'
+            )
+          )
       }
       updates.totalCostLimit = costLimit
     }
@@ -2313,7 +2614,12 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
       if (isNaN(costLimit) || costLimit < 0) {
         return res
           .status(400)
-          .json({ error: 'Weekly Opus cost limit must be a non-negative number' })
+          .json(
+            withCode(
+              { error: 'Weekly Opus cost limit must be a non-negative number' },
+              'WEEKLY_OPUS_COST_LIMIT_INVALID'
+            )
+          )
       }
       updates.weeklyOpusCostLimit = costLimit
     }
@@ -2321,10 +2627,12 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     // 处理标签
     if (tags !== undefined) {
       if (!Array.isArray(tags)) {
-        return res.status(400).json({ error: 'Tags must be an array' })
+        return res.status(400).json(withCode({ error: 'Tags must be an array' }, 'TAGS_INVALID'))
       }
       if (tags.some((tag) => typeof tag !== 'string' || tag.trim().length === 0)) {
-        return res.status(400).json({ error: 'All tags must be non-empty strings' })
+        return res
+          .status(400)
+          .json(withCode({ error: 'All tags must be non-empty strings' }, 'TAGS_EMPTY_VALUE'))
       }
       updates.tags = tags
     }
@@ -2342,7 +2650,13 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
       if (typeof enableOpenAIResponsesCodexAdaptation !== 'boolean') {
         return res
           .status(400)
-          .json({ error: 'enableOpenAIResponsesCodexAdaptation must be a boolean' })
+          .json(
+            withCode(
+              { error: 'enableOpenAIResponsesCodexAdaptation must be a boolean' },
+              'FIELD_MUST_BE_BOOLEAN',
+              { field: 'enableOpenAIResponsesCodexAdaptation' }
+            )
+          )
       }
       updates.enableOpenAIResponsesCodexAdaptation = enableOpenAIResponsesCodexAdaptation
     }
@@ -2351,7 +2665,13 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
       if (typeof enableOpenAIResponsesPayloadRules !== 'boolean') {
         return res
           .status(400)
-          .json({ error: 'enableOpenAIResponsesPayloadRules must be a boolean' })
+          .json(
+            withCode(
+              { error: 'enableOpenAIResponsesPayloadRules must be a boolean' },
+              'FIELD_MUST_BE_BOOLEAN',
+              { field: 'enableOpenAIResponsesPayloadRules' }
+            )
+          )
       }
       updates.enableOpenAIResponsesPayloadRules = enableOpenAIResponsesPayloadRules
     }
@@ -2373,7 +2693,12 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
       if (!Number.isInteger(day) || day < 1 || day > 7) {
         return res
           .status(400)
-          .json({ error: 'Weekly reset day must be an integer from 1 (Mon) to 7 (Sun)' })
+          .json(
+            withCode(
+              { error: 'Weekly reset day must be an integer from 1 (Mon) to 7 (Sun)' },
+              'WEEKLY_RESET_DAY_INVALID'
+            )
+          )
       }
       updates.weeklyResetDay = day
       resetConfigChanged = true
@@ -2381,7 +2706,14 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     if (weeklyResetHour !== undefined && weeklyResetHour !== null && weeklyResetHour !== '') {
       const hour = Number(weeklyResetHour)
       if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
-        return res.status(400).json({ error: 'Weekly reset hour must be an integer from 0 to 23' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Weekly reset hour must be an integer from 0 to 23' },
+              'WEEKLY_RESET_HOUR_INVALID'
+            )
+          )
       }
       updates.weeklyResetHour = hour
       resetConfigChanged = true
@@ -2390,7 +2722,11 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
     // 处理活跃/禁用状态状态, 放在过期处理后，以确保后续增加禁用key功能
     if (isActive !== undefined) {
       if (typeof isActive !== 'boolean') {
-        return res.status(400).json({ error: 'isActive must be a boolean' })
+        return res.status(400).json(
+          withCode({ error: 'isActive must be a boolean' }, 'FIELD_MUST_BE_BOOLEAN', {
+            field: 'isActive'
+          })
+        )
       }
       updates.isActive = isActive
     }
@@ -2409,10 +2745,14 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
         try {
           const user = await userService.getUserById(ownerId, false)
           if (!user) {
-            return res.status(400).json({ error: 'Invalid owner: User not found' })
+            return res
+              .status(400)
+              .json(withCode({ error: 'Invalid owner: User not found' }, 'API_KEY_OWNER_NOT_FOUND'))
           }
           if (!user.isActive) {
-            return res.status(400).json({ error: 'Cannot assign to inactive user' })
+            return res
+              .status(400)
+              .json(withCode({ error: 'Cannot assign to inactive user' }, 'API_KEY_OWNER_INACTIVE'))
           }
 
           // 设置新的所有者信息
@@ -2424,7 +2764,9 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
           logger.info(`🔄 Admin reassigning API key ${keyId} to user ${user.username}`)
         } catch (error) {
           logger.error('Error fetching user for owner reassignment:', error)
-          return res.status(400).json({ error: 'Invalid owner ID' })
+          return res
+            .status(400)
+            .json(withCode({ error: 'Invalid owner ID' }, 'API_KEY_OWNER_INVALID'))
         }
       } else {
         // 清空所有者（分配给Admin）
@@ -2465,7 +2807,7 @@ router.patch('/api-keys/:keyId/expiration', authenticateAdmin, async (req, res) 
     // 获取当前API Key信息
     const keyData = await redis.getApiKey(keyId)
     if (!keyData || Object.keys(keyData).length === 0) {
-      return res.status(404).json({ error: 'API key not found' })
+      return res.status(404).json(withCode({ error: 'API key not found' }, 'API_KEY_NOT_FOUND'))
     }
 
     const updates = {}
@@ -2487,10 +2829,15 @@ router.patch('/api-keys/:keyId/expiration', authenticateAdmin, async (req, res) 
           }), expires at ${newExpiresAt.toISOString()}`
         )
       } else {
-        return res.status(400).json({
-          error: 'Cannot activate',
-          message: 'Key is either already activated or not in activation mode'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error: 'Cannot activate',
+              message: 'Key is either already activated or not in activation mode'
+            },
+            'API_KEY_CANNOT_ACTIVATE'
+          )
+        )
       }
     }
 
@@ -2498,7 +2845,9 @@ router.patch('/api-keys/:keyId/expiration', authenticateAdmin, async (req, res) 
     if (expiresAt !== undefined && activateNow !== true) {
       // 验证过期时间格式
       if (expiresAt && isNaN(Date.parse(expiresAt))) {
-        return res.status(400).json({ error: 'Invalid expiration date format' })
+        return res
+          .status(400)
+          .json(withCode({ error: 'Invalid expiration date format' }, 'EXPIRATION_DATE_INVALID'))
       }
 
       // 如果设置了过期时间，确保key是激活状态
@@ -2516,7 +2865,9 @@ router.patch('/api-keys/:keyId/expiration', authenticateAdmin, async (req, res) 
     }
 
     if (Object.keys(updates).length === 0) {
-      return res.status(400).json({ error: 'No valid updates provided' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'No valid updates provided' }, 'NO_VALID_UPDATES'))
     }
 
     // 更新API Key
@@ -2555,26 +2906,38 @@ router.delete('/api-keys/batch', authenticateAdmin, async (req, res) => {
           isArray: Array.isArray(keyIds)
         })}`
       )
-      return res.status(400).json({
-        error: 'Invalid request',
-        message: 'keyIds 必须是一个非空数组'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Invalid request', message: 'keyIds 必须是一个非空数组' },
+            'KEY_IDS_REQUIRED'
+          )
+        )
     }
 
     if (keyIds.length > 100) {
-      return res.status(400).json({
-        error: 'Too many keys',
-        message: '每次最多只能删除100个API Keys'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Too many keys', message: '每次最多只能删除100个API Keys' },
+            'API_KEYS_DELETE_TOO_MANY'
+          )
+        )
     }
 
     // 验证keyIds格式
     const invalidKeys = keyIds.filter((id) => !id || typeof id !== 'string')
     if (invalidKeys.length > 0) {
-      return res.status(400).json({
-        error: 'Invalid key IDs',
-        message: '包含无效的API Key ID'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Invalid key IDs', message: '包含无效的API Key ID' },
+            'API_KEY_IDS_INVALID'
+          )
+        )
     }
 
     logger.info(
@@ -2697,25 +3060,29 @@ router.post('/api-keys/:keyId/restore', authenticateAdmin, async (req, res) => {
         apiKey: result.apiKey
       })
     } else {
-      return res.status(400).json({
-        success: false,
-        error: 'Failed to restore API key'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode({ success: false, error: 'Failed to restore API key' }, 'API_KEY_RESTORE_FAILED')
+        )
     }
   } catch (error) {
     logger.error('❌ Failed to restore API key:', error)
 
     // 根据错误类型返回适当的响应
     if (error.message === 'API key not found') {
-      return res.status(404).json({
-        success: false,
-        error: 'API Key 不存在'
-      })
+      return res
+        .status(404)
+        .json(withCode({ success: false, error: 'API Key 不存在' }, 'API_KEY_NOT_FOUND'))
     } else if (error.message === 'API key is not deleted') {
-      return res.status(400).json({
-        success: false,
-        error: '该 API Key 未被删除，无需恢复'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: '该 API Key 未被删除，无需恢复' },
+            'API_KEY_NOT_DELETED'
+          )
+        )
     }
 
     return res.status(500).json({
@@ -2746,15 +3113,18 @@ router.delete('/api-keys/:keyId/permanent', authenticateAdmin, async (req, res) 
     logger.error('❌ Failed to permanently delete API key:', error)
 
     if (error.message === 'API key not found') {
-      return res.status(404).json({
-        success: false,
-        error: 'API Key 不存在'
-      })
+      return res
+        .status(404)
+        .json(withCode({ success: false, error: 'API Key 不存在' }, 'API_KEY_NOT_FOUND'))
     } else if (error.message === '只能彻底删除已经删除的API Key') {
-      return res.status(400).json({
-        success: false,
-        error: '只能彻底删除已经删除的API Key'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: '只能彻底删除已经删除的API Key' },
+            'API_KEY_PURGE_NOT_DELETED'
+          )
+        )
     }
 
     return res.status(500).json({

@@ -15,6 +15,7 @@ const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
 const CostCalculator = require('../../utils/costCalculator')
 const pricingService = require('../../services/pricingService')
+const { withCode } = require('../../utils/errorCodes')
 
 const router = express.Router()
 
@@ -213,10 +214,9 @@ router.get('/accounts/:accountId/usage-stats', authenticateAdmin, async (req, re
     // 获取账户基本信息
     const accountData = await claudeAccountService.getAccount(accountId)
     if (!accountData) {
-      return res.status(404).json({
-        success: false,
-        error: 'Account not found'
-      })
+      return res
+        .status(404)
+        .json(withCode({ success: false, error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     return res.json({
@@ -261,10 +261,14 @@ router.get('/accounts/:accountId/usage-history', authenticateAdmin, async (req, 
       'bedrock'
     ]
     if (!allowedPlatforms.includes(platform)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Unsupported account platform'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: 'Unsupported account platform' },
+            'USAGE_ACCOUNT_PLATFORM_UNSUPPORTED'
+          )
+        )
     }
 
     const accountTypeMap = {
@@ -557,9 +561,9 @@ router.get('/usage-trend', authenticateAdmin, async (req, res) => {
       // 确保时间范围不超过24小时
       const timeDiff = endTime - startTime
       if (timeDiff > 24 * 60 * 60 * 1000) {
-        return res.status(400).json({
-          error: '小时粒度查询时间范围不能超过24小时'
-        })
+        return res
+          .status(400)
+          .json(withCode({ error: '小时粒度查询时间范围不能超过24小时' }, 'HOURLY_RANGE_TOO_LARGE'))
       }
 
       // 收集所有小时的元数据和涉及的日期
@@ -956,13 +960,22 @@ router.get('/api-keys/:keyId/model-stats', authenticateAdmin, async (req, res) =
 
       // 确保日期范围有效
       if (start > end) {
-        return res.status(400).json({ error: 'Start date must be before or equal to end date' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'Start date must be before or equal to end date' },
+              'DATE_RANGE_START_AFTER_END'
+            )
+          )
       }
 
       // 限制最大范围为365天
       const daysDiff = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1
       if (daysDiff > 365) {
-        return res.status(400).json({ error: 'Date range cannot exceed 365 days' })
+        return res
+          .status(400)
+          .json(withCode({ error: 'Date range cannot exceed 365 days' }, 'DATE_RANGE_TOO_LARGE'))
       }
 
       // 生成日期范围内所有日期的搜索模式
@@ -1250,10 +1263,14 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
 
     const allowedGroups = ['claude', 'openai', 'gemini', 'droid', 'grok', 'bedrock']
     if (!allowedGroups.includes(group)) {
-      return res.status(400).json({
-        success: false,
-        error: 'Invalid account group'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: 'Invalid account group' },
+            'USAGE_ACCOUNT_GROUP_INVALID'
+          )
+        )
     }
 
     const groupLabels = {
@@ -2729,18 +2746,27 @@ router.get('/api-keys/:keyId/usage-records', authenticateAdmin, async (req, res)
       (startDate && Number.isNaN(startTime?.getTime())) ||
       (endDate && Number.isNaN(endTime?.getTime()))
     ) {
-      return res.status(400).json({ success: false, error: 'Invalid date range' })
+      return res
+        .status(400)
+        .json(withCode({ success: false, error: 'Invalid date range' }, 'INVALID_DATE_RANGE'))
     }
 
     if (startTime && endTime && startTime > endTime) {
       return res
         .status(400)
-        .json({ success: false, error: 'Start date must be before or equal to end date' })
+        .json(
+          withCode(
+            { success: false, error: 'Start date must be before or equal to end date' },
+            'DATE_RANGE_START_AFTER_END'
+          )
+        )
     }
 
     const apiKeyInfo = await redis.getApiKey(keyId)
     if (!apiKeyInfo || Object.keys(apiKeyInfo).length === 0) {
-      return res.status(404).json({ success: false, error: 'API key not found' })
+      return res
+        .status(404)
+        .json(withCode({ success: false, error: 'API key not found' }, 'API_KEY_NOT_FOUND'))
     }
 
     const rawRecords = await redis.getUsageRecords(keyId, 5000)
@@ -3088,18 +3114,27 @@ router.get('/accounts/:accountId/usage-records', authenticateAdmin, async (req, 
       (startDate && Number.isNaN(startTime?.getTime())) ||
       (endDate && Number.isNaN(endTime?.getTime()))
     ) {
-      return res.status(400).json({ success: false, error: 'Invalid date range' })
+      return res
+        .status(400)
+        .json(withCode({ success: false, error: 'Invalid date range' }, 'INVALID_DATE_RANGE'))
     }
 
     if (startTime && endTime && startTime > endTime) {
       return res
         .status(400)
-        .json({ success: false, error: 'Start date must be before or equal to end date' })
+        .json(
+          withCode(
+            { success: false, error: 'Start date must be before or equal to end date' },
+            'DATE_RANGE_START_AFTER_END'
+          )
+        )
     }
 
     const accountInfo = await resolveAccountByPlatform(accountId, platform)
     if (!accountInfo) {
-      return res.status(404).json({ success: false, error: 'Account not found' })
+      return res
+        .status(404)
+        .json(withCode({ success: false, error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const allApiKeys = await apiKeyService.getAllApiKeysFast(true)

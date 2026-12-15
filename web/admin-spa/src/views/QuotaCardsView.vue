@@ -6,10 +6,10 @@
         <div class="flex items-center justify-between">
           <div>
             <h3 class="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100 sm:mb-2 sm:text-xl">
-              额度卡管理
+              {{ t('quotaCards.title') }}
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-400 sm:text-base">
-              管理额度卡和时间卡，用户可核销增加额度
+              {{ t('quotaCards.subtitle') }}
             </p>
           </div>
           <button
@@ -17,7 +17,7 @@
             @click="showCreateModal = true"
           >
             <i class="fas fa-plus mr-2" />
-            创建卡片
+            {{ t('quotaCards.createCard') }}
           </button>
         </div>
 
@@ -27,7 +27,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
-                  总卡片数
+                  {{ t('quotaCards.stats.total') }}
                 </p>
                 <p class="text-xl font-bold text-gray-900 dark:text-gray-100 sm:text-2xl">
                   {{ stats.total }}
@@ -43,7 +43,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
-                  未使用
+                  {{ t('quotaCards.stats.unused') }}
                 </p>
                 <p class="text-xl font-bold text-green-600 dark:text-green-400 sm:text-2xl">
                   {{ stats.unused }}
@@ -59,7 +59,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
-                  已核销
+                  {{ t('quotaCards.stats.redeemed') }}
                 </p>
                 <p class="text-xl font-bold text-purple-600 dark:text-purple-400 sm:text-2xl">
                   {{ stats.redeemed }}
@@ -75,7 +75,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
-                  已撤销
+                  {{ t('quotaCards.stats.revoked') }}
                 </p>
                 <p class="text-xl font-bold text-red-600 dark:text-red-400 sm:text-2xl">
                   {{ stats.revoked }}
@@ -94,7 +94,9 @@
         >
           <div class="flex flex-wrap items-center gap-4">
             <div class="flex items-center gap-2">
-              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">兑换上限保护</span>
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{
+                t('quotaCards.limits.protection')
+              }}</span>
               <label class="relative inline-flex cursor-pointer items-center">
                 <input
                   v-model="limitsConfig.enabled"
@@ -108,7 +110,9 @@
               </label>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-sm text-gray-600 dark:text-gray-400">最大额度</span>
+              <span class="text-sm text-gray-600 dark:text-gray-400">{{
+                t('quotaCards.limits.maxQuota')
+              }}</span>
               <input
                 v-model.number="limitsConfig.maxTotalCostLimit"
                 class="w-24 rounded border border-gray-300 bg-white px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
@@ -120,7 +124,9 @@
               <span class="text-sm text-gray-500 dark:text-gray-400">$</span>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-sm text-gray-600 dark:text-gray-400">最大有效期</span>
+              <span class="text-sm text-gray-600 dark:text-gray-400">{{
+                t('quotaCards.limits.maxExpiry')
+              }}</span>
               <input
                 v-model.number="limitsConfig.maxExpiryDays"
                 class="w-20 rounded border border-gray-300 bg-white px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-white"
@@ -129,14 +135,16 @@
                 type="number"
                 @change="saveLimitsConfig"
               />
-              <span class="text-sm text-gray-500 dark:text-gray-400">天</span>
+              <span class="text-sm text-gray-500 dark:text-gray-400">{{
+                t('quotaCards.limits.days')
+              }}</span>
             </div>
           </div>
         </div>
 
         <!-- Tab Navigation -->
         <div class="border-b border-gray-200 dark:border-gray-700">
-          <nav aria-label="Tabs" class="-mb-px flex space-x-8">
+          <nav :aria-label="t('quotaCards.tabs.label')" class="-mb-px flex space-x-8">
             <button
               v-for="tab in tabs"
               :key="tab.id"
@@ -157,7 +165,7 @@
       <!-- Loading -->
       <div v-if="loading" class="flex items-center justify-center py-12">
         <i class="fas fa-spinner fa-spin mr-2 text-blue-500" />
-        <span class="text-gray-500 dark:text-gray-400">加载中...</span>
+        <span class="text-gray-500 dark:text-gray-400">{{ t('common.loading') }}</span>
       </div>
 
       <!-- Cards Table -->
@@ -168,20 +176,20 @@
           class="mb-3 flex items-center gap-3 rounded-lg bg-blue-50 p-3 dark:bg-blue-900/20"
         >
           <span class="text-sm text-blue-700 dark:text-blue-300">
-            已选择 {{ selectedCards.length }} 张卡片
+            {{ t('quotaCards.selection.selected', selectedCards.length) }}
           </span>
           <button
             class="rounded-lg bg-red-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-600"
             @click="deleteSelectedCards"
           >
             <i class="fas fa-trash mr-1" />
-            批量删除
+            {{ t('quotaCards.selection.bulkDelete') }}
           </button>
           <button
             class="rounded-lg bg-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
             @click="selectedCards = []"
           >
-            取消选择
+            {{ t('quotaCards.selection.clear') }}
           </button>
         </div>
 
@@ -200,37 +208,37 @@
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                卡号
+                {{ t('quotaCards.table.code') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                类型
+                {{ t('quotaCards.table.type') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                额度/时间
+                {{ t('quotaCards.table.amount') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                状态
+                {{ t('common.fields.status') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                核销用户
+                {{ t('quotaCards.table.redeemedBy') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                创建时间
+                {{ t('quotaCards.table.createdAt') }}
               </th>
               <th
                 class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                操作
+                {{ t('common.fields.actions') }}
               </th>
             </tr>
           </thead>
@@ -255,7 +263,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <code
                   class="cursor-pointer rounded bg-gray-100 px-2 py-1 font-mono text-xs hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                  title="点击复制"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(card.code)"
                 >
                   {{ card.code }}
@@ -273,7 +281,11 @@
                   ]"
                 >
                   {{
-                    card.type === 'quota' ? '额度卡' : card.type === 'time' ? '时间卡' : '组合卡'
+                    card.type === 'quota'
+                      ? t('quotaCards.types.quota')
+                      : card.type === 'time'
+                        ? t('quotaCards.types.time')
+                        : t('quotaCards.types.combo')
                   }}
                 </span>
               </td>
@@ -283,8 +295,7 @@
                 >
                 <span v-if="card.type === 'combo'"> + </span>
                 <span v-if="card.type === 'time' || card.type === 'combo'">
-                  {{ card.timeAmount }}
-                  {{ card.timeUnit === 'hours' ? '小时' : card.timeUnit === 'days' ? '天' : '月' }}
+                  {{ formatTime(card.timeAmount, card.timeUnit) }}
                 </span>
               </td>
               <td class="whitespace-nowrap px-4 py-3">
@@ -300,10 +311,10 @@
                 >
                   {{
                     card.status === 'unused'
-                      ? '未使用'
+                      ? t('quotaCards.status.unused')
                       : card.status === 'redeemed'
-                        ? '已核销'
-                        : '已撤销'
+                        ? t('quotaCards.status.redeemed')
+                        : t('quotaCards.status.revoked')
                   }}
                 </span>
               </td>
@@ -317,7 +328,7 @@
                 <button
                   v-if="card.status === 'unused'"
                   class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
-                  title="删除"
+                  :title="t('common.actions.delete')"
                   @click="deleteCard(card)"
                 >
                   <i class="fas fa-trash" />
@@ -329,7 +340,7 @@
                 class="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400"
                 colspan="8"
               >
-                暂无卡片数据
+                {{ t('quotaCards.table.noCards') }}
               </td>
             </tr>
           </tbody>
@@ -342,10 +353,12 @@
         >
           <div class="flex items-center gap-4">
             <span class="text-sm text-gray-600 dark:text-gray-400">
-              共 {{ totalCards }} 条记录
+              {{ t('common.pagination.total', totalCards) }}
             </span>
             <div class="flex items-center gap-2">
-              <span class="text-sm text-gray-600 dark:text-gray-400">每页</span>
+              <span class="text-sm text-gray-600 dark:text-gray-400">{{
+                t('quotaCards.pagination.before')
+              }}</span>
               <select
                 v-model="pageSize"
                 class="rounded-md border border-gray-200 bg-white px-2 py-1 text-sm text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300"
@@ -355,7 +368,9 @@
                   {{ size }}
                 </option>
               </select>
-              <span class="text-sm text-gray-600 dark:text-gray-400">条</span>
+              <span class="text-sm text-gray-600 dark:text-gray-400">{{
+                t('quotaCards.pagination.after')
+              }}</span>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -388,37 +403,37 @@
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                卡号
+                {{ t('quotaCards.table.code') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                用户
+                {{ t('quotaCards.table.user') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                API Key
+                {{ t('common.fields.apiKey') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                增加额度
+                {{ t('quotaCards.table.added') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                状态
+                {{ t('common.fields.status') }}
               </th>
               <th
                 class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                核销时间
+                {{ t('quotaCards.table.redeemedAt') }}
               </th>
               <th
                 class="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-300"
               >
-                操作
+                {{ t('common.fields.actions') }}
               </th>
             </tr>
           </thead>
@@ -431,7 +446,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <code
                   class="cursor-pointer rounded bg-gray-100 px-2 py-1 font-mono text-xs hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                  title="点击复制"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(redemption.cardCode)"
                 >
                   {{ redemption.cardCode }}
@@ -440,7 +455,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <span
                   class="cursor-pointer text-sm text-gray-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
-                  title="点击复制"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(redemption.username || redemption.userId)"
                 >
                   {{ redemption.username || redemption.userId }}
@@ -449,7 +464,7 @@
               <td class="whitespace-nowrap px-4 py-3">
                 <span
                   class="cursor-pointer text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
-                  title="点击复制"
+                  :title="t('common.actions.clickToCopy')"
                   @click="copyText(redemption.apiKeyName || redemption.apiKeyId)"
                 >
                   {{ redemption.apiKeyName || redemption.apiKeyId }}
@@ -459,14 +474,7 @@
                 <span v-if="redemption.quotaAdded > 0">${{ redemption.quotaAdded }}</span>
                 <span v-if="redemption.quotaAdded > 0 && redemption.timeAdded > 0"> + </span>
                 <span v-if="redemption.timeAdded > 0">
-                  {{ redemption.timeAdded }}
-                  {{
-                    redemption.timeUnit === 'hours'
-                      ? '小时'
-                      : redemption.timeUnit === 'days'
-                        ? '天'
-                        : '月'
-                  }}
+                  {{ formatTime(redemption.timeAdded, redemption.timeUnit) }}
                 </span>
               </td>
               <td class="whitespace-nowrap px-4 py-3">
@@ -478,7 +486,11 @@
                       : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
                   ]"
                 >
-                  {{ redemption.status === 'active' ? '有效' : '已撤销' }}
+                  {{
+                    redemption.status === 'active'
+                      ? t('quotaCards.status.active')
+                      : t('quotaCards.status.revoked')
+                  }}
                 </span>
               </td>
               <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
@@ -488,7 +500,7 @@
                 <button
                   v-if="redemption.status === 'active'"
                   class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
-                  title="撤销核销"
+                  :title="t('quotaCards.table.revoke')"
                   @click="revokeRedemption(redemption)"
                 >
                   <i class="fas fa-undo" />
@@ -500,7 +512,7 @@
                 class="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400"
                 colspan="7"
               >
-                暂无核销记录
+                {{ t('quotaCards.table.noRedemptions') }}
               </td>
             </tr>
           </tbody>
@@ -523,7 +535,9 @@
               >
                 <i class="fas fa-ticket-alt text-white" />
               </div>
-              <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">创建额度卡</h3>
+              <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">
+                {{ t('quotaCards.createModal.title') }}
+              </h3>
             </div>
             <button
               class="p-1 text-gray-400 transition-colors hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
@@ -536,23 +550,23 @@
           <!-- Form -->
           <div class="space-y-4">
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-                >卡片类型</label
-              >
+              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{
+                t('quotaCards.createModal.type')
+              }}</label>
               <select
                 v-model="newCard.type"
                 class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
               >
-                <option value="quota">额度卡</option>
-                <option value="time">时间卡</option>
-                <option value="combo">组合卡</option>
+                <option value="quota">{{ t('quotaCards.types.quota') }}</option>
+                <option value="time">{{ t('quotaCards.types.time') }}</option>
+                <option value="combo">{{ t('quotaCards.types.combo') }}</option>
               </select>
             </div>
 
             <div v-if="newCard.type === 'quota' || newCard.type === 'combo'">
-              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-                >额度数量 (美元)</label
-              >
+              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{
+                t('quotaCards.createModal.quotaAmount')
+              }}</label>
               <input
                 v-model.number="newCard.quotaAmount"
                 class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
@@ -563,9 +577,9 @@
             </div>
 
             <div v-if="newCard.type === 'time' || newCard.type === 'combo'">
-              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-                >时间数量</label
-              >
+              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{
+                t('quotaCards.createModal.timeAmount')
+              }}</label>
               <div class="flex gap-2">
                 <input
                   v-model.number="newCard.timeAmount"
@@ -577,17 +591,17 @@
                   v-model="newCard.timeUnit"
                   class="block rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                 >
-                  <option value="hours">小时</option>
-                  <option value="days">天</option>
-                  <option value="months">月</option>
+                  <option value="hours">{{ t('quotaCards.units.hours') }}</option>
+                  <option value="days">{{ t('common.units.days') }}</option>
+                  <option value="months">{{ t('quotaCards.units.months') }}</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-                >批量生成数量</label
-              >
+              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{
+                t('quotaCards.createModal.count')
+              }}</label>
               <input
                 v-model.number="newCard.count"
                 class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
@@ -598,13 +612,13 @@
             </div>
 
             <div>
-              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-                >备注（可选）</label
-              >
+              <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{
+                t('quotaCards.createModal.note')
+              }}</label>
               <input
                 v-model="newCard.note"
                 class="block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-                placeholder="例如：新年促销卡"
+                :placeholder="t('quotaCards.createModal.notePlaceholder')"
                 type="text"
               />
             </div>
@@ -617,7 +631,7 @@
               type="button"
               @click="showCreateModal = false"
             >
-              取消
+              {{ t('common.actions.cancel') }}
             </button>
             <button
               class="flex-1 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-2.5 font-medium text-white shadow-sm transition-colors hover:from-blue-600 hover:to-blue-700 disabled:opacity-50"
@@ -626,7 +640,7 @@
               @click="createCard"
             >
               <i v-if="creating" class="fas fa-spinner fa-spin mr-2" />
-              {{ creating ? '创建中...' : '创建' }}
+              {{ creating ? t('common.states.creating') : t('common.actions.create') }}
             </button>
           </div>
         </div>
@@ -649,9 +663,11 @@
                 <i class="fas fa-check text-white" />
               </div>
               <div>
-                <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">创建成功</h3>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">
+                  {{ t('quotaCards.resultModal.title') }}
+                </h3>
                 <p class="text-sm text-gray-500 dark:text-gray-400">
-                  已创建 {{ createdCards.length }} 张卡片
+                  {{ t('quotaCards.resultModal.created', createdCards.length) }}
                 </p>
               </div>
             </div>
@@ -680,8 +696,7 @@
                 </template>
                 <template v-if="card.type === 'combo'"> + </template>
                 <template v-if="card.type === 'time' || card.type === 'combo'">
-                  {{ card.timeAmount }}
-                  {{ card.timeUnit === 'hours' ? '小时' : card.timeUnit === 'days' ? '天' : '月' }}
+                  {{ formatTime(card.timeAmount, card.timeUnit) }}
                 </template>
               </span>
             </div>
@@ -694,7 +709,7 @@
             <div class="flex items-start gap-2">
               <i class="fas fa-exclamation-triangle mt-0.5 text-yellow-500" />
               <p class="text-sm text-yellow-700 dark:text-yellow-300">
-                请立即下载或复制卡号，关闭后将无法再次查看完整卡号列表。
+                {{ t('quotaCards.resultModal.warning') }}
               </p>
             </div>
           </div>
@@ -707,7 +722,7 @@
               @click="downloadCards"
             >
               <i class="fas fa-download mr-2" />
-              下载 TXT
+              {{ t('quotaCards.resultModal.download') }}
             </button>
             <button
               class="flex-1 rounded-xl bg-gray-100 px-4 py-2.5 font-medium text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
@@ -715,7 +730,7 @@
               @click="copyAllCards"
             >
               <i class="fas fa-copy mr-2" />
-              复制全部
+              {{ t('quotaCards.resultModal.copyAll') }}
             </button>
           </div>
         </div>
@@ -729,15 +744,17 @@
         @click.self="showRevokeModal = false"
       >
         <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-gray-800">
-          <h3 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">撤销核销</h3>
+          <h3 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
+            {{ t('quotaCards.table.revoke') }}
+          </h3>
           <div class="mb-4">
             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-              撤销原因（可选）
+              {{ t('quotaCards.revokeModal.reason') }}
             </label>
             <input
               v-model="revokeReason"
               class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-              placeholder="请输入撤销原因"
+              :placeholder="t('quotaCards.revokeModal.reasonPlaceholder')"
               type="text"
             />
           </div>
@@ -746,13 +763,13 @@
               class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
               @click="showRevokeModal = false"
             >
-              取消
+              {{ t('common.actions.cancel') }}
             </button>
             <button
               class="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600"
               @click="executeRevoke"
             >
-              确认撤销
+              {{ t('quotaCards.revokeModal.confirm') }}
             </button>
           </div>
         </div>
@@ -775,10 +792,13 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
 
 import * as httpApis from '@/utils/http_apis'
 import { showToast, copyText, formatDate } from '@/utils/tools'
+
+const { t } = useI18n()
 
 const loading = ref(false)
 const creating = ref(false)
@@ -789,8 +809,8 @@ const confirmModalConfig = ref({
   title: '',
   message: '',
   type: 'primary',
-  confirmText: '确认',
-  cancelText: '取消'
+  confirmText: undefined,
+  cancelText: undefined
 })
 const confirmResolve = ref(null)
 const createdCards = ref([])
@@ -806,10 +826,16 @@ const pageSize = ref(20)
 const pageSizeOptions = [10, 20, 50, 100]
 const totalCards = ref(0)
 
-const tabs = [
-  { id: 'cards', name: '卡片列表' },
-  { id: 'redemptions', name: '核销记录' }
-]
+const tabs = computed(() => [
+  { id: 'cards', name: t('quotaCards.tabs.cards') },
+  { id: 'redemptions', name: t('quotaCards.tabs.redemptions') }
+])
+
+// Card or redemption duration: "30 days", unknown units read as months as before
+const formatTime = (amount, unit) => {
+  const key = unit === 'hours' ? 'hours' : unit === 'days' ? 'days' : 'months'
+  return t(`quotaCards.duration.${key}`, Number(amount))
+}
 
 const stats = ref({
   total: 0,
@@ -873,8 +899,8 @@ const newCard = ref({
 const showConfirm = (
   title,
   message,
-  confirmText = '确认',
-  cancelText = '取消',
+  confirmText = undefined,
+  cancelText = undefined,
   type = 'primary'
 ) => {
   return new Promise((resolve) => {
@@ -917,7 +943,7 @@ const loadCards = async () => {
 const saveLimitsConfig = async () => {
   const result = await httpApis.updateQuotaCardLimitsApi(limitsConfig.value)
   if (result.success) {
-    showToast('配置已保存', 'success')
+    showToast(t('common.messages.settingsSaved'), 'success')
   }
 }
 
@@ -959,10 +985,10 @@ const createCard = async () => {
       showResultModal.value = true
     }
 
-    showToast(`成功创建 ${createdCards.value.length} 张卡片`, 'success')
+    showToast(t('quotaCards.messages.created', createdCards.value.length), 'success')
     loadCards()
   } else {
-    showToast(result.message || '创建卡片失败', 'error')
+    showToast(result.message || t('quotaCards.messages.createFailed'), 'error')
   }
   creating.value = false
 }
@@ -1001,7 +1027,7 @@ const downloadCards = () => {
   document.body.removeChild(link)
   URL.revokeObjectURL(url)
 
-  showToast('卡片文件已下载', 'success')
+  showToast(t('quotaCards.messages.downloaded'), 'success')
 }
 
 // 复制所有卡号
@@ -1012,40 +1038,40 @@ const copyAllCards = async () => {
 
   try {
     await navigator.clipboard.writeText(content)
-    showToast('已复制所有卡号', 'success')
+    showToast(t('quotaCards.messages.copiedAll'), 'success')
   } catch (error) {
     console.error('Failed to copy:', error)
-    showToast('复制失败', 'error')
+    showToast(t('quotaCards.messages.copyFailed'), 'error')
   }
 }
 
 const deleteCard = async (card) => {
   const confirmed = await showConfirm(
-    '删除卡片',
-    `确定删除卡片 ${card.code}？`,
-    '确定删除',
-    '取消',
+    t('quotaCards.messages.deleteTitle'),
+    t('quotaCards.messages.deleteConfirm', { code: card.code }),
+    t('common.actions.confirmDelete'),
+    t('common.actions.cancel'),
     'danger'
   )
   if (!confirmed) return
 
   await httpApis.deleteQuotaCardApi(card.id)
-  showToast('卡片已删除', 'success')
+  showToast(t('quotaCards.messages.deleted'), 'success')
   loadCards()
 }
 
 const deleteSelectedCards = async () => {
   const confirmed = await showConfirm(
-    '批量删除',
-    `确定删除选中的 ${selectedCards.value.length} 张卡片？`,
-    '确定删除',
-    '取消',
+    t('quotaCards.selection.bulkDelete'),
+    t('quotaCards.messages.bulkDeleteConfirm', selectedCards.value.length),
+    t('common.actions.confirmDelete'),
+    t('common.actions.cancel'),
     'danger'
   )
   if (!confirmed) return
 
   await Promise.all(selectedCards.value.map((id) => httpApis.deleteQuotaCardApi(id)))
-  showToast(`已删除 ${selectedCards.value.length} 张卡片`, 'success')
+  showToast(t('quotaCards.messages.bulkDeleted', selectedCards.value.length), 'success')
   selectedCards.value = []
   loadCards()
 }
@@ -1059,7 +1085,7 @@ const revokeRedemption = (redemption) => {
 const executeRevoke = async () => {
   if (!revokingRedemption.value) return
   await httpApis.revokeRedemptionApi(revokingRedemption.value.id, { reason: revokeReason.value })
-  showToast('核销已撤销', 'success')
+  showToast(t('quotaCards.messages.revoked'), 'success')
   showRevokeModal.value = false
   revokingRedemption.value = null
   loadCards()

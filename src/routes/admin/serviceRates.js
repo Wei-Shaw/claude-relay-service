@@ -6,6 +6,7 @@ const router = express.Router()
 const serviceRatesService = require('../../services/serviceRatesService')
 const logger = require('../../utils/logger')
 const { authenticateAdmin } = require('../../middleware/auth')
+const { withCode } = require('../../utils/errorCodes')
 
 // 获取服务倍率配置
 router.get('/service-rates', authenticateAdmin, async (req, res) => {
@@ -30,10 +31,14 @@ router.put('/service-rates', authenticateAdmin, async (req, res) => {
     const { rates, baseService } = req.body
 
     if (!rates || typeof rates !== 'object') {
-      return res.status(400).json({
-        success: false,
-        error: 'rates is required and must be an object'
-      })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { success: false, error: 'rates is required and must be an object' },
+            'SERVICE_RATES_REQUIRED'
+          )
+        )
     }
 
     const updatedBy = req.session?.username || 'admin'
@@ -45,10 +50,7 @@ router.put('/service-rates', authenticateAdmin, async (req, res) => {
     })
   } catch (error) {
     logger.error('❌ Failed to update service rates:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(withCode({ success: false, error: error.message }, error))
   }
 })
 

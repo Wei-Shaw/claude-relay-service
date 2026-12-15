@@ -1,0 +1,10 @@
+{
+  "copied": "Copié",
+  "copyFailed": "Échec de la copie",
+  "relativeTime": {
+    "daysAgo": "il y a {count} jour | il y a {count} jours",
+    "hoursAgo": "il y a {count} heure | il y a {count} heures",
+    "justNow": "À l'instant",
+    "minutesAgo": "il y a {count} minute | il y a {count} minutes"
+  }
+}

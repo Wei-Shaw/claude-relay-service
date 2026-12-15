@@ -346,6 +346,25 @@ docker-compose.yml 已包含：
 - 环境变量预设：通过 ADMIN_USERNAME 和 ADMIN_PASSWORD 设置
 - Docker 部署：查看容器日志 `docker logs claude-relay-service`
 
+### 1.1 多语言 / Languages
+
+管理界面支持 7 种语言：简体中文、繁體中文、English、日本語、Deutsch、Français、Italiano。
+
+- 首次打开时按浏览器语言自动选择；浏览器语言不在上述列表中时显示英文
+- 页面顶部（管理后台、登录页、API 统计页、用户页面）的语言选择器可随时切换，选择保存在浏览器中（localStorage）
+- 简体中文界面的文字与之前一致；原本为英文的用户页面（用户登录、用户面板）现已提供中文
+- 服务端错误返回稳定的 `code` 字段，界面按所选语言显示；原有的中文 `message` 不变，API 中转路由不受影响
+
+添加一种语言：
+
+1. 复制 `web/admin-spa/src/i18n/locales/en/` 为 `locales/<语言代码>/` 并翻译其中的 JSON 文件
+2. 在 `web/admin-spa/src/i18n/locales.js` 的 `LOCALES` 中添加该语言
+3. 在 `web/admin-spa/src/i18n/index.js` 中添加对应的 dayjs 与 Element Plus 语言包
+4. 在 `web/admin-spa/scripts/i18n-check.mjs` 的 `CODES` 中添加语言代码
+5. 运行 `cd web/admin-spa && npm run i18n:check`，检查每种语言的键、参数和复数形式是否一致
+
+术语表见 `web/admin-spa/src/i18n/glossary.md`。
+
 ### 2. 添加Claude账户
 
 这一步比较关键，需要OAuth授权：
@@ -397,7 +416,20 @@ docker-compose.yml 已包含：
    - **并发限制**: 限制同时处理的请求数
    - **模型限制**: 限制可访问的模型列表
    - **客户端限制**: 限制只允许特定客户端使用（如ClaudeCode、Gemini-CLI等）
+   - **最大推理强度**: 见下文
 5. 保存，记下生成的Key
+
+**最大推理强度（Max effort）**：可为每个 Key 设置 `low`、`medium`、`high`、`xhigh` 或 `max`，默认「不限制」。转发前，请求中高于该级别的 `output_config.effort` 会被降到该级别（不支持 `xhigh` 的旧模型改为 `high`）。只有客户端发送了推理强度时才会限制；未发送的请求沿用模型默认值。对仍使用 `thinking.type: 'enabled'` 的模型，`thinking.budget_tokens` 也会被压到对应上限：
+
+| 最大推理强度 | `thinking.budget_tokens` 上限 |
+|------|------|
+| `low` | 2048 |
+| `medium` | 8192 |
+| `high` | 16384 |
+| `xhigh` | 32768 |
+| `max` | 不限制 |
+
+适合给成本敏感的使用者限制推理开销。未设置时请求体原样转发。
 
 ### 4. 开始使用 Claude Code 和 Gemini CLI
 

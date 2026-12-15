@@ -1,0 +1,41 @@
+{
+  "availableVariables": "使用可能な変数：{variables}",
+  "baseUrl": "リクエスト URL（baseUrl）",
+  "editor": {
+    "fields": "extractor の戻り値フィールド（任意）：{fields}",
+    "subtitle": "返すオブジェクトには request と extractor が必要です。テンプレート変数は置換されます",
+    "title": "extractor のコード",
+    "usePreset": "サンプルテンプレートを使用"
+  },
+  "interval": "自動照会の間隔（分）",
+  "listSeparator": "、",
+  "messages": {
+    "saveFailed": "保存に失敗しました",
+    "testDone": "テストが完了しました"
+  },
+  "reload": "再読み込み",
+  "save": "設定を保存",
+  "subtitle": "カスタムスクリプトとテンプレート変数で任意の残高 API に対応します",
+  "test": {
+    "accountId": "アカウント ID",
+    "accountIdPlaceholder": "アカウント識別子（任意）",
+    "error": "エラー：{value}",
+    "extra": "追加パラメーター (extra)",
+    "optional": "任意",
+    "plan": "プラン：{value}",
+    "platform": "プラットフォーム",
+    "platformPlaceholder": "例：claude",
+    "quota": "クォータ：{value}",
+    "result": "テスト結果",
+    "showExtractor": "extractor の出力を表示",
+    "showResponse": "生のレスポンスを表示",
+    "subtitle": "アカウントのコンテキスト（任意）を入力して extractor の出力をデバッグします",
+    "testing": "テスト中...",
+    "title": "スクリプトをテスト",
+    "unit": "単位：{value}"
+  },
+  "timeout": "タイムアウト（秒）",
+  "title": "残高スクリプトの設定",
+  "token": "トークン（任意）",
+  "variables": "テンプレート変数"
+}

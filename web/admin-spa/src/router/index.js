@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useUserStore } from '@/stores/user'
 import { APP_CONFIG, showToast } from '@/utils/tools'
+import { i18n } from '@/i18n'
 
 // 路由懒加载
 const LoginView = () => import('@/views/LoginView.vue')
@@ -189,7 +190,7 @@ router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
   const userStore = useUserStore()
 
-  console.log('路由导航:', {
+  console.log('Route navigation:', {
     to: to.path,
     from: from.path,
     fullPath: to.fullPath,
@@ -216,7 +217,7 @@ router.beforeEach(async (to, from, next) => {
       } catch (error) {
         // If the error is about disabled account, redirect to login with error
         if (error.message && error.message.includes('disabled')) {
-          showToast(error.message, 'error')
+          showToast(i18n.global.t('user.accountDisabled'), 'error')
         }
         return next('/user-login')
       }

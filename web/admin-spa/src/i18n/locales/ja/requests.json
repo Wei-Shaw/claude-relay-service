@@ -1,0 +1,113 @@
+{
+  "capture": {
+    "off": "収集：無効",
+    "on": "収集：有効"
+  },
+  "columns": {
+    "account": "使用アカウント",
+    "cacheHitRate": "キャッシュヒット率",
+    "duration": "処理時間",
+    "endpoint": "エンドポイント",
+    "reasoning": "推論",
+    "time": "日時"
+  },
+  "csv": {
+    "accountType": "アカウントの種類",
+    "durationMs": "処理時間 (ms)",
+    "requestId": "リクエスト ID"
+  },
+  "description": {
+    "preview": "各リクエストの API キー、使用アカウント、モデル、エンドポイント、トークン、コスト、処理時間、マスク済みのリクエストスナップショットを検索できます",
+    "summary": "各リクエストの API キー、使用アカウント、モデル、エンドポイント、トークン、コスト、処理時間、リクエスト概要を検索できます"
+  },
+  "detail": {
+    "basicInfo": "基本情報",
+    "cacheHitFormula": "読取 / (入力 + 読取 + 書込)",
+    "copied": "リクエストのスナップショットをコピーしました",
+    "copyFailed": "コピーに失敗しました。手動でコピーしてください",
+    "copyJson": "JSON をコピー",
+    "costBreakdown": "コストの内訳",
+    "estimatedCost": "推定コスト",
+    "fallbackPricing": "フォールバック料金",
+    "loadFailed": "リクエストの詳細の読み込みに失敗しました",
+    "loadFailedWithError": "リクエストの詳細の読み込みに失敗しました：{error}",
+    "longContext": "ロングコンテキストのリクエスト",
+    "noSnapshot": "リクエストボディのスナップショットは保存されていません",
+    "nonStream": "非ストリーミングリクエスト",
+    "notFound": "リクエストの詳細が見つかりません",
+    "nothingToCopy": "コピーできるスナップショットがありません",
+    "previewDisabled": "リクエストボディのプレビューは無効です。概要フィールドのみが保持され、ボディのスナップショットは表示されません。",
+    "realCost": "実コスト",
+    "reasoningSource": "ソース：{source}",
+    "requestId": "リクエスト ID: {id}",
+    "snapshot": "リクエストボディのスナップショット",
+    "standardContext": "標準コンテキスト",
+    "stream": "ストリーミングリクエスト",
+    "time": "日時",
+    "tokens": "トークンの内訳",
+    "total": "合計",
+    "totalTokens": "総トークン数",
+    "unspecified": "指定なし"
+  },
+  "disabled": {
+    "banner": "リクエスト詳細の収集は無効です。表示されているのは保持期間内の過去の記録で、新しいリクエスト詳細は記録されません。",
+    "goToSettings": "システム設定へ",
+    "hint": "システム設定で「リクエスト詳細の収集」を有効にすると、新しいリクエストの概要の記録が始まります。過去のリクエストはさかのぼって記録されません。",
+    "title": "リクエスト詳細の収集は有効になっていません"
+  },
+  "empty": {
+    "default": "ここには、リクエスト詳細の収集を有効にした後の新しいリクエストのみが表示されます。",
+    "filtered": "現在の絞り込み条件に一致する結果はありません。条件を緩めてお試しください。",
+    "title": "リクエスト詳細がありません"
+  },
+  "filters": {
+    "accountOption": "{name}（{type}）",
+    "allApiKeys": "すべての API キー",
+    "allEndpoints": "すべてのエンドポイント",
+    "asc": "古い順",
+    "desc": "新しい順",
+    "end": "終了日時",
+    "keyword": "リクエスト ID / API キー / アカウント / モデル / エンドポイントで検索",
+    "reset": "絞り込み条件をリセット",
+    "sort": "時間順",
+    "start": "開始日時"
+  },
+  "messages": {
+    "exportFailed": "エクスポートに失敗しました：{error}",
+    "exportLimit": "エクスポート上限を超えています（{total} 件中 {exported} 件をエクスポート）。絞り込み条件を狭めてもう一度お試しください",
+    "loadFailed": "リクエスト詳細の読み込みに失敗しました",
+    "loadFailedWithError": "リクエスト詳細の読み込みに失敗しました：{error}"
+  },
+  "mobile": {
+    "account": "アカウント：{value}",
+    "apiKey": "API キー：{value}",
+    "cacheCreate": "キャッシュ書込：{value}",
+    "cacheRead": "キャッシュ読取：{value}",
+    "duration": "処理時間：{value}",
+    "hitRate": "ヒット率：{value}",
+    "reasoning": "推論：{value}"
+  },
+  "purge": {
+    "button": "過去のプレビューを削除",
+    "checkFailed": "過去のリクエストボディプレビューの確認に失敗しました",
+    "confirm": "{count} 件のリクエスト詳細にリクエストボディのプレビューが保存されています。\n削除すると過去のボディプレビューのみが消去され、リクエスト概要のフィールドは保持されます。\n\n続行しますか？",
+    "done": "削除しました",
+    "failed": "過去のリクエストボディプレビューの削除に失敗しました",
+    "nothing": "削除する過去のリクエストボディプレビューはありません",
+    "tooltip": "保存済みのリクエストボディのプレビューをすべて削除します。過去のプレビューのみが対象で、現在のリクエストボディプレビューの設定は変わりません。"
+  },
+  "retention": {
+    "days": "{count} 日",
+    "daysAndHours": "{days} {hours}",
+    "hours": "{count} 時間",
+    "label": "保持期間：{duration}"
+  },
+  "summary": {
+    "avgDuration": "平均処理時間",
+    "cacheHitFormula": "読取 / (入力 + 読取 + 書込)：{numerator} / {denominator}",
+    "inputOutput": "入力 / 出力",
+    "output": "出力 {value}",
+    "totalRequests": "総リクエスト数"
+  },
+  "title": "リクエスト詳細"
+}

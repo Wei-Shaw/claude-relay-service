@@ -1,0 +1,113 @@
+{
+  "capture": {
+    "off": "Collecte désactivée",
+    "on": "Collecte activée"
+  },
+  "columns": {
+    "account": "Compte",
+    "cacheHitRate": "Taux de succès du cache",
+    "duration": "Durée",
+    "endpoint": "Point de terminaison",
+    "reasoning": "Raisonnement",
+    "time": "Date"
+  },
+  "csv": {
+    "accountType": "Type de compte",
+    "durationMs": "Durée (ms)",
+    "requestId": "ID de requête"
+  },
+  "description": {
+    "preview": "Recherchez chaque requête par clé d'API, compte utilisé, modèle, point de terminaison, jetons, coût, durée et instantané masqué de la requête",
+    "summary": "Recherchez chaque requête par clé d'API, compte utilisé, modèle, point de terminaison, jetons, coût, durée et résumé de la requête"
+  },
+  "detail": {
+    "basicInfo": "Informations générales",
+    "cacheHitFormula": "lecture / (entrée + lecture + écriture)",
+    "copied": "Instantané de la requête copié",
+    "copyFailed": "Échec de la copie. Copiez manuellement.",
+    "copyJson": "Copier le JSON",
+    "costBreakdown": "Détail des coûts",
+    "estimatedCost": "Coût estimé",
+    "fallbackPricing": "tarif de repli",
+    "loadFailed": "Échec du chargement des détails de la requête",
+    "loadFailedWithError": "Échec du chargement des détails de la requête : {error}",
+    "longContext": "Requête à contexte long",
+    "noSnapshot": "Aucun instantané du corps de requête enregistré",
+    "nonStream": "Requête sans streaming",
+    "notFound": "Détails de la requête introuvables",
+    "nothingToCopy": "Aucun instantané à copier",
+    "previewDisabled": "L'aperçu du corps de requête est désactivé : seuls les champs de résumé sont conservés, aucun instantané n'est affiché.",
+    "realCost": "Coût réel",
+    "reasoningSource": "Source : {source}",
+    "requestId": "ID de requête : {id}",
+    "snapshot": "Instantané du corps de requête",
+    "standardContext": "Contexte standard",
+    "stream": "Requête en streaming",
+    "time": "Date et heure",
+    "tokens": "Détail des jetons",
+    "total": "Total",
+    "totalTokens": "Total des jetons",
+    "unspecified": "Non précisé"
+  },
+  "disabled": {
+    "banner": "La collecte des détails de requêtes est désactivée : les enregistrements affichés sont ceux encore dans la durée de conservation ; aucun nouveau détail n'est enregistré.",
+    "goToSettings": "Ouvrir les paramètres",
+    "hint": "Activez « Collecte des détails de requêtes » dans les paramètres système : le service enregistrera alors un résumé de chaque nouvelle requête. Les requêtes passées ne sont pas reprises.",
+    "title": "La collecte des détails de requêtes n'est pas activée"
+  },
+  "empty": {
+    "default": "Seules les requêtes reçues après l'activation de la collecte des détails sont affichées ici.",
+    "filtered": "Aucun résultat pour les filtres actuels. Essayez d'élargir votre recherche.",
+    "title": "Aucun détail de requête"
+  },
+  "filters": {
+    "accountOption": "{name} ({type})",
+    "allApiKeys": "Toutes les clés d'API",
+    "allEndpoints": "Tous les points de terminaison",
+    "asc": "Date croissante",
+    "desc": "Date décroissante",
+    "end": "Date de fin",
+    "keyword": "Rechercher : ID de requête / clé d'API / compte / modèle / point de terminaison",
+    "reset": "Réinitialiser les filtres",
+    "sort": "Trier par date",
+    "start": "Date de début"
+  },
+  "messages": {
+    "exportFailed": "Échec de l'export : {error}",
+    "exportLimit": "Trop d'enregistrements à exporter ({exported} sur {total} exportés). Affinez les filtres et réessayez.",
+    "loadFailed": "Échec du chargement des détails de requêtes",
+    "loadFailedWithError": "Échec du chargement des détails de requêtes : {error}"
+  },
+  "mobile": {
+    "account": "Compte : {value}",
+    "apiKey": "Clé d'API : {value}",
+    "cacheCreate": "Écriture du cache : {value}",
+    "cacheRead": "Lecture du cache : {value}",
+    "duration": "Durée : {value}",
+    "hitRate": "Taux de succès : {value}",
+    "reasoning": "Raisonnement : {value}"
+  },
+  "purge": {
+    "button": "Effacer les aperçus",
+    "checkFailed": "Échec de la vérification des aperçus de corps de requête",
+    "confirm": "{count} détail de requête contient encore un aperçu du corps de requête.\nL'effacement supprime seulement les aperçus passés et conserve les champs de résumé.\n\nContinuer ? | {count} détails de requêtes contiennent encore un aperçu du corps de requête.\nL'effacement supprime seulement les aperçus passés et conserve les champs de résumé.\n\nContinuer ?",
+    "done": "Aperçus effacés",
+    "failed": "Échec de l'effacement des aperçus de corps de requête",
+    "nothing": "Aucun aperçu de corps de requête à effacer",
+    "tooltip": "Supprime tous les aperçus de corps de requête enregistrés. Seuls les aperçus passés sont concernés ; le réglage d'aperçu du corps de requête ne change pas."
+  },
+  "retention": {
+    "days": "{count} j | {count} j",
+    "daysAndHours": "{days} {hours}",
+    "hours": "{count} h | {count} h",
+    "label": "Conservation : {duration}"
+  },
+  "summary": {
+    "avgDuration": "Durée moyenne",
+    "cacheHitFormula": "lecture / (entrée + lecture + écriture) : {numerator} / {denominator}",
+    "inputOutput": "Entrée / sortie",
+    "output": "Sortie {value}",
+    "totalRequests": "Total des requêtes"
+  },
+  "title": "Détails des requêtes"
+}
