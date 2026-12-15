@@ -405,5 +405,22 @@
     "noPauseHint": "Se selezionato, gli errori upstream come 401/400/429/529 vengono solo registrati e inoltrati; l'account non viene disabilitato né limitato automaticamente"
   },
   "verifying": "Verifica...",
-  "zeroUnlimited": "0 = illimitato"
+  "zeroUnlimited": "0 = illimitato",
+  "claudeSdk": {
+    "option": "Abbonamento Claude",
+    "via": "CLI ufficiale",
+    "tokenNotice": "Il token dell'abbonamento resta nel container claude-sdk: questo servizio non ne conserva copia.",
+    "groups": "Gruppi",
+    "connection": "Accesso",
+    "readingState": "Lettura dello stato…",
+    "connected": "Accesso effettuato",
+    "connectedAs": "Accesso effettuato: {email}",
+    "notConnected": "Accesso non effettuato.",
+    "login": "Accedi",
+    "loginHint": "Si è aperta una pagina Claude. Dopo l'accesso, incollare qui il codice visualizzato.",
+    "reopen": "Riapri la pagina",
+    "codeLabel": "Codice di accesso",
+    "logout": "Esci",
+    "finish": "Fine"
+  }
 }

@@ -615,6 +615,19 @@
                       </span>
                     </div>
                     <div
+                      v-else-if="account.platform === 'claude-sdk'"
+                      class="flex items-center gap-1.5 rounded-lg border border-amber-200 bg-gradient-to-r from-amber-100 to-orange-100 px-2.5 py-1 dark:border-amber-700 dark:from-amber-900/20 dark:to-orange-900/20"
+                    >
+                      <i class="fas fa-shield-alt text-xs text-amber-700 dark:text-amber-400" />
+                      <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">{{
+                        PLATFORM_NAMES.claudeSdk
+                      }}</span>
+                      <span class="mx-1 h-4 w-px bg-amber-300 dark:bg-amber-600" />
+                      <span class="text-xs font-medium text-amber-700 dark:text-amber-300">{{
+                        t('accounts.form.claudeSdk.via')
+                      }}</span>
+                    </div>
+                    <div
                       v-else-if="account.platform === 'claude-console'"
                       class="flex items-center gap-1.5 rounded-lg border border-purple-200 bg-gradient-to-r from-purple-100 to-pink-100 px-2.5 py-1"
                     >
@@ -2764,6 +2777,7 @@ const PLATFORM_NAMES = {
   gemini: 'Gemini',
   geminiApi: 'Gemini-API',
   console: 'Console',
+  claudeSdk: 'Claude SDK',
   bedrock: 'Bedrock',
   aws: 'AWS',
   ccr: 'CCR',
@@ -2863,6 +2877,7 @@ const TEMP_UNAVAILABLE_ACCOUNT_TYPE_ALIASES = {
   openai: ['openai'],
   'openai-responses': ['openai-responses'],
   ccr: ['ccr'],
+  'claude-sdk': ['claude-sdk'],
   droid: ['droid'],
   grok: ['grok'],
   azure_openai: ['azure-openai'],
@@ -2965,7 +2980,8 @@ const platformHierarchy = [
       { value: 'claude', labelKey: 'claudeOfficial', icon: 'fa-brain' },
       { value: 'claude-console', label: 'Claude Console', icon: 'fa-terminal' },
       { value: 'bedrock', label: 'Bedrock', icon: 'fab fa-aws' },
-      { value: 'ccr', label: 'CCR Relay', icon: 'fa-code-branch' }
+      { value: 'ccr', label: 'CCR Relay', icon: 'fa-code-branch' },
+      { value: 'claude-sdk', label: 'Claude SDK', icon: 'fa-shield-alt' }
     ]
   },
   {
@@ -3003,7 +3019,7 @@ const platformHierarchy = [
 
 // 平台分组映射
 const platformGroupMap = {
-  'group-claude': ['claude', 'claude-console', 'bedrock', 'ccr'],
+  'group-claude': ['claude', 'claude-console', 'bedrock', 'ccr', 'claude-sdk'],
   'group-openai': ['openai', 'openai-responses', 'azure_openai'],
   'group-gemini': ['gemini', 'gemini-api'],
   'group-droid': ['droid'],
@@ -3020,6 +3036,7 @@ const platformRequestHandlers = {
   azure_openai: () => httpApis.getAzureOpenAIAccountsApi(),
   'openai-responses': () => httpApis.getOpenAIResponsesAccountsApi(),
   ccr: () => httpApis.getCcrAccountsApi(),
+  'claude-sdk': () => httpApis.getClaudeSdkAccountsApi(),
   droid: () => httpApis.getDroidAccountsApi(),
   grok: () => httpApis.getGrokAccountsApi(),
   'gemini-api': () => httpApis.getGeminiApiAccountsApi()
@@ -3168,6 +3185,7 @@ const showResetButton = (account) => {
     'gemini',
     'gemini-api',
     'ccr',
+    'claude-sdk',
     'droid',
     'grok',
     'bedrock',
@@ -3477,6 +3495,7 @@ const accountStats = computed(() => {
     { value: 'bedrock', label: 'Bedrock' },
     { value: 'openai-responses', label: 'OpenAI-Responses' },
     { value: 'ccr', label: 'CCR' },
+    { value: 'claude-sdk', label: 'Claude SDK' },
     { value: 'droid', label: 'Droid' },
     { value: 'grok', label: 'Grok' }
   ]
@@ -3957,6 +3976,15 @@ const loadAccounts = async (forceReload = false) => {
         }
         case 'ccr': {
           const items = list.map((acc) => ({ ...acc, platform: 'ccr', boundApiKeysCount: 0 }))
+          allAccounts.push(...items)
+          break
+        }
+        case 'claude-sdk': {
+          const items = list.map((acc) => ({
+            ...acc,
+            platform: 'claude-sdk',
+            boundApiKeysCount: 0
+          }))
           allAccounts.push(...items)
           break
         }
@@ -4612,6 +4640,8 @@ const resolveAccountDeleteEndpoint = (account) => {
       return `/admin/openai-responses-accounts/${account.id}`
     case 'ccr':
       return `/admin/ccr-accounts/${account.id}`
+    case 'claude-sdk':
+      return `/admin/claude-sdk-accounts/${account.id}`
     case 'gemini':
       return `/admin/gemini-accounts/${account.id}`
     case 'droid':
@@ -4783,6 +4813,7 @@ const RESET_STATUS_ENDPOINT_MAP = {
   ccr: (id) => `/admin/ccr-accounts/${id}/reset-status`,
   droid: (id) => `/admin/droid-accounts/${id}/reset-status`,
   grok: (id) => `/admin/grok-accounts/${id}/reset-status`,
+  'claude-sdk': (id) => `/admin/claude-sdk-accounts/${id}/reset-status`,
   'gemini-api': (id) => `/admin/gemini-api-accounts/${id}/reset-status`,
   gemini: (id) => `/admin/gemini-accounts/${id}/reset-status`,
   bedrock: (id) => `/admin/bedrock-accounts/${id}/reset-status`,
@@ -4800,6 +4831,7 @@ const TOGGLE_SCHEDULABLE_ENDPOINT_MAP = {
   'azure-openai': (id) => `/admin/azure-openai-accounts/${id}/toggle-schedulable`,
   'openai-responses': (id) => `/admin/openai-responses-accounts/${id}/toggle-schedulable`,
   ccr: (id) => `/admin/ccr-accounts/${id}/toggle-schedulable`,
+  'claude-sdk': (id) => `/admin/claude-sdk-accounts/${id}/toggle-schedulable`,
   droid: (id) => `/admin/droid-accounts/${id}/toggle-schedulable`,
   grok: (id) => `/admin/grok-accounts/${id}/toggle-schedulable`,
   'gemini-api': (id) => `/admin/gemini-api-accounts/${id}/toggle-schedulable`

@@ -137,5 +137,6 @@
   "WEBHOOK_SMTP_PORT_INVALID": "Der SMTP-Port muss zwischen 1 und 65535 liegen",
   "WEBHOOK_SMTP_TO_INVALID": "Ungültiges Format der Empfänger-E-Mail: {email}",
   "WEBHOOK_SMTP_FROM_INVALID": "Ungültiges Format der Absender-E-Mail: {email}",
-  "WEBHOOK_PLATFORM_NOT_FOUND": "Die Webhook-Plattform wurde nicht gefunden"
+  "WEBHOOK_PLATFORM_NOT_FOUND": "Die Webhook-Plattform wurde nicht gefunden",
+  "CLAUDE_MODE_INVALID": "Der Claude-Modus muss direct oder sdk sein"
 }

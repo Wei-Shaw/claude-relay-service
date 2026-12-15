@@ -53,5 +53,10 @@
   "GROUP_PLATFORM_IMMUTABLE": "Die Plattform einer Gruppe kann nicht geändert werden",
   "GROUP_PLATFORM_MISMATCH": "Die Plattform des Kontos passt nicht zur Plattform der Gruppe",
   "GROUP_HAS_ACCOUNTS": "Die Gruppe enthält noch Konten und kann nicht gelöscht werden",
-  "GROUP_USED_BY_API_KEYS": "Dieser Gruppe sind noch API-Schlüssel zugeordnet, sie kann nicht gelöscht werden"
+  "GROUP_USED_BY_API_KEYS": "Dieser Gruppe sind noch API-Schlüssel zugeordnet, sie kann nicht gelöscht werden",
+  "CLAUDE_SDK_ACCOUNT_NOT_FOUND": "Claude-SDK-Konto nicht gefunden",
+  "CLAUDE_SDK_CONTAINER_ERROR": "Der claude-sdk-Container hat {status} geantwortet",
+  "CLAUDE_SDK_UNREACHABLE": "claude-sdk-Container nicht erreichbar",
+  "CLAUDE_SDK_LOGIN_FAILED": "Claude-SDK-Anmeldung fehlgeschlagen",
+  "CLAUDE_SDK_TIMEOUT": "Zeitüberschreitung beim claude-sdk-Container"
 }

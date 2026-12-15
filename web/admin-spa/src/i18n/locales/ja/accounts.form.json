@@ -405,5 +405,22 @@
     "noPauseHint": "オンにすると、401/400/429/529 などのアップストリームエラーはログに記録してそのまま転送するだけで、自動で無効化やレート制限を行いません"
   },
   "verifying": "検証中...",
-  "zeroUnlimited": "0 で無制限"
+  "zeroUnlimited": "0 で無制限",
+  "claudeSdk": {
+    "option": "Claude サブスクリプション",
+    "via": "公式 CLI",
+    "tokenNotice": "サブスクリプションのトークンは claude-sdk コンテナー内に保持され、本サービスはコピーを保存しません。",
+    "groups": "グループ",
+    "connection": "ログイン",
+    "readingState": "状態を読み込み中…",
+    "connected": "ログイン済み",
+    "connectedAs": "ログイン済み：{email}",
+    "notConnected": "ログインしていません。",
+    "login": "ログイン",
+    "loginHint": "Claude のページが開きました。ログイン後、表示されたコードをここに貼り付けてください。",
+    "reopen": "ページを再度開く",
+    "codeLabel": "ログインコード",
+    "logout": "ログアウト",
+    "finish": "完了"
+  }
 }

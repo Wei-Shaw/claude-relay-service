@@ -405,5 +405,22 @@
     "noPauseHint": "When checked, upstream errors such as 401/400/429/529 are only logged and passed through; the account is not disabled or rate limited automatically"
   },
   "verifying": "Verifying...",
-  "zeroUnlimited": "0 means unlimited"
+  "zeroUnlimited": "0 means unlimited",
+  "claudeSdk": {
+    "option": "Claude subscription",
+    "via": "official CLI",
+    "tokenNotice": "The subscription token stays in the claude-sdk container: this service keeps no copy.",
+    "groups": "Groups",
+    "connection": "Sign-in",
+    "readingState": "Reading status…",
+    "connected": "Signed in",
+    "connectedAs": "Signed in: {email}",
+    "notConnected": "Not signed in.",
+    "login": "Sign in",
+    "loginHint": "A Claude page has opened. Once signed in, paste here the code it shows.",
+    "reopen": "Reopen the page",
+    "codeLabel": "Sign-in code",
+    "logout": "Sign out",
+    "finish": "Done"
+  }
 }

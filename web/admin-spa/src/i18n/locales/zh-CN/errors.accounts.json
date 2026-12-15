@@ -53,5 +53,10 @@
   "GROUP_PLATFORM_IMMUTABLE": "不能修改分组的平台类型",
   "GROUP_PLATFORM_MISMATCH": "账户平台与分组平台不匹配",
   "GROUP_HAS_ACCOUNTS": "分组内还有账户，无法删除",
-  "GROUP_USED_BY_API_KEYS": "还有API Key使用此分组，无法删除"
+  "GROUP_USED_BY_API_KEYS": "还有API Key使用此分组，无法删除",
+  "CLAUDE_SDK_ACCOUNT_NOT_FOUND": "未找到 Claude SDK 账户",
+  "CLAUDE_SDK_CONTAINER_ERROR": "claude-sdk 容器返回 {status}",
+  "CLAUDE_SDK_UNREACHABLE": "无法连接 claude-sdk 容器",
+  "CLAUDE_SDK_LOGIN_FAILED": "Claude SDK 登录失败",
+  "CLAUDE_SDK_TIMEOUT": "claude-sdk 容器响应超时"
 }

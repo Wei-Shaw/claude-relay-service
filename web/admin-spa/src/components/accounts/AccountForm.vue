@@ -25,7 +25,9 @@
 
         <!-- 步骤指示器 -->
         <div
-          v-if="!isEdit && (form.addType === 'oauth' || form.addType === 'setup-token')"
+          v-if="
+            !isEdit && !isClaudeSdk && (form.addType === 'oauth' || form.addType === 'setup-token')
+          "
           class="mb-4 flex items-center justify-center sm:mb-8"
         >
           <div class="flex items-center space-x-2 sm:space-x-4">
@@ -384,6 +386,42 @@
                           <i class="fas fa-check text-xs text-white"></i>
                         </div>
                       </label>
+
+                      <label
+                        class="group relative flex cursor-pointer items-center rounded-md border p-2 transition-all"
+                        :class="[
+                          form.platform === 'claude-sdk'
+                            ? 'border-amber-500 bg-amber-50 dark:border-amber-400 dark:bg-amber-900/30'
+                            : 'border-gray-300 bg-white hover:border-amber-400 hover:bg-amber-50/50 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-amber-500 dark:hover:bg-amber-900/20'
+                        ]"
+                      >
+                        <input
+                          v-model="form.platform"
+                          class="sr-only"
+                          type="radio"
+                          value="claude-sdk"
+                        />
+                        <div class="flex items-center gap-2">
+                          <i
+                            class="fas fa-shield-alt text-sm text-amber-600 dark:text-amber-400"
+                          ></i>
+                          <div>
+                            <span
+                              class="block text-xs font-medium text-gray-900 dark:text-gray-100"
+                              >{{ t('accounts.form.claudeSdk.option') }}</span
+                            >
+                            <span class="text-xs text-gray-500 dark:text-gray-400">{{
+                              t('accounts.form.claudeSdk.via')
+                            }}</span>
+                          </div>
+                        </div>
+                        <div
+                          v-if="form.platform === 'claude-sdk'"
+                          class="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500"
+                        >
+                          <i class="fas fa-check text-xs text-white"></i>
+                        </div>
+                      </label>
                     </template>
 
                     <!-- OpenAI 子选项 -->
@@ -665,9 +703,17 @@
               </div>
             </div>
 
+            <!-- Claude SDK 账户使用独立表单，以下通用字段不显示 -->
+            <ClaudeSdkAccountForm
+              v-if="isClaudeSdk"
+              @close="$emit('close')"
+              @success="$emit('success')"
+            />
+
             <div
               v-if="
                 !isEdit &&
+                !isClaudeSdk &&
                 form.platform !== 'claude-console' &&
                 form.platform !== 'ccr' &&
                 form.platform !== 'bedrock' &&
@@ -746,7 +792,7 @@
               </div>
             </div>
 
-            <div>
+            <div v-if="!isClaudeSdk">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
                 t('accounts.form.basic.name')
               }}</label>
@@ -763,7 +809,7 @@
               </p>
             </div>
 
-            <div>
+            <div v-if="!isClaudeSdk">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
                 t('accounts.form.basic.description')
               }}</label>
@@ -775,7 +821,7 @@
               />
             </div>
 
-            <div>
+            <div v-if="!isClaudeSdk">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
                 t('accounts.form.basic.accountType')
               }}</label>
@@ -820,7 +866,7 @@
             </div>
 
             <!-- 到期时间 - 仅在创建账户时显示，编辑时使用独立的过期时间编辑弹窗，Gemini API 不需要 -->
-            <div v-if="!isEdit && form.platform !== 'gemini-api'">
+            <div v-if="!isEdit && !isClaudeSdk && form.platform !== 'gemini-api'">
               <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
                 t('accounts.form.expiry.label')
               }}</label>
@@ -865,7 +911,7 @@
             </div>
 
             <!-- 分组选择器 -->
-            <div v-if="form.accountType === 'group'">
+            <div v-if="form.accountType === 'group' && !isClaudeSdk">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
                 t('accounts.form.group.select')
               }}</label>
@@ -2190,7 +2236,7 @@
             </div>
 
             <!-- 所有平台的优先级设置 -->
-            <div>
+            <div v-if="!isClaudeSdk">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
                 t('accounts.form.priority.label')
               }}</label>
@@ -2211,6 +2257,7 @@
             <div
               v-if="
                 form.addType === 'manual' &&
+                !isClaudeSdk &&
                 form.platform !== 'claude-console' &&
                 form.platform !== 'ccr' &&
                 form.platform !== 'bedrock' &&
@@ -2607,9 +2654,9 @@
             </div>
 
             <!-- 代理设置 -->
-            <ProxyConfig v-model="form.proxy" />
+            <ProxyConfig v-if="!isClaudeSdk" v-model="form.proxy" />
 
-            <div class="flex gap-3 pt-4">
+            <div v-if="!isClaudeSdk" class="flex gap-3 pt-4">
               <button
                 class="flex-1 rounded-xl bg-gray-100 px-6 py-3 font-semibold text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
                 type="button"
@@ -3030,7 +3077,13 @@
         </div>
 
         <!-- 编辑模式 -->
-        <div v-if="isEdit" class="space-y-6">
+        <ClaudeSdkAccountForm
+          v-if="isEdit && account?.platform === 'claude-sdk'"
+          :account="account"
+          @close="$emit('close')"
+          @success="$emit('success')"
+        />
+        <div v-else-if="isEdit" class="space-y-6">
           <!-- 基本信息 -->
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">{{
@@ -4570,6 +4623,7 @@ import { useAccountsStore } from '@/stores/accounts'
 import ProxyConfig from './ProxyConfig.vue'
 import OAuthFlow from './OAuthFlow.vue'
 import TempUnavailablePolicyFields from './TempUnavailablePolicyFields.vue'
+import ClaudeSdkAccountForm from './ClaudeSdkAccountForm.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
 import GroupManagementModal from './GroupManagementModal.vue'
 import ApiKeyManagementModal from './ApiKeyManagementModal.vue'
@@ -4688,6 +4742,8 @@ const handleCancel = () => {
 
 // 是否为编辑模式
 const isEdit = computed(() => !!props.account)
+// Claude SDK 账户（创建时选中的平台）使用 ClaudeSdkAccountForm
+const isClaudeSdk = computed(() => !isEdit.value && form.value.platform === 'claude-sdk')
 const show = ref(true)
 
 // 支持 disableAutoProtection 的平台白名单

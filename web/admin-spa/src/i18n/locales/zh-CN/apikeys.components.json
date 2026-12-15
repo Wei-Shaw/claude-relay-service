@@ -217,7 +217,18 @@
     "weeklyOpusHint": "设置 Claude 模型的周费用限制，仅对 Claude 模型请求生效，0 或留空表示无限制",
     "weeklyOpusHintShort": "设置 Claude 模型的周费用限制，仅对 Claude 模型请求生效",
     "weeklyOpusLimitUsd": "Claude 模型周费用限制 (美元)",
-    "zeroUnlimited": "0 表示无限制"
+    "zeroUnlimited": "0 表示无限制",
+    "claudeMode": {
+      "label": "Claude 模式",
+      "direct": {
+        "label": "直连",
+        "hint": "现有行为：请求使用 Claude 账户的 OAuth 令牌。"
+      },
+      "sdk": {
+        "label": "SDK",
+        "hint": "通过官方 claude CLI（claude-sdk 账户）。CLI 无法处理的请求会转到下一个账户。"
+      }
+    }
   },
   "newKey": {
     "backToCopy": "返回复制",

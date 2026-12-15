@@ -137,5 +137,6 @@
   "WEBHOOK_SMTP_PORT_INVALID": "SMTP端口必须在1-65535之间",
   "WEBHOOK_SMTP_TO_INVALID": "无效的接收邮箱格式: {email}",
   "WEBHOOK_SMTP_FROM_INVALID": "无效的发送邮箱格式: {email}",
-  "WEBHOOK_PLATFORM_NOT_FOUND": "找不到指定的webhook平台"
+  "WEBHOOK_PLATFORM_NOT_FOUND": "找不到指定的webhook平台",
+  "CLAUDE_MODE_INVALID": "Claude 模式必须是 direct 或 sdk"
 }

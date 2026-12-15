@@ -53,5 +53,10 @@
   "GROUP_PLATFORM_IMMUTABLE": "不能修改群組的平台類型",
   "GROUP_PLATFORM_MISMATCH": "帳戶平台與群組平台不相符",
   "GROUP_HAS_ACCOUNTS": "群組內還有帳戶，無法刪除",
-  "GROUP_USED_BY_API_KEYS": "還有 API Key 使用此群組，無法刪除"
+  "GROUP_USED_BY_API_KEYS": "還有 API Key 使用此群組，無法刪除",
+  "CLAUDE_SDK_ACCOUNT_NOT_FOUND": "找不到 Claude SDK 帳戶",
+  "CLAUDE_SDK_CONTAINER_ERROR": "claude-sdk 容器回應 {status}",
+  "CLAUDE_SDK_UNREACHABLE": "無法連線 claude-sdk 容器",
+  "CLAUDE_SDK_LOGIN_FAILED": "Claude SDK 登入失敗",
+  "CLAUDE_SDK_TIMEOUT": "claude-sdk 容器回應逾時"
 }

@@ -53,5 +53,10 @@
   "GROUP_PLATFORM_IMMUTABLE": "グループのプラットフォームは変更できません",
   "GROUP_PLATFORM_MISMATCH": "アカウントのプラットフォームがグループのプラットフォームと一致しません",
   "GROUP_HAS_ACCOUNTS": "グループにアカウントが残っているため削除できません",
-  "GROUP_USED_BY_API_KEYS": "このグループを使用している API キーがあるため削除できません"
+  "GROUP_USED_BY_API_KEYS": "このグループを使用している API キーがあるため削除できません",
+  "CLAUDE_SDK_ACCOUNT_NOT_FOUND": "Claude SDK アカウントが見つかりません",
+  "CLAUDE_SDK_CONTAINER_ERROR": "claude-sdk コンテナーが {status} を返しました",
+  "CLAUDE_SDK_UNREACHABLE": "claude-sdk コンテナーに接続できません",
+  "CLAUDE_SDK_LOGIN_FAILED": "Claude SDK にログインできませんでした",
+  "CLAUDE_SDK_TIMEOUT": "claude-sdk コンテナーがタイムアウトしました"
 }

@@ -137,5 +137,6 @@
   "WEBHOOK_SMTP_PORT_INVALID": "SMTP ポートは 1 から 65535 の範囲にしてください",
   "WEBHOOK_SMTP_TO_INVALID": "受信者のメールアドレスの形式が無効です：{email}",
   "WEBHOOK_SMTP_FROM_INVALID": "送信者のメールアドレスの形式が無効です：{email}",
-  "WEBHOOK_PLATFORM_NOT_FOUND": "指定された Webhook の通知先が見つかりません"
+  "WEBHOOK_PLATFORM_NOT_FOUND": "指定された Webhook の通知先が見つかりません",
+  "CLAUDE_MODE_INVALID": "Claude モードは direct または sdk で指定してください"
 }

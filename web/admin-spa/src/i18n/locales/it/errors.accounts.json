@@ -53,5 +53,10 @@
   "GROUP_PLATFORM_IMMUTABLE": "La piattaforma di un gruppo non può essere modificata",
   "GROUP_PLATFORM_MISMATCH": "La piattaforma dell'account non corrisponde a quella del gruppo",
   "GROUP_HAS_ACCOUNTS": "Il gruppo contiene ancora account e non può essere eliminato",
-  "GROUP_USED_BY_API_KEYS": "Alcune chiavi API usano ancora questo gruppo, non può essere eliminato"
+  "GROUP_USED_BY_API_KEYS": "Alcune chiavi API usano ancora questo gruppo, non può essere eliminato",
+  "CLAUDE_SDK_ACCOUNT_NOT_FOUND": "Account Claude SDK non trovato",
+  "CLAUDE_SDK_CONTAINER_ERROR": "Il container claude-sdk ha risposto {status}",
+  "CLAUDE_SDK_UNREACHABLE": "Container claude-sdk non raggiungibile",
+  "CLAUDE_SDK_LOGIN_FAILED": "Accesso Claude SDK non riuscito",
+  "CLAUDE_SDK_TIMEOUT": "Timeout del container claude-sdk"
 }

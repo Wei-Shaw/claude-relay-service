@@ -217,7 +217,18 @@
     "weeklyOpusHint": "Limite de coût hebdomadaire des modèles Claude ; ne s'applique qu'aux requêtes vers les modèles Claude. 0 ou vide = illimité",
     "weeklyOpusHintShort": "Limite de coût hebdomadaire des modèles Claude ; ne s'applique qu'aux requêtes vers les modèles Claude",
     "weeklyOpusLimitUsd": "Limite de coût hebdomadaire Claude (USD)",
-    "zeroUnlimited": "0 = illimité"
+    "zeroUnlimited": "0 = illimité",
+    "claudeMode": {
+      "label": "Mode Claude",
+      "direct": {
+        "label": "Direct",
+        "hint": "Comportement actuel : les requêtes utilisent le jeton OAuth des comptes Claude."
+      },
+      "sdk": {
+        "label": "SDK",
+        "hint": "Passe par le CLI officiel claude (comptes claude-sdk). Une requête que le CLI ne sait pas servir part sur le compte suivant."
+      }
+    }
   },
   "newKey": {
     "backToCopy": "Revenir pour copier",

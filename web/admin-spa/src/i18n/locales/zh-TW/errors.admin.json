@@ -137,5 +137,6 @@
   "WEBHOOK_SMTP_PORT_INVALID": "SMTP連接埠必須在1-65535之間",
   "WEBHOOK_SMTP_TO_INVALID": "無效的收件電子郵件格式: {email}",
   "WEBHOOK_SMTP_FROM_INVALID": "無效的寄件電子郵件格式: {email}",
-  "WEBHOOK_PLATFORM_NOT_FOUND": "找不到指定的webhook平台"
+  "WEBHOOK_PLATFORM_NOT_FOUND": "找不到指定的webhook平台",
+  "CLAUDE_MODE_INVALID": "Claude 模式必須是 direct 或 sdk"
 }

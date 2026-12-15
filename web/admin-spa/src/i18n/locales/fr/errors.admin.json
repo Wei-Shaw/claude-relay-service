@@ -137,5 +137,6 @@
   "WEBHOOK_SMTP_PORT_INVALID": "Le port SMTP doit être compris entre 1 et 65535",
   "WEBHOOK_SMTP_TO_INVALID": "Format d'e-mail du destinataire invalide : {email}",
   "WEBHOOK_SMTP_FROM_INVALID": "Format d'e-mail de l'expéditeur invalide : {email}",
-  "WEBHOOK_PLATFORM_NOT_FOUND": "Plateforme de notification introuvable"
+  "WEBHOOK_PLATFORM_NOT_FOUND": "Plateforme de notification introuvable",
+  "CLAUDE_MODE_INVALID": "Le mode Claude doit être direct ou sdk"
 }

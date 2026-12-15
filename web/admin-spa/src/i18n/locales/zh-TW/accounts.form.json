@@ -405,5 +405,22 @@
     "noPauseHint": "勾選後遇到 401/400/429/529 等上游錯誤僅記錄日誌並原樣轉送，不自動停用或限流"
   },
   "verifying": "驗證中...",
-  "zeroUnlimited": "0 表示不限制"
+  "zeroUnlimited": "0 表示不限制",
+  "claudeSdk": {
+    "option": "Claude 訂閱",
+    "via": "官方 CLI",
+    "tokenNotice": "訂閱權杖保留在 claude-sdk 容器中：本服務不保存任何副本。",
+    "groups": "群組",
+    "connection": "登入",
+    "readingState": "正在讀取狀態…",
+    "connected": "已登入",
+    "connectedAs": "已登入：{email}",
+    "notConnected": "未登入。",
+    "login": "登入",
+    "loginHint": "已開啟 Claude 頁面。登入後，請將頁面顯示的代碼貼到這裡。",
+    "reopen": "重新開啟頁面",
+    "codeLabel": "登入代碼",
+    "logout": "登出",
+    "finish": "完成"
+  }
 }

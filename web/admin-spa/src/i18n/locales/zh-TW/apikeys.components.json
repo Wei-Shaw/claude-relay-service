@@ -217,7 +217,18 @@
     "weeklyOpusHint": "設定 Claude 模型的每週費用限制，僅對 Claude 模型請求生效，0 或留空表示無限制",
     "weeklyOpusHintShort": "設定 Claude 模型的每週費用限制，僅對 Claude 模型請求生效",
     "weeklyOpusLimitUsd": "Claude 模型每週費用限制 (美元)",
-    "zeroUnlimited": "0 表示無限制"
+    "zeroUnlimited": "0 表示無限制",
+    "claudeMode": {
+      "label": "Claude 模式",
+      "direct": {
+        "label": "直連",
+        "hint": "現有行為：請求使用 Claude 帳戶的 OAuth 權杖。"
+      },
+      "sdk": {
+        "label": "SDK",
+        "hint": "透過官方 claude CLI（claude-sdk 帳戶）。CLI 無法處理的請求會轉到下一個帳戶。"
+      }
+    }
   },
   "newKey": {
     "backToCopy": "返回複製",

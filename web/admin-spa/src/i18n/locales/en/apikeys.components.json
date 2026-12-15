@@ -217,7 +217,18 @@
     "weeklyOpusHint": "Weekly cost limit for Claude models; applies only to Claude model requests. 0 or empty means unlimited",
     "weeklyOpusHintShort": "Weekly cost limit for Claude models; applies only to Claude model requests",
     "weeklyOpusLimitUsd": "Claude weekly cost limit (USD)",
-    "zeroUnlimited": "0 means unlimited"
+    "zeroUnlimited": "0 means unlimited",
+    "claudeMode": {
+      "label": "Claude mode",
+      "direct": {
+        "label": "Direct",
+        "hint": "Current behaviour: requests use the OAuth token of the Claude accounts."
+      },
+      "sdk": {
+        "label": "SDK",
+        "hint": "Goes through the official claude CLI (claude-sdk accounts). A request the CLI cannot serve goes to the next account."
+      }
+    }
   },
   "newKey": {
     "backToCopy": "Go back and copy",

@@ -137,5 +137,6 @@
   "WEBHOOK_SMTP_PORT_INVALID": "The SMTP port must be between 1 and 65535",
   "WEBHOOK_SMTP_TO_INVALID": "Invalid recipient email format: {email}",
   "WEBHOOK_SMTP_FROM_INVALID": "Invalid sender email format: {email}",
-  "WEBHOOK_PLATFORM_NOT_FOUND": "The webhook channel was not found"
+  "WEBHOOK_PLATFORM_NOT_FOUND": "The webhook channel was not found",
+  "CLAUDE_MODE_INVALID": "The Claude mode must be direct or sdk"
 }

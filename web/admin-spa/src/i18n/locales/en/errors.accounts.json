@@ -53,5 +53,10 @@
   "GROUP_PLATFORM_IMMUTABLE": "A group's platform cannot be changed",
   "GROUP_PLATFORM_MISMATCH": "The account's platform does not match the group's platform",
   "GROUP_HAS_ACCOUNTS": "The group still has accounts and cannot be deleted",
-  "GROUP_USED_BY_API_KEYS": "API keys still use this group, so it cannot be deleted"
+  "GROUP_USED_BY_API_KEYS": "API keys still use this group, so it cannot be deleted",
+  "CLAUDE_SDK_ACCOUNT_NOT_FOUND": "Claude SDK account not found",
+  "CLAUDE_SDK_CONTAINER_ERROR": "The claude-sdk container responded {status}",
+  "CLAUDE_SDK_UNREACHABLE": "claude-sdk container unreachable",
+  "CLAUDE_SDK_LOGIN_FAILED": "Claude SDK sign-in failed",
+  "CLAUDE_SDK_TIMEOUT": "claude-sdk container timed out"
 }

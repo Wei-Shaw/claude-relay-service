@@ -224,6 +224,8 @@ export const exchangeGrokCodeApi = (data) =>
 
 // CCR 账户
 export const getCcrAccountsApi = () => request({ url: '/admin/ccr-accounts', method: 'GET' })
+export const getClaudeSdkAccountsApi = () =>
+  request({ url: '/admin/claude-sdk-accounts', method: 'GET' })
 export const createCcrAccountApi = (data) =>
   request({ url: '/admin/ccr-accounts', method: 'POST', data })
 export const updateCcrAccountApi = (id, data) =>

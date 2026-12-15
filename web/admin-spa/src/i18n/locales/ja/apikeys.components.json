@@ -217,7 +217,18 @@
     "weeklyOpusHint": "Claude モデルの週間コスト上限です。Claude モデルへのリクエストにのみ適用されます。0 または空欄で無制限",
     "weeklyOpusHintShort": "Claude モデルの週間コスト上限です。Claude モデルへのリクエストにのみ適用されます",
     "weeklyOpusLimitUsd": "Claude モデルの週間コスト上限（USD）",
-    "zeroUnlimited": "0 で無制限"
+    "zeroUnlimited": "0 で無制限",
+    "claudeMode": {
+      "label": "Claude モード",
+      "direct": {
+        "label": "ダイレクト",
+        "hint": "現在の動作：リクエストは Claude アカウントの OAuth トークンを使用します。"
+      },
+      "sdk": {
+        "label": "SDK",
+        "hint": "公式の claude CLI（claude-sdk アカウント）を経由します。CLI で処理できないリクエストは次のアカウントに送られます。"
+      }
+    }
   },
   "newKey": {
     "backToCopy": "戻ってコピー",

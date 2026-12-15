@@ -405,5 +405,22 @@
     "noPauseHint": "Si cochée, les erreurs en amont (401/400/429/529…) sont seulement journalisées et transmises telles quelles ; le compte n'est ni désactivé ni limité automatiquement"
   },
   "verifying": "Vérification...",
-  "zeroUnlimited": "0 = illimité"
+  "zeroUnlimited": "0 = illimité",
+  "claudeSdk": {
+    "option": "Abonnement Claude",
+    "via": "CLI officiel",
+    "tokenNotice": "Le jeton de l'abonnement reste dans le conteneur claude-sdk : ce service n'en garde aucune copie.",
+    "groups": "Groupes",
+    "connection": "Connexion",
+    "readingState": "Lecture de l'état…",
+    "connected": "Connecté",
+    "connectedAs": "Connecté : {email}",
+    "notConnected": "Non connecté.",
+    "login": "Se connecter",
+    "loginHint": "Une page Claude s'est ouverte. Une fois connecté, collez ici le code qu'elle affiche.",
+    "reopen": "Rouvrir la page",
+    "codeLabel": "Code de connexion",
+    "logout": "Se déconnecter",
+    "finish": "Terminer"
+  }
 }

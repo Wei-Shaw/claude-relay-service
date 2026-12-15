@@ -534,6 +534,8 @@
             </p>
           </div>
 
+          <ClaudeModeField v-model="form.claudeMode" />
+
           <div
             class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-700 dark:bg-emerald-900/20"
           >
@@ -1040,6 +1042,7 @@ import { useApiKeysStore } from '@/stores/apiKeys'
 import * as httpApis from '@/utils/http_apis'
 import AccountSelector from '@/components/common/AccountSelector.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
+import ClaudeModeField from './ClaudeModeField.vue'
 
 const { t } = useI18n()
 
@@ -1184,6 +1187,7 @@ const form = reactive({
   weeklyResetDay: 1,
   weeklyResetHour: 0,
   permissions: [], // 数组格式，空数组表示全部服务
+  claudeMode: 'direct', // Claude 模式：direct | sdk
   claudeAccountId: '',
   geminiAccountId: '',
   openaiAccountId: '',
@@ -1405,6 +1409,7 @@ const updateApiKey = async () => {
       // 规则内容独立持久化，关闭开关时也要保留已保存的休眠规则。
       openaiResponsesPayloadRules: payloadRules,
       permissions: form.permissions,
+      claudeMode: form.claudeMode,
       tags: form.tags
     }
 
@@ -1777,6 +1782,7 @@ onMounted(async () => {
   } else {
     form.permissions = []
   }
+  form.claudeMode = props.apiKey.claudeMode || 'direct'
   // 处理 Claude 账号（区分 OAuth 和 Console）
   if (props.apiKey.claudeConsoleAccountId) {
     form.claudeAccountId = `console:${props.apiKey.claudeConsoleAccountId}`
