@@ -416,7 +416,20 @@ docker-compose.yml 已包含：
    - **并发限制**: 限制同时处理的请求数
    - **模型限制**: 限制可访问的模型列表
    - **客户端限制**: 限制只允许特定客户端使用（如ClaudeCode、Gemini-CLI等）
+   - **最大推理强度**: 见下文
 5. 保存，记下生成的Key
+
+**最大推理强度（Max effort）**：可为每个 Key 设置 `low`、`medium`、`high`、`xhigh` 或 `max`，默认「不限制」。转发前，请求中高于该级别的 `output_config.effort` 会被降到该级别（不支持 `xhigh` 的旧模型改为 `high`）。只有客户端发送了推理强度时才会限制；未发送的请求沿用模型默认值。对仍使用 `thinking.type: 'enabled'` 的模型，`thinking.budget_tokens` 也会被压到对应上限：
+
+| 最大推理强度 | `thinking.budget_tokens` 上限 |
+|------|------|
+| `low` | 2048 |
+| `medium` | 8192 |
+| `high` | 16384 |
+| `xhigh` | 32768 |
+| `max` | 不限制 |
+
+适合给成本敏感的使用者限制推理开销。未设置时请求体原样转发。
 
 ### 4. 开始使用 Claude Code 和 Gemini CLI
 

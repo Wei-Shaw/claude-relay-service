@@ -224,7 +224,52 @@ test('apikeys.components : change de langue sans rechargement', async ({ page })
       "'"
     )
   )
-  await expect(modal(page).locator('select').last()).toContainText('Jours')
+  await expect(modal(page).locator('select:not([data-field=max-effort])').last()).toContainText(
+    'Jours'
+  )
   await expect(modal(page).getByRole('button', { name: '30\u00a0jours' })).toBeVisible()
   expect(await page.evaluate(() => window.__noReload)).toBe(true)
+})
+
+test('apikeys.components : effort maximal envoyé à la création et à la modification', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1280, height: 3200 })
+  await open(page, LIST, 'en')
+  const sent = []
+  // Create (POST /admin/api-keys) and edit (PUT /admin/api-keys/:id)
+  await page.route(
+    (url) => url.pathname.startsWith('/admin/api-keys'),
+    (route) => {
+      const method = route.request().method()
+      const create =
+        method === 'POST' && new URL(route.request().url()).pathname === '/admin/api-keys'
+      if (!create && method !== 'PUT') return route.fallback()
+      sent.push([method, route.request().postDataJSON()])
+      return route.fulfill({ json: { success: true, data: CREATED } })
+    }
+  )
+  const field = () => modal(page).locator('[data-field=max-effort]')
+
+  // Create: no limit by default, then medium
+  await visibleButton(page, 'fa-plus').click()
+  await expect(field()).toHaveValue('')
+  await expect(modal(page)).toContainText('Max effort')
+  await field().selectOption('medium')
+  await modal(page).locator('input[type="text"]').first().fill('new-key')
+  await modal(page).locator('button[type="submit"]').click()
+  await expect(modal(page).locator('.font-mono')).toBeVisible()
+  expect(sent.at(-1)).toEqual(['POST', expect.objectContaining({ maxEffort: 'medium' })])
+  await closeX(page).click()
+  await modal(page).locator('button').last().click()
+
+  // Edit a key saved without the field: shown as no limit, then low
+  await rowAction(page, 'fa-edit', 0)
+  // The form is filled once the modal has loaded its lists
+  await expect(modal(page).locator('input[type="text"]').first()).not.toHaveValue('')
+  await expect(field()).toHaveValue('')
+  await field().selectOption('low')
+  await modal(page).locator('button[type="submit"]').click()
+  await expect.poll(() => sent.at(-1)?.[0]).toBe('PUT')
+  expect(sent.at(-1)[1].maxEffort).toBe('low')
 })

@@ -534,6 +534,8 @@
             </p>
           </div>
 
+          <MaxEffortField v-model="form.maxEffort" />
+
           <div
             class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-700 dark:bg-emerald-900/20"
           >
@@ -1040,6 +1042,7 @@ import { useApiKeysStore } from '@/stores/apiKeys'
 import * as httpApis from '@/utils/http_apis'
 import AccountSelector from '@/components/common/AccountSelector.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
+import MaxEffortField from './MaxEffortField.vue'
 
 const { t } = useI18n()
 
@@ -1184,6 +1187,7 @@ const form = reactive({
   weeklyResetDay: 1,
   weeklyResetHour: 0,
   permissions: [], // 数组格式，空数组表示全部服务
+  maxEffort: '', // 最大推理强度，空 = 不限制
   claudeAccountId: '',
   geminiAccountId: '',
   openaiAccountId: '',
@@ -1405,6 +1409,7 @@ const updateApiKey = async () => {
       // 规则内容独立持久化，关闭开关时也要保留已保存的休眠规则。
       openaiResponsesPayloadRules: payloadRules,
       permissions: form.permissions,
+      maxEffort: form.maxEffort,
       tags: form.tags
     }
 
@@ -1777,6 +1782,7 @@ onMounted(async () => {
   } else {
     form.permissions = []
   }
+  form.maxEffort = props.apiKey.maxEffort || ''
   // 处理 Claude 账号（区分 OAuth 和 Console）
   if (props.apiKey.claudeConsoleAccountId) {
     form.claudeAccountId = `console:${props.apiKey.claudeConsoleAccountId}`

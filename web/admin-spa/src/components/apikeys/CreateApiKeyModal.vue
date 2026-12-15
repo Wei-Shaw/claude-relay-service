@@ -705,6 +705,8 @@
             </p>
           </div>
 
+          <MaxEffortField v-model="form.maxEffort" />
+
           <div>
             <div class="mb-2 flex items-center justify-between">
               <label class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{
@@ -990,6 +992,7 @@ import { useApiKeysStore } from '@/stores/apiKeys'
 import * as httpApis from '@/utils/http_apis'
 import AccountSelector from '@/components/common/AccountSelector.vue'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
+import MaxEffortField from './MaxEffortField.vue'
 
 const { t, d } = useI18n()
 
@@ -1126,6 +1129,7 @@ const form = reactive({
   activationDays: 30, // 激活后有效天数
   activationUnit: 'days', // 激活时间单位：hours 或 days
   permissions: [], // 数组格式，空数组表示全部服务
+  maxEffort: '', // 最大推理强度，空 = 不限制
   claudeAccountId: '',
   geminiAccountId: '',
   openaiAccountId: '',
@@ -1587,6 +1591,7 @@ const createApiKey = async () => {
       activationDays: form.expirationMode === 'activation' ? form.activationDays : undefined,
       activationUnit: form.expirationMode === 'activation' ? form.activationUnit : undefined,
       permissions: form.permissions,
+      maxEffort: form.maxEffort,
       tags: form.tags.length > 0 ? form.tags : undefined,
       enableModelRestriction: form.enableModelRestriction,
       restrictedModels: form.restrictedModels,

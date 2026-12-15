@@ -278,8 +278,20 @@ Assign a key to each user:
 1. Click "API Keys" tab
 2. Click "Create New Key"
 3. Give the key a name, like "Zhang San's Key"
-4. Set usage limits (optional)
+4. Set usage limits (optional), including the max effort below
 5. Save, note down the generated key
+
+**Max effort**: each key can be limited to `low`, `medium`, `high`, `xhigh` or `max` (default: no limit). Before the request is relayed, an `output_config.effort` above that level is lowered to it (`high` instead of `xhigh` for older models that do not accept `xhigh`). Only a request that sends an effort is limited; one that sends none keeps the model default. For models that still use `thinking.type: 'enabled'`, `thinking.budget_tokens` is capped too:
+
+| Max effort | `thinking.budget_tokens` cap |
+|------|------|
+| `low` | 2048 |
+| `medium` | 8192 |
+| `high` | 16384 |
+| `xhigh` | 32768 |
+| `max` | no cap |
+
+Useful to bound reasoning cost for some users. Without a limit the request body is relayed unchanged.
 
 ### 4. Start Using Claude Code and Gemini CLI
 
