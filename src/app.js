@@ -37,9 +37,13 @@ const {
   securityMiddleware,
   errorHandler,
   globalRateLimit,
-  requestSizeLimit
+  requestSizeLimit,
+  publicBodyParser
 } = require('./middleware/auth')
 const { browserFallbackMiddleware } = require('./middleware/browserFallback')
+
+// 无需 API Key 即可访问的公共路由前缀
+const PUBLIC_ROUTE_PREFIXES = ['/apiStats', '/web', '/users']
 
 class Application {
   constructor() {
@@ -208,10 +212,9 @@ class Application {
         })
       )
 
-      // 🚦 全局速率限制（仅在生产环境启用）
-      if (process.env.NODE_ENV === 'production') {
-        this.app.use(globalRateLimit)
-      }
+      // 🚦 无需 API Key 的公共路由：IP 速率限制（PUBLIC_RATE_LIMIT_MAX 启用）
+      // 挂载路径匹配不区分大小写，与路由一致
+      this.app.use(PUBLIC_ROUTE_PREFIXES, globalRateLimit)
 
       // 📏 请求大小限制
       this.app.use(requestSizeLimit)
@@ -231,6 +234,8 @@ class Application {
       }
 
       // 🔧 基础中间件
+      // 公共路由只接受小请求体（已解析的请求体不会被后续解析器再次处理）
+      this.app.use(PUBLIC_ROUTE_PREFIXES, publicBodyParser())
       this.app.use(
         express.json({
           limit: '100mb',
