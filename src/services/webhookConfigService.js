@@ -1,6 +1,10 @@
 const redis = require('../models/redis')
 const logger = require('../utils/logger')
 const { v4: uuidv4 } = require('uuid')
+const { createEncryptor } = require('../utils/commonHelper')
+
+// 平台配置含 SMTP 密码、botToken、签名 secret 等，整体 AES 加密存储
+const encryptor = createEncryptor('webhook-config-salt')
 
 class WebhookConfigService {
   constructor() {
@@ -19,7 +23,8 @@ class WebhookConfigService {
         return this.getDefaultConfig()
       }
 
-      const storedConfig = JSON.parse(configStr)
+      // 旧版明文 JSON 解密失败时原样返回，兼容历史数据
+      const storedConfig = JSON.parse(encryptor.decrypt(configStr))
       const defaultConfig = this.getDefaultConfig()
 
       // 合并默认通知类型，确保新增类型有默认值
@@ -53,7 +58,7 @@ class WebhookConfigService {
       // 添加更新时间
       config.updatedAt = new Date().toISOString()
 
-      await redis.client.set(this.DEFAULT_CONFIG_KEY, JSON.stringify(config))
+      await redis.client.set(this.DEFAULT_CONFIG_KEY, encryptor.encrypt(JSON.stringify(config)))
       logger.info('✅ Webhook配置已保存')
 
       return config
