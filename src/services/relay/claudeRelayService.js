@@ -1206,9 +1206,6 @@ class ClaudeRelayService {
     // 验证并限制max_tokens参数
     this._validateAndLimitMaxTokens(processedBody)
 
-    // 移除cache_control中的ttl字段
-    this._stripTtlFromCacheControl(processedBody)
-
     // 判断是否是真实的 Claude Code 请求
     // 优先使用调用方传入的值（基于 UA + system prompt 综合判断），
     // 解决原逻辑中仅凭 system prompt 相似度判断导致的不一致问题
@@ -1233,6 +1230,11 @@ class ClaudeRelayService {
           .join('\n\n')
       }
 
+      // 记录原 system 最后一个 cache_control（含 ttl），迁移后挂到指令消息上，保留客户端的提示词缓存
+      const systemCacheControl = []
+        .concat(processedBody.system)
+        .findLast((item) => item?.cache_control)?.cache_control
+
       // 将 system 替换为 Claude Code 标准提示词
       processedBody.system = this.claudeCodeSystemPrompt
 
@@ -1244,7 +1246,8 @@ class ClaudeRelayService {
           content: [
             {
               type: 'text',
-              text: `[System Instructions - follow these strictly]\n${originalSystemText.trim()}`
+              text: `[System Instructions - follow these strictly]\n${originalSystemText.trim()}`,
+              ...(systemCacheControl && { cache_control: systemCacheControl })
             }
           ]
         }
@@ -1425,40 +1428,6 @@ class ClaudeRelayService {
     } catch (error) {
       logger.error('❌ Failed to validate max_tokens from pricing file:', error)
       // 如果文件读取失败，不进行校验，让请求继续处理
-    }
-  }
-
-  // 🧹 移除TTL字段
-  _stripTtlFromCacheControl(body) {
-    if (!body || typeof body !== 'object') {
-      return
-    }
-
-    const processContentArray = (contentArray) => {
-      if (!Array.isArray(contentArray)) {
-        return
-      }
-
-      contentArray.forEach((item) => {
-        if (item && typeof item === 'object' && item.cache_control) {
-          if (item.cache_control.ttl) {
-            delete item.cache_control.ttl
-            logger.debug('🧹 Removed ttl from cache_control')
-          }
-        }
-      })
-    }
-
-    if (Array.isArray(body.system)) {
-      processContentArray(body.system)
-    }
-
-    if (Array.isArray(body.messages)) {
-      body.messages.forEach((message) => {
-        if (message && Array.isArray(message.content)) {
-          processContentArray(message.content)
-        }
-      })
     }
   }
 
