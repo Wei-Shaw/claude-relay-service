@@ -1,0 +1,165 @@
+{
+  "accountDisabled": "您的帳戶已被停用",
+  "actions": {
+    "done": "完成"
+  },
+  "apiKeys": {
+    "created": "建立時間：{date}",
+    "deleteFailed": "刪除 API Key 失敗",
+    "deleteMessage": "確定要刪除「{name}」嗎？此操作無法復原。",
+    "deleted": "已刪除 API Key",
+    "deletedAt": "刪除時間：{date}",
+    "empty": "暫無 API Key",
+    "emptyHint": "建立您的第一個 API Key 以開始使用。",
+    "expires": "到期時間：{date}",
+    "lastUsed": "最後使用：{date}",
+    "limitReached": "您的 API Key 數量已達上限（{max}）。請先刪除現有的 API Key 再建立新的。",
+    "loadFailed": "API Key 載入失敗",
+    "loading": "正在載入 API Key...",
+    "neverUsed": "從未使用",
+    "noDescription": "無描述",
+    "subtitle": "管理用於存取 Claude Relay 服務的 API Key",
+    "title": "我的 API Key",
+    "view": "檢視 API Key"
+  },
+  "brand": "Claude Relay",
+  "copied": "已複製到剪貼簿",
+  "copyFailed": "複製失敗",
+  "createKey": {
+    "copied": "已將 API Key 複製到剪貼簿",
+    "copyNow": "{important}請立即複製您的 API Key，之後將無法再次檢視！",
+    "created": "API Key 建立成功！",
+    "descriptionPlaceholder": "描述（選填）",
+    "failed": "建立 API Key 失敗",
+    "important": "重要：",
+    "nameMissing": "請輸入 API Key 名稱",
+    "namePlaceholder": "輸入 API Key 名稱",
+    "nameRequired": "名稱 *",
+    "submit": "建立 API Key",
+    "success": "API Key 建立成功",
+    "title": "建立新的 API Key"
+  },
+  "dashboard": {
+    "accountInfo": "帳戶資訊",
+    "activeKeys": "活躍 API Key",
+    "deletedKeys": "已刪除的 API Key",
+    "displayName": "顯示名稱",
+    "email": "電子郵件",
+    "lastLogin": "最後登入",
+    "loggedOut": "已登出",
+    "logout": "登出",
+    "logoutFailed": "登出失敗",
+    "memberSince": "加入時間",
+    "profileFailed": "使用者資料載入失敗",
+    "role": "角色",
+    "subtitle": "歡迎使用您的 Claude Relay 儀表板",
+    "tabs": {
+      "apiKeys": "API Key",
+      "overview": "總覽",
+      "tutorial": "教學",
+      "usage": "使用統計"
+    },
+    "title": "儀表板總覽",
+    "welcome": "歡迎，{name}"
+  },
+  "fields": {
+    "description": "描述",
+    "requests": "請求數",
+    "totalCost": "總費用",
+    "totalRequests": "總請求數"
+  },
+  "management": {
+    "activeUsers": "活躍使用者",
+    "allRoles": "所有角色",
+    "allStatus": "所有狀態",
+    "changeRole": "修改角色",
+    "countOf": "（{shown} / {total}）",
+    "disable": {
+      "confirm": "停用",
+      "message": "確定要停用使用者「{name}」嗎？停用後該使用者將無法登入。",
+      "title": "停用使用者"
+    },
+    "disableKeys": {
+      "confirm": "停用 API Key",
+      "message": "確定要停用使用者「{name}」的全部 {count} 個 API Key 嗎？停用後該使用者將無法使用服務。",
+      "title": "停用所有 API Key"
+    },
+    "disabled": "已停用使用者",
+    "empty": "找不到使用者",
+    "enable": {
+      "confirm": "啟用",
+      "message": "確定要啟用使用者「{name}」嗎？",
+      "title": "啟用使用者"
+    },
+    "enabled": "已啟用使用者",
+    "failed": {
+      "disableKeys": "停用 API Key 失敗",
+      "toggleStatus": "變更使用者狀態失敗"
+    },
+    "keyCount": "{count} 個 API Key",
+    "keysDisabled": "已停用 {count} 個 API Key",
+    "lastLogin": "最後登入：{date}",
+    "loadFailed": "使用者載入失敗",
+    "loading": "正在載入使用者...",
+    "neverLoggedIn": "從未登入",
+    "noMatch": "沒有符合搜尋條件的使用者。",
+    "noUsers": "尚未建立任何使用者。",
+    "searchPlaceholder": "搜尋使用者...",
+    "subtitle": "管理使用者及其 API Key，並檢視使用統計",
+    "title": "使用者管理",
+    "totalCost": "總費用 {cost}",
+    "totalKeys": "API Key 總數",
+    "totalUsers": "使用者總數",
+    "users": "使用者",
+    "viewStats": "檢視使用統計"
+  },
+  "notAvailable": "無",
+  "requests": "{count} 次請求",
+  "roles": {
+    "admin": "管理員",
+    "user": "使用者"
+  },
+  "status": {
+    "deleted": "已刪除"
+  },
+  "usage": {
+    "byKey": "各 API Key 使用量",
+    "byModel": "各模型使用量",
+    "chart": "使用量圖表",
+    "chartHint": "每日使用趨勢將顯示於此",
+    "chartNote": "（可使用 Chart.js、D3.js 或類似函式庫整合圖表）",
+    "dailyTrend": "每日使用趨勢",
+    "empty": "暫無使用資料",
+    "emptyHint": "您尚未發出任何 API 請求。請建立 API Key 並開始使用服務，即可檢視使用統計。",
+    "loadFailed": "使用統計載入失敗",
+    "loading": "正在載入使用統計...",
+    "periods": {
+      "day": "過去 24 小時",
+      "month": "過去 30 天",
+      "quarter": "過去 90 天",
+      "week": "過去 7 天"
+    },
+    "status": {
+      "enabled": "啟用",
+      "disabled": "停用",
+      "deleted": "已刪除"
+    },
+    "subtitle": "檢視您的 API 使用統計與費用",
+    "title": "使用統計"
+  },
+  "viewKey": {
+    "created": "建立時間：",
+    "expires": "到期時間：",
+    "fullKeyHint": "完整的 API Key 僅在首次建立或重新產生時顯示",
+    "hide": "隱藏",
+    "inputTokens": "輸入 Token：",
+    "lastUsed": "最後使用：",
+    "notAvailable": "無法使用",
+    "outputTokens": "輸出 Token：",
+    "requests": "請求數：",
+    "show": "顯示",
+    "title": "API Key 詳情",
+    "totalCost": "總費用：",
+    "usage": "使用統計"
+  }
+}

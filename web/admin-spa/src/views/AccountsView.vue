@@ -4,10 +4,10 @@
       <div class="mb-4 flex flex-col gap-4 sm:mb-6">
         <div>
           <h3 class="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100 sm:mb-2 sm:text-xl">
-            账户管理
+            {{ t('accounts.view.title') }}
           </h3>
           <p class="text-sm text-gray-600 dark:text-gray-400 sm:text-base">
-            管理 Claude、Gemini、OpenAI 等账户与代理配置
+            {{ t('accounts.view.subtitle') }}
           </p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -23,7 +23,7 @@
                 :icon="accountsSortOrder === 'asc' ? 'fa-sort-amount-up' : 'fa-sort-amount-down'"
                 icon-color="text-indigo-500"
                 :options="sortOptions"
-                placeholder="选择排序"
+                :placeholder="t('accounts.view.filters.sort')"
                 @change="handleDropdownSort"
               />
             </div>
@@ -38,7 +38,7 @@
                 icon="fa-server"
                 icon-color="text-blue-500"
                 :options="platformOptions"
-                placeholder="选择平台"
+                :placeholder="t('accounts.view.filters.platform')"
                 @change="filterByPlatform"
               />
             </div>
@@ -53,7 +53,7 @@
                 icon="fa-layer-group"
                 icon-color="text-purple-500"
                 :options="groupOptions"
-                placeholder="选择分组"
+                :placeholder="t('accounts.view.filters.group')"
                 @change="filterByGroup"
               />
             </div>
@@ -68,7 +68,7 @@
                 icon="fa-check-circle"
                 icon-color="text-green-500"
                 :options="statusOptions"
-                placeholder="选择状态"
+                :placeholder="t('accounts.view.filters.status')"
               />
             </div>
 
@@ -81,7 +81,7 @@
                 <input
                   v-model="searchKeyword"
                   class="h-10 w-full rounded-lg border border-gray-200 bg-white px-3 pl-9 text-sm text-gray-700 placeholder-gray-400 shadow-sm transition-all duration-200 hover:border-gray-300 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:placeholder-gray-500 dark:hover:border-gray-500"
-                  placeholder="搜索账户名称..."
+                  :placeholder="t('accounts.view.filters.search')"
                   type="text"
                 />
                 <i class="fas fa-search absolute left-3 text-sm text-cyan-500" />
@@ -99,7 +99,11 @@
           <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
             <!-- 账户统计按钮 -->
             <div class="relative">
-              <el-tooltip content="查看账户统计汇总" effect="dark" placement="bottom">
+              <el-tooltip
+                :content="t('accounts.view.toolbar.statsTooltip')"
+                effect="dark"
+                placement="bottom"
+              >
                 <button
                   class="group relative flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-all duration-200 hover:border-gray-300 hover:shadow-md dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-500 sm:w-auto"
                   @click="showAccountStatsModal = true"
@@ -108,7 +112,7 @@
                     class="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-violet-500 to-purple-500 opacity-0 blur transition duration-300 group-hover:opacity-20"
                   ></div>
                   <i class="fas fa-chart-bar relative text-violet-500" />
-                  <span class="relative">统计</span>
+                  <span class="relative">{{ t('accounts.view.toolbar.stats') }}</span>
                 </button>
               </el-tooltip>
             </div>
@@ -116,7 +120,7 @@
             <!-- 刷新按钮 -->
             <div class="relative">
               <el-tooltip
-                content="刷新数据 (Ctrl/⌘+点击强制刷新所有缓存)"
+                :content="t('accounts.view.toolbar.refreshTooltip')"
                 effect="dark"
                 placement="bottom"
               >
@@ -136,7 +140,7 @@
                       accountsLoading ? 'fa-spinner fa-spin' : 'fa-sync-alt'
                     ]"
                   />
-                  <span class="relative">刷新</span>
+                  <span class="relative">{{ t('common.actions.refresh') }}</span>
                 </button>
               </el-tooltip>
             </div>
@@ -158,7 +162,7 @@
                       refreshingBalances ? 'fa-spinner fa-spin' : 'fa-wallet'
                     ]"
                   />
-                  <span class="relative">刷新余额</span>
+                  <span class="relative">{{ t('accounts.view.toolbar.refreshBalance') }}</span>
                 </button>
               </el-tooltip>
             </div>
@@ -169,12 +173,20 @@
               @click="toggleSelectionMode"
             >
               <i :class="showCheckboxes ? 'fas fa-times' : 'fas fa-check-square'"></i>
-              <span>{{ showCheckboxes ? '取消选择' : '选择' }}</span>
+              <span>{{
+                showCheckboxes
+                  ? t('accounts.view.toolbar.cancelSelect')
+                  : t('accounts.view.toolbar.select')
+              }}</span>
             </button>
 
             <!-- 分组管理按钮 -->
             <div class="relative">
-              <el-tooltip content="管理账户分组" effect="dark" placement="bottom">
+              <el-tooltip
+                :content="t('accounts.view.toolbar.groupsTooltip')"
+                effect="dark"
+                placement="bottom"
+              >
                 <button
                   class="group relative flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-all duration-200 hover:border-gray-300 hover:shadow-md dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-500 sm:w-auto"
                   @click="showGroupManagementModal = true"
@@ -183,7 +195,7 @@
                     class="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 blur transition duration-300 group-hover:opacity-20"
                   ></div>
                   <i class="fas fa-layer-group relative text-purple-500" />
-                  <span class="relative">分组</span>
+                  <span class="relative">{{ t('accounts.view.toolbar.groups') }}</span>
                 </button>
               </el-tooltip>
             </div>
@@ -198,7 +210,9 @@
                 class="absolute -inset-0.5 rounded-lg bg-gradient-to-r from-red-500 to-pink-500 opacity-0 blur transition duration-300 group-hover:opacity-20"
               ></div>
               <i class="fas fa-trash relative text-red-600 dark:text-red-400" />
-              <span class="relative">删除选中 ({{ selectedAccounts.length }})</span>
+              <span class="relative">{{
+                t('accounts.view.toolbar.deleteSelected', { count: selectedAccounts.length })
+              }}</span>
             </button>
 
             <!-- 添加账户按钮 -->
@@ -207,7 +221,7 @@
               @click.stop="openCreateAccountModal"
             >
               <i class="fas fa-plus"></i>
-              <span>添加账户</span>
+              <span>{{ t('accounts.view.toolbar.add') }}</span>
             </button>
           </div>
         </div>
@@ -215,7 +229,7 @@
 
       <div v-if="accountsLoading" class="py-12 text-center">
         <div class="loading-spinner mx-auto mb-4" />
-        <p class="text-gray-500 dark:text-gray-400">正在加载账户...</p>
+        <p class="text-gray-500 dark:text-gray-400">{{ t('accounts.view.loading') }}</p>
       </div>
 
       <div v-else-if="sortedAccounts.length === 0" class="py-12 text-center">
@@ -224,8 +238,10 @@
         >
           <i class="fas fa-user-circle text-xl text-gray-400" />
         </div>
-        <p class="text-lg text-gray-500 dark:text-gray-400">暂无账户</p>
-        <p class="mt-2 text-sm text-gray-400 dark:text-gray-500">点击上方按钮添加您的第一个账户</p>
+        <p class="text-lg text-gray-500 dark:text-gray-400">{{ t('accounts.view.empty') }}</p>
+        <p class="mt-2 text-sm text-gray-400 dark:text-gray-500">
+          {{ t('accounts.view.emptyHint') }}
+        </p>
       </div>
 
       <!-- 桌面端表格视图 -->
@@ -255,7 +271,7 @@
                   :class="shouldShowCheckboxes ? 'left-[50px]' : 'left-0'"
                   @click="sortAccounts('name')"
                 >
-                  名称
+                  {{ t('common.fields.name') }}
                   <i
                     v-if="accountsSortBy === 'name'"
                     :class="[
@@ -270,7 +286,7 @@
                   class="min-w-[220px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('platform')"
                 >
-                  平台/类型
+                  {{ t('accounts.view.columns.platform') }}
                   <i
                     v-if="accountsSortBy === 'platform'"
                     :class="[
@@ -285,7 +301,7 @@
                   class="w-[120px] min-w-[180px] max-w-[200px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('status')"
                 >
-                  状态
+                  {{ t('common.fields.status') }}
                   <i
                     v-if="accountsSortBy === 'status'"
                     :class="[
@@ -299,18 +315,18 @@
                 <th
                   class="min-w-[150px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
-                  今日使用
+                  {{ t('accounts.view.columns.todayUsage') }}
                 </th>
                 <th
                   class="min-w-[220px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
-                  余额/配额
+                  {{ t('accounts.view.columns.balance') }}
                 </th>
                 <th
                   class="min-w-[210px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
                   <div class="flex items-center gap-2">
-                    <span>会话窗口</span>
+                    <span>{{ t('accounts.view.columns.sessionWindow') }}</span>
                     <el-tooltip placement="top">
                       <template #content>
                         <div
@@ -318,137 +334,132 @@
                         >
                           <div class="space-y-2">
                             <div class="text-sm font-semibold text-white dark:text-gray-900">
-                              Claude 系列
+                              {{ t('accounts.view.sessionHelp.claudeTitle') }}
                             </div>
                             <div class="text-gray-200 dark:text-gray-600">
-                              会话窗口进度表示 5 小时窗口的时间推移，颜色提示当前调度状态。
+                              {{ t('accounts.view.sessionHelp.claudeDesc') }}
                             </div>
                             <div class="space-y-1 pt-1 text-gray-200 dark:text-gray-600">
                               <div class="flex items-center gap-2">
                                 <div
                                   class="h-2 w-16 rounded bg-gradient-to-r from-blue-500 to-indigo-600"
                                 ></div>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >正常：请求正常处理</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.normal')
+                                }}</span>
                               </div>
                               <div class="flex items-center gap-2">
                                 <div
                                   class="h-2 w-16 rounded bg-gradient-to-r from-yellow-500 to-orange-500"
                                 ></div>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >警告：接近限制</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.warning')
+                                }}</span>
                               </div>
                               <div class="flex items-center gap-2">
                                 <div
                                   class="h-2 w-16 rounded bg-gradient-to-r from-red-500 to-red-600"
                                 ></div>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >拒绝：达到速率限制</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.rejected')
+                                }}</span>
                               </div>
                             </div>
                           </div>
                           <div class="h-px bg-gray-200 dark:bg-gray-600/50"></div>
                           <div class="space-y-2">
                             <div class="text-sm font-semibold text-white dark:text-gray-900">
-                              OpenAI
+                              {{ PLATFORM_NAMES.openai }}
                             </div>
                             <div class="text-gray-200 dark:text-gray-600">
-                              进度条展示上游实际回传的额度窗口，标签按窗口长度自动生成，颜色含义与上方保持一致。
+                              {{ t('accounts.view.sessionHelp.openaiDesc') }}
                             </div>
                             <div class="space-y-1 text-gray-200 dark:text-gray-600">
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-clock mt-[2px] text-[10px] text-blue-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >5h 窗口：5小时使用量进度，到达重置时间后会自动归零。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.openai5h')
+                                }}</span>
                               </div>
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-history mt-[2px] text-[10px] text-emerald-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >周限窗口：7天使用量进度，重置时同样回到 0%。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.openaiWeekly')
+                                }}</span>
                               </div>
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-user-tag mt-[2px] text-[10px] text-amber-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >窗口数量随套餐而定：Pro 账号只有周限窗口，此时不会再显示 5h
-                                  进度条。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.openaiPlan')
+                                }}</span>
                               </div>
                               <div class="flex items-start gap-2">
                                 <i
                                   class="fas fa-info-circle mt-[2px] text-[10px] text-indigo-500"
                                 ></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >当"重置剩余"为 0 时，进度条与百分比会同步清零。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.openaiReset')
+                                }}</span>
                               </div>
                             </div>
                           </div>
                           <div class="h-px bg-gray-200 dark:bg-gray-600/50"></div>
                           <div class="space-y-2">
                             <div class="text-sm font-semibold text-white dark:text-gray-900">
-                              Grok
+                              {{ PLATFORM_NAMES.grok }}
                             </div>
                             <div class="text-gray-200 dark:text-gray-600">
-                              OAuth 订阅显示 xAI 配额窗口（tokens / requests）和套餐名（如 SuperGrok
-                              Heavy）。自定义中转没有官方会话额度，下面的 5h / 1d / 7d / 30d 是 CRS
-                              本地滚动用量。
+                              {{ t('accounts.view.sessionHelp.grokDesc') }}
                             </div>
                             <div class="space-y-1 text-gray-200 dark:text-gray-600">
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-clock mt-[2px] text-[10px] text-indigo-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >5h / 1d：按小时桶汇总，费用来自 model_pricing.json。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.grokHourly')
+                                }}</span>
                               </div>
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-history mt-[2px] text-[10px] text-emerald-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >7d / 30d：按天桶汇总，覆盖最近一周和一个月。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.grokDaily')
+                                }}</span>
                               </div>
                             </div>
                           </div>
                           <div class="h-px bg-gray-200 dark:bg-gray-600/50"></div>
                           <div class="space-y-2">
                             <div class="text-sm font-semibold text-white dark:text-gray-900">
-                              Claude OAuth 账户
+                              {{ t('accounts.view.sessionHelp.claudeOAuthTitle') }}
                             </div>
                             <div class="text-gray-200 dark:text-gray-600">
-                              展示上游实际回传的窗口使用率（utilization百分比），模型窗口有几个就显示几条，颜色含义同上。
+                              {{ t('accounts.view.sessionHelp.claudeOAuthDesc') }}
                             </div>
                             <div class="space-y-1 text-gray-200 dark:text-gray-600">
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-clock mt-[2px] text-[10px] text-indigo-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >5h 窗口：5小时滑动窗口的使用率。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.oauth5h')
+                                }}</span>
                               </div>
                               <div class="flex items-start gap-2">
                                 <i
                                   class="fas fa-calendar-alt mt-[2px] text-[10px] text-emerald-500"
                                 ></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >7d 窗口：7天总限额的使用率。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.oauth7d')
+                                }}</span>
                               </div>
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-gem mt-[2px] text-[10px] text-purple-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >模型窗口：上游按模型限定的 7 天专用限额（如
-                                  Fable），标签取自上游返回的模型名；上游只给了顶层 Sonnet
-                                  窗口时显示为 Sonnet，两者都没有则不显示。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.oauthModel')
+                                }}</span>
                               </div>
                               <div class="flex items-start gap-2">
                                 <i class="fas fa-sync-alt mt-[2px] text-[10px] text-blue-500"></i>
-                                <span class="font-medium text-white dark:text-gray-900"
-                                  >到达重置时间后自动归零。</span
-                                >
+                                <span class="font-medium text-white dark:text-gray-900">{{
+                                  t('accounts.view.sessionHelp.oauthReset')
+                                }}</span>
                               </div>
                             </div>
                           </div>
@@ -463,13 +474,13 @@
                 <th
                   class="min-w-[80px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
-                  最后使用
+                  {{ t('common.fields.lastUsed') }}
                 </th>
                 <th
                   class="min-w-[80px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('priority')"
                 >
-                  优先级
+                  {{ t('accounts.view.columns.priority') }}
                   <i
                     v-if="accountsSortBy === 'priority'"
                     :class="[
@@ -483,13 +494,13 @@
                 <th
                   class="min-w-[150px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
-                  代理
+                  {{ t('accounts.view.columns.proxy') }}
                 </th>
                 <th
                   class="min-w-[110px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('expiresAt')"
                 >
-                  到期时间
+                  {{ t('accounts.view.columns.expiresAt') }}
                   <i
                     v-if="accountsSortBy === 'expiresAt'"
                     :class="[
@@ -504,7 +515,7 @@
                   class="operations-column sticky right-0 z-20 px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                   :class="needsHorizontalScroll ? 'min-w-[170px]' : 'min-w-[200px]'"
                 >
-                  操作
+                  {{ t('common.fields.actions') }}
                 </th>
               </tr>
             </thead>
@@ -538,7 +549,7 @@
                       <div class="flex items-center gap-2">
                         <div
                           class="cursor-pointer truncate text-sm font-semibold text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-                          title="点击复制"
+                          :title="t('common.actions.clickToCopy')"
                           @click.stop="copyText(account.name)"
                         >
                           {{ account.name }}
@@ -547,19 +558,21 @@
                           v-if="account.accountType === 'dedicated'"
                           class="inline-flex items-center rounded-full bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-800"
                         >
-                          <i class="fas fa-lock mr-1" />专属
+                          <i class="fas fa-lock mr-1" />{{ t('accounts.view.badges.dedicated') }}
                         </span>
                         <span
                           v-else-if="account.accountType === 'group'"
                           class="inline-flex items-center rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-800"
                         >
-                          <i class="fas fa-layer-group mr-1" />分组调度
+                          <i class="fas fa-layer-group mr-1" />{{
+                            t('accounts.view.badges.groupScheduling')
+                          }}
                         </span>
                         <span
                           v-else
                           class="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800"
                         >
-                          <i class="fas fa-share-alt mr-1" />共享
+                          <i class="fas fa-share-alt mr-1" />{{ t('accounts.view.badges.shared') }}
                         </span>
                       </div>
                       <!-- 显示所有分组 - 换行显示 -->
@@ -571,7 +584,7 @@
                           v-for="group in account.groupInfos"
                           :key="group.id"
                           class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-400"
-                          :title="`所属分组: ${group.name}`"
+                          :title="t('accounts.view.badges.groupTitle', { name: group.name })"
                         >
                           <i class="fas fa-folder mr-1" />{{ group.name }}
                         </span>
@@ -593,36 +606,61 @@
                       class="flex items-center gap-1.5 rounded-lg border border-yellow-200 bg-gradient-to-r from-yellow-100 to-amber-100 px-2.5 py-1"
                     >
                       <i class="fas fa-robot text-xs text-yellow-700" />
-                      <span class="text-xs font-semibold text-yellow-800">Gemini</span>
+                      <span class="text-xs font-semibold text-yellow-800">{{
+                        PLATFORM_NAMES.gemini
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-yellow-300" />
                       <span class="text-xs font-medium text-yellow-700">
                         {{ getGeminiAuthType() }}
                       </span>
                     </div>
                     <div
+                      v-else-if="account.platform === 'claude-sdk'"
+                      class="flex items-center gap-1.5 rounded-lg border border-amber-200 bg-gradient-to-r from-amber-100 to-orange-100 px-2.5 py-1 dark:border-amber-700 dark:from-amber-900/20 dark:to-orange-900/20"
+                    >
+                      <i class="fas fa-shield-alt text-xs text-amber-700 dark:text-amber-400" />
+                      <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">{{
+                        PLATFORM_NAMES.claudeSdk
+                      }}</span>
+                      <span class="mx-1 h-4 w-px bg-amber-300 dark:bg-amber-600" />
+                      <span class="text-xs font-medium text-amber-700 dark:text-amber-300">{{
+                        t('accounts.form.claudeSdk.via')
+                      }}</span>
+                    </div>
+                    <div
                       v-else-if="account.platform === 'claude-console'"
                       class="flex items-center gap-1.5 rounded-lg border border-purple-200 bg-gradient-to-r from-purple-100 to-pink-100 px-2.5 py-1"
                     >
                       <i class="fas fa-terminal text-xs text-purple-700" />
-                      <span class="text-xs font-semibold text-purple-800">Console</span>
+                      <span class="text-xs font-semibold text-purple-800">{{
+                        PLATFORM_NAMES.console
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-purple-300" />
-                      <span class="text-xs font-medium text-purple-700">API Key</span>
+                      <span class="text-xs font-medium text-purple-700">{{
+                        t('common.fields.apiKey')
+                      }}</span>
                     </div>
                     <div
                       v-else-if="account.platform === 'bedrock'"
                       class="flex items-center gap-1.5 rounded-lg border border-orange-200 bg-gradient-to-r from-orange-100 to-red-100 px-2.5 py-1"
                     >
                       <i class="fab fa-aws text-xs text-orange-700" />
-                      <span class="text-xs font-semibold text-orange-800">Bedrock</span>
+                      <span class="text-xs font-semibold text-orange-800">{{
+                        PLATFORM_NAMES.bedrock
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-orange-300" />
-                      <span class="text-xs font-medium text-orange-700">AWS</span>
+                      <span class="text-xs font-medium text-orange-700">{{
+                        PLATFORM_NAMES.aws
+                      }}</span>
                     </div>
                     <div
                       v-else-if="account.platform === 'openai'"
                       class="flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-100 bg-gradient-to-r from-gray-100 to-gray-100 px-2.5 py-1"
                     >
                       <div class="fa-openai" />
-                      <span class="text-xs font-semibold text-gray-950">OpenAi</span>
+                      <span class="text-xs font-semibold text-gray-950">{{
+                        PLATFORM_NAMES.openaiBadge
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-gray-400" />
                       <span class="text-xs font-medium text-gray-950">{{
                         getOpenAIAuthType()
@@ -633,26 +671,26 @@
                       class="flex items-center gap-1.5 rounded-lg border border-blue-200 bg-gradient-to-r from-blue-100 to-cyan-100 px-2.5 py-1 dark:border-blue-700 dark:from-blue-900/20 dark:to-cyan-900/20"
                     >
                       <i class="fab fa-microsoft text-xs text-blue-700 dark:text-blue-400" />
-                      <span class="text-xs font-semibold text-blue-800 dark:text-blue-300"
-                        >Azure OpenAI</span
-                      >
+                      <span class="text-xs font-semibold text-blue-800 dark:text-blue-300">{{
+                        PLATFORM_NAMES.azure
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-blue-300 dark:bg-blue-600" />
-                      <span class="text-xs font-medium text-blue-700 dark:text-blue-400"
-                        >API Key</span
-                      >
+                      <span class="text-xs font-medium text-blue-700 dark:text-blue-400">{{
+                        t('common.fields.apiKey')
+                      }}</span>
                     </div>
                     <div
                       v-else-if="account.platform === 'openai-responses'"
                       class="flex items-center gap-1.5 rounded-lg border border-teal-200 bg-gradient-to-r from-teal-100 to-green-100 px-2.5 py-1 dark:border-teal-700 dark:from-teal-900/20 dark:to-green-900/20"
                     >
                       <i class="fas fa-server text-xs text-teal-700 dark:text-teal-400" />
-                      <span class="text-xs font-semibold text-teal-800 dark:text-teal-300"
-                        >OpenAI-Api</span
-                      >
+                      <span class="text-xs font-semibold text-teal-800 dark:text-teal-300">{{
+                        PLATFORM_NAMES.openaiResponses
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-teal-300 dark:bg-teal-600" />
-                      <span class="text-xs font-medium text-teal-700 dark:text-teal-400"
-                        >API Key</span
-                      >
+                      <span class="text-xs font-medium text-teal-700 dark:text-teal-400">{{
+                        t('common.fields.apiKey')
+                      }}</span>
                     </div>
                     <div
                       v-else-if="
@@ -674,30 +712,30 @@
                       class="flex items-center gap-1.5 rounded-lg border border-teal-200 bg-gradient-to-r from-teal-100 to-emerald-100 px-2.5 py-1 dark:border-teal-700 dark:from-teal-900/20 dark:to-emerald-900/20"
                     >
                       <i class="fas fa-code-branch text-xs text-teal-700 dark:text-teal-400" />
-                      <span class="text-xs font-semibold text-teal-800 dark:text-teal-300"
-                        >CCR</span
-                      >
+                      <span class="text-xs font-semibold text-teal-800 dark:text-teal-300">{{
+                        PLATFORM_NAMES.ccr
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-teal-300 dark:bg-teal-600" />
-                      <span class="text-xs font-medium text-teal-700 dark:text-teal-300"
-                        >Relay</span
-                      >
+                      <span class="text-xs font-medium text-teal-700 dark:text-teal-300">{{
+                        PLATFORM_NAMES.relay
+                      }}</span>
                     </div>
                     <div
                       v-else-if="account.platform === 'grok'"
                       class="flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-gradient-to-r from-zinc-100 to-neutral-100 px-2.5 py-1 dark:border-zinc-700 dark:from-zinc-900/30 dark:to-neutral-900/30"
                     >
                       <i class="fas fa-bolt text-xs text-zinc-800 dark:text-zinc-300" />
-                      <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200"
-                        >Grok</span
-                      >
+                      <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">{{
+                        PLATFORM_NAMES.grok
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-zinc-300 dark:bg-zinc-600" />
                       <span class="text-xs font-medium text-zinc-700 dark:text-zinc-300">
                         {{
                           account.authType === 'api_key'
                             ? account.customUpstream
-                              ? '自定义中转'
-                              : '官方 API'
-                            : 'OAuth'
+                              ? t('accounts.view.badges.customRelay')
+                              : t('accounts.view.badges.officialApi')
+                            : PLATFORM_NAMES.oauth
                         }}
                       </span>
                     </div>
@@ -706,19 +744,21 @@
                       class="flex items-center gap-1.5 rounded-lg border border-cyan-200 bg-gradient-to-r from-cyan-100 to-sky-100 px-2.5 py-1 dark:border-cyan-700 dark:from-cyan-900/20 dark:to-sky-900/20"
                     >
                       <i class="fas fa-robot text-xs text-cyan-700 dark:text-cyan-400" />
-                      <span class="text-xs font-semibold text-cyan-800 dark:text-cyan-300"
-                        >Droid</span
-                      >
+                      <span class="text-xs font-semibold text-cyan-800 dark:text-cyan-300">{{
+                        PLATFORM_NAMES.droid
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-cyan-300 dark:bg-cyan-600" />
                       <span class="text-xs font-medium text-cyan-700 dark:text-cyan-300">
-                        {{ getDroidAuthType(account) }}
+                        {{ formatAuthType(getDroidAuthType(account)) }}
                       </span>
                       <span
                         v-if="isDroidApiKeyMode(account)"
                         :class="getDroidApiKeyBadgeClasses(account)"
                       >
                         <i class="fas fa-key text-[9px]" />
-                        <span>x{{ getDroidApiKeyCount(account) }}</span>
+                        <span>{{
+                          t('accounts.view.keyCount', { count: getDroidApiKeyCount(account) })
+                        }}</span>
                       </span>
                     </div>
                     <div
@@ -726,20 +766,22 @@
                       class="flex items-center gap-1.5 rounded-lg border border-amber-200 bg-gradient-to-r from-amber-100 to-yellow-100 px-2.5 py-1 dark:border-amber-700 dark:from-amber-900/20 dark:to-yellow-900/20"
                     >
                       <i class="fas fa-robot text-xs text-amber-700 dark:text-amber-400" />
-                      <span class="text-xs font-semibold text-amber-800 dark:text-amber-300"
-                        >Gemini-API</span
-                      >
+                      <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">{{
+                        PLATFORM_NAMES.geminiApi
+                      }}</span>
                       <span class="mx-1 h-4 w-px bg-amber-300 dark:bg-amber-600" />
-                      <span class="text-xs font-medium text-amber-700 dark:text-amber-400"
-                        >API Key</span
-                      >
+                      <span class="text-xs font-medium text-amber-700 dark:text-amber-400">{{
+                        t('common.fields.apiKey')
+                      }}</span>
                     </div>
                     <div
                       v-else
                       class="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gradient-to-r from-gray-100 to-gray-200 px-2.5 py-1"
                     >
                       <i class="fas fa-question text-xs text-gray-700" />
-                      <span class="text-xs font-semibold text-gray-800">未知</span>
+                      <span class="text-xs font-semibold text-gray-800">{{
+                        t('common.status.unknown')
+                      }}</span>
                     </div>
                   </div>
                 </td>
@@ -775,14 +817,14 @@
                       />
                       {{
                         account.status === 'blocked'
-                          ? '已封锁'
+                          ? t('accounts.view.status.blocked')
                           : account.status === 'unauthorized'
-                            ? '异常'
+                            ? t('common.accountStatus.error')
                             : account.status === 'temp_error'
-                              ? '临时异常'
+                              ? t('accounts.view.status.tempError')
                               : account.isActive
-                                ? '正常'
-                                : '异常'
+                                ? t('common.status.normal')
+                                : t('common.accountStatus.error')
                       }}
                     </span>
                     <span
@@ -793,7 +835,7 @@
                       class="inline-flex items-center rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800"
                     >
                       <i class="fas fa-exclamation-triangle mr-1" />
-                      限流中
+                      {{ t('common.accountStatus.rateLimited') }}
                       <span
                         v-if="
                           account.rateLimitStatus &&
@@ -808,7 +850,7 @@
                       class="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
                     >
                       <i class="fas fa-clock mr-1" />
-                      临时暂停
+                      {{ t('accounts.view.status.tempPaused') }}
                       <span v-if="getTempUnavailableRemainingSeconds(account.tempUnavailable) > 0">
                         ({{
                           formatTempUnavailableTime(
@@ -837,7 +879,7 @@
                       class="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700"
                     >
                       <i class="fas fa-pause-circle mr-1" />
-                      不可调度
+                      {{ t('accounts.view.status.unschedulable') }}
                       <el-tooltip
                         v-if="getSchedulableReason(account)"
                         :content="getSchedulableReason(account)"
@@ -853,7 +895,7 @@
                       class="inline-flex items-center rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-800 dark:bg-purple-500/20 dark:text-purple-300"
                     >
                       <i class="fas fa-hourglass-half mr-1" />
-                      {{ family.label }}限流
+                      {{ t('accounts.view.status.modelRateLimited', { model: family.label }) }}
                       <span v-if="family.minutesRemaining > 0">
                         ({{ formatRateLimitTime(family.minutesRemaining) }})
                       </span>
@@ -868,15 +910,23 @@
                     <span
                       v-if="isAccountRoutingBlocked(account)"
                       class="mt-1 block max-w-xl truncate text-xs font-medium text-red-600 dark:text-red-300"
-                      :title="`不可路由：${getRoutingBlockReasonSummary(account)}`"
+                      :title="
+                        t('accounts.view.status.notRoutable', {
+                          reasons: getRoutingBlockReasonSummary(account)
+                        })
+                      "
                     >
-                      不可路由：{{ getRoutingBlockReasonSummary(account) }}
+                      {{
+                        t('accounts.view.status.notRoutable', {
+                          reasons: getRoutingBlockReasonSummary(account)
+                        })
+                      }}
                     </span>
                     <span
                       v-if="account.accountType === 'dedicated'"
                       class="text-xs text-gray-500 dark:text-gray-400"
                     >
-                      绑定: {{ account.boundApiKeysCount || 0 }} 个API Key
+                      {{ t('accounts.view.status.boundKeys', account.boundApiKeysCount || 0) }}
                     </span>
                   </div>
                 </td>
@@ -884,9 +934,9 @@
                   <div v-if="account.usage && account.usage.daily" class="space-y-1">
                     <div class="flex items-center gap-2">
                       <div class="h-2 w-2 rounded-full bg-blue-500" />
-                      <span class="text-sm font-medium text-gray-900 dark:text-gray-100"
-                        >{{ account.usage.daily.requests || 0 }} 次</span
-                      >
+                      <span class="text-sm font-medium text-gray-900 dark:text-gray-100">{{
+                        t('accounts.view.usage.requests', account.usage.daily.requests || 0)
+                      }}</span>
                     </div>
                     <div class="flex items-center gap-2">
                       <div class="h-2 w-2 rounded-full bg-purple-500" />
@@ -904,10 +954,14 @@
                       v-if="account.usage.averages && account.usage.averages.rpm > 0"
                       class="text-xs text-gray-500 dark:text-gray-400"
                     >
-                      平均 {{ account.usage.averages.rpm.toFixed(2) }} RPM
+                      {{
+                        t('accounts.view.usage.averageRpm', {
+                          rpm: account.usage.averages.rpm.toFixed(2)
+                        })
+                      }}
                     </div>
                   </div>
-                  <div v-else class="text-xs text-gray-400">暂无数据</div>
+                  <div v-else class="text-xs text-gray-400">{{ t('common.noData') }}</div>
                 </td>
                 <td class="whitespace-nowrap px-3 py-4">
                   <BalanceDisplay
@@ -930,7 +984,7 @@
                       class="text-blue-500 hover:underline dark:text-blue-300"
                       @click="openBalanceScriptModal(account)"
                     >
-                      配置余额脚本
+                      {{ t('accounts.view.usage.configureScript') }}
                     </button>
                   </div>
                 </td>
@@ -944,7 +998,7 @@
                           <span
                             class="inline-flex min-w-[32px] justify-center rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-medium text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300"
                           >
-                            5h
+                            {{ WINDOW_LABELS.fiveHour }}
                           </span>
                           <div class="flex-1">
                             <div class="flex items-center gap-2">
@@ -968,7 +1022,11 @@
                           </div>
                         </div>
                         <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                          重置剩余 {{ formatClaudeRemaining(account.claudeUsage.fiveHour) }}
+                          {{
+                            t('accounts.view.usage.resetIn', {
+                              time: formatClaudeRemaining(account.claudeUsage.fiveHour)
+                            })
+                          }}
                         </div>
                       </div>
                       <!-- 7天窗口 -->
@@ -977,7 +1035,7 @@
                           <span
                             class="inline-flex min-w-[32px] justify-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300"
                           >
-                            7d
+                            {{ WINDOW_LABELS.sevenDay }}
                           </span>
                           <div class="flex-1">
                             <div class="flex items-center gap-2">
@@ -1001,7 +1059,11 @@
                           </div>
                         </div>
                         <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                          重置剩余 {{ formatClaudeRemaining(account.claudeUsage.sevenDay) }}
+                          {{
+                            t('accounts.view.usage.resetIn', {
+                              time: formatClaudeRemaining(account.claudeUsage.sevenDay)
+                            })
+                          }}
                         </div>
                       </div>
                       <!-- 按模型限定的周窗口（上游 limits[] 中的 weekly_scoped，如 Fable） -->
@@ -1036,7 +1098,11 @@
                           </div>
                         </div>
                         <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                          重置剩余 {{ formatClaudeRemaining(scoped) }}
+                          {{
+                            t('accounts.view.usage.resetIn', {
+                              time: formatClaudeRemaining(scoped)
+                            })
+                          }}
                         </div>
                       </div>
                       <!-- 顶层具名窗口（seven_day_sonnet）。对 Max 账号它一直是 null，
@@ -1074,7 +1140,11 @@
                           </div>
                         </div>
                         <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                          重置剩余 {{ formatClaudeRemaining(account.claudeUsage.sevenDayOpus) }}
+                          {{
+                            t('accounts.view.usage.resetIn', {
+                              time: formatClaudeRemaining(account.claudeUsage.sevenDayOpus)
+                            })
+                          }}
                         </div>
                       </div>
                     </div>
@@ -1141,18 +1211,26 @@
                           v-if="account.sessionWindow.remainingTime > 0"
                           class="font-medium text-indigo-600 dark:text-indigo-400"
                         >
-                          剩余 {{ formatRemainingTime(account.sessionWindow.remainingTime) }}
+                          {{
+                            t('accounts.view.usage.remaining', {
+                              value: formatRemainingTime(account.sessionWindow.remainingTime)
+                            })
+                          }}
                         </div>
                       </div>
                     </div>
-                    <div v-else class="text-xs text-gray-400">暂无统计</div>
+                    <div v-else class="text-xs text-gray-400">
+                      {{ t('accounts.view.usage.noStats') }}
+                    </div>
                   </div>
                   <!-- Claude Console: 显示每日额度和并发状态 -->
                   <div v-else-if="account.platform === 'claude-console'" class="space-y-3">
                     <div>
                       <template v-if="Number(account.dailyQuota) > 0">
                         <div class="flex items-center justify-between text-xs">
-                          <span class="text-gray-600 dark:text-gray-300">额度进度</span>
+                          <span class="text-gray-600 dark:text-gray-300">{{
+                            t('accounts.view.usage.quotaProgress')
+                          }}</span>
                           <span class="font-medium text-gray-700 dark:text-gray-200">
                             {{ getQuotaUsagePercent(account).toFixed(1) }}%
                           </span>
@@ -1176,10 +1254,16 @@
                           </span>
                         </div>
                         <div class="text-xs text-gray-600 dark:text-gray-400">
-                          剩余 ${{ formatRemainingQuota(account) }}
-                          <span class="ml-2 text-gray-400"
-                            >重置 {{ account.quotaResetTime || '00:00' }}</span
-                          >
+                          {{
+                            t('accounts.view.usage.remaining', {
+                              value: '$' + formatRemainingQuota(account)
+                            })
+                          }}
+                          <span class="ml-2 text-gray-400">{{
+                            t('accounts.view.usage.resetAt', {
+                              time: account.quotaResetTime || '00:00'
+                            })
+                          }}</span>
                         </div>
                       </template>
                       <template v-else>
@@ -1191,7 +1275,9 @@
 
                     <div class="space-y-1">
                       <div class="flex items-center justify-between text-xs">
-                        <span class="text-gray-600 dark:text-gray-300">并发状态</span>
+                        <span class="text-gray-600 dark:text-gray-300">{{
+                          t('accounts.view.usage.concurrency')
+                        }}</span>
                         <span
                           v-if="Number(account.maxConcurrentTasks || 0) > 0"
                           class="font-medium text-gray-700 dark:text-gray-200"
@@ -1228,7 +1314,9 @@
                         v-else
                         class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500 dark:bg-gray-700 dark:text-gray-300"
                       >
-                        <i class="fas fa-infinity mr-1" />并发无限制
+                        <i class="fas fa-infinity mr-1" />{{
+                          t('accounts.view.usage.unlimitedConcurrency')
+                        }}
                       </div>
                     </div>
                   </div>
@@ -1266,7 +1354,11 @@
                           </div>
                         </div>
                         <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                          重置剩余 {{ formatCodexRemaining(account.codexUsage.primary) }}
+                          {{
+                            t('accounts.view.usage.resetIn', {
+                              time: formatCodexRemaining(account.codexUsage.primary)
+                            })
+                          }}
                         </div>
                       </div>
                       <div
@@ -1301,12 +1393,16 @@
                           </div>
                         </div>
                         <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                          重置剩余 {{ formatCodexRemaining(account.codexUsage.secondary) }}
+                          {{
+                            t('accounts.view.usage.resetIn', {
+                              time: formatCodexRemaining(account.codexUsage.secondary)
+                            })
+                          }}
                         </div>
                       </div>
                     </div>
                     <div v-else class="text-sm text-gray-400">
-                      <span class="text-xs">N/A</span>
+                      <span class="text-xs">{{ NOT_AVAILABLE }}</span>
                     </div>
                   </div>
                   <div v-else-if="account.platform === 'grok'" class="space-y-1.5">
@@ -1319,7 +1415,7 @@
                         <span
                           v-if="!account.grokUsage.headersObserved"
                           class="ml-1 font-normal text-gray-400"
-                          >（配额需一次成功请求后显示）</span
+                          >{{ t('accounts.view.usage.grokQuotaPending') }}</span
                         >
                       </div>
                       <div
@@ -1356,10 +1452,16 @@
                           <span v-if="window.used !== null && window.limit">
                             {{ formatNumber(window.used) }} / {{ formatNumber(window.limit) }}
                           </span>
-                          <span v-if="window.remainingSeconds !== null" class="ml-1">
-                            重置剩余 {{ formatClaudeRemaining(window) }}
-                          </span>
-                          <span v-if="window.used === null && !window.limit">等待上游配额头</span>
+                          <!-- The leading space was part of the text before translation -->
+                          <span v-if="window.remainingSeconds !== null" class="ml-1">{{
+                            ' ' +
+                            t('accounts.view.usage.resetIn', {
+                              time: formatClaudeRemaining(window)
+                            })
+                          }}</span>
+                          <span v-if="window.used === null && !window.limit">{{
+                            t('accounts.view.usage.waitingHeaders')
+                          }}</span>
                         </div>
                       </div>
                     </div>
@@ -1396,7 +1498,7 @@
                     </div>
                   </div>
                   <div v-else class="text-sm text-gray-400">
-                    <span class="text-xs">N/A</span>
+                    <span class="text-xs">{{ NOT_AVAILABLE }}</span>
                   </div>
                 </td>
                 <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600 dark:text-gray-300">
@@ -1430,7 +1532,7 @@
                     </span>
                   </div>
                   <div v-else class="text-sm text-gray-400">
-                    <span class="text-xs">N/A</span>
+                    <span class="text-xs">{{ NOT_AVAILABLE }}</span>
                   </div>
                 </td>
                 <td class="px-3 py-4 text-sm text-gray-600">
@@ -1441,7 +1543,7 @@
                   >
                     {{ formatProxyDisplay(account.proxy) }}
                   </div>
-                  <div v-else class="text-gray-400">无代理</div>
+                  <div v-else class="text-gray-400">{{ t('accounts.view.noProxy') }}</div>
                 </td>
                 <td class="whitespace-nowrap px-3 py-4">
                   <div class="flex flex-col gap-1">
@@ -1454,7 +1556,7 @@
                         @click.stop="startEditAccountExpiry(account)"
                       >
                         <i class="fas fa-exclamation-circle mr-1 text-xs" />
-                        已过期
+                        {{ t('accounts.view.expired') }}
                       </span>
                       <span
                         v-else-if="isExpiringSoon(account.expiresAt)"
@@ -1482,7 +1584,7 @@
                       @click.stop="startEditAccountExpiry(account)"
                     >
                       <i class="fas fa-infinity mr-1 text-xs" />
-                      永不过期
+                      {{ t('common.states.neverExpires') }}
                     </span>
                   </div>
                 </td>
@@ -1500,11 +1602,15 @@
                           : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
                       ]"
                       :disabled="account.isResetting"
-                      :title="account.isResetting ? '重置中...' : '重置所有异常状态'"
+                      :title="
+                        account.isResetting
+                          ? t('accounts.view.actions.resetting')
+                          : t('accounts.view.actions.resetTitle')
+                      "
                       @click="resetAccountStatus(account)"
                     >
                       <i :class="['fas fa-redo', account.isResetting ? 'animate-spin' : '']" />
-                      <span class="ml-1">重置状态</span>
+                      <span class="ml-1">{{ t('accounts.view.actions.resetStatus') }}</span>
                     </button>
                     <button
                       :class="[
@@ -1516,62 +1622,70 @@
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       ]"
                       :disabled="account.isTogglingSchedulable"
-                      :title="account.schedulable ? '点击禁用调度' : '点击启用调度'"
+                      :title="
+                        account.schedulable
+                          ? t('accounts.view.actions.disableScheduling')
+                          : t('accounts.view.actions.enableScheduling')
+                      "
                       @click="toggleSchedulable(account)"
                     >
                       <i :class="['fas', account.schedulable ? 'fa-toggle-on' : 'fa-toggle-off']" />
-                      <span class="ml-1">{{ account.schedulable ? '调度' : '停用' }}</span>
+                      <span class="ml-1">{{
+                        account.schedulable
+                          ? t('accounts.view.actions.scheduling')
+                          : t('accounts.view.actions.stopped')
+                      }}</span>
                     </button>
                     <button
                       v-if="canViewUsage(account)"
                       class="rounded bg-indigo-100 px-2.5 py-1 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-200"
-                      title="查看使用详情"
+                      :title="t('accounts.view.actions.detailsTitle')"
                       @click="openAccountUsageModal(account)"
                     >
                       <i class="fas fa-chart-line" />
-                      <span class="ml-1">详情</span>
+                      <span class="ml-1">{{ t('common.actions.details') }}</span>
                     </button>
                     <button
                       class="rounded bg-red-100 px-2.5 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-200 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-800/50"
-                      title="查看错误历史"
+                      :title="t('accounts.view.actions.errorsTitle')"
                       @click="openErrorHistory(account)"
                     >
                       <i class="fas fa-exclamation-triangle" />
-                      <span class="ml-1">错误</span>
+                      <span class="ml-1">{{ t('accounts.view.actions.errors') }}</span>
                     </button>
                     <button
                       v-if="canTestAccount(account)"
                       class="rounded bg-cyan-100 px-2.5 py-1 text-xs font-medium text-cyan-700 transition-colors hover:bg-cyan-200 dark:bg-cyan-900/40 dark:text-cyan-300 dark:hover:bg-cyan-800/50"
-                      title="测试账户连通性"
+                      :title="t('accounts.view.actions.testTitle')"
                       @click="openAccountTestModal(account)"
                     >
                       <i class="fas fa-vial" />
-                      <span class="ml-1">测试</span>
+                      <span class="ml-1">{{ t('accounts.view.actions.test') }}</span>
                     </button>
                     <button
                       v-if="canTestAccount(account)"
                       class="rounded bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-200 dark:bg-amber-900/40 dark:text-amber-300 dark:hover:bg-amber-800/50"
-                      title="定时测试配置"
+                      :title="t('accounts.view.actions.scheduledTitle')"
                       @click="openScheduledTestModal(account)"
                     >
                       <i class="fas fa-clock" />
-                      <span class="ml-1">定时</span>
+                      <span class="ml-1">{{ t('accounts.view.actions.scheduled') }}</span>
                     </button>
                     <button
                       class="rounded bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-200"
-                      title="编辑账户"
+                      :title="t('accounts.view.actions.editTitle')"
                       @click="editAccount(account)"
                     >
                       <i class="fas fa-edit" />
-                      <span class="ml-1">编辑</span>
+                      <span class="ml-1">{{ t('common.actions.edit') }}</span>
                     </button>
                     <button
                       class="rounded bg-red-100 px-2.5 py-1 text-xs font-medium text-red-700 transition-colors hover:bg-red-200"
-                      title="删除账户"
+                      :title="t('accounts.view.actions.deleteTitle')"
                       @click="deleteAccount(account)"
                     >
                       <i class="fas fa-trash" />
-                      <span class="ml-1">删除</span>
+                      <span class="ml-1">{{ t('common.actions.delete') }}</span>
                     </button>
                   </div>
                   <!-- 需要横向滚动时使用缩减形式：2个快捷按钮 + 下拉菜单 -->
@@ -1586,19 +1700,27 @@
                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       ]"
                       :disabled="account.isTogglingSchedulable"
-                      :title="account.schedulable ? '点击禁用调度' : '点击启用调度'"
+                      :title="
+                        account.schedulable
+                          ? t('accounts.view.actions.disableScheduling')
+                          : t('accounts.view.actions.enableScheduling')
+                      "
                       @click="toggleSchedulable(account)"
                     >
                       <i :class="['fas', account.schedulable ? 'fa-toggle-on' : 'fa-toggle-off']" />
-                      <span class="ml-1">{{ account.schedulable ? '调度' : '停用' }}</span>
+                      <span class="ml-1">{{
+                        account.schedulable
+                          ? t('accounts.view.actions.scheduling')
+                          : t('accounts.view.actions.stopped')
+                      }}</span>
                     </button>
                     <button
                       class="rounded bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-200"
-                      title="编辑账户"
+                      :title="t('accounts.view.actions.editTitle')"
                       @click="editAccount(account)"
                     >
                       <i class="fas fa-edit" />
-                      <span class="ml-1">编辑</span>
+                      <span class="ml-1">{{ t('common.actions.edit') }}</span>
                     </button>
                     <ActionDropdown :actions="getAccountActions(account)" />
                   </div>
@@ -1671,7 +1793,7 @@
               <div>
                 <h4
                   class="cursor-pointer text-sm font-semibold text-gray-900 hover:text-blue-600 dark:hover:text-blue-400"
-                  title="点击复制"
+                  :title="t('common.actions.clickToCopy')"
                   @click.stop="copyText(account.name || account.email)"
                 >
                   {{ account.name || account.email }}
@@ -1680,7 +1802,7 @@
                   <span class="text-xs text-gray-500 dark:text-gray-400">{{
                     account.platform
                   }}</span>
-                  <span class="text-xs text-gray-400">|</span>
+                  <span class="text-xs text-gray-400">{{ SEPARATOR }}</span>
                   <span class="text-xs text-gray-500 dark:text-gray-400">{{ account.type }}</span>
                 </div>
               </div>
@@ -1701,12 +1823,14 @@
           <!-- 使用统计 -->
           <div class="mb-3 grid grid-cols-2 gap-3">
             <div>
-              <p class="text-xs text-gray-500 dark:text-gray-400">今日使用</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">
+                {{ t('accounts.view.columns.todayUsage') }}
+              </p>
               <div class="space-y-1">
                 <div class="flex items-center gap-1.5">
                   <div class="h-1.5 w-1.5 rounded-full bg-blue-500" />
                   <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                    {{ account.usage?.daily?.requests || 0 }} 次
+                    {{ t('accounts.view.usage.requests', account.usage?.daily?.requests || 0) }}
                   </p>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -1724,7 +1848,9 @@
               </div>
             </div>
             <div>
-              <p class="text-xs text-gray-500 dark:text-gray-400">会话窗口</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">
+                {{ t('accounts.view.columns.sessionWindow') }}
+              </p>
               <div v-if="account.usage && account.usage.sessionWindow" class="space-y-1">
                 <div class="flex items-center gap-1.5">
                   <div class="h-1.5 w-1.5 rounded-full bg-purple-500" />
@@ -1745,7 +1871,9 @@
 
           <!-- 余额/配额 -->
           <div class="mb-3">
-            <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">余额/配额</p>
+            <p class="mb-1 text-xs text-gray-500 dark:text-gray-400">
+              {{ t('accounts.view.columns.balance') }}
+            </p>
             <BalanceDisplay
               :account-id="account.id"
               :initial-balance="account.balanceInfo"
@@ -1764,7 +1892,7 @@
                 class="text-blue-500 hover:underline dark:text-blue-300"
                 @click="openBalanceScriptModal(account)"
               >
-                配置余额脚本
+                {{ t('accounts.view.usage.configureScript') }}
               </button>
             </div>
           </div>
@@ -1781,7 +1909,7 @@
                     <span
                       class="inline-flex min-w-[32px] justify-center rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-medium text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300"
                     >
-                      5h
+                      {{ WINDOW_LABELS.fiveHour }}
                     </span>
                     <div class="flex-1">
                       <div class="flex items-center gap-2">
@@ -1805,7 +1933,11 @@
                     </div>
                   </div>
                   <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                    重置剩余 {{ formatClaudeRemaining(account.claudeUsage.fiveHour) }}
+                    {{
+                      t('accounts.view.usage.resetIn', {
+                        time: formatClaudeRemaining(account.claudeUsage.fiveHour)
+                      })
+                    }}
                   </div>
                 </div>
                 <!-- 7天窗口 -->
@@ -1814,7 +1946,7 @@
                     <span
                       class="inline-flex min-w-[32px] justify-center rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300"
                     >
-                      7d
+                      {{ WINDOW_LABELS.sevenDay }}
                     </span>
                     <div class="flex-1">
                       <div class="flex items-center gap-2">
@@ -1838,7 +1970,11 @@
                     </div>
                   </div>
                   <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                    重置剩余 {{ formatClaudeRemaining(account.claudeUsage.sevenDay) }}
+                    {{
+                      t('accounts.view.usage.resetIn', {
+                        time: formatClaudeRemaining(account.claudeUsage.sevenDay)
+                      })
+                    }}
                   </div>
                 </div>
                 <!-- 按模型限定的周窗口（上游 limits[] 中的 weekly_scoped，如 Fable） -->
@@ -1873,7 +2009,7 @@
                     </div>
                   </div>
                   <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                    重置剩余 {{ formatClaudeRemaining(scoped) }}
+                    {{ t('accounts.view.usage.resetIn', { time: formatClaudeRemaining(scoped) }) }}
                   </div>
                 </div>
                 <!-- 顶层具名窗口（seven_day_sonnet）。对 Max 账号它一直是 null，
@@ -1911,7 +2047,11 @@
                     </div>
                   </div>
                   <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                    重置剩余 {{ formatClaudeRemaining(account.claudeUsage.sevenDayOpus) }}
+                    {{
+                      t('accounts.view.usage.resetIn', {
+                        time: formatClaudeRemaining(account.claudeUsage.sevenDayOpus)
+                      })
+                    }}
                   </div>
                 </div>
               </div>
@@ -1926,11 +2066,10 @@
               >
                 <div class="flex items-center justify-between text-xs">
                   <div class="flex items-center gap-1">
-                    <span class="font-medium text-gray-600 dark:text-gray-300">会话窗口</span>
-                    <el-tooltip
-                      content="会话窗口进度不代表使用量，仅表示距离下一个5小时窗口的剩余时间"
-                      placement="top"
-                    >
+                    <span class="font-medium text-gray-600 dark:text-gray-300">{{
+                      t('accounts.view.columns.sessionWindow')
+                    }}</span>
+                    <el-tooltip :content="t('accounts.view.sessionHelp.card')" placement="top">
                       <i
                         class="fas fa-question-circle cursor-help text-xs text-gray-400 hover:text-gray-600"
                       />
@@ -1962,12 +2101,16 @@
                     v-if="account.sessionWindow.remainingTime > 0"
                     class="font-medium text-indigo-600"
                   >
-                    剩余 {{ formatRemainingTime(account.sessionWindow.remainingTime) }}
+                    {{
+                      t('accounts.view.usage.remaining', {
+                        value: formatRemainingTime(account.sessionWindow.remainingTime)
+                      })
+                    }}
                   </span>
-                  <span v-else class="text-gray-500"> 已结束 </span>
+                  <span v-else class="text-gray-500"> {{ t('accounts.view.usage.ended') }} </span>
                 </div>
               </div>
-              <div v-else class="text-xs text-gray-400">暂无统计</div>
+              <div v-else class="text-xs text-gray-400">{{ t('accounts.view.usage.noStats') }}</div>
             </div>
             <div v-else-if="account.platform === 'openai'" class="space-y-2">
               <div v-if="hasAnyCodexWindow(account.codexUsage)" class="space-y-2">
@@ -2003,7 +2146,11 @@
                     </div>
                   </div>
                   <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                    重置剩余 {{ formatCodexRemaining(account.codexUsage.primary) }}
+                    {{
+                      t('accounts.view.usage.resetIn', {
+                        time: formatCodexRemaining(account.codexUsage.primary)
+                      })
+                    }}
                   </div>
                 </div>
                 <div
@@ -2038,12 +2185,16 @@
                     </div>
                   </div>
                   <div class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
-                    重置剩余 {{ formatCodexRemaining(account.codexUsage.secondary) }}
+                    {{
+                      t('accounts.view.usage.resetIn', {
+                        time: formatCodexRemaining(account.codexUsage.secondary)
+                      })
+                    }}
                   </div>
                 </div>
               </div>
               <div v-if="!hasAnyCodexWindow(account.codexUsage)" class="text-xs text-gray-400">
-                暂无统计
+                {{ t('accounts.view.usage.noStats') }}
               </div>
             </div>
             <div v-else-if="account.platform === 'grok'" class="space-y-1.5">
@@ -2053,7 +2204,7 @@
                   <span
                     v-if="!account.grokUsage.headersObserved"
                     class="ml-1 font-normal text-gray-400"
-                    >（配额需一次成功请求后显示）</span
+                    >{{ t('accounts.view.usage.grokQuotaPending') }}</span
                   >
                 </div>
                 <div
@@ -2090,10 +2241,14 @@
                     <span v-if="window.used !== null && window.limit">
                       {{ formatNumber(window.used) }} / {{ formatNumber(window.limit) }}
                     </span>
-                    <span v-if="window.remainingSeconds !== null" class="ml-1">
-                      重置剩余 {{ formatClaudeRemaining(window) }}
-                    </span>
-                    <span v-if="window.used === null && !window.limit">等待上游配额头</span>
+                    <!-- The leading space was part of the text before translation -->
+                    <span v-if="window.remainingSeconds !== null" class="ml-1">{{
+                      ' ' +
+                      t('accounts.view.usage.resetIn', { time: formatClaudeRemaining(window) })
+                    }}</span>
+                    <span v-if="window.used === null && !window.limit">{{
+                      t('accounts.view.usage.waitingHeaders')
+                    }}</span>
                   </div>
                 </div>
               </div>
@@ -2132,9 +2287,15 @@
 
             <!-- 最后使用时间 -->
             <div class="flex items-center justify-between text-xs">
-              <span class="text-gray-500 dark:text-gray-400">最后使用</span>
+              <span class="text-gray-500 dark:text-gray-400">{{
+                t('common.fields.lastUsed')
+              }}</span>
               <span class="text-gray-700 dark:text-gray-200">
-                {{ account.lastUsedAt ? formatRelativeTime(account.lastUsedAt) : '从未使用' }}
+                {{
+                  account.lastUsedAt
+                    ? formatRelativeTime(account.lastUsedAt)
+                    : t('accounts.view.neverUsed')
+                }}
               </span>
             </div>
 
@@ -2143,7 +2304,9 @@
               v-if="account.proxyConfig && account.proxyConfig.type !== 'none'"
               class="flex items-center justify-between text-xs"
             >
-              <span class="text-gray-500 dark:text-gray-400">代理</span>
+              <span class="text-gray-500 dark:text-gray-400">{{
+                t('accounts.view.columns.proxy')
+              }}</span>
               <span class="text-gray-700 dark:text-gray-200">
                 {{ account.proxyConfig.type.toUpperCase() }}
               </span>
@@ -2151,7 +2314,9 @@
 
             <!-- 调度优先级 -->
             <div class="flex items-center justify-between text-xs">
-              <span class="text-gray-500 dark:text-gray-400">优先级</span>
+              <span class="text-gray-500 dark:text-gray-400">{{
+                t('accounts.view.columns.priority')
+              }}</span>
               <span class="font-medium text-gray-700 dark:text-gray-200">
                 {{ account.priority || 50 }}
               </span>
@@ -2162,7 +2327,7 @@
             v-if="isAccountRoutingBlocked(account)"
             class="mb-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-800/70 dark:bg-red-900/30 dark:text-red-300"
           >
-            <div class="font-semibold">不可路由原因</div>
+            <div class="font-semibold">{{ t('accounts.view.status.notRoutableTitle') }}</div>
             <div class="mt-1 break-all">{{ getRoutingBlockReasonSummary(account) }}</div>
           </div>
 
@@ -2175,7 +2340,7 @@
               @click="resetAccountStatus(account)"
             >
               <i :class="['fas fa-redo', account.isResetting ? 'animate-spin' : '']" />
-              重置
+              {{ t('common.actions.reset') }}
             </button>
             <button
               class="flex flex-1 items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs transition-colors"
@@ -2188,7 +2353,11 @@
               @click="toggleSchedulable(account)"
             >
               <i :class="['fas', account.schedulable ? 'fa-pause' : 'fa-play']" />
-              {{ account.schedulable ? '暂停' : '启用' }}
+              {{
+                account.schedulable
+                  ? t('accounts.view.actions.pause')
+                  : t('accounts.view.actions.enable')
+              }}
             </button>
 
             <button
@@ -2197,14 +2366,14 @@
               @click="openAccountUsageModal(account)"
             >
               <i class="fas fa-chart-line" />
-              详情
+              {{ t('common.actions.details') }}
             </button>
             <button
               class="flex flex-1 items-center justify-center gap-1 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600 transition-colors hover:bg-red-100 dark:bg-red-900/40 dark:text-red-300 dark:hover:bg-red-800/50"
               @click="openErrorHistory(account)"
             >
               <i class="fas fa-exclamation-triangle" />
-              错误
+              {{ t('accounts.view.actions.errors') }}
             </button>
             <button
               v-if="canTestAccount(account)"
@@ -2212,7 +2381,7 @@
               @click="openAccountTestModal(account)"
             >
               <i class="fas fa-vial" />
-              测试
+              {{ t('accounts.view.actions.test') }}
             </button>
 
             <button
@@ -2221,7 +2390,7 @@
               @click="openScheduledTestModal(account)"
             >
               <i class="fas fa-clock" />
-              定时
+              {{ t('accounts.view.actions.scheduled') }}
             </button>
 
             <button
@@ -2229,7 +2398,7 @@
               @click="editAccount(account)"
             >
               <i class="fas fa-edit mr-1" />
-              编辑
+              {{ t('common.actions.edit') }}
             </button>
 
             <button
@@ -2249,10 +2418,12 @@
     >
       <div class="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
         <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
-          共 {{ sortedAccounts.length }} 条记录
+          {{ t('common.pagination.total', sortedAccounts.length) }}
         </span>
         <div class="flex items-center gap-2">
-          <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">每页显示</span>
+          <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{{
+            t('accounts.view.pagination.perPage')
+          }}</span>
           <select
             v-model="pageSize"
             class="rounded-md border border-gray-200 bg-white px-2 py-1 text-xs text-gray-700 transition-colors hover:border-gray-300 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:border-gray-500 sm:text-sm"
@@ -2262,7 +2433,9 @@
               {{ size }}
             </option>
           </select>
-          <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">条</span>
+          <span class="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{{
+            t('accounts.view.pagination.perPageUnit')
+          }}</span>
         </div>
       </div>
 
@@ -2426,7 +2599,7 @@
     <el-dialog
       v-model="showAccountStatsModal"
       :style="{ maxWidth: '1200px' }"
-      title="账户统计汇总"
+      :title="t('accounts.view.stats.title')"
       width="90%"
     >
       <div class="space-y-4">
@@ -2435,36 +2608,36 @@
             <thead class="bg-gray-100 dark:bg-gray-700">
               <tr>
                 <th class="border border-gray-300 px-4 py-2 text-left dark:border-gray-600">
-                  平台类型
+                  {{ t('common.fields.platform') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  正常
+                  {{ t('common.status.normal') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  不可调度
+                  {{ t('accounts.view.stats.unschedulable') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  限流0-1h
+                  {{ t('accounts.view.stats.rateLimit0to1') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  限流1-5h
+                  {{ t('accounts.view.stats.rateLimit1to5') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  限流5-12h
+                  {{ t('accounts.view.stats.rateLimit5to12') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  限流12-24h
+                  {{ t('accounts.view.stats.rateLimit12to24') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  限流>24h
+                  {{ t('accounts.view.stats.rateLimitOver24') }}
                 </th>
                 <th class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
-                  其他
+                  {{ t('accounts.view.stats.other') }}
                 </th>
                 <th
                   class="border border-gray-300 bg-blue-50 px-4 py-2 text-center font-bold dark:border-gray-600 dark:bg-blue-900/30"
                 >
-                  合计
+                  {{ t('accounts.view.stats.total') }}
                 </th>
               </tr>
             </thead>
@@ -2510,7 +2683,9 @@
                 </td>
               </tr>
               <tr class="bg-blue-50 font-bold dark:bg-blue-900/30">
-                <td class="border border-gray-300 px-4 py-2 dark:border-gray-600">合计</td>
+                <td class="border border-gray-300 px-4 py-2 dark:border-gray-600">
+                  {{ t('accounts.view.stats.total') }}
+                </td>
                 <td class="border border-gray-300 px-4 py-2 text-center dark:border-gray-600">
                   <span class="text-green-600 dark:text-green-400">{{
                     accountStatsTotal.normal
@@ -2557,7 +2732,7 @@
           </table>
         </div>
         <p class="text-sm text-gray-500 dark:text-gray-400">
-          注：限流时间列表示剩余限流时间在指定范围内的账户数量
+          {{ t('accounts.view.stats.note') }}
         </p>
       </div>
     </el-dialog>
@@ -2573,6 +2748,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { showToast, copyText, formatNumber, formatRelativeTime } from '@/utils/tools'
 
 import * as httpApis from '@/utils/http_apis'
@@ -2590,11 +2766,46 @@ import GroupManagementModal from '@/components/accounts/GroupManagementModal.vue
 import BalanceDisplay from '@/components/accounts/BalanceDisplay.vue'
 import AccountBalanceScriptModal from '@/components/accounts/AccountBalanceScriptModal.vue'
 
+const { t, d } = useI18n()
+
+// Product, protocol and window names: the same in every language
+const PLATFORM_NAMES = {
+  openai: 'OpenAI',
+  openaiBadge: 'OpenAi',
+  openaiResponses: 'OpenAI-Api',
+  azure: 'Azure OpenAI',
+  gemini: 'Gemini',
+  geminiApi: 'Gemini-API',
+  console: 'Console',
+  claudeSdk: 'Claude SDK',
+  bedrock: 'Bedrock',
+  aws: 'AWS',
+  ccr: 'CCR',
+  relay: 'Relay',
+  grok: 'Grok',
+  droid: 'Droid',
+  oauth: 'OAuth'
+}
+const WINDOW_LABELS = { fiveHour: '5h', sevenDay: '7d' }
+const NOT_AVAILABLE = 'N/A'
+const SEPARATOR = '|'
+const API_KEY_AUTH = 'API Key'
+
 // 确认弹窗状态
 const showConfirmModal = ref(false)
-const confirmOptions = ref({ title: '', message: '', confirmText: '继续', cancelText: '取消' })
+const confirmOptions = ref({
+  title: '',
+  message: '',
+  confirmText: undefined,
+  cancelText: undefined
+})
 let confirmResolve = null
-const showConfirm = (title, message, confirmText = '继续', cancelText = '取消') => {
+const showConfirm = (
+  title,
+  message,
+  confirmText = t('common.actions.continue'),
+  cancelText = t('common.actions.cancel')
+) => {
   return new Promise((resolve) => {
     confirmOptions.value = { title, message, confirmText, cancelText }
     confirmResolve = resolve
@@ -2666,6 +2877,7 @@ const TEMP_UNAVAILABLE_ACCOUNT_TYPE_ALIASES = {
   openai: ['openai'],
   'openai-responses': ['openai-responses'],
   ccr: ['ccr'],
+  'claude-sdk': ['claude-sdk'],
   droid: ['droid'],
   grok: ['grok'],
   azure_openai: ['azure-openai'],
@@ -2749,41 +2961,42 @@ const groupMembersLoaded = ref(false)
 const accountGroupMap = ref(new Map()) // Map<accountId, Array<groupInfo>>
 
 // 下拉选项数据
-const sortOptions = ref([
-  { value: 'name', label: '按名称排序', icon: 'fa-font' },
-  { value: 'dailyTokens', label: '按今日Token排序', icon: 'fa-coins' },
-  { value: 'dailyRequests', label: '按今日请求数排序', icon: 'fa-chart-line' },
-  { value: 'totalTokens', label: '按总Token排序', icon: 'fa-database' },
-  { value: 'lastUsed', label: '按最后使用排序', icon: 'fa-clock' },
-  { value: 'rateLimitTime', label: '按限流时间排序', icon: 'fa-hourglass' }
+const sortOptions = computed(() => [
+  { value: 'name', label: t('accounts.view.sort.name'), icon: 'fa-font' },
+  { value: 'dailyTokens', label: t('accounts.view.sort.dailyTokens'), icon: 'fa-coins' },
+  { value: 'dailyRequests', label: t('accounts.view.sort.dailyRequests'), icon: 'fa-chart-line' },
+  { value: 'totalTokens', label: t('accounts.view.sort.totalTokens'), icon: 'fa-database' },
+  { value: 'lastUsed', label: t('accounts.view.sort.lastUsed'), icon: 'fa-clock' },
+  { value: 'rateLimitTime', label: t('accounts.view.sort.rateLimitTime'), icon: 'fa-hourglass' }
 ])
 
 // 平台层级结构定义
 const platformHierarchy = [
   {
     value: 'group-claude',
-    label: 'Claude（全部）',
+    labelKey: 'claudeAll',
     icon: 'fa-brain',
     children: [
-      { value: 'claude', label: 'Claude 官方/OAuth', icon: 'fa-brain' },
+      { value: 'claude', labelKey: 'claudeOfficial', icon: 'fa-brain' },
       { value: 'claude-console', label: 'Claude Console', icon: 'fa-terminal' },
       { value: 'bedrock', label: 'Bedrock', icon: 'fab fa-aws' },
-      { value: 'ccr', label: 'CCR Relay', icon: 'fa-code-branch' }
+      { value: 'ccr', label: 'CCR Relay', icon: 'fa-code-branch' },
+      { value: 'claude-sdk', label: 'Claude SDK', icon: 'fa-shield-alt' }
     ]
   },
   {
     value: 'group-openai',
-    label: 'Codex / OpenAI（全部）',
+    labelKey: 'openaiAll',
     icon: 'fa-openai',
     children: [
-      { value: 'openai', label: 'OpenAI 官方', icon: 'fa-openai' },
+      { value: 'openai', labelKey: 'openaiOfficial', icon: 'fa-openai' },
       { value: 'openai-responses', label: 'OpenAI-Responses (Codex)', icon: 'fa-server' },
       { value: 'azure_openai', label: 'Azure OpenAI', icon: 'fab fa-microsoft' }
     ]
   },
   {
     value: 'group-gemini',
-    label: 'Gemini（全部）',
+    labelKey: 'geminiAll',
     icon: 'fab fa-google',
     children: [
       { value: 'gemini', label: 'Gemini OAuth', icon: 'fab fa-google' },
@@ -2792,13 +3005,13 @@ const platformHierarchy = [
   },
   {
     value: 'group-droid',
-    label: 'Droid（全部）',
+    labelKey: 'droidAll',
     icon: 'fa-robot',
     children: [{ value: 'droid', label: 'Droid', icon: 'fa-robot' }]
   },
   {
     value: 'group-grok',
-    label: 'Grok（全部）',
+    labelKey: 'grokAll',
     icon: 'fa-bolt',
     children: [{ value: 'grok', label: 'Grok / xAI', icon: 'fa-bolt' }]
   }
@@ -2806,7 +3019,7 @@ const platformHierarchy = [
 
 // 平台分组映射
 const platformGroupMap = {
-  'group-claude': ['claude', 'claude-console', 'bedrock', 'ccr'],
+  'group-claude': ['claude', 'claude-console', 'bedrock', 'ccr', 'claude-sdk'],
   'group-openai': ['openai', 'openai-responses', 'azure_openai'],
   'group-gemini': ['gemini', 'gemini-api'],
   'group-droid': ['droid'],
@@ -2823,6 +3036,7 @@ const platformRequestHandlers = {
   azure_openai: () => httpApis.getAzureOpenAIAccountsApi(),
   'openai-responses': () => httpApis.getOpenAIResponsesAccountsApi(),
   ccr: () => httpApis.getCcrAccountsApi(),
+  'claude-sdk': () => httpApis.getClaudeSdkAccountsApi(),
   droid: () => httpApis.getDroidAccountsApi(),
   grok: () => httpApis.getGrokAccountsApi(),
   'gemini-api': () => httpApis.getGeminiApiAccountsApi()
@@ -2840,30 +3054,39 @@ const getPlatformsForFilter = (filter) => {
 
 // 平台选项（两级结构）
 const platformOptions = computed(() => {
-  const options = [{ value: 'all', label: '所有平台', icon: 'fa-globe', indent: 0 }]
+  const options = [
+    { value: 'all', label: t('accounts.view.platforms.all'), icon: 'fa-globe', indent: 0 }
+  ]
+  // Names with a Chinese qualifier have a key, product names stay as they are
+  const labelOf = (item) =>
+    item.labelKey ? t(`accounts.view.platforms.${item.labelKey}`) : item.label
 
   platformHierarchy.forEach((group) => {
-    options.push({ ...group, indent: 0, isGroup: true })
+    options.push({ ...group, label: labelOf(group), indent: 0, isGroup: true })
     group.children?.forEach((child) => {
-      options.push({ ...child, indent: 1, parent: group.value })
+      options.push({ ...child, label: labelOf(child), indent: 1, parent: group.value })
     })
   })
 
   return options
 })
 
-const statusOptions = ref([
-  { value: 'normal', label: '正常', icon: 'fa-check-circle' },
-  { value: 'unschedulable', label: '不可调度', icon: 'fa-ban' },
-  { value: 'rateLimited', label: '限流', icon: 'fa-hourglass-half' },
-  { value: 'other', label: '其他', icon: 'fa-exclamation-triangle' },
-  { value: 'all', label: '全部状态', icon: 'fa-list' }
+const statusOptions = computed(() => [
+  { value: 'normal', label: t('common.status.normal'), icon: 'fa-check-circle' },
+  { value: 'unschedulable', label: t('accounts.view.statusFilter.unschedulable'), icon: 'fa-ban' },
+  {
+    value: 'rateLimited',
+    label: t('accounts.view.statusFilter.rateLimited'),
+    icon: 'fa-hourglass-half'
+  },
+  { value: 'other', label: t('accounts.view.statusFilter.other'), icon: 'fa-exclamation-triangle' },
+  { value: 'all', label: t('accounts.view.statusFilter.all'), icon: 'fa-list' }
 ])
 
 const groupOptions = computed(() => {
   const options = [
-    { value: 'all', label: '所有账户', icon: 'fa-globe' },
-    { value: 'ungrouped', label: '未分组账户', icon: 'fa-user' }
+    { value: 'all', label: t('common.filters.allAccounts'), icon: 'fa-globe' },
+    { value: 'ungrouped', label: t('accounts.view.groupFilter.ungrouped'), icon: 'fa-user' }
   ]
   accountGroups.value.forEach((group) => {
     options.push({
@@ -2962,6 +3185,7 @@ const showResetButton = (account) => {
     'gemini',
     'gemini-api',
     'ccr',
+    'claude-sdk',
     'droid',
     'grok',
     'bedrock',
@@ -2979,7 +3203,7 @@ const getAccountActions = (account) => {
   if (showResetButton(account)) {
     actions.push({
       key: 'reset',
-      label: '重置状态',
+      label: t('accounts.view.actions.resetStatus'),
       icon: 'fa-redo',
       color: 'orange',
       handler: () => resetAccountStatus(account)
@@ -2990,7 +3214,7 @@ const getAccountActions = (account) => {
   if (canViewUsage(account)) {
     actions.push({
       key: 'usage',
-      label: '详情',
+      label: t('common.actions.details'),
       icon: 'fa-chart-line',
       color: 'indigo',
       handler: () => openAccountUsageModal(account)
@@ -3000,7 +3224,7 @@ const getAccountActions = (account) => {
   // 错误历史
   actions.push({
     key: 'error-history',
-    label: '错误历史',
+    label: t('accounts.view.actions.errorHistory'),
     icon: 'fa-exclamation-triangle',
     color: 'red',
     handler: () => openErrorHistory(account)
@@ -3010,14 +3234,14 @@ const getAccountActions = (account) => {
   if (canTestAccount(account)) {
     actions.push({
       key: 'test',
-      label: '测试',
+      label: t('accounts.view.actions.test'),
       icon: 'fa-vial',
       color: 'blue',
       handler: () => openAccountTestModal(account)
     })
     actions.push({
       key: 'scheduled-test',
-      label: '定时测试',
+      label: t('accounts.view.actions.scheduledTest'),
       icon: 'fa-clock',
       color: 'amber',
       handler: () => openScheduledTestModal(account)
@@ -3027,7 +3251,7 @@ const getAccountActions = (account) => {
   // 删除
   actions.push({
     key: 'delete',
-    label: '删除',
+    label: t('common.actions.delete'),
     icon: 'fa-trash',
     color: 'red',
     handler: () => deleteAccount(account)
@@ -3038,7 +3262,7 @@ const getAccountActions = (account) => {
 
 const openAccountUsageModal = async (account) => {
   if (!canViewUsage(account)) {
-    showToast('该账户类型暂不支持查看详情', 'warning')
+    showToast(t('accounts.view.messages.usageUnsupported'), 'warning')
     return
   }
 
@@ -3061,7 +3285,7 @@ const openAccountUsageModal = async (account) => {
     accountUsageOverview.value = data.overview || {}
     accountUsageGeneratedAt.value = data.generatedAt || ''
   } else {
-    showToast(response.error || '加载账号使用详情失败', 'error')
+    showToast(response.error || t('accounts.view.messages.usageLoadFailed'), 'error')
   }
   accountUsageLoading.value = false
 }
@@ -3092,7 +3316,7 @@ const canTestAccount = (account) => {
 
 const openAccountTestModal = (account) => {
   if (!canTestAccount(account)) {
-    showToast('该账户类型暂不支持测试', 'warning')
+    showToast(t('accounts.view.messages.testUnsupported'), 'warning')
     return
   }
   testingAccount.value = account
@@ -3107,7 +3331,7 @@ const closeAccountTestModal = () => {
 // 定时测试配置相关函数
 const openScheduledTestModal = (account) => {
   if (!canTestAccount(account)) {
-    showToast('该账户类型暂不支持定时测试', 'warning')
+    showToast(t('accounts.view.messages.scheduledTestUnsupported'), 'warning')
     return
   }
   scheduledTestAccount.value = account
@@ -3120,7 +3344,7 @@ const closeScheduledTestModal = () => {
 }
 
 const handleScheduledTestSaved = () => {
-  showToast('定时测试配置已保存', 'success')
+  showToast(t('accounts.view.messages.scheduledTestSaved'), 'success')
 }
 
 // 余额脚本配置
@@ -3138,7 +3362,7 @@ const closeBalanceScriptModal = () => {
 }
 
 const handleBalanceScriptSaved = async () => {
-  showToast('余额脚本已保存', 'success')
+  showToast(t('accounts.view.messages.balanceScriptSaved'), 'success')
   const account = selectedAccountForScript.value
   closeBalanceScriptModal()
 
@@ -3271,6 +3495,7 @@ const accountStats = computed(() => {
     { value: 'bedrock', label: 'Bedrock' },
     { value: 'openai-responses', label: 'OpenAI-Responses' },
     { value: 'ccr', label: 'CCR' },
+    { value: 'claude-sdk', label: 'Claude SDK' },
     { value: 'droid', label: 'Droid' },
     { value: 'grok', label: 'Grok' }
   ]
@@ -3444,10 +3669,10 @@ const canRefreshVisibleBalances = computed(() => {
 })
 
 const refreshBalanceTooltip = computed(() => {
-  if (accountsLoading.value) return '正在加载账户...'
-  if (refreshingBalances.value) return '刷新中...'
-  if (!canRefreshVisibleBalances.value) return '当前页未配置余额脚本，无法刷新'
-  return '刷新当前页余额（仅对已配置余额脚本的账户生效）'
+  if (accountsLoading.value) return t('accounts.view.loading')
+  if (refreshingBalances.value) return t('common.states.refreshing')
+  if (!canRefreshVisibleBalances.value) return t('accounts.view.balance.noScriptOnPage')
+  return t('accounts.view.balance.refreshTooltip')
 })
 
 // 余额刷新成功回调
@@ -3460,7 +3685,7 @@ const handleBalanceRefreshed = (accountId, balanceInfo) => {
 
 // 余额请求错误回调（仅提示，不中断页面）
 const handleBalanceError = (_accountId, error) => {
-  const message = error?.message || '余额查询失败'
+  const message = error?.message || t('accounts.view.messages.balanceQueryFailed')
   showToast(message, 'error')
 }
 
@@ -3479,7 +3704,7 @@ const refreshVisibleBalances = async () => {
   })
 
   if (eligibleTargets.length === 0) {
-    showToast('当前页没有配置余额脚本的账户', 'warning')
+    showToast(t('accounts.view.messages.noScriptAccounts'), 'warning')
     return
   }
 
@@ -3495,7 +3720,11 @@ const refreshVisibleBalances = async () => {
           })
           return { id: account.id, success: !!response?.success, data: response?.data || null }
         } catch (error) {
-          return { id: account.id, success: false, error: error?.message || '刷新失败' }
+          return {
+            id: account.id,
+            success: false,
+            error: error?.message || t('accounts.view.messages.refreshFailed')
+          }
         }
       })
     )
@@ -3510,7 +3739,6 @@ const refreshVisibleBalances = async () => {
     const successCount = results.filter((r) => r.success).length
     const failCount = results.length - successCount
 
-    const skippedText = skippedCount > 0 ? `，跳过 ${skippedCount} 个未配置脚本` : ''
     if (Object.keys(updatedMap).length > 0) {
       accounts.value = accounts.value.map((account) => {
         const balanceInfo = updatedMap[account.id]
@@ -3519,10 +3747,13 @@ const refreshVisibleBalances = async () => {
       })
     }
 
+    const counts = { success: successCount, failed: failCount, skipped: skippedCount }
     if (failCount === 0) {
-      showToast(`成功刷新 ${successCount} 个账户余额${skippedText}`, 'success')
+      const key = skippedCount > 0 ? 'balanceRefreshedSkipped' : 'balanceRefreshed'
+      showToast(t(`accounts.view.messages.${key}`, counts, successCount), 'success')
     } else {
-      showToast(`刷新完成：${successCount} 成功，${failCount} 失败${skippedText}`, 'warning')
+      const key = skippedCount > 0 ? 'balanceRefreshPartialSkipped' : 'balanceRefreshPartial'
+      showToast(t(`accounts.view.messages.${key}`, counts), 'warning')
     }
   } finally {
     refreshingBalances.value = false
@@ -3675,7 +3906,12 @@ const loadAccounts = async (forceReload = false) => {
         failedPlatforms.find((item) => typeof item.message === 'string' && item.message.trim())
           ?.message || ''
       showToast(
-        `以下平台账户加载失败：${failedLabels}${firstErrorMessage ? `（${firstErrorMessage}）` : ''}`,
+        firstErrorMessage
+          ? t('accounts.view.messages.platformsFailedWithError', {
+              platforms: failedLabels,
+              error: firstErrorMessage
+            })
+          : t('accounts.view.messages.platformsFailed', { platforms: failedLabels }),
         'warning'
       )
     }
@@ -3740,6 +3976,15 @@ const loadAccounts = async (forceReload = false) => {
         }
         case 'ccr': {
           const items = list.map((acc) => ({ ...acc, platform: 'ccr', boundApiKeysCount: 0 }))
+          allAccounts.push(...items)
+          break
+        }
+        case 'claude-sdk': {
+          const items = list.map((acc) => ({
+            ...acc,
+            platform: 'claude-sdk',
+            boundApiKeysCount: 0
+          }))
           allAccounts.push(...items)
           break
         }
@@ -3847,7 +4092,7 @@ const loadAccounts = async (forceReload = false) => {
       console.debug('Balance cache loading failed:', err)
     })
   } catch (error) {
-    showToast('加载账户失败', 'error')
+    showToast(t('accounts.view.messages.loadFailed'), 'error')
   } finally {
     accountsLoading.value = false
   }
@@ -3900,18 +4145,19 @@ const handleDropdownSort = (field) => {
 
 // 格式化最后使用时间
 const formatLastUsed = (dateString) => {
-  if (!dateString) return '从未使用'
+  if (!dateString) return t('accounts.view.neverUsed')
 
   const date = new Date(dateString)
   const now = new Date()
   const diff = now - date
 
-  if (diff < 60000) return '刚刚'
-  if (diff < 3600000) return `${Math.floor(diff / 60000)} 分钟前`
-  if (diff < 86400000) return `${Math.floor(diff / 3600000)} 小时前`
-  if (diff < 604800000) return `${Math.floor(diff / 86400000)} 天前`
+  if (diff < 60000) return t('common.utils.relativeTime.justNow')
+  if (diff < 3600000) return t('accounts.view.relative.minutesAgo', Math.floor(diff / 60000))
+  if (diff < 86400000) return t('accounts.view.relative.hoursAgo', Math.floor(diff / 3600000))
+  if (diff < 604800000) return t('accounts.view.relative.daysAgo', Math.floor(diff / 86400000))
 
-  return date.toLocaleDateString('zh-CN')
+  if (Number.isNaN(date.getTime())) return date.toLocaleDateString('zh-CN')
+  return d(date, 'short')
 }
 
 const clearSearch = () => {
@@ -4072,15 +4318,15 @@ const formatSessionWindow = (windowStart, windowEnd) => {
 
 // 格式化剩余时间
 const formatRemainingTime = (minutes) => {
-  if (!minutes || minutes <= 0) return '已结束'
+  if (!minutes || minutes <= 0) return t('accounts.view.usage.ended')
 
   const hours = Math.floor(minutes / 60)
   const mins = minutes % 60
 
   if (hours > 0) {
-    return `${hours}小时${mins}分钟`
+    return t('accounts.view.duration.hoursMinutes', { hours, minutes: mins })
   }
-  return `${mins}分钟`
+  return t('common.units.minutes', { minutes: mins })
 }
 
 // 格式化限流时间（支持显示天数）
@@ -4163,18 +4409,18 @@ const formatRateLimitTime = (minutes) => {
   if (days > 0) {
     // 超过1天，显示天数和小时
     if (hours > 0) {
-      return `${days}天${hours}小时`
+      return t('accounts.view.duration.daysHours', { days, hours }, days)
     }
-    return `${days}天`
+    return t('accounts.view.duration.days', { days }, days)
   } else if (hours > 0) {
     // 超过1小时但不到1天，显示小时和分钟
     if (mins > 0) {
-      return `${hours}小时${mins}分钟`
+      return t('accounts.view.duration.hoursMinutes', { hours, minutes: mins })
     }
-    return `${hours}小时`
+    return t('accounts.view.duration.hours', { hours })
   } else {
     // 不到1小时，只显示分钟
-    return `${mins}分钟`
+    return t('common.units.minutes', { minutes: mins })
   }
 }
 
@@ -4271,20 +4517,24 @@ const getTempUnavailableTooltipContent = (tempUnavailable) => {
 
   const cooldownSeconds = getTempUnavailableCooldownSeconds(tempUnavailable)
   if (cooldownSeconds > 0) {
-    details.push(`内部冷却 ${formatTempUnavailableTime(cooldownSeconds)}`)
+    details.push(
+      t('accounts.view.reasons.cooldown', { time: formatTempUnavailableTime(cooldownSeconds) })
+    )
   }
 
   const remainingSeconds = getTempUnavailableRemainingSeconds(tempUnavailable)
   if (remainingSeconds > 0) {
-    details.push(`剩余 ${formatTempUnavailableTime(remainingSeconds)}`)
+    details.push(
+      t('accounts.view.usage.remaining', { value: formatTempUnavailableTime(remainingSeconds) })
+    )
   }
 
   const recoveryAtText = formatTempUnavailableRecoveryAt(tempUnavailable)
   if (recoveryAtText) {
-    details.push(`预计恢复 ${recoveryAtText}`)
+    details.push(t('accounts.view.reasons.recoveryAt', { time: recoveryAtText }))
   }
 
-  return details.join('，')
+  return details.join(t('accounts.view.listSeparator'))
 }
 
 // 检查账户是否被限流
@@ -4390,6 +4640,8 @@ const resolveAccountDeleteEndpoint = (account) => {
       return `/admin/openai-responses-accounts/${account.id}`
     case 'ccr':
       return `/admin/ccr-accounts/${account.id}`
+    case 'claude-sdk':
+      return `/admin/claude-sdk-accounts/${account.id}`
     case 'gemini':
       return `/admin/gemini-accounts/${account.id}`
     case 'droid':
@@ -4405,10 +4657,10 @@ const resolveAccountDeleteEndpoint = (account) => {
 
 const performAccountDeletion = async (account) => {
   const endpoint = resolveAccountDeleteEndpoint(account)
-  if (!endpoint) return { success: false, message: '不支持的账户类型' }
+  if (!endpoint) return { success: false, message: t('accounts.view.messages.unsupportedType') }
   const data = await httpApis.deleteAccountByEndpointApi(endpoint)
   if (data.success) return { success: true, data }
-  return { success: false, message: data.message || '删除失败' }
+  return { success: false, message: data.message || t('accounts.view.messages.deleteFailed') }
 }
 
 // 删除账户
@@ -4416,14 +4668,19 @@ const deleteAccount = async (account) => {
   const boundKeys = getBoundApiKeysForAccount(account)
   const boundKeysCount = boundKeys.length
 
-  let confirmMessage = `确定要删除账户 "${account.name}" 吗？`
+  let confirmMessage = t('accounts.view.confirm.delete', { name: account.name })
   if (boundKeysCount > 0) {
-    confirmMessage += `\n\n⚠️ 注意：此账号有 ${boundKeysCount} 个 API Key 绑定。`
-    confirmMessage += `\n删除后，这些 API Key 将自动切换为共享池模式。`
+    confirmMessage += `\n\n${t('accounts.view.confirm.boundKeys', boundKeysCount)}`
+    confirmMessage += `\n${t('accounts.view.confirm.autoShared')}`
   }
-  confirmMessage += '\n\n此操作不可恢复。'
+  confirmMessage += `\n\n${t('accounts.view.confirm.irreversible')}`
 
-  const confirmed = await showConfirm('删除账户', confirmMessage, '删除', '取消')
+  const confirmed = await showConfirm(
+    t('accounts.view.confirm.deleteTitle'),
+    confirmMessage,
+    t('common.actions.delete'),
+    t('common.actions.cancel')
+  )
 
   if (!confirmed) return
 
@@ -4431,10 +4688,10 @@ const deleteAccount = async (account) => {
 
   if (result.success) {
     const data = result.data
-    let toastMessage = '账户已成功删除'
-    if (data?.unboundKeys > 0) {
-      toastMessage += `，${data.unboundKeys} 个 API Key 已切换为共享池模式`
-    }
+    const toastMessage =
+      data?.unboundKeys > 0
+        ? t('accounts.view.messages.deletedUnbound', data.unboundKeys)
+        : t('accounts.view.messages.deleted')
     showToast(toastMessage, 'success')
 
     selectedAccounts.value = selectedAccounts.value.filter((id) => id !== account.id)
@@ -4447,14 +4704,14 @@ const deleteAccount = async (account) => {
     loadApiKeys(true) // 刷新完整 API Keys 列表（用于其他功能）
     loadBindingCounts(true) // 刷新绑定计数
   } else {
-    showToast(result.message || '删除失败', 'error')
+    showToast(result.message || t('accounts.view.messages.deleteFailed'), 'error')
   }
 }
 
 // 批量删除账户
 const batchDeleteAccounts = async () => {
   if (selectedAccounts.value.length === 0) {
-    showToast('请先选择要删除的账户', 'warning')
+    showToast(t('accounts.view.messages.selectFirst'), 'warning')
     return
   }
 
@@ -4464,29 +4721,34 @@ const batchDeleteAccounts = async () => {
     .filter((account) => !!account)
 
   if (targets.length === 0) {
-    showToast('选中的账户已不存在', 'warning')
+    showToast(t('accounts.view.messages.selectionGone'), 'warning')
     selectedAccounts.value = []
     updateSelectAllState()
     return
   }
 
-  let confirmMessage = `确定要删除选中的 ${targets.length} 个账户吗？此操作不可恢复。`
+  let confirmMessage = t('accounts.view.confirm.batchDelete', targets.length)
   const boundInfo = targets
     .map((account) => ({ account, boundKeys: getBoundApiKeysForAccount(account) }))
     .filter((item) => item.boundKeys.length > 0)
 
   if (boundInfo.length > 0) {
-    confirmMessage += '\n\n⚠️ 以下账户存在绑定的 API Key，将自动解绑：'
+    confirmMessage += `\n\n${t('accounts.view.confirm.batchBoundKeys')}`
     boundInfo.forEach(({ account, boundKeys }) => {
       const displayName = account.name || account.email || account.accountName || account.id
-      confirmMessage += `\n- ${displayName}: ${boundKeys.length} 个`
+      confirmMessage += `\n${t('accounts.view.confirm.boundKeyLine', { name: displayName, count: boundKeys.length }, boundKeys.length)}`
     })
-    confirmMessage += '\n删除后，这些 API Key 将切换为共享池模式。'
+    confirmMessage += `\n${t('accounts.view.confirm.batchShared')}`
   }
 
-  confirmMessage += '\n\n请再次确认是否继续。'
+  confirmMessage += `\n\n${t('accounts.view.confirm.confirmAgain')}`
 
-  const confirmed = await showConfirm('批量删除账户', confirmMessage, '删除', '取消')
+  const confirmed = await showConfirm(
+    t('accounts.view.confirm.batchDeleteTitle'),
+    confirmMessage,
+    t('common.actions.delete'),
+    t('common.actions.cancel')
+  )
   if (!confirmed) return
 
   let successCount = 0
@@ -4503,16 +4765,20 @@ const batchDeleteAccounts = async () => {
       failedCount += 1
       failedDetails.push({
         name: account.name || account.email || account.accountName || account.id,
-        message: result.message || '删除失败'
+        message: result.message || t('accounts.view.messages.deleteFailed')
       })
     }
   }
 
   if (successCount > 0) {
-    let toastMessage = `成功删除 ${successCount} 个账户`
-    if (totalUnboundKeys > 0) {
-      toastMessage += `，${totalUnboundKeys} 个 API Key 已切换为共享池模式`
-    }
+    const toastMessage =
+      totalUnboundKeys > 0
+        ? t(
+            'accounts.view.messages.batchDeletedUnbound',
+            { count: successCount, unbound: totalUnboundKeys },
+            successCount
+          )
+        : t('accounts.view.messages.batchDeleted', successCount)
     showToast(toastMessage, failedCount > 0 ? 'warning' : 'success')
 
     selectedAccounts.value = []
@@ -4527,7 +4793,11 @@ const batchDeleteAccounts = async () => {
   if (failedCount > 0) {
     const detailMessage = failedDetails.map((item) => `${item.name}: ${item.message}`).join('\n')
     showToast(
-      `有 ${failedCount} 个账户删除失败:\n${detailMessage}`,
+      t(
+        'accounts.view.messages.batchDeleteFailed',
+        { count: failedCount, details: detailMessage },
+        failedCount
+      ),
       successCount > 0 ? 'warning' : 'error'
     )
   }
@@ -4543,6 +4813,7 @@ const RESET_STATUS_ENDPOINT_MAP = {
   ccr: (id) => `/admin/ccr-accounts/${id}/reset-status`,
   droid: (id) => `/admin/droid-accounts/${id}/reset-status`,
   grok: (id) => `/admin/grok-accounts/${id}/reset-status`,
+  'claude-sdk': (id) => `/admin/claude-sdk-accounts/${id}/reset-status`,
   'gemini-api': (id) => `/admin/gemini-api-accounts/${id}/reset-status`,
   gemini: (id) => `/admin/gemini-accounts/${id}/reset-status`,
   bedrock: (id) => `/admin/bedrock-accounts/${id}/reset-status`,
@@ -4560,6 +4831,7 @@ const TOGGLE_SCHEDULABLE_ENDPOINT_MAP = {
   'azure-openai': (id) => `/admin/azure-openai-accounts/${id}/toggle-schedulable`,
   'openai-responses': (id) => `/admin/openai-responses-accounts/${id}/toggle-schedulable`,
   ccr: (id) => `/admin/ccr-accounts/${id}/toggle-schedulable`,
+  'claude-sdk': (id) => `/admin/claude-sdk-accounts/${id}/toggle-schedulable`,
   droid: (id) => `/admin/droid-accounts/${id}/toggle-schedulable`,
   grok: (id) => `/admin/grok-accounts/${id}/toggle-schedulable`,
   'gemini-api': (id) => `/admin/gemini-api-accounts/${id}/toggle-schedulable`
@@ -4575,10 +4847,10 @@ const resetAccountStatus = async (account) => {
   if (account.isResetting) return
 
   const confirmed = await showConfirm(
-    '重置账户状态',
-    '确定要重置此账户的所有异常状态吗？这将清除限流状态、401错误计数等所有异常标记。',
-    '确定重置',
-    '取消',
+    t('accounts.view.confirm.resetTitle'),
+    t('accounts.view.confirm.reset'),
+    t('accounts.view.confirm.resetButton'),
+    t('common.actions.cancel'),
     'warning'
   )
 
@@ -4593,21 +4865,21 @@ const resetAccountStatus = async (account) => {
       account.id
     )
     if (!endpoint) {
-      showToast('不支持的账户类型', 'error')
+      showToast(t('accounts.view.messages.unsupportedType'), 'error')
       account.isResetting = false
       return
     }
 
     const data = await httpApis.testAccountByEndpointApi(endpoint)
     if (data.success) {
-      showToast('账户状态已重置', 'success')
+      showToast(t('accounts.view.messages.statusReset'), 'success')
       loadAccounts(true)
     } else {
-      showToast(data.message || '状态重置失败', 'error')
+      showToast(data.message || t('accounts.view.messages.statusResetFailed'), 'error')
     }
     account.isResetting = false
   } catch (error) {
-    showToast(error.message || '状态重置失败', 'error')
+    showToast(error.message || t('accounts.view.messages.statusResetFailed'), 'error')
     account.isResetting = false
   }
 }
@@ -4623,7 +4895,7 @@ const toggleSchedulable = async (account) => {
     account.id
   )
   if (!endpoint) {
-    showToast('该账户类型暂不支持调度控制', 'warning')
+    showToast(t('accounts.view.messages.schedulingUnsupported'), 'warning')
     account.isTogglingSchedulable = false
     return
   }
@@ -4631,9 +4903,14 @@ const toggleSchedulable = async (account) => {
   const data = await httpApis.toggleAccountStatusApi(endpoint)
   if (data.success) {
     account.schedulable = data.schedulable
-    showToast(data.schedulable ? '已启用调度' : '已禁用调度', 'success')
+    showToast(
+      data.schedulable
+        ? t('accounts.view.messages.schedulingEnabled')
+        : t('accounts.view.messages.schedulingDisabled'),
+      'success'
+    )
   } else {
-    showToast(data.message || '操作失败', 'error')
+    showToast(data.message || t('accounts.view.messages.operationFailed'), 'error')
   }
   account.isTogglingSchedulable = false
 }
@@ -4641,7 +4918,7 @@ const toggleSchedulable = async (account) => {
 // 处理创建成功
 const handleCreateSuccess = () => {
   showCreateAccountModal.value = false
-  showToast('账户创建成功', 'success')
+  showToast(t('accounts.view.messages.created'), 'success')
   // 清空缓存，因为可能涉及分组关系变化
   clearCache()
   loadAccounts()
@@ -4650,7 +4927,7 @@ const handleCreateSuccess = () => {
 // 处理编辑成功
 const handleEditSuccess = () => {
   showEditAccountModal.value = false
-  showToast('账户更新成功', 'success')
+  showToast(t('accounts.view.messages.updated'), 'success')
   // 清空分组成员缓存，因为账户类型和分组可能发生变化
   groupMembersLoaded.value = false
   loadAccounts()
@@ -4724,7 +5001,10 @@ const getDroidAuthType = (account) => {
 }
 
 // 判断是否为 API Key 模式的 Droid 账号
-const isDroidApiKeyMode = (account) => getDroidAuthType(account) === 'API Key'
+const isDroidApiKeyMode = (account) => getDroidAuthType(account) === API_KEY_AUTH
+
+// Shown auth type: OAuth and Setup are names, the API key mode is translated
+const formatAuthType = (type) => (type === API_KEY_AUTH ? t('common.fields.apiKey') : type)
 
 // 获取 Droid 账号的 API Key 数量
 const getDroidApiKeyCount = (account) => {
@@ -4825,17 +5105,17 @@ const getSchedulableReason = (account) => {
   // Claude Console 账户的错误状态
   if (account.platform === 'claude-console') {
     if (account.status === 'unauthorized') {
-      return 'API Key无效或已过期（401错误）'
+      return t('accounts.view.reasons.apiKeyInvalid')
     }
     // 检查配额超限状态
     if (account.status === 'quota_exceeded') {
-      return '余额不足'
+      return t('accounts.view.reasons.insufficientBalance')
     }
     if (account.overloadStatus === 'overloaded' || account.overloadStatus?.isOverloaded) {
-      return '服务过载（529错误）'
+      return t('accounts.view.reasons.overloaded529')
     }
     if (account.rateLimitStatus === 'limited') {
-      return '触发限流（429错误）'
+      return t('accounts.view.reasons.rateLimited429')
     }
     // 检查配额超限状态（quotaAutoStopped 或 quotaStoppedAt 任一存在即表示配额超限）
     if (
@@ -4843,7 +5123,7 @@ const getSchedulableReason = (account) => {
       account.quotaAutoStopped === true ||
       account.quotaStoppedAt
     ) {
-      return '余额不足'
+      return t('accounts.view.reasons.insufficientBalance')
     }
     if (account.status === 'blocked' && account.errorMessage) {
       return account.errorMessage
@@ -4853,7 +5133,7 @@ const getSchedulableReason = (account) => {
   // Claude 官方账户的错误状态
   if (account.platform === 'claude') {
     if (account.status === 'unauthorized') {
-      return '认证失败（401错误）'
+      return t('accounts.view.reasons.authFailed401')
     }
     if (account.status === 'temp_error' && account.errorMessage) {
       return account.errorMessage
@@ -4862,7 +5142,7 @@ const getSchedulableReason = (account) => {
       return account.errorMessage
     }
     if (account.isRateLimited) {
-      return '触发限流（429错误）'
+      return t('accounts.view.reasons.rateLimited429')
     }
     // 自动停止调度的原因
     if (account.stoppedReason) {
@@ -4870,21 +5150,21 @@ const getSchedulableReason = (account) => {
     }
     // 检查5小时限制自动停止标志（备用方案）
     if (account.fiveHourAutoStopped === 'true' || account.fiveHourAutoStopped === true) {
-      return '5小时使用量接近限制，已自动停止调度'
+      return t('accounts.view.reasons.fiveHourStopped')
     }
   }
 
   // OpenAI 账户的错误状态
   if (account.platform === 'openai') {
     if (account.status === 'unauthorized') {
-      return '认证失败（401错误）'
+      return t('accounts.view.reasons.authFailed401')
     }
     // 检查限流状态 - 兼容嵌套的 rateLimitStatus 对象
     if (
       (account.rateLimitStatus && account.rateLimitStatus.isRateLimited) ||
       account.isRateLimited
     ) {
-      return '触发限流（429错误）'
+      return t('accounts.view.reasons.rateLimited429')
     }
     if (account.status === 'error' && account.errorMessage) {
       return account.errorMessage
@@ -4894,20 +5174,20 @@ const getSchedulableReason = (account) => {
   // OpenAI-Responses 账户的错误状态
   if (account.platform === 'openai-responses') {
     if (account.status === 'unauthorized') {
-      return '认证失败（401错误）'
+      return t('accounts.view.reasons.authFailed401')
     }
     // 检查限流状态 - 兼容嵌套的 rateLimitStatus 对象
     if (
       (account.rateLimitStatus && account.rateLimitStatus.isRateLimited) ||
       account.isRateLimited
     ) {
-      return '触发限流（429错误）'
+      return t('accounts.view.reasons.rateLimited429')
     }
     if (account.status === 'error' && account.errorMessage) {
       return account.errorMessage
     }
     if (account.status === 'rateLimited') {
-      return '触发限流（429错误）'
+      return t('accounts.view.reasons.rateLimited429')
     }
   }
 
@@ -4920,7 +5200,7 @@ const getSchedulableReason = (account) => {
   }
 
   // 默认为手动停止
-  return '手动停止调度'
+  return t('accounts.view.reasons.manualStop')
 }
 
 const normalizeReasonText = (reason) => {
@@ -4984,41 +5264,43 @@ const getRoutingBlockReasons = (account) => {
   const reasons = []
 
   if (account.isActive === false) {
-    reasons.push('账号已禁用')
+    reasons.push(t('accounts.view.reasons.disabled'))
   }
 
   if (account.status === 'blocked') {
-    reasons.push(account.errorMessage || '账号已封锁（403）')
+    reasons.push(account.errorMessage || t('accounts.view.reasons.blocked403'))
   }
 
   if (account.status === 'unauthorized') {
-    reasons.push(account.errorMessage || '认证失败（401）')
+    reasons.push(account.errorMessage || t('accounts.view.reasons.authFailed'))
   }
 
   if (account.status === 'temp_error') {
-    reasons.push(account.errorMessage || '临时异常（上游错误）')
+    reasons.push(account.errorMessage || t('accounts.view.reasons.tempError'))
   }
 
   if (account.status === 'error') {
-    reasons.push(account.errorMessage || '账号状态异常')
+    reasons.push(account.errorMessage || t('accounts.view.reasons.statusError'))
   }
 
   if (account.status === 'quota_exceeded') {
-    reasons.push('余额/配额不足')
+    reasons.push(t('accounts.view.reasons.quotaExceeded'))
   }
 
   if (account.status === 'account_blocked') {
-    reasons.push(account.errorMessage || '账号被上游封禁')
+    reasons.push(account.errorMessage || t('accounts.view.reasons.upstreamBanned'))
   }
 
   if (account.schedulable === false) {
-    reasons.push(getSchedulableReason(account) || '已暂停调度')
+    reasons.push(getSchedulableReason(account) || t('accounts.view.reasons.schedulingPaused'))
   }
 
   if (isAccountRateLimited(account)) {
     const minutes = getRateLimitRemainingMinutes(account)
     reasons.push(
-      minutes > 0 ? `触发限流（约 ${formatRateLimitTime(minutes)} 后恢复）` : '触发限流（429）'
+      minutes > 0
+        ? t('accounts.view.reasons.rateLimitedFor', { time: formatRateLimitTime(minutes) })
+        : t('accounts.view.reasons.rateLimited')
     )
   }
 
@@ -5029,41 +5311,56 @@ const getRoutingBlockReasons = (account) => {
 
     const detailParts = []
     if (cooldownSeconds > 0) {
-      detailParts.push(`内部冷却 ${formatTempUnavailableTime(cooldownSeconds)}`)
+      detailParts.push(
+        t('accounts.view.reasons.cooldown', { time: formatTempUnavailableTime(cooldownSeconds) })
+      )
     }
     if (remainingSeconds > 0) {
-      detailParts.push(`剩余 ${formatTempUnavailableTime(remainingSeconds)}`)
+      detailParts.push(
+        t('accounts.view.usage.remaining', { value: formatTempUnavailableTime(remainingSeconds) })
+      )
     }
     if (recoveryAtText) {
-      detailParts.push(`预计恢复 ${recoveryAtText}`)
+      detailParts.push(t('accounts.view.reasons.recoveryAt', { time: recoveryAtText }))
     }
 
-    const detailText = detailParts.length > 0 ? `，${detailParts.join('，')}` : ''
-    const tempReason = account.tempUnavailable.errorType
-      ? `临时暂停（${account.tempUnavailable.errorType}${account.tempUnavailable.statusCode ? ` / HTTP ${account.tempUnavailable.statusCode}` : ''}${detailText}）`
-      : `临时暂停${detailParts.length > 0 ? `（${detailParts.join('，')}）` : ''}`
+    const separator = t('accounts.view.listSeparator')
+    const { errorType, statusCode } = account.tempUnavailable
+    // Detail in brackets: error type, HTTP status, then cooldown / remaining / recovery
+    const detail = [
+      errorType ? `${errorType}${statusCode ? ` / HTTP ${statusCode}` : ''}` : '',
+      ...detailParts
+    ]
+      .filter(Boolean)
+      .join(separator)
+    const tempReason = detail
+      ? t('accounts.view.reasons.tempPausedDetail', { detail })
+      : t('accounts.view.status.tempPaused')
     reasons.push(tempReason)
   }
 
   for (const family of getLimitedModelFamilies(account)) {
     reasons.push(
       family.minutesRemaining > 0
-        ? `${family.label} 模型限流中（约 ${formatRateLimitTime(family.minutesRemaining)} 后恢复）`
-        : `${family.label} 模型限流中`
+        ? t('accounts.view.reasons.modelRateLimitedFor', {
+            model: family.label,
+            time: formatRateLimitTime(family.minutesRemaining)
+          })
+        : t('accounts.view.reasons.modelRateLimited', { model: family.label })
     )
   }
 
   if (account.overloadStatus?.isOverloaded) {
-    reasons.push('上游过载保护中（529）')
+    reasons.push(t('accounts.view.reasons.upstreamOverloaded'))
   }
 
   if (isAccountExpiredForRouting(account)) {
-    reasons.push('订阅已过期')
+    reasons.push(t('accounts.view.reasons.subscriptionExpired'))
   }
 
   const deduped = dedupeRoutingReasons(reasons)
   if (deduped.length === 0 && isAccountRoutingBlocked(account)) {
-    return ['调度器判定不可路由（无详细原因）']
+    return [t('accounts.view.reasons.noDetail')]
   }
 
   return deduped
@@ -5071,7 +5368,9 @@ const getRoutingBlockReasons = (account) => {
 
 const getRoutingBlockReasonSummary = (account) => {
   const reasons = getRoutingBlockReasons(account)
-  return reasons.length > 0 ? reasons.join('；') : '无'
+  return reasons.length > 0
+    ? reasons.join(t('accounts.view.reasonSeparator'))
+    : t('accounts.view.reasons.none')
 }
 
 // 检查是否是配额超限状态（用于状态显示判断）
@@ -5086,9 +5385,9 @@ const isQuotaExceeded = (account) => {
 // 获取账户状态文本
 const getAccountStatusText = (account) => {
   // 检查是否被封锁
-  if (account.status === 'blocked') return '已封锁'
+  if (account.status === 'blocked') return t('accounts.view.status.blocked')
   // 检查是否未授权（401错误）
-  if (account.status === 'unauthorized') return '异常'
+  if (account.status === 'unauthorized') return t('common.accountStatus.error')
   // 检查是否限流
   if (
     account.isRateLimited ||
@@ -5096,17 +5395,18 @@ const getAccountStatusText = (account) => {
     (account.rateLimitStatus && account.rateLimitStatus.isRateLimited) ||
     account.rateLimitStatus === 'limited'
   )
-    return '限流中'
-  if (account.tempUnavailable) return '临时暂停'
-  if (account.overloadStatus?.isOverloaded) return '过载保护中'
+    return t('common.accountStatus.rateLimited')
+  if (account.tempUnavailable) return t('accounts.view.status.tempPaused')
+  if (account.overloadStatus?.isOverloaded) return t('accounts.view.status.overloaded')
   // 检查是否临时错误
-  if (account.status === 'temp_error') return '临时异常'
+  if (account.status === 'temp_error') return t('accounts.view.status.tempError')
   // 检查是否错误
-  if (account.status === 'error' || !account.isActive) return '错误'
+  if (account.status === 'error' || !account.isActive) return t('common.status.error')
   // 配额超限时显示"正常"（不显示"已暂停"）
-  if (account.schedulable === false && !isQuotaExceeded(account)) return '已暂停'
+  if (account.schedulable === false && !isQuotaExceeded(account))
+    return t('accounts.view.status.paused')
   // 否则正常（包括配额超限状态）
-  return '正常'
+  return t('common.status.normal')
 }
 
 // 获取账户状态样式类
@@ -5267,20 +5567,20 @@ const formatClaudeRemaining = (window) => {
 
   if (days > 0) {
     if (hours > 0) {
-      return `${days}天${hours}小时`
+      return t('accounts.view.duration.daysHours', { days, hours }, days)
     }
-    return `${days}天`
+    return t('accounts.view.duration.days', { days }, days)
   }
   if (hours > 0) {
     if (minutes > 0) {
-      return `${hours}小时${minutes}分钟`
+      return t('accounts.view.duration.hoursMinutes', { hours, minutes })
     }
-    return `${hours}小时`
+    return t('accounts.view.duration.hours', { hours })
   }
   if (minutes > 0) {
-    return `${minutes}分钟`
+    return t('common.units.minutes', { minutes })
   }
-  return `${Math.floor(seconds % 60)}秒`
+  return t('accounts.view.duration.seconds', { seconds: Math.floor(seconds % 60) })
 }
 
 // 归一化 OpenAI 会话窗口使用率
@@ -5361,10 +5661,10 @@ const formatCodexWindowMinutes = (minutes) => {
   }
   if (minutes % 10080 === 0) {
     const weeks = minutes / 10080
-    return weeks === 1 ? '周限' : `${weeks}周`
+    return weeks === 1 ? t('accounts.view.window.weekly') : t('accounts.view.window.weeks', weeks)
   }
   if (minutes % 1440 === 0) {
-    return `${minutes / 1440}天`
+    return t('accounts.view.duration.days', { days: minutes / 1440 }, minutes / 1440)
   }
   if (minutes % 60 === 0) {
     return `${minutes / 60}h`
@@ -5382,7 +5682,7 @@ const getCodexWindowLabel = (usageItem, fallbackType) => {
   if (label) {
     return label
   }
-  return fallbackType === 'secondary' ? '周限' : '5h'
+  return fallbackType === 'secondary' ? t('accounts.view.window.weekly') : WINDOW_LABELS.fiveHour
 }
 
 // 上游没有回传的窗口不应该渲染成一条 0% 的进度条。
@@ -5425,7 +5725,11 @@ const formatGrokRollingTooltip = (usage) => {
   const cost = formatCost(usage?.cost || 0)
   const tokens = formatNumber(usage?.tokens || 0)
   const requests = usage?.requests || 0
-  return `$${cost} · ${tokens} tokens · ${requests} 次`
+  return t(
+    'accounts.view.usage.grokRollingTooltip',
+    { cost: `$${cost}`, tokens, requests },
+    requests
+  )
 }
 
 const grokQuotaWindows = (account) => {
@@ -5463,20 +5767,20 @@ const formatCodexRemaining = (usageItem) => {
 
   if (days > 0) {
     if (hours > 0) {
-      return `${days}天${hours}小时`
+      return t('accounts.view.duration.daysHours', { days, hours }, days)
     }
-    return `${days}天`
+    return t('accounts.view.duration.days', { days }, days)
   }
   if (hours > 0) {
     if (minutes > 0) {
-      return `${hours}小时${minutes}分钟`
+      return t('accounts.view.duration.hoursMinutes', { hours, minutes })
     }
-    return `${hours}小时`
+    return t('accounts.view.duration.hours', { hours })
   }
   if (minutes > 0) {
-    return `${minutes}分钟`
+    return t('common.units.minutes', { minutes })
   }
-  return `${secs}秒`
+  return t('accounts.view.duration.seconds', { seconds: secs })
 }
 
 // 格式化费用显示
@@ -5612,11 +5916,9 @@ watch(accounts, () => {
 const formatExpireDate = (dateString) => {
   if (!dateString) return ''
   const date = new Date(dateString)
-  return date.toLocaleDateString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  })
+  const options = { year: 'numeric', month: '2-digit', day: '2-digit' }
+  if (Number.isNaN(date.getTime())) return date.toLocaleDateString('zh-CN', options)
+  return d(date, { key: 'short', ...options })
 }
 
 const isExpired = (expiresAt) => {
@@ -5649,7 +5951,7 @@ const handleSaveAccountExpiry = async ({ accountId, expiresAt }) => {
     const account = accounts.value.find((acc) => acc.id === accountId)
 
     if (!account) {
-      showToast('未找到账户', 'error')
+      showToast(t('accounts.view.messages.accountNotFound'), 'error')
       return
     }
 
@@ -5689,7 +5991,10 @@ const handleSaveAccountExpiry = async ({ accountId, expiresAt }) => {
         endpoint = `/admin/openai-responses-accounts/${accountId}` // 使用 :id
         break
       default:
-        showToast(`不支持的平台类型: ${account.platform}`, 'error')
+        showToast(
+          t('accounts.view.messages.unsupportedPlatform', { platform: account.platform }),
+          'error'
+        )
         return
     }
 
@@ -5697,15 +6002,15 @@ const handleSaveAccountExpiry = async ({ accountId, expiresAt }) => {
       expiresAt: expiresAt || null
     })
     if (data.success) {
-      showToast('账户到期时间已更新', 'success')
+      showToast(t('accounts.view.messages.expiryUpdated'), 'success')
       account.expiresAt = expiresAt || null
       closeAccountExpiryEdit()
     } else {
-      showToast(data.message || '更新失败', 'error')
+      showToast(data.message || t('accounts.view.messages.updateFailed'), 'error')
       if (expiryEditModalRef.value) expiryEditModalRef.value.resetSaving()
     }
   } catch (error) {
-    showToast(error.message || '更新失败', 'error')
+    showToast(error.message || t('accounts.view.messages.updateFailed'), 'error')
     if (expiryEditModalRef.value) expiryEditModalRef.value.resetSaving()
   }
 }

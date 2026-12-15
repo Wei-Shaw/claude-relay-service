@@ -5,10 +5,10 @@
     >
       <span class="flex items-center">
         <i class="fas fa-coins mr-2 text-sm text-amber-500 md:mr-3 md:text-base" />
-        服务费用统计
+        {{ t('apistats.services.title') }}
       </span>
       <span class="text-xs font-normal text-gray-500 dark:text-gray-400">
-        计费 = 官方费用 × 全局倍率 × Key倍率
+        {{ t('apistats.services.formula') }}
       </span>
     </h3>
 
@@ -26,16 +26,16 @@
           <div class="flex items-center gap-1">
             <span
               class="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
-              title="全局倍率"
+              :title="t('apistats.services.globalRateTitle')"
             >
-              全局 {{ service.globalRate }}x
+              {{ t('apistats.services.globalRate', { rate: service.globalRate }) }}
             </span>
             <span
               v-if="!multiKeyMode"
               class="rounded-full bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-900/30 dark:text-purple-300"
-              title="Key倍率"
+              :title="t('apistats.services.keyRateTitle')"
             >
-              Key {{ service.keyRate }}x
+              {{ t('apistats.services.keyRate', { rate: service.keyRate }) }}
             </span>
           </div>
         </div>
@@ -43,25 +43,25 @@
         <!-- Token 详情 -->
         <div class="mb-2 space-y-0.5 text-xs text-gray-600 dark:text-gray-400">
           <div class="flex justify-between">
-            <span>输入</span>
+            <span>{{ t('common.fields.input') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.inputTokens)
             }}</span>
           </div>
           <div class="flex justify-between">
-            <span>输出</span>
+            <span>{{ t('common.fields.output') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.outputTokens)
             }}</span>
           </div>
           <div v-if="service.cacheCreateTokens" class="flex justify-between">
-            <span>缓存创建</span>
+            <span>{{ t('common.fields.cacheCreate') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.cacheCreateTokens)
             }}</span>
           </div>
           <div v-if="service.cacheReadTokens" class="flex justify-between">
-            <span>缓存读取</span>
+            <span>{{ t('common.fields.cacheRead') }}</span>
             <span class="text-gray-900 dark:text-gray-200">{{
               formatNumber(service.cacheReadTokens)
             }}</span>
@@ -71,13 +71,15 @@
         <!-- 费用 -->
         <div class="mb-2 space-y-0.5 border-t border-gray-200 pt-2 text-xs dark:border-gray-700">
           <div class="flex justify-between">
-            <span class="text-gray-600 dark:text-gray-400">官方API</span>
+            <span class="text-gray-600 dark:text-gray-400">{{ t('apistats.officialApi') }}</span>
             <span class="font-semibold text-green-600 dark:text-green-400">
               {{ service.officialCost }}
             </span>
           </div>
           <div class="flex justify-between">
-            <span class="text-gray-600 dark:text-gray-400">计费费用</span>
+            <span class="text-gray-600 dark:text-gray-400">{{
+              t('apistats.services.billedCost')
+            }}</span>
             <span class="font-semibold text-amber-600 dark:text-amber-400">
               {{ service.ccCost }}
             </span>
@@ -90,20 +92,20 @@
           class="space-y-0.5 border-t border-gray-200 pt-2 text-xs text-gray-500 dark:border-gray-700 dark:text-gray-500"
         >
           <div class="flex justify-between">
-            <span>输入</span>
-            <span>{{ service.pricing.input }}/M</span>
+            <span>{{ t('common.fields.input') }}</span>
+            <span>{{ t('apistats.perMillion', { price: service.pricing.input }) }}</span>
           </div>
           <div class="flex justify-between">
-            <span>输出</span>
-            <span>{{ service.pricing.output }}/M</span>
+            <span>{{ t('common.fields.output') }}</span>
+            <span>{{ t('apistats.perMillion', { price: service.pricing.output }) }}</span>
           </div>
           <div v-if="service.pricing.cacheCreate" class="flex justify-between">
-            <span>缓存创建</span>
-            <span>{{ service.pricing.cacheCreate }}/M</span>
+            <span>{{ t('common.fields.cacheCreate') }}</span>
+            <span>{{ t('apistats.perMillion', { price: service.pricing.cacheCreate }) }}</span>
           </div>
           <div v-if="service.pricing.cacheRead" class="flex justify-between">
-            <span>缓存读取</span>
-            <span>{{ service.pricing.cacheRead }}/M</span>
+            <span>{{ t('common.fields.cacheRead') }}</span>
+            <span>{{ t('apistats.perMillion', { price: service.pricing.cacheRead }) }}</span>
           </div>
         </div>
       </div>
@@ -115,8 +117,10 @@
 import { formatNumber } from '@/utils/tools'
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useI18n } from 'vue-i18n'
 import { useApiStatsStore } from '@/stores/apistats'
 
+const { t } = useI18n()
 const apiStatsStore = useApiStatsStore()
 const { modelStats, serviceRates, keyServiceRates, multiKeyMode } = storeToRefs(apiStatsStore)
 

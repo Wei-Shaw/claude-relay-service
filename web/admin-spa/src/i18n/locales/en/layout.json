@@ -1,0 +1,71 @@
+{
+  "accountModal": {
+    "accountUpdated": "Account updated. Sign in again.",
+    "changeFailed": "Failed to change password",
+    "confirmPassword": "Confirm new password",
+    "confirmPasswordPlaceholder": "Repeat the password",
+    "currentPassword": "Current password",
+    "currentPasswordPlaceholder": "Current password",
+    "currentUsername": "Current username",
+    "currentUsernameHint": "Current username; enter a new one to change it.",
+    "mismatch": "Passwords do not match",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "New password",
+    "newUsername": "New username",
+    "newUsernameHint": "Leave empty to keep the username.",
+    "newUsernamePlaceholder": "Leave empty to keep",
+    "passwordHint": "At least {min} characters.",
+    "passwordUpdated": "Password changed. Sign in again.",
+    "saveChanges": "Save changes",
+    "tooShort": "New password must be at least {min} characters",
+    "updateFailed": "Update failed"
+  },
+  "header": {
+    "checkUpdate": "Check for updates",
+    "checkingUpdate": "Checking for updates...",
+    "currentVersion": "Current version",
+    "editAccount": "Edit account info",
+    "logout": "Sign out",
+    "newVersion": "New version",
+    "newVersionAvailable": "New version available",
+    "upToDate": "You are on the latest version",
+    "updateAvailable": "Update available",
+    "version": "v{version}",
+    "viewUpdate": "View update"
+  },
+  "logout": {
+    "confirm": "Sign out",
+    "done": "Signed out",
+    "message": "Are you sure you want to sign out?"
+  },
+  "tabs": {
+    "accounts": {
+      "name": "Accounts",
+      "short": "Accounts"
+    },
+    "apiKeys": {
+      "name": "API keys",
+      "short": "API"
+    },
+    "dashboard": {
+      "name": "Dashboard",
+      "short": "Dashboard"
+    },
+    "quotaCards": {
+      "name": "Quota cards",
+      "short": "Cards"
+    },
+    "requestDetails": {
+      "name": "Request details",
+      "short": "Details"
+    },
+    "settings": {
+      "name": "Settings",
+      "short": "Settings"
+    },
+    "userManagement": {
+      "name": "Users",
+      "short": "Users"
+    }
+  }
+}

@@ -11,6 +11,7 @@ const accountGroupService = require('../../services/accountGroupService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
 const { createOpenAITestPayload, extractErrorMessage } = require('../../utils/testPayloadHelper')
@@ -152,10 +153,15 @@ router.post('/openai-responses-accounts', authenticateAdmin, async (req, res) =>
       !accountData.groupId &&
       (!accountData.groupIds || accountData.groupIds.length === 0)
     ) {
-      return res.status(400).json({
-        success: false,
-        error: 'Group ID is required for group type accounts'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'Group ID is required for group type accounts'
+          },
+          'ACCOUNT_GROUP_REQUIRED'
+        )
+      )
     }
 
     const account = await openaiResponsesAccountService.createAccount(accountData)
@@ -181,10 +187,15 @@ router.post('/openai-responses-accounts', authenticateAdmin, async (req, res) =>
     res.json({ success: true, data: formattedAccount })
   } catch (error) {
     logger.error('Failed to create OpenAI-Responses account:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          error: error.message
+        },
+        error
+      )
+    )
   }
 })
 
@@ -197,10 +208,15 @@ router.put('/openai-responses-accounts/:id', authenticateAdmin, async (req, res)
     // 获取当前账户信息
     const currentAccount = await openaiResponsesAccountService.getAccount(id)
     if (!currentAccount) {
-      return res.status(404).json({
-        success: false,
-        error: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            error: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // ✅ 【新增】映射字段名：前端的 expiresAt -> 后端的 subscriptionExpiresAt
@@ -210,10 +226,15 @@ router.put('/openai-responses-accounts/:id', authenticateAdmin, async (req, res)
     if (mappedUpdates.priority !== undefined) {
       const priority = parseInt(mappedUpdates.priority)
       if (isNaN(priority) || priority < 1 || priority > 100) {
-        return res.status(400).json({
-          success: false,
-          message: 'Priority must be a number between 1 and 100'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              success: false,
+              message: 'Priority must be a number between 1 and 100'
+            },
+            'ACCOUNT_PRIORITY_INVALID'
+          )
+        )
       }
       mappedUpdates.priority = priority.toString()
     }
@@ -263,10 +284,15 @@ router.put('/openai-responses-accounts/:id', authenticateAdmin, async (req, res)
     res.json({ success: true, ...result })
   } catch (error) {
     logger.error('Failed to update OpenAI-Responses account:', error)
-    res.status(500).json({
-      success: false,
-      error: error.message
-    })
+    res.status(500).json(
+      withCode(
+        {
+          success: false,
+          error: error.message
+        },
+        error
+      )
+    )
   }
 })
 
@@ -277,10 +303,15 @@ router.delete('/openai-responses-accounts/:id', authenticateAdmin, async (req, r
 
     const account = await openaiResponsesAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     // 自动解绑所有绑定的 API Keys
@@ -359,10 +390,15 @@ router.put('/openai-responses-accounts/:id/toggle', authenticateAdmin, async (re
 
     const account = await openaiResponsesAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({
-        success: false,
-        message: 'Account not found'
-      })
+      return res.status(404).json(
+        withCode(
+          {
+            success: false,
+            message: 'Account not found'
+          },
+          'ACCOUNT_NOT_FOUND'
+        )
+      )
     }
 
     const newActiveStatus = account.isActive === 'true' ? 'false' : 'true'
@@ -465,11 +501,18 @@ router.post('/openai-responses-accounts/:accountId/test', authenticateAdmin, asy
     // 获取账户信息（apiKey 已自动解密）
     const account = await openaiResponsesAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     if (!account.apiKey) {
-      return res.status(401).json({ error: 'API Key not found or decryption failed' })
+      return res
+        .status(401)
+        .json(
+          withCode(
+            { error: 'API Key not found or decryption failed' },
+            'ACCOUNT_API_KEY_DECRYPT_FAILED'
+          )
+        )
     }
 
     // 构造测试请求（根据 providerEndpoint 和 baseApi 决定端点路径）

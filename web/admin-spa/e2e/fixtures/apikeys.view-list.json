@@ -1,0 +1,322 @@
+{
+  "path": "api-keys",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service",
+        "ldapEnabled": true
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/api-keys": {
+      "success": true,
+      "data": {
+        "items": [
+          {
+            "id": "key-1",
+            "name": "prod-backend",
+            "description": "",
+            "apiKey": "cr_xxx",
+            "isActive": true,
+            "tags": [
+              "prod"
+            ],
+            "claudeAccountId": "acc-claude-1",
+            "ownerDisplayName": "alice",
+            "dailyCostLimit": 50,
+            "createdAt": "2026-11-01T08:00:00+08:00",
+            "expiresAt": "2026-12-15T08:00:00+08:00",
+            "lastUsedAt": "2026-12-12T09:55:00+08:00",
+            "createdBy": "admin"
+          },
+          {
+            "id": "key-2",
+            "name": "staging",
+            "isActive": false,
+            "tags": [],
+            "geminiAccountId": "group:grp-1",
+            "openaiAccountId": "responses:resp-1",
+            "expirationMode": "activation",
+            "isActivated": false,
+            "activationDays": 30,
+            "activationUnit": "days",
+            "rateLimitWindow": 60,
+            "rateLimitCost": 5,
+            "createdAt": "2026-10-20T08:00:00+08:00",
+            "lastUsedAt": null
+          },
+          {
+            "id": "key-3",
+            "name": "batch-01",
+            "isActive": true,
+            "tags": [
+              "test",
+              "ci"
+            ],
+            "totalCostLimit": 100,
+            "weeklyOpusCostLimit": 20,
+            "createdAt": "2026-09-05T08:00:00+08:00",
+            "expiresAt": "2026-12-01T08:00:00+08:00",
+            "lastUsedAt": "2026-12-09T08:00:00+08:00"
+          },
+          {
+            "id": "key-4",
+            "name": "legacy",
+            "isActive": true,
+            "tags": [],
+            "bedrockAccountId": "missing-1",
+            "droidAccountId": "acc-droid-1",
+            "claudeConsoleAccountId": "gone-1",
+            "createdAt": "2026-08-01T08:00:00+08:00",
+            "expiresAt": "2027-06-01T08:00:00+08:00",
+            "lastUsedAt": "2026-12-12T07:00:00+08:00"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 10,
+          "total": 4,
+          "totalPages": 1
+        },
+        "availableTags": [
+          "prod",
+          "test",
+          "ci"
+        ]
+      }
+    },
+    "/admin/api-keys/used-models": {
+      "success": true,
+      "data": [
+        "claude-sonnet-4-5-20250929",
+        "claude-haiku-4-5"
+      ]
+    },
+    "/admin/api-keys/batch-stats": {
+      "success": true,
+      "data": {
+        "key-1": {
+          "requests": 1234,
+          "tokens": 2345678,
+          "formattedCost": "$12.34",
+          "dailyCost": 12.34,
+          "allTimeCost": 88.5
+        },
+        "key-2": {
+          "requests": 0,
+          "tokens": 0,
+          "formattedCost": "$0.00",
+          "currentWindowCost": 1.2,
+          "windowRemainingSeconds": 1830
+        },
+        "key-3": {
+          "requests": 56,
+          "tokens": 7890,
+          "formattedCost": "$1.20",
+          "allTimeCost": 64.0,
+          "weeklyOpusCost": 7.5
+        },
+        "key-4": {
+          "requests": 9,
+          "tokens": 1200,
+          "formattedCost": "$0.05"
+        }
+      }
+    },
+    "/admin/api-keys/batch-last-usage": {
+      "success": true,
+      "data": {
+        "key-1": {
+          "accountName": "Claude Main",
+          "accountType": "claude",
+          "accountCategory": "claude"
+        },
+        "key-3": {
+          "rawAccountId": "0b8e3f2a-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+          "accountCategory": "deleted"
+        },
+        "key-4": {
+          "accountName": "Droid One",
+          "accountType": "droid"
+        }
+      }
+    },
+    "/admin/api-keys/cost-sort-status": {
+      "success": true,
+      "data": {
+        "today": {
+          "status": "ready",
+          "lastUpdate": "2026-12-12T09:00:00+08:00"
+        }
+      }
+    },
+    "/admin/api-keys/deleted": {
+      "success": true,
+      "apiKeys": [
+        {
+          "id": "del-1",
+          "name": "old-key",
+          "claudeAccountId": "x",
+          "createdBy": "admin",
+          "createdAt": "2026-06-01T08:00:00+08:00",
+          "deletedBy": "admin",
+          "deletedByType": "admin",
+          "deletedAt": "2026-12-10T08:00:00+08:00",
+          "usage": {
+            "total": {
+              "cost": 1.23,
+              "tokens": 12345,
+              "requests": 67
+            }
+          },
+          "lastUsedAt": "2026-12-12T08:00:00+08:00",
+          "canRestore": true
+        },
+        {
+          "id": "del-2",
+          "name": "temp-key",
+          "geminiAccountId": "y",
+          "createdBy": "user",
+          "userUsername": "bob",
+          "createdAt": "2026-07-01T08:00:00+08:00",
+          "deletedBy": "bob",
+          "deletedByType": "user",
+          "deletedAt": "2026-12-11T08:00:00+08:00",
+          "usage": {
+            "total": {
+              "cost": 0,
+              "tokens": 0,
+              "requests": 0
+            }
+          },
+          "lastUsedAt": null,
+          "canRestore": false
+        },
+        {
+          "id": "del-3",
+          "name": "cron-key",
+          "createdBy": "x",
+          "createdAt": "2026-05-01T08:00:00+08:00",
+          "deletedBy": "system",
+          "deletedByType": "system",
+          "deletedAt": "2026-12-01T08:00:00+08:00",
+          "usage": {
+            "total": {
+              "cost": 3.5,
+              "tokens": 99999,
+              "requests": 12
+            }
+          },
+          "lastUsedAt": null,
+          "canRestore": true
+        }
+      ]
+    },
+    "/admin/api-keys/key-1/model-stats": {
+      "success": true,
+      "data": [
+        {
+          "model": "claude-sonnet-4-5-20250929",
+          "requests": 120,
+          "allTokens": 500000,
+          "inputTokens": 300000,
+          "outputTokens": 150000,
+          "cacheCreateTokens": 30000,
+          "cacheReadTokens": 20000,
+          "cost": 1.234567,
+          "formatted": {
+            "total": "$1.234567"
+          }
+        },
+        {
+          "model": "claude-haiku-4-5",
+          "requests": 30,
+          "allTokens": 100000,
+          "inputTokens": 80000,
+          "outputTokens": 20000,
+          "cacheCreateTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.05,
+          "formatted": {
+            "total": "$0.050000"
+          }
+        }
+      ]
+    },
+    "/admin/api-keys/key-3/model-stats": {
+      "success": true,
+      "data": []
+    },
+    "/admin/claude-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-claude-1",
+          "name": "Claude Main",
+          "accountType": "dedicated"
+        }
+      ]
+    },
+    "/admin/claude-console-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-api-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-responses-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "resp-1",
+          "name": "Responses A",
+          "accountType": "dedicated"
+        }
+      ]
+    },
+    "/admin/bedrock-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/droid-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-droid-1",
+          "name": "Droid One",
+          "accountType": "dedicated"
+        }
+      ]
+    },
+    "/admin/grok-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/account-groups": {
+      "success": true,
+      "data": [
+        {
+          "id": "grp-1",
+          "name": "Gemini Pool",
+          "platform": "gemini"
+        }
+      ]
+    }
+  }
+}

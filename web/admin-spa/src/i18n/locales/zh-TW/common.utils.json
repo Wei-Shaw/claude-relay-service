@@ -1,0 +1,10 @@
+{
+  "copied": "已複製",
+  "copyFailed": "複製失敗",
+  "relativeTime": {
+    "daysAgo": "{count}天前",
+    "hoursAgo": "{count}小時前",
+    "justNow": "剛剛",
+    "minutesAgo": "{count}分鐘前"
+  }
+}

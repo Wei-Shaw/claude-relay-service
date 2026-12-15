@@ -14,42 +14,52 @@
                 : 'fas fa-info-circle text-blue-500'
             "
           />
-          <h3 class="header-title">{{ multiKeyMode ? '批量查询概要' : 'API Key 信息' }}</h3>
+          <h3 class="header-title">
+            {{
+              multiKeyMode ? t('apistats.overview.batchSummary') : t('apistats.overview.keyInfo')
+            }}
+          </h3>
         </header>
 
         <div v-if="multiKeyMode && aggregatedStats" class="info-grid">
           <div class="info-item">
-            <p class="info-label">查询 Keys 数</p>
-            <p class="info-value">{{ aggregatedStats.totalKeys }} 个</p>
+            <p class="info-label">{{ t('apistats.overview.queriedKeys') }}</p>
+            <p class="info-value">
+              {{ t('apistats.overview.keyCount', aggregatedStats.totalKeys) }}
+            </p>
           </div>
           <div class="info-item">
-            <p class="info-label">有效 Keys 数</p>
+            <p class="info-label">{{ t('apistats.overview.validKeys') }}</p>
             <p class="info-value text-green-600 dark:text-emerald-400">
-              <i class="fas fa-check-circle mr-1" />{{ aggregatedStats.activeKeys }} 个
+              <i class="fas fa-check-circle mr-1" />{{
+                t('apistats.overview.keyCount', aggregatedStats.activeKeys)
+              }}
             </p>
           </div>
           <div v-if="invalidKeys.length > 0" class="info-item">
-            <p class="info-label">无效 Keys 数</p>
+            <p class="info-label">{{ t('apistats.overview.invalidKeys') }}</p>
             <p class="info-value text-red-500 dark:text-red-400">
-              <i class="fas fa-times-circle mr-1" />{{ invalidKeys.length }} 个
+              <i class="fas fa-times-circle mr-1" />{{
+                t('apistats.overview.keyCount', invalidKeys.length)
+              }}
             </p>
           </div>
           <div class="info-item">
-            <p class="info-label">总请求数</p>
+            <p class="info-label">{{ t('apistats.overview.totalRequests') }}</p>
             <p class="info-value">{{ formatNumber(aggregatedStats.usage.requests) }}</p>
           </div>
           <div class="info-item">
-            <p class="info-label">总 Token 数</p>
+            <p class="info-label">{{ t('apistats.overview.totalTokens') }}</p>
             <p class="info-value">{{ formatNumber(aggregatedStats.usage.allTokens) }}</p>
           </div>
           <div class="info-item">
-            <p class="info-label">总费用</p>
+            <p class="info-label">{{ t('apistats.overview.totalCost') }}</p>
             <p class="info-value text-indigo-600 dark:text-indigo-300">
               {{ aggregatedStats.usage.formattedCost }}
             </p>
           </div>
           <div v-if="individualStats.length > 1" class="info-item xl:col-span-2">
-            <p class="info-label">Top 3 贡献占比</p>
+            <p class="info-label">{{ t('apistats.overview.topContributors') }}</p>
             <div class="space-y-2">
               <div v-for="stat in topContributors" :key="stat.apiId" class="contributor-item">
                 <span class="truncate">{{ stat.name }}</span>
@@ -62,17 +72,17 @@
         <div v-else class="info-grid">
           <div
             class="info-item cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50"
-            title="点击复制"
-            @click="copyText(statsData.name)"
+            :title="t('common.actions.clickToCopy')"
+            @click="copyText(statsData.name, t('apistats.copied'))"
           >
-            <p class="info-label">名称</p>
+            <p class="info-label">{{ t('common.fields.name') }}</p>
             <p class="info-value flex items-center gap-1 break-all">
               {{ statsData.name }}
               <i class="fas fa-copy text-xs text-gray-400" />
             </p>
           </div>
           <div class="info-item">
-            <p class="info-label">状态</p>
+            <p class="info-label">{{ t('common.fields.status') }}</p>
             <p
               class="info-value font-semibold"
               :class="
@@ -85,40 +95,47 @@
                 class="mr-1"
                 :class="statsData.isActive ? 'fas fa-check-circle' : 'fas fa-times-circle'"
               />
-              {{ statsData.isActive ? '活跃' : '已停用' }}
+              {{ statsData.isActive ? t('common.status.active') : t('apistats.overview.inactive') }}
             </p>
           </div>
           <div class="info-item">
-            <p class="info-label">权限</p>
+            <p class="info-label">{{ t('apistats.overview.permissions') }}</p>
             <p class="info-value">{{ formatPermissions(statsData.permissions) }}</p>
           </div>
           <div v-if="hasServiceRates" class="info-item xl:col-span-2">
-            <p class="info-label">服务倍率</p>
+            <p class="info-label">{{ t('apistats.overview.serviceRates') }}</p>
             <div class="flex flex-wrap gap-2">
               <span
                 v-for="(rate, service) in statsData.serviceRates"
                 :key="service"
                 class="inline-flex items-center rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-medium text-purple-800 dark:bg-purple-900/30 dark:text-purple-300"
               >
-                {{ service }}: {{ rate }}x
+                {{ t('apistats.overview.serviceRate', { service, rate }) }}
               </span>
             </div>
           </div>
           <div class="info-item">
-            <p class="info-label">创建时间</p>
+            <p class="info-label">{{ t('apistats.overview.createdAt') }}</p>
             <p class="info-value break-all">{{ formatDate(statsData.createdAt) }}</p>
           </div>
           <div class="info-item xl:col-span-2">
-            <p class="info-label">过期时间</p>
+            <p class="info-label">{{ t('apistats.overview.expiresAt') }}</p>
             <div class="info-value">
               <template v-if="statsData.expirationMode === 'activation' && !statsData.isActivated">
                 <span class="text-amber-600 dark:text-amber-400">
-                  <i class="fas fa-pause-circle mr-1" />未激活
+                  <i class="fas fa-pause-circle mr-1" />{{ t('apistats.overview.notActivated') }}
                 </span>
+                <!-- The space the original static text put between the two spans -->
+                {{ ' ' }}
                 <span class="ml-2 text-xs text-gray-500 dark:text-gray-400">
-                  首次使用后
-                  {{ statsData.activationDays || (statsData.activationUnit === 'hours' ? 24 : 30) }}
-                  {{ statsData.activationUnit === 'hours' ? '小时' : '天' }}过期
+                  {{
+                    t(
+                      statsData.activationUnit === 'hours'
+                        ? 'apistats.overview.expiresAfterHours'
+                        : 'apistats.overview.expiresAfterDays',
+                      statsData.activationDays || (statsData.activationUnit === 'hours' ? 24 : 30)
+                    )
+                  }}
                 </span>
               </template>
               <template v-else-if="statsData.expiresAt">
@@ -126,7 +143,7 @@
                   v-if="isApiKeyExpired(statsData.expiresAt)"
                   class="text-red-500 dark:text-red-400"
                 >
-                  <i class="fas fa-exclamation-circle mr-1" />已过期
+                  <i class="fas fa-exclamation-circle mr-1" />{{ t('apistats.overview.expired') }}
                 </span>
                 <span
                   v-else-if="isApiKeyExpiringSoon(statsData.expiresAt)"
@@ -138,7 +155,7 @@
               </template>
               <template v-else>
                 <span class="text-gray-400 dark:text-gray-500">
-                  <i class="fas fa-infinity mr-1" />永不过期
+                  <i class="fas fa-infinity mr-1" />{{ t('common.states.neverExpires') }}
                 </span>
               </template>
             </div>
@@ -150,33 +167,35 @@
       <div class="card-section">
         <header class="section-header">
           <i class="header-icon fas fa-chart-bar text-green-500" />
-          <h3 class="header-title">使用统计概览</h3>
-          <span class="header-tag">{{ statsPeriod === 'daily' ? '今日' : '本月' }}</span>
+          <h3 class="header-title">{{ t('apistats.overview.usageOverview') }}</h3>
+          <span class="header-tag">{{ t(`apistats.periodLabels.${periodKey}`) }}</span>
         </header>
         <div class="metric-grid">
           <div class="metric-card">
             <p class="metric-value text-green-600 dark:text-emerald-300">
               {{ formatNumber(currentPeriodData.requests) }}
             </p>
-            <p class="metric-label">{{ statsPeriod === 'daily' ? '今日' : '本月' }}请求数</p>
+            <p class="metric-label">{{ t(`apistats.overview.metrics.requests.${periodKey}`) }}</p>
           </div>
           <div class="metric-card">
             <p class="metric-value text-blue-600 dark:text-sky-300">
               {{ formatNumber(currentPeriodData.allTokens) }}
             </p>
-            <p class="metric-label">{{ statsPeriod === 'daily' ? '今日' : '本月' }}Token 数</p>
+            <p class="metric-label">{{ t(`apistats.overview.metrics.tokens.${periodKey}`) }}</p>
           </div>
           <div class="metric-card">
             <p class="metric-value text-purple-600 dark:text-violet-300">
               {{ currentPeriodData.formattedCost || '$0.000000' }}
             </p>
-            <p class="metric-label">{{ statsPeriod === 'daily' ? '今日' : '本月' }}费用</p>
+            <p class="metric-label">{{ t(`apistats.overview.metrics.cost.${periodKey}`) }}</p>
           </div>
           <div class="metric-card">
             <p class="metric-value text-amber-500 dark:text-amber-300">
               {{ formatNumber(currentPeriodData.inputTokens) }}
             </p>
-            <p class="metric-label">{{ statsPeriod === 'daily' ? '今日' : '本月' }}输入 Token</p>
+            <p class="metric-label">
+              {{ t(`apistats.overview.metrics.inputTokens.${periodKey}`) }}
+            </p>
           </div>
         </div>
       </div>
@@ -186,8 +205,8 @@
     <div v-if="!multiKeyMode && boundAccountList.length > 0" class="card-section">
       <header class="section-header">
         <i class="header-icon fas fa-plug text-indigo-500" />
-        <h3 class="header-title">专属账号运行状态</h3>
-        <span class="header-tag">实时更新</span>
+        <h3 class="header-title">{{ t('apistats.overview.dedicatedStatus') }}</h3>
+        <span class="header-tag">{{ t('apistats.overview.liveUpdate') }}</span>
       </header>
 
       <div class="grid grid-cols-1 gap-4" :class="accountGridClass">
@@ -207,7 +226,11 @@
               <div>
                 <p class="account-name">{{ getAccountLabel(account) }}</p>
                 <p class="account-sub">
-                  {{ account.platform === 'claude' ? '会话窗口' : '额度窗口' }}
+                  {{
+                    account.platform === 'claude'
+                      ? t('apistats.overview.sessionWindow')
+                      : t('apistats.overview.quotaWindow')
+                  }}
                 </p>
               </div>
             </div>
@@ -250,7 +273,11 @@
                 v-if="account.sessionWindow?.remainingTime > 0"
                 class="font-medium text-indigo-600 dark:text-indigo-400"
               >
-                剩余 {{ formatSessionRemaining(account.sessionWindow.remainingTime) }}
+                {{
+                  t('apistats.overview.remaining', {
+                    time: formatSessionRemaining(account.sessionWindow.remainingTime)
+                  })
+                }}
               </span>
             </div>
           </div>
@@ -278,7 +305,11 @@
                   />
                 </div>
                 <div class="quota-foot">
-                  重置剩余 {{ formatCodexRemaining(account.codexUsage?.[type]) }}
+                  {{
+                    t('apistats.overview.resetIn', {
+                      time: formatCodexRemaining(account.codexUsage?.[type])
+                    })
+                  }}
                 </div>
               </div>
             </div>
@@ -286,7 +317,7 @@
               v-else
               class="rounded-xl bg-gray-100 px-3 py-2 text-xs text-gray-500 dark:bg-gray-800 dark:text-gray-300"
             >
-              暂无额度使用数据
+              {{ t('apistats.overview.noQuotaData') }}
             </p>
           </div>
         </div>
@@ -299,10 +330,11 @@
 /* eslint-disable no-unused-vars */
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import dayjs from 'dayjs'
+import { useI18n } from 'vue-i18n'
 import { useApiStatsStore } from '@/stores/apistats'
 import { copyText, formatNumber, formatDate } from '@/utils/tools'
 
+const { t, d } = useI18n()
 const apiStatsStore = useApiStatsStore()
 const {
   statsData,
@@ -313,6 +345,9 @@ const {
   individualStats,
   invalidKeys
 } = storeToRefs(apiStatsStore)
+
+// Labels follow the original choice: today for daily, this month otherwise
+const periodKey = computed(() => (statsPeriod.value === 'daily' ? 'daily' : 'monthly'))
 
 const topContributors = computed(() => {
   if (!individualStats.value || individualStats.value.length === 0) return []
@@ -335,13 +370,9 @@ const calculateContribution = (stat) => {
 const formatExpireDate = (dateString) => {
   if (!dateString) return ''
   const date = new Date(dateString)
-  return date.toLocaleString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit'
-  })
+  // Invalid input: same text as before (toLocaleString gives "Invalid Date")
+  if (Number.isNaN(date.getTime())) return date.toLocaleString()
+  return d(date, { key: 'long', second: undefined })
 }
 
 const isApiKeyExpired = (expiresAt) => {
@@ -368,11 +399,11 @@ const formatPermissions = (permissions) => {
     ccr: 'CCR'
   }
   // 空值 = 全部服务
-  if (!permissions) return '全部服务'
+  if (!permissions) return t('common.fields.allServices')
   // 尝试解析字符串格式的数组
   let parsed = permissions
   if (typeof permissions === 'string') {
-    if (permissions === 'all' || permissions === '[]') return '全部服务'
+    if (permissions === 'all' || permissions === '[]') return t('common.fields.allServices')
     try {
       parsed = JSON.parse(permissions)
     } catch {
@@ -380,7 +411,7 @@ const formatPermissions = (permissions) => {
     }
   }
   // 空数组 = 全部服务
-  if (Array.isArray(parsed) && parsed.length === 0) return '全部服务'
+  if (Array.isArray(parsed) && parsed.length === 0) return t('common.fields.allServices')
   // 数组格式
   if (Array.isArray(parsed)) {
     return parsed.map((p) => map[p] || p).join(', ')
@@ -413,44 +444,58 @@ const accountGridClass = computed(() => {
 })
 
 const getAccountLabel = (account) => {
-  if (!account) return '专属账号'
-  return account.platform === 'openai' ? 'OpenAI 专属账号' : 'Claude 专属账号'
+  if (!account) return t('apistats.overview.dedicatedAccount')
+  return t('apistats.overview.dedicatedAccountOf', {
+    platform: account.platform === 'openai' ? 'OpenAI' : 'Claude'
+  })
+}
+
+// Duration from its parts, largest unit first, at most two units (2天3小时, 1小时5分钟, 30秒)
+const formatDuration = (days, hours, mins, secs) => {
+  if (days > 0) {
+    return hours > 0
+      ? t('apistats.duration.daysHours', { d: days, h: hours }, days)
+      : t('apistats.duration.days', { d: days }, days)
+  }
+  if (hours > 0) {
+    return mins > 0
+      ? t('apistats.duration.hoursMinutes', { h: hours, m: mins })
+      : t('apistats.duration.hours', { h: hours })
+  }
+  if (secs === undefined || mins > 0) return t('apistats.duration.minutes', { m: mins })
+  return t('apistats.duration.seconds', { s: secs })
 }
 
 const formatRateLimitTime = (minutes) => {
   if (!minutes || minutes <= 0) return ''
   const total = Math.floor(minutes)
-  const days = Math.floor(total / 1440)
-  const hours = Math.floor((total % 1440) / 60)
-  const mins = total % 60
-  if (days > 0) return hours > 0 ? `${days}天${hours}小时` : `${days}天`
-  if (hours > 0) return mins > 0 ? `${hours}小时${mins}分钟` : `${hours}小时`
-  return `${mins}分钟`
+  return formatDuration(Math.floor(total / 1440), Math.floor((total % 1440) / 60), total % 60)
 }
 
 const getRateLimitDisplay = (status) => {
   if (!status) {
     return {
-      text: '状态未知',
+      text: t('apistats.overview.statusUnknown'),
       class: 'text-gray-400'
     }
   }
   if (status.isRateLimited) {
     const remaining = formatRateLimitTime(status.minutesRemaining)
-    const suffix = remaining ? ` · 剩余约 ${remaining}` : ''
     return {
-      text: `限流中${suffix}`,
+      text: remaining
+        ? t('apistats.overview.rateLimitedFor', { time: remaining })
+        : t('apistats.overview.rateLimited'),
       class: 'text-red-500 dark:text-red-400'
     }
   }
   return {
-    text: '未限流',
+    text: t('apistats.overview.notRateLimited'),
     class: 'text-green-600 dark:text-emerald-400'
   }
 }
 
 const formatSessionWindowRange = (start, end) => {
-  if (!start || !end) return '暂无时间窗口信息'
+  if (!start || !end) return t('apistats.overview.noWindowInfo')
   const s = new Date(start)
   const e = new Date(end)
   const fmt = (d) => `${`${d.getHours()}`.padStart(2, '0')}:${`${d.getMinutes()}`.padStart(2, '0')}`
@@ -461,7 +506,9 @@ const formatSessionRemaining = (minutes) => {
   if (!minutes || minutes <= 0) return ''
   const hours = Math.floor(minutes / 60)
   const mins = minutes % 60
-  return hours > 0 ? `${hours}小时${mins}分钟` : `${mins}分钟`
+  return hours > 0
+    ? t('apistats.duration.hoursMinutes', { h: hours, m: mins })
+    : t('apistats.duration.minutes', { m: mins })
 }
 
 const getSessionProgressBarClass = (status, account) => {
@@ -529,13 +576,10 @@ const formatCodexRemaining = (usageItem) => {
   const hours = Math.floor((seconds % 86400) / 3600)
   const minutes = Math.floor((seconds % 3600) / 60)
   const secs = seconds % 60
-  if (days > 0) return hours > 0 ? `${days}天${hours}小时` : `${days}天`
-  if (hours > 0) return minutes > 0 ? `${hours}小时${minutes}分钟` : `${hours}小时`
-  if (minutes > 0) return `${minutes}分钟`
-  return `${secs}秒`
+  return formatDuration(days, hours, minutes, secs)
 }
 
-const getCodexWindowLabel = (type) => (type === 'secondary' ? '周限' : '5h')
+const getCodexWindowLabel = (type) => (type === 'secondary' ? t('apistats.overview.weekly') : '5h')
 </script>
 
 <style scoped>

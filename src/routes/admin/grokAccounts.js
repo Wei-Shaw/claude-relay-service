@@ -11,6 +11,7 @@ const accountGroupService = require('../../services/accountGroupService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
 const { createOpenAITestPayload, extractErrorMessage } = require('../../utils/testPayloadHelper')
@@ -63,11 +64,16 @@ router.post('/grok-accounts/generate-auth-url', authenticateAdmin, async (req, r
     })
   } catch (error) {
     logger.error('生成 Grok OAuth URL 失败:', error)
-    return res.status(500).json({
-      success: false,
-      message: '生成授权链接失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '生成授权链接失败',
+          error: error.message
+        },
+        'OAUTH_URL_GENERATE_FAILED'
+      )
+    )
   }
 })
 
@@ -75,32 +81,52 @@ router.post('/grok-accounts/exchange-code', authenticateAdmin, async (req, res) 
   try {
     const { code, sessionId } = req.body || {}
     if (!code || !sessionId) {
-      return res.status(400).json({
-        success: false,
-        message: '缺少必要参数'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: '缺少必要参数'
+          },
+          'OAUTH_PARAMS_MISSING'
+        )
+      )
     }
 
     const sessionData = await redis.getOAuthSession(sessionId)
     if (!sessionData) {
-      return res.status(400).json({
-        success: false,
-        message: '会话已过期或无效'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: '会话已过期或无效'
+          },
+          'OAUTH_SESSION_INVALID'
+        )
+      )
     }
 
     const parsed = grokHelper.parseAuthorizationInput(code)
     if (!parsed.code) {
-      return res.status(400).json({
-        success: false,
-        message: '未找到授权码'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: '未找到授权码'
+          },
+          'OAUTH_CODE_NOT_FOUND'
+        )
+      )
     }
     if (parsed.requiresState && parsed.state !== sessionData.state) {
-      return res.status(400).json({
-        success: false,
-        message: 'OAuth state 不匹配，请重新生成授权链接'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            message: 'OAuth state 不匹配，请重新生成授权链接'
+          },
+          'OAUTH_STATE_MISMATCH'
+        )
+      )
     }
 
     const tokens = await grokHelper.exchangeAuthorizationCode({
@@ -128,11 +154,16 @@ router.post('/grok-accounts/exchange-code', authenticateAdmin, async (req, res) 
     })
   } catch (error) {
     logger.error('Grok OAuth token exchange failed:', error)
-    return res.status(500).json({
-      success: false,
-      message: '交换授权码失败',
-      error: error.message
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          success: false,
+          message: '交换授权码失败',
+          error: error.message
+        },
+        'OAUTH_CODE_EXCHANGE_FAILED'
+      )
+    )
   }
 })
 
@@ -248,10 +279,15 @@ router.post('/grok-accounts', authenticateAdmin, async (req, res) => {
       !accountData.groupId &&
       (!accountData.groupIds || accountData.groupIds.length === 0)
     ) {
-      return res.status(400).json({
-        success: false,
-        error: 'Group ID is required for group type accounts'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'Group ID is required for group type accounts'
+          },
+          'ACCOUNT_GROUP_REQUIRED'
+        )
+      )
     }
 
     const account = await grokAccountService.createAccount(accountData)
@@ -266,7 +302,7 @@ router.post('/grok-accounts', authenticateAdmin, async (req, res) => {
     res.json({ success: true, data: formatAccountExpiry(account) })
   } catch (error) {
     logger.error('Failed to create Grok account:', error)
-    res.status(500).json({ success: false, error: error.message })
+    res.status(500).json(withCode({ success: false, error: error.message }, error))
   }
 })
 
@@ -276,17 +312,24 @@ router.put('/grok-accounts/:id', authenticateAdmin, async (req, res) => {
     const updates = req.body
     const currentAccount = await grokAccountService.getAccount(id)
     if (!currentAccount) {
-      return res.status(404).json({ success: false, error: 'Account not found' })
+      return res
+        .status(404)
+        .json(withCode({ success: false, error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const mappedUpdates = mapExpiryField(updates, 'Grok', id)
     if (mappedUpdates.priority !== undefined) {
       const priority = parseInt(mappedUpdates.priority)
       if (isNaN(priority) || priority < 1 || priority > 100) {
-        return res.status(400).json({
-          success: false,
-          message: 'Priority must be a number between 1 and 100'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              success: false,
+              message: 'Priority must be a number between 1 and 100'
+            },
+            'ACCOUNT_PRIORITY_INVALID'
+          )
+        )
       }
       mappedUpdates.priority = priority.toString()
     }
@@ -315,7 +358,7 @@ router.put('/grok-accounts/:id', authenticateAdmin, async (req, res) => {
     res.json({ success: true, ...result })
   } catch (error) {
     logger.error('Failed to update Grok account:', error)
-    res.status(500).json({ success: false, error: error.message })
+    res.status(500).json(withCode({ success: false, error: error.message }, error))
   }
 })
 
@@ -324,7 +367,9 @@ router.delete('/grok-accounts/:id', authenticateAdmin, async (req, res) => {
     const { id } = req.params
     const account = await grokAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({ success: false, message: 'Account not found' })
+      return res
+        .status(404)
+        .json(withCode({ success: false, message: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const unboundCount = await apiKeyService.unbindAccountFromAllKeys(id, 'grok')
@@ -372,7 +417,9 @@ router.put('/grok-accounts/:id/toggle', authenticateAdmin, async (req, res) => {
     const { id } = req.params
     const account = await grokAccountService.getAccount(id)
     if (!account) {
-      return res.status(404).json({ success: false, message: 'Account not found' })
+      return res
+        .status(404)
+        .json(withCode({ success: false, message: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
     const newActiveStatus =
       account.isActive === true || account.isActive === 'true' ? 'false' : 'true'
@@ -417,7 +464,7 @@ router.post('/grok-accounts/:accountId/test', authenticateAdmin, async (req, res
   try {
     let account = await grokAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
     if (account.authType === grokHelper.AUTH_TYPES.OAUTH) {
       account = await grokAccountService.ensureFreshAccessToken(accountId)
@@ -426,7 +473,14 @@ router.post('/grok-accounts/:accountId/test', authenticateAdmin, async (req, res
     const credential =
       account.authType === grokHelper.AUTH_TYPES.API_KEY ? account.apiKey : account.accessToken
     if (!credential) {
-      return res.status(401).json({ error: 'Credential not found or decryption failed' })
+      return res
+        .status(401)
+        .json(
+          withCode(
+            { error: 'Credential not found or decryption failed' },
+            'ACCOUNT_CREDENTIALS_DECRYPT_FAILED'
+          )
+        )
     }
 
     const baseUrl = grokHelper.resolveAccountBaseUrl({

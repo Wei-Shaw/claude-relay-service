@@ -1,0 +1,98 @@
+{
+  "createCard": "Créer une carte",
+  "createModal": {
+    "count": "Nombre de cartes",
+    "note": "Note (facultatif)",
+    "notePlaceholder": "ex. : promo du Nouvel An",
+    "quotaAmount": "Montant du quota ($)",
+    "timeAmount": "Durée",
+    "title": "Créer des cartes de quota",
+    "type": "Type de carte"
+  },
+  "duration": {
+    "days": "{count} j | {count} j",
+    "hours": "{count} h | {count} h",
+    "months": "{count} mois | {count} mois"
+  },
+  "limits": {
+    "days": "jours",
+    "maxExpiry": "Validité max.",
+    "maxQuota": "Quota max.",
+    "protection": "Limites d'échange"
+  },
+  "messages": {
+    "bulkDeleteConfirm": "Supprimer {count} carte sélectionnée ? | Supprimer les {count} cartes sélectionnées ?",
+    "bulkDeleted": "{count} carte supprimée | {count} cartes supprimées",
+    "copiedAll": "Tous les numéros de carte ont été copiés",
+    "copyFailed": "Échec de la copie",
+    "createFailed": "Échec de la création des cartes",
+    "created": "{count} carte créée | {count} cartes créées",
+    "deleteConfirm": "Supprimer la carte {code} ?",
+    "deleteTitle": "Supprimer la carte",
+    "deleted": "Carte supprimée",
+    "downloaded": "Fichier des cartes téléchargé",
+    "revoked": "Utilisation de la carte annulée"
+  },
+  "pagination": {
+    "after": "par page",
+    "before": "Afficher"
+  },
+  "resultModal": {
+    "copyAll": "Tout copier",
+    "created": "{count} carte créée | {count} cartes créées",
+    "download": "Télécharger en TXT",
+    "title": "Cartes créées",
+    "warning": "Téléchargez ou copiez les numéros de carte maintenant : une fois cette fenêtre fermée, la liste complète ne pourra plus être affichée."
+  },
+  "revokeModal": {
+    "confirm": "Confirmer l'annulation",
+    "reason": "Motif (facultatif)",
+    "reasonPlaceholder": "Saisissez un motif"
+  },
+  "selection": {
+    "bulkDelete": "Supprimer la sélection",
+    "clear": "Désélectionner",
+    "selected": "{count} carte sélectionnée | {count} cartes sélectionnées"
+  },
+  "stats": {
+    "redeemed": "Utilisées",
+    "revoked": "Annulées",
+    "total": "Total des cartes",
+    "unused": "Non utilisées"
+  },
+  "status": {
+    "active": "Valide",
+    "redeemed": "Utilisée",
+    "revoked": "Annulée",
+    "unused": "Non utilisée"
+  },
+  "subtitle": "Gestion des cartes de quota et de durée : chaque carte utilisée augmente le quota de l'utilisateur",
+  "table": {
+    "added": "Quota ajouté",
+    "amount": "Quota/durée",
+    "code": "N° de carte",
+    "createdAt": "Date de création",
+    "noCards": "Aucune carte",
+    "noRedemptions": "Aucune utilisation de carte",
+    "redeemedAt": "Utilisée le",
+    "redeemedBy": "Utilisée par",
+    "revoke": "Annuler l'utilisation de la carte",
+    "type": "Type",
+    "user": "Utilisateur"
+  },
+  "tabs": {
+    "cards": "Cartes",
+    "label": "Onglets",
+    "redemptions": "Utilisations des cartes"
+  },
+  "title": "Gestion des cartes de quota",
+  "types": {
+    "combo": "Carte combinée",
+    "quota": "Carte de quota",
+    "time": "Carte de durée"
+  },
+  "units": {
+    "hours": "Heures",
+    "months": "Mois"
+  }
+}

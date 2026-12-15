@@ -1,0 +1,46 @@
+{
+  "back": "← Back",
+  "card": {
+    "cache": "Cache write/read: {create} / {read}",
+    "model": "Model: {value}",
+    "totalTokens": "Total tokens: {value}"
+  },
+  "channel": "Channel: {name}",
+  "claudeOfficial": "Claude (official)",
+  "columns": {
+    "cache": "Cache (write/read)",
+    "time": "Time",
+    "totalTokens": "Total tokens"
+  },
+  "csv": {
+    "cacheCreateTokens": "Cache write tokens",
+    "cacheReadTokens": "Cache read tokens",
+    "inputTokens": "Input tokens",
+    "outputTokens": "Output tokens",
+    "time": "Time",
+    "totalTokens": "Total tokens"
+  },
+  "empty": "No records",
+  "eyebrow": "Account request timeline",
+  "filters": {
+    "allKeys": "All API keys",
+    "end": "End time",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "sort": "Sort",
+    "start": "Start time"
+  },
+  "id": "ID: {id}",
+  "latestRecords": "Showing the latest {count} records",
+  "messages": {
+    "exportFailed": "Export failed: {error}",
+    "loadFailed": "Failed to load request records: {error}"
+  },
+  "summary": {
+    "avgCost": "Average cost per request",
+    "cost": "Total cost",
+    "requests": "Total requests",
+    "tokens": "Total tokens"
+  },
+  "unknownKey": "Unknown key"
+}

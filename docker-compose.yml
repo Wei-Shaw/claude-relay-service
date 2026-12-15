@@ -77,6 +77,11 @@ services:
       - DEBUG=${DEBUG:-false}
       - ENABLE_CORS=${ENABLE_CORS:-true}
       - TRUST_PROXY=${TRUST_PROXY:-true}
+
+      # 🧩 Claude SDK 容器（可选，见 docs/claude-sdk.md；未启用 sdk profile 时不影响任何功能）
+      - CLAUDE_SDK_URL=${CLAUDE_SDK_URL:-http://claude-sdk:8787}
+      - CLAUDE_SDK_KEY=${CLAUDE_SDK_KEY:-}
+      - CLAUDE_SDK_TIMEOUT_MS=${CLAUDE_SDK_TIMEOUT_MS:-300000}
     depends_on:
       - redis
     networks:
@@ -107,6 +112,27 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
+
+  # 🧩 Claude SDK (Optional)：用官方 CLI 服务 claude-sdk 账户，启用：docker compose --profile sdk up -d
+  claude-sdk:
+    build: ./docker/claude-sdk
+    restart: unless-stopped
+    # 仅在容器网络内部暴露端口，不映射到主机
+    expose:
+      - "8787"
+    environment:
+      # 必填：与 claude-relay 服务相同的密钥（至少 32 字符），否则容器拒绝启动
+      - CLAUDE_SDK_KEY=${CLAUDE_SDK_KEY:-}
+      - CLAUDE_SDK_TIMEOUT_MS=${CLAUDE_SDK_TIMEOUT_MS:-300000}
+      # 同时运行的 CLI 进程上限（每个约 250 MB），超出时返回 529
+      - CLAUDE_SDK_MAX_CONCURRENCY=${CLAUDE_SDK_MAX_CONCURRENCY:-4}
+    volumes:
+      # 各账户的 CLI 登录凭据只保存在此卷中
+      - claude_sdk_accounts:/accounts
+    networks:
+      - claude-relay-network
+    profiles:
+      - sdk
 
   # 📈 Redis Monitoring (Optional)
   redis-commander:
@@ -163,6 +189,8 @@ services:
 
 volumes:
   prometheus_data:
+    driver: local
+  claude_sdk_accounts:
     driver: local
   grafana_data:
     driver: local

@@ -553,7 +553,11 @@ class LdapService {
       const ldapEntry = await this.searchUser(client, sanitizedUsername)
       if (!ldapEntry) {
         logger.info(`🚫 User not found in LDAP: ${sanitizedUsername}`)
-        return { success: false, message: 'Invalid username or password' }
+        return {
+          success: false,
+          message: 'Invalid username or password',
+          code: 'INVALID_CREDENTIALS'
+        }
       }
 
       // 3. 获取用户DN
@@ -580,7 +584,11 @@ class LdapService {
           ldapEntryType: typeof ldapEntry,
           extractedDN: userDN
         })
-        return { success: false, message: 'Authentication service error' }
+        return {
+          success: false,
+          message: 'Authentication service error',
+          code: 'LDAP_AUTH_SERVICE_ERROR'
+        }
       }
 
       // 4. 验证用户密码 - 支持传统LDAP和Windows AD
@@ -609,7 +617,11 @@ class LdapService {
 
       if (!isPasswordValid) {
         logger.info(`🚫 All authentication methods failed for user: ${sanitizedUsername}`)
-        return { success: false, message: 'Invalid username or password' }
+        return {
+          success: false,
+          message: 'Invalid username or password',
+          code: 'INVALID_CREDENTIALS'
+        }
       }
 
       // 5. 提取用户信息
@@ -625,7 +637,8 @@ class LdapService {
         )
         return {
           success: false,
-          message: 'Your account has been disabled. Please contact administrator.'
+          message: 'Your account has been disabled. Please contact administrator.',
+          code: 'USER_ACCOUNT_DISABLED'
         }
       }
 
@@ -655,7 +668,8 @@ class LdapService {
       // 不要尝试解析具体的错误信息，因为不同LDAP服务器返回的格式不同
       return {
         success: false,
-        message: 'Authentication service unavailable'
+        message: 'Authentication service unavailable',
+        code: 'LDAP_AUTH_UNAVAILABLE'
       }
     } finally {
       // 确保客户端连接被关闭

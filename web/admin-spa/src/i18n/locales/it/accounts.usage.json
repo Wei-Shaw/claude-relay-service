@@ -1,0 +1,46 @@
+{
+  "back": "← Indietro",
+  "card": {
+    "cache": "Cache scr./lett.: {create} / {read}",
+    "model": "Modello: {value}",
+    "totalTokens": "Token totali: {value}"
+  },
+  "channel": "Canale: {name}",
+  "claudeOfficial": "Claude (ufficiale)",
+  "columns": {
+    "cache": "Cache (scr./lett.)",
+    "time": "Data e ora",
+    "totalTokens": "Token totali"
+  },
+  "csv": {
+    "cacheCreateTokens": "Token di scrittura cache",
+    "cacheReadTokens": "Token di lettura cache",
+    "inputTokens": "Token di input",
+    "outputTokens": "Token di output",
+    "time": "Data e ora",
+    "totalTokens": "Token totali"
+  },
+  "empty": "Nessun record",
+  "eyebrow": "Cronologia delle richieste dell'account",
+  "filters": {
+    "allKeys": "Tutte le chiavi API",
+    "end": "Data di fine",
+    "newest": "Più recenti",
+    "oldest": "Meno recenti",
+    "sort": "Ordinamento",
+    "start": "Data di inizio"
+  },
+  "id": "ID: {id}",
+  "latestRecords": "Ultimi {count} record",
+  "messages": {
+    "exportFailed": "Esportazione non riuscita: {error}",
+    "loadFailed": "Impossibile caricare i record delle richieste: {error}"
+  },
+  "summary": {
+    "avgCost": "Costo medio/richiesta",
+    "cost": "Costo totale",
+    "requests": "Richieste totali",
+    "tokens": "Token totali"
+  },
+  "unknownKey": "Chiave sconosciuta"
+}

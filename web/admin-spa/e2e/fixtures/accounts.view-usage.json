@@ -1,0 +1,51 @@
+{
+  "path": "accounts/acc-01/usage-records",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": { "success": true, "data": { "siteName": "Claude Relay Service" } },
+    "/web/auth/user": { "success": true, "user": { "username": "admin" } },
+    "/admin/accounts/acc-01/usage-records": {
+      "success": true,
+      "data": {
+        "records": [
+          {
+            "timestamp": "2026-12-12T01:30:00.000Z",
+            "apiKeyId": "key-1",
+            "apiKeyName": "Production",
+            "model": "claude-sonnet-4-5-20250929",
+            "inputTokens": 1200,
+            "outputTokens": 3400,
+            "cacheCreateTokens": 500,
+            "cacheReadTokens": 12000,
+            "totalTokens": 17100,
+            "cost": 0.0421
+          },
+          {
+            "timestamp": "2026-12-12T01:10:00.000Z",
+            "apiKeyId": "key-2",
+            "model": "claude-opus-4-1-20250805",
+            "inputTokens": 800,
+            "outputTokens": 200,
+            "cacheCreateTokens": 0,
+            "cacheReadTokens": 0,
+            "totalTokens": 1000,
+            "cost": 1.5
+          }
+        ],
+        "pagination": { "currentPage": 1, "pageSize": 50, "totalRecords": 2, "totalPages": 1 },
+        "filters": { "sortOrder": "desc" },
+        "summary": {
+          "totalRequests": 2,
+          "totalTokens": 18100,
+          "totalCost": 1.5421,
+          "avgCost": 0.771
+        },
+        "accountInfo": { "id": "acc-01", "name": "A01 Claude Max", "platform": "claude" },
+        "availableFilters": {
+          "models": ["claude-sonnet-4-5-20250929", "claude-opus-4-1-20250805"],
+          "apiKeys": [{ "id": "key-1", "name": "Production" }, { "id": "key-2" }]
+        }
+      }
+    }
+  }
+}

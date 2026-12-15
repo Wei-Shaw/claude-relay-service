@@ -1,5 +1,6 @@
 const { v4: uuidv4 } = require('uuid')
 const logger = require('../utils/logger')
+const { CodedError } = require('../utils/errorCodes')
 const redis = require('../models/redis')
 
 class AccountGroupService {
@@ -79,12 +80,15 @@ class AccountGroupService {
 
       // 验证必填字段
       if (!name || !platform) {
-        throw new Error('分组名称和平台类型为必填项')
+        throw new CodedError('GROUP_NAME_AND_PLATFORM_REQUIRED', '分组名称和平台类型为必填项')
       }
 
       // 验证平台类型
       if (!['claude', 'gemini', 'openai', 'droid', 'grok'].includes(platform)) {
-        throw new Error('平台类型必须是 claude、gemini、openai、droid 或 grok')
+        throw new CodedError(
+          'GROUP_PLATFORM_INVALID',
+          '平台类型必须是 claude、gemini、openai、droid 或 grok'
+        )
       }
 
       const client = redis.getClientSafe()
@@ -129,7 +133,7 @@ class AccountGroupService {
       // 检查分组是否存在
       const exists = await client.exists(groupKey)
       if (!exists) {
-        throw new Error('分组不存在')
+        throw new CodedError('GROUP_NOT_FOUND', '分组不存在')
       }
 
       // 获取现有分组数据
@@ -137,7 +141,7 @@ class AccountGroupService {
 
       // 不允许修改平台类型
       if (updates.platform && updates.platform !== existingGroup.platform) {
-        throw new Error('不能修改分组的平台类型')
+        throw new CodedError('GROUP_PLATFORM_IMMUTABLE', '不能修改分组的平台类型')
       }
 
       // 准备更新数据
@@ -177,19 +181,19 @@ class AccountGroupService {
       // 检查分组是否存在
       const group = await this.getGroup(groupId)
       if (!group) {
-        throw new Error('分组不存在')
+        throw new CodedError('GROUP_NOT_FOUND', '分组不存在')
       }
 
       // 检查分组是否为空
       const members = await this.getGroupMembers(groupId)
       if (members.length > 0) {
-        throw new Error('分组内还有账户，无法删除')
+        throw new CodedError('GROUP_HAS_ACCOUNTS', '分组内还有账户，无法删除')
       }
 
       // 检查是否有API Key绑定此分组
       const boundApiKeys = await this.getApiKeysUsingGroup(groupId)
       if (boundApiKeys.length > 0) {
-        throw new Error('还有API Key使用此分组，无法删除')
+        throw new CodedError('GROUP_USED_BY_API_KEYS', '还有API Key使用此分组，无法删除')
       }
 
       // 删除分组数据
@@ -277,14 +281,14 @@ class AccountGroupService {
       // 获取分组信息
       const group = await this.getGroup(groupId)
       if (!group) {
-        throw new Error('分组不存在')
+        throw new CodedError('GROUP_NOT_FOUND', '分组不存在')
       }
 
       // 验证平台一致性 (Claude和Claude Console视为同一平台)
       const normalizedAccountPlatform =
         accountPlatform === 'claude-console' ? 'claude' : accountPlatform
       if (normalizedAccountPlatform !== group.platform) {
-        throw new Error('账户平台与分组平台不匹配')
+        throw new CodedError('GROUP_PLATFORM_MISMATCH', '账户平台与分组平台不匹配')
       }
 
       // 添加到分组成员集合

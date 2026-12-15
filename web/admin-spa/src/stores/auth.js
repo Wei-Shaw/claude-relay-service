@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import router from '@/router'
+import { i18n } from '@/i18n'
 
 import { loginApi, getAuthUserApi, getOemSettingsApi } from '@/utils/http_apis'
 
@@ -40,10 +41,10 @@ export const useAuthStore = defineStore('auth', () => {
 
         await router.push('/dashboard')
       } else {
-        loginError.value = result.message || '登录失败'
+        loginError.value = result.message || i18n.global.t('login.admin.failed')
       }
     } catch (error) {
-      loginError.value = error.message || '登录失败，请检查用户名和密码'
+      loginError.value = error.message || i18n.global.t('login.admin.failedCheck')
     } finally {
       loginLoading.value = false
     }
@@ -92,13 +93,9 @@ export const useAuthStore = defineStore('auth', () => {
           link.href = result.data.siteIconData || result.data.siteIcon
           document.getElementsByTagName('head')[0].appendChild(link)
         }
-
-        if (result.data.siteName) {
-          document.title = `${result.data.siteName} - 管理后台`
-        }
       }
     } catch (error) {
-      console.error('加载OEM设置失败:', error)
+      console.error('Failed to load OEM settings:', error)
     } finally {
       oemLoading.value = false
     }

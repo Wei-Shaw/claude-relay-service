@@ -6,8 +6,10 @@ const geminiAccountService = require('../../services/account/geminiAccountServic
 const openaiAccountService = require('../../services/account/openaiAccountService')
 const droidAccountService = require('../../services/account/droidAccountService')
 const grokAccountService = require('../../services/account/grokAccountService')
+const claudeSdkAccountService = require('../../services/account/claudeSdkAccountService')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 
 const router = express.Router()
 
@@ -27,7 +29,7 @@ router.post('/', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: group })
   } catch (error) {
     logger.error('❌ Failed to create account group:', error)
-    return res.status(400).json({ error: error.message })
+    return res.status(400).json(withCode({ error: error.message }, error))
   }
 })
 
@@ -50,7 +52,7 @@ router.get('/:groupId', authenticateAdmin, async (req, res) => {
     const group = await accountGroupService.getGroup(groupId)
 
     if (!group) {
-      return res.status(404).json({ error: '分组不存在' })
+      return res.status(404).json(withCode({ error: '分组不存在' }, 'GROUP_NOT_FOUND'))
     }
 
     return res.json({ success: true, data: group })
@@ -70,7 +72,7 @@ router.put('/:groupId', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, data: updatedGroup })
   } catch (error) {
     logger.error('❌ Failed to update account group:', error)
-    return res.status(400).json({ error: error.message })
+    return res.status(400).json(withCode({ error: error.message }, error))
   }
 })
 
@@ -82,7 +84,7 @@ router.delete('/:groupId', authenticateAdmin, async (req, res) => {
     return res.json({ success: true, message: '分组删除成功' })
   } catch (error) {
     logger.error('❌ Failed to delete account group:', error)
-    return res.status(400).json({ error: error.message })
+    return res.status(400).json(withCode({ error: error.message }, error))
   }
 })
 
@@ -93,7 +95,7 @@ router.get('/:groupId/members', authenticateAdmin, async (req, res) => {
     const group = await accountGroupService.getGroup(groupId)
 
     if (!group) {
-      return res.status(404).json({ error: '分组不存在' })
+      return res.status(404).json(withCode({ error: '分组不存在' }, 'GROUP_NOT_FOUND'))
     }
 
     const memberIds = await accountGroupService.getGroupMembers(groupId)
@@ -121,6 +123,9 @@ router.get('/:groupId/members', authenticateAdmin, async (req, res) => {
           account = await claudeAccountService.getAccount(memberId)
           if (!account) {
             account = await claudeConsoleAccountService.getAccount(memberId)
+          }
+          if (!account) {
+            account = await claudeSdkAccountService.getAccount(memberId)
           }
           break
       }

@@ -1,0 +1,122 @@
+{
+  "accountTrend": {
+    "costAxis": "コスト (USD)",
+    "currentGroup": "現在のグループ：{group}",
+    "fallbackName": "アカウント {id}",
+    "groupLabel": "{platform} アカウント",
+    "noData": "アカウントの使用データがありません",
+    "notSelected": "未選択",
+    "title": "アカウントの使用状況の推移",
+    "tooltip": "{rank}{label}: {cost} / {value} 回",
+    "top": "コスト上位 {count} 件のアカウントを表示",
+    "total": "合計 {count} 件のアカウント"
+  },
+  "apiKeysTrend": {
+    "requests": "リクエスト数",
+    "summary": "合計 {count} 個の API キー",
+    "summaryTop": "合計 {count} 個の API キー（使用量上位 10 個を表示）",
+    "title": "API キーの使用状況の推移",
+    "tokens": "トークン数",
+    "tooltipRequests": "{rank}{label}: {value} 回",
+    "tooltipTokens": "{rank}{label}: {value} トークン ({cost})"
+  },
+  "balance": {
+    "allNormal": "すべて正常",
+    "count": "{count} 件",
+    "loadFailed": "残高サマリーの読み込みに失敗しました",
+    "loading": "読み込み中...",
+    "lowAccounts": "残高不足のアカウント",
+    "lowCount": "残高不足：{value}",
+    "quotaUsage": "クォータ使用量",
+    "title": "アカウント残高/クォータ",
+    "todayCost": "今日のコスト：{value}",
+    "totalCost": "総コスト：",
+    "updatedAt": "更新日時：{time}"
+  },
+  "filter": {
+    "autoRefresh": "自動更新",
+    "byDay": "日別",
+    "byHour": "時間別",
+    "countdown": "{value} 秒",
+    "dayRangeTooLong": "期間は 31 日以内にしてください。",
+    "endDate": "終了日",
+    "hourRangeSwitched": "時間単位では、期間は 24 時間以内にしてください。過去 24 時間に切り替えました。",
+    "hourRangeTooLong": "時間単位では、期間は 24 時間以内にしてください。",
+    "max24h": "最大 24 時間",
+    "presets": {
+      "dayBefore": "一昨日",
+      "days30": "30 日",
+      "days7": "7 日",
+      "last24h": "過去 24 時間",
+      "today": "今日",
+      "yesterday": "昨日"
+    },
+    "rangeSeparator": "～",
+    "refreshNow": "今すぐデータを更新",
+    "refreshing": "更新中",
+    "startDate": "開始日",
+    "title": "モデル別使用状況とトークンの推移"
+  },
+  "models": {
+    "details": "詳細統計",
+    "distribution": "トークン使用量の内訳",
+    "noData": "モデルの使用データがありません",
+    "requests": "リクエスト数",
+    "share": "割合",
+    "totalTokens": "総トークン数"
+  },
+  "stats": {
+    "abnormal": "エラー：{value}",
+    "active": "アクティブ：{value}",
+    "cacheCreate": "キャッシュ書き込み：",
+    "cacheRead": "キャッシュ読み取り：",
+    "historical": "履歴データ",
+    "input": "入力：",
+    "normal": "正常：{value}",
+    "output": "出力：",
+    "paused": "スケジューリング停止：{value}",
+    "platformTitle": "{platform}: {count} 件（正常：{normal}）",
+    "rateLimited": "レート制限：{value}",
+    "realtimeRpm": "リアルタイム RPM",
+    "realtimeTpm": "リアルタイム TPM",
+    "rpmHint": "1 分あたりのリクエスト数",
+    "serviceAccounts": "サービスアカウント",
+    "systemError": "エラー",
+    "systemStatus": "システムステータス",
+    "todayRequests": "今日のリクエスト",
+    "todayTokens": "今日のトークン",
+    "totalApiKeys": "API キー総数",
+    "totalRequests": "総リクエスト数：{value}",
+    "totalTokens": "総トークン消費量",
+    "tpmHint": "1 分あたりのトークン数",
+    "uptime": "稼働時間：{value}",
+    "window": "（{value} 分）"
+  },
+  "trend": {
+    "cacheCreate": "キャッシュ書き込み",
+    "cacheRead": "キャッシュ読み取り",
+    "cost": "コスト (USD)",
+    "date": "日付",
+    "input": "入力",
+    "output": "出力",
+    "time": "時刻",
+    "title": "トークン使用量の推移",
+    "tokens": "トークン数",
+    "tooltipRequests": "{label}: {value} 回",
+    "tooltipTokens": "{label}: {value} トークン"
+  },
+  "uptime": {
+    "daysHours": "{days} 日 {hours} 時間",
+    "hoursMinutes": "{hours} 時間 {minutes} 分"
+  },
+  "widgets": {
+    "cumulative": "累計",
+    "lastDays": "過去 {count} 日",
+    "modelDistribution": "モデル別使用状況",
+    "requestsCount": "{value} リクエスト",
+    "requestsLabel": "リクエスト：{value}",
+    "tokenUsage": "トークン使用量",
+    "tokensCount": "{value} トークン",
+    "usageTrend": "使用状況の推移"
+  }
+}

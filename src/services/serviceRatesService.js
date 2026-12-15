@@ -5,6 +5,7 @@
  */
 const redis = require('../models/redis')
 const logger = require('../utils/logger')
+const { CodedError } = require('../utils/errorCodes')
 
 class ServiceRatesService {
   constructor() {
@@ -109,13 +110,15 @@ class ServiceRatesService {
    */
   validateRates(config) {
     if (!config || typeof config !== 'object') {
-      throw new Error('无效的配置格式')
+      throw new CodedError('CONFIG_FORMAT_INVALID', '无效的配置格式')
     }
 
     if (config.rates) {
       for (const [service, rate] of Object.entries(config.rates)) {
         if (typeof rate !== 'number' || rate <= 0) {
-          throw new Error(`服务 ${service} 的倍率必须是正数`)
+          throw new CodedError('SERVICE_RATE_NOT_POSITIVE', `服务 ${service} 的倍率必须是正数`, {
+            service
+          })
         }
       }
     }

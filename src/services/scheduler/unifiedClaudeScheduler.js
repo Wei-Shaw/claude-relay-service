@@ -2,6 +2,7 @@ const claudeAccountService = require('../account/claudeAccountService')
 const claudeConsoleAccountService = require('../account/claudeConsoleAccountService')
 const bedrockAccountService = require('../account/bedrockAccountService')
 const ccrAccountService = require('../account/ccrAccountService')
+const claudeSdkAccountService = require('../account/claudeSdkAccountService')
 const accountGroupService = require('../accountGroupService')
 const redis = require('../../models/redis')
 const logger = require('../../utils/logger')
@@ -13,6 +14,7 @@ const {
 const { isSchedulable, sortAccountsByPriority } = require('../../utils/commonHelper')
 const upstreamErrorHelper = require('../../utils/upstreamErrorHelper')
 const config = require('../../../config/config')
+const { isAccountTypeAllowed } = require('../../utils/claudeSdkHelper')
 
 /**
  * Check if account is Pro (not Max)
@@ -462,11 +464,14 @@ class UnifiedClaudeScheduler {
       }
 
       // 获取所有可用账户（传递请求的模型进行过滤）
-      const availableAccounts = await this._getAllAvailableAccounts(
-        apiKeyData,
-        effectiveModel,
-        false // 仅前缀才走 CCR：默认池不包含 CCR 账户
-      )
+      // Key 的 Claude 模式为 sdk 时排除 claude-official（direct 模式不变）
+      const availableAccounts = (
+        await this._getAllAvailableAccounts(
+          apiKeyData,
+          effectiveModel,
+          false // 仅前缀才走 CCR：默认池不包含 CCR 账户
+        )
+      ).filter((account) => isAccountTypeAllowed(account.accountType))
 
       if (availableAccounts.length === 0) {
         // 提供更详细的错误信息
@@ -906,6 +911,21 @@ class UnifiedClaudeScheduler {
       }
     }
 
+    // Claude SDK 账户：仅 sdk 模式的 Key 且 CLI 能服务该请求时参与
+    if (isAccountTypeAllowed('claude-sdk')) {
+      for (const account of await claudeSdkAccountService.getAllAccounts()) {
+        if (await this._isClaudeSdkAccountUsable(account)) {
+          availableAccounts.push({
+            ...account,
+            accountId: account.id,
+            accountType: 'claude-sdk',
+            priority: parseInt(account.priority) || 50,
+            lastUsedAt: account.lastUsedAt || '0'
+          })
+        }
+      }
+    }
+
     // 获取Bedrock账户（共享池）
     const bedrockAccountsResult = await bedrockAccountService.getAllAccounts()
     if (bedrockAccountsResult.success) {
@@ -1043,9 +1063,29 @@ class UnifiedClaudeScheduler {
     return availableAccounts
   }
 
+  // 🔍 Claude SDK 账户是否可调度（token 在容器内，这里只看状态与临时不可用标记）
+  async _isClaudeSdkAccountUsable(account) {
+    return (
+      !!account &&
+      account.isActive === true &&
+      account.status === 'active' &&
+      isSchedulable(account.schedulable) &&
+      !(await this.isAccountTemporarilyUnavailable(account.id, 'claude-sdk'))
+    )
+  }
+
   // 🔍 检查账户是否可用
   async _isAccountAvailable(accountId, accountType, requestedModel = null) {
     try {
+      // 粘性会话也遵循 Key 的 Claude 模式（例如 sdk 请求带 prefill 时不再使用 SDK 账户）
+      if (!isAccountTypeAllowed(accountType)) {
+        return false
+      }
+      if (accountType === 'claude-sdk') {
+        return await this._isClaudeSdkAccountUsable(
+          await claudeSdkAccountService.getAccount(accountId)
+        )
+      }
       if (accountType === 'claude-official') {
         const account = await redis.getClaudeAccount(accountId)
         if (
@@ -1598,6 +1638,8 @@ class UnifiedClaudeScheduler {
             account = await claudeConsoleAccountService.getAccount(memberId)
             if (account) {
               accountType = 'claude-console'
+            } else if ((account = await claudeSdkAccountService.getAccount(memberId))) {
+              accountType = 'claude-sdk'
             } else {
               // 尝试CCR账户（仅允许在 allowCcr 为 true 时）
               if (allowCcr) {
@@ -1616,6 +1658,11 @@ class UnifiedClaudeScheduler {
 
         if (!account) {
           logger.warn(`⚠️ Account ${memberId} not found in group ${group.name}`)
+          continue
+        }
+
+        // 遵循 Key 的 Claude 模式（direct 模式下 claude-sdk 成员不参与）
+        if (!isAccountTypeAllowed(accountType)) {
           continue
         }
 

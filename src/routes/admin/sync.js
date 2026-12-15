@@ -13,6 +13,7 @@ const claudeConsoleAccountService = require('../../services/account/claudeConsol
 const openaiAccountService = require('../../services/account/openaiAccountService')
 const openaiResponsesAccountService = require('../../services/account/openaiResponsesAccountService')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 
 function toBool(value, defaultValue = false) {
   if (value === undefined || value === null || value === '') {
@@ -94,11 +95,16 @@ router.get('/sync/export-accounts', authenticateAdmin, async (req, res) => {
   try {
     const includeSecrets = toBool(req.query.include_secrets, false)
     if (!includeSecrets) {
-      return res.status(400).json({
-        success: false,
-        error: 'include_secrets_required',
-        message: 'Set include_secrets=true to export secrets'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'include_secrets_required',
+            message: 'Set include_secrets=true to export secrets'
+          },
+          'SYNC_SECRETS_FLAG_REQUIRED'
+        )
+      )
     }
 
     // ===== Claude official OAuth / Setup Token accounts =====

@@ -7,7 +7,7 @@
       <template v-if="!loading">
         <img
           v-if="logoSrc"
-          alt="Logo"
+          :alt="t('common.logo')"
           class="h-8 w-8 object-contain"
           :src="logoSrc"
           @error="handleLogoError"
@@ -40,6 +40,10 @@
 </template>
 
 <script setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 defineProps({
   loading: {
     type: Boolean,

@@ -1,0 +1,109 @@
+{
+  "path": "accounts",
+  "auth": true,
+  "api": {
+    "/admin/oem-settings": {
+      "success": true,
+      "data": {
+        "siteName": "Claude Relay Service"
+      }
+    },
+    "/web/auth/user": {
+      "success": true,
+      "user": {
+        "username": "admin"
+      }
+    },
+    "/admin/claude-accounts": {
+      "success": true,
+      "data": [
+        {
+          "id": "acc-claude-1",
+          "name": "Claude Max 01",
+          "description": "e2e",
+          "platform": "claude",
+          "accountType": "shared",
+          "isActive": true,
+          "schedulable": true,
+          "status": "active",
+          "priority": 50,
+          "subscriptionType": "claude_max",
+          "createdAt": "2026-12-01T08:00:00.000Z",
+          "lastUsedAt": "2026-12-12T09:00:00.000Z",
+          "expiresAt": "2027-06-30T16:00:00.000Z",
+          "proxy": null,
+          "usage": {}
+        }
+      ]
+    },
+    "/admin/account-groups": {
+      "success": true,
+      "data": [
+        {
+          "id": "g1",
+          "name": "Team A",
+          "platform": "claude",
+          "memberCount": 1
+        },
+        {
+          "id": "g2",
+          "name": "Team B",
+          "platform": "claude",
+          "memberCount": 3
+        }
+      ]
+    },
+    "/admin/api-keys": {
+      "success": true,
+      "data": []
+    },
+    "/admin/accounts/binding-counts": {
+      "success": true,
+      "data": {}
+    },
+    "/admin/claude-accounts/usage": {
+      "success": true,
+      "data": {}
+    },
+    "/admin/claude-console-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/bedrock-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/gemini-api-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/openai-responses-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/azure-openai-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/droid-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/grok-accounts": {
+      "success": true,
+      "data": []
+    },
+    "/admin/ccr-accounts": {
+      "success": true,
+      "data": []
+    }
+  }
+}

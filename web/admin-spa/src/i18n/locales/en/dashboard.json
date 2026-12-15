@@ -1,0 +1,122 @@
+{
+  "accountTrend": {
+    "costAxis": "Cost (USD)",
+    "currentGroup": "Current group: {group}",
+    "fallbackName": "Account {id}",
+    "groupLabel": "{platform} accounts",
+    "noData": "No account usage data",
+    "notSelected": "None selected",
+    "title": "Account usage trend",
+    "tooltip": "{rank}{label}: {cost} / {value} request | {rank}{label}: {cost} / {value} requests",
+    "top": "Showing the top account by cost | Showing the top {count} accounts by cost",
+    "total": "{count} account in total | {count} accounts in total"
+  },
+  "apiKeysTrend": {
+    "requests": "Requests",
+    "summary": "{count} API key in total | {count} API keys in total",
+    "summaryTop": "{count} API key in total, showing the top 10 by usage | {count} API keys in total, showing the top 10 by usage",
+    "title": "API key usage trend",
+    "tokens": "Tokens",
+    "tooltipRequests": "{rank}{label}: {value} request | {rank}{label}: {value} requests",
+    "tooltipTokens": "{rank}{label}: {value} token ({cost}) | {rank}{label}: {value} tokens ({cost})"
+  },
+  "balance": {
+    "allNormal": "All normal",
+    "count": "{count} account | {count} accounts",
+    "loadFailed": "Failed to load the balance summary",
+    "loading": "Loading...",
+    "lowAccounts": "Low-balance accounts",
+    "lowCount": "Low balance: {value}",
+    "quotaUsage": "Quota used",
+    "title": "Account balance/quota",
+    "todayCost": "Cost today: {value}",
+    "totalCost": "Total cost:",
+    "updatedAt": "Updated: {time}"
+  },
+  "filter": {
+    "autoRefresh": "Auto refresh",
+    "byDay": "By day",
+    "byHour": "By hour",
+    "countdown": "{value}s",
+    "dayRangeTooLong": "The date range cannot exceed 31 days.",
+    "endDate": "End date",
+    "hourRangeSwitched": "With hourly granularity, the date range cannot exceed 24 hours. Switched to the last 24 hours.",
+    "hourRangeTooLong": "With hourly granularity, the date range cannot exceed 24 hours.",
+    "max24h": "24 hours max",
+    "presets": {
+      "dayBefore": "Day before yesterday",
+      "days30": "30 days",
+      "days7": "7 days",
+      "last24h": "Last 24 hours",
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "rangeSeparator": "to",
+    "refreshNow": "Refresh data now",
+    "refreshing": "Refreshing",
+    "startDate": "Start date",
+    "title": "Model usage and token trend"
+  },
+  "models": {
+    "details": "Detailed statistics",
+    "distribution": "Token usage distribution",
+    "noData": "No model usage data",
+    "requests": "Req.",
+    "share": "%",
+    "totalTokens": "Tokens"
+  },
+  "stats": {
+    "abnormal": "Error: {value}",
+    "active": "Active: {value}",
+    "cacheCreate": "Cache write:",
+    "cacheRead": "Cache read:",
+    "historical": "Historical data",
+    "input": "Input:",
+    "normal": "Normal: {value}",
+    "output": "Output:",
+    "paused": "Scheduling stopped: {value}",
+    "platformTitle": "{platform}: {count} account (normal: {normal}) | {platform}: {count} accounts (normal: {normal})",
+    "rateLimited": "Rate limited: {value}",
+    "realtimeRpm": "Real-time RPM",
+    "realtimeTpm": "Real-time TPM",
+    "rpmHint": "Requests per minute",
+    "serviceAccounts": "Service accounts",
+    "systemError": "Error",
+    "systemStatus": "System status",
+    "todayRequests": "Requests today",
+    "todayTokens": "Tokens today",
+    "totalApiKeys": "Total API keys",
+    "totalRequests": "Total requests: {value}",
+    "totalTokens": "Total tokens used",
+    "tpmHint": "Tokens per minute",
+    "uptime": "Uptime: {value}",
+    "window": "({value} min)"
+  },
+  "trend": {
+    "cacheCreate": "Cache write",
+    "cacheRead": "Cache read",
+    "cost": "Cost (USD)",
+    "date": "Date",
+    "input": "Input",
+    "output": "Output",
+    "time": "Time",
+    "title": "Token usage trend",
+    "tokens": "Tokens",
+    "tooltipRequests": "{label}: {value} request | {label}: {value} requests",
+    "tooltipTokens": "{label}: {value} token | {label}: {value} tokens"
+  },
+  "uptime": {
+    "daysHours": "{days}d {hours}h | {days}d {hours}h",
+    "hoursMinutes": "{hours}h {minutes} min"
+  },
+  "widgets": {
+    "cumulative": "Cumulative",
+    "lastDays": "Last day | Last {count} days",
+    "modelDistribution": "Usage by model",
+    "requestsCount": "{value} request | {value} requests",
+    "requestsLabel": "Requests: {value}",
+    "tokenUsage": "Token usage",
+    "tokensCount": "{value} token | {value} tokens",
+    "usageTrend": "Usage trend"
+  }
+}

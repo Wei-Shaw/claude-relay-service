@@ -14,6 +14,7 @@ const apiKeyService = require('../../services/apiKeyService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const oauthHelper = require('../../utils/oauthHelper')
 const CostCalculator = require('../../utils/costCalculator')
 const webhookNotifier = require('../../utils/webhookNotifier')
@@ -38,7 +39,7 @@ const normalizeTempUnavailablePolicyPayload = (payload, options = {}) => {
     const rawValue = payload[field]
     const parsedValue = normalizeOptionalNonNegativeInteger(rawValue)
     if (!isEmptyValue(rawValue) && parsedValue === null) {
-      return { error: `${field} must be a non-negative integer` }
+      return { error: `${field} must be a non-negative integer`, field }
     }
     normalized[field] = parsedValue
   }
@@ -96,13 +97,20 @@ router.post('/claude-accounts/exchange-code', authenticateAdmin, async (req, res
     if (!sessionId || (!authorizationCode && !callbackUrl)) {
       return res
         .status(400)
-        .json({ error: 'Session ID and authorization code (or callback URL) are required' })
+        .json(
+          withCode(
+            { error: 'Session ID and authorization code (or callback URL) are required' },
+            'OAUTH_SESSION_AND_CODE_REQUIRED'
+          )
+        )
     }
 
     // 从Redis获取OAuth会话信息
     const oauthSession = await redis.getOAuthSession(sessionId)
     if (!oauthSession) {
-      return res.status(400).json({ error: 'Invalid or expired OAuth session' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Invalid or expired OAuth session' }, 'OAUTH_SESSION_INVALID'))
     }
 
     // 检查会话是否过期
@@ -110,7 +118,12 @@ router.post('/claude-accounts/exchange-code', authenticateAdmin, async (req, res
       await redis.deleteOAuthSession(sessionId)
       return res
         .status(400)
-        .json({ error: 'OAuth session has expired, please generate a new authorization URL' })
+        .json(
+          withCode(
+            { error: 'OAuth session has expired, please generate a new authorization URL' },
+            'OAUTH_SESSION_EXPIRED'
+          )
+        )
     }
 
     // 统一处理授权码输入（可能是直接的code或完整的回调URL）
@@ -213,18 +226,32 @@ router.post('/claude-accounts/exchange-setup-token-code', authenticateAdmin, asy
     if (!sessionId || (!authorizationCode && !callbackUrl)) {
       return res
         .status(400)
-        .json({ error: 'Session ID and authorization code (or callback URL) are required' })
+        .json(
+          withCode(
+            { error: 'Session ID and authorization code (or callback URL) are required' },
+            'OAUTH_SESSION_AND_CODE_REQUIRED'
+          )
+        )
     }
 
     // 从Redis获取OAuth会话信息
     const oauthSession = await redis.getOAuthSession(sessionId)
     if (!oauthSession) {
-      return res.status(400).json({ error: 'Invalid or expired OAuth session' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Invalid or expired OAuth session' }, 'OAUTH_SESSION_INVALID'))
     }
 
     // 检查是否是setup-token类型
     if (oauthSession.type !== 'setup-token') {
-      return res.status(400).json({ error: 'Invalid session type for setup token exchange' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Invalid session type for setup token exchange' },
+            'OAUTH_SESSION_TYPE_INVALID'
+          )
+        )
     }
 
     // 检查会话是否过期
@@ -232,7 +259,12 @@ router.post('/claude-accounts/exchange-setup-token-code', authenticateAdmin, asy
       await redis.deleteOAuthSession(sessionId)
       return res
         .status(400)
-        .json({ error: 'OAuth session has expired, please generate a new authorization URL' })
+        .json(
+          withCode(
+            { error: 'OAuth session has expired, please generate a new authorization URL' },
+            'OAUTH_SESSION_EXPIRED'
+          )
+        )
     }
 
     // 统一处理授权码输入（可能是直接的code或完整的回调URL）
@@ -298,11 +330,16 @@ router.post('/claude-accounts/oauth-with-cookie', authenticateAdmin, async (req,
 
     // 验证sessionKey参数
     if (!sessionKey || typeof sessionKey !== 'string' || sessionKey.trim().length === 0) {
-      return res.status(400).json({
-        success: false,
-        error: 'sessionKey不能为空',
-        message: '请提供有效的sessionKey值'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'sessionKey不能为空',
+            message: '请提供有效的sessionKey值'
+          },
+          'CLAUDE_SESSION_KEY_INVALID'
+        )
+      )
     }
 
     const trimmedSessionKey = sessionKey.trim()
@@ -347,11 +384,16 @@ router.post('/claude-accounts/setup-token-with-cookie', authenticateAdmin, async
 
     // 验证sessionKey参数
     if (!sessionKey || typeof sessionKey !== 'string' || sessionKey.trim().length === 0) {
-      return res.status(400).json({
-        success: false,
-        error: 'sessionKey不能为空',
-        message: '请提供有效的sessionKey值'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            success: false,
+            error: 'sessionKey不能为空',
+            message: '请提供有效的sessionKey值'
+          },
+          'CLAUDE_SESSION_KEY_INVALID'
+        )
+      )
     }
 
     const trimmedSessionKey = sessionKey.trim()
@@ -632,21 +674,31 @@ router.post('/claude-accounts', authenticateAdmin, async (req, res) => {
     } = req.body
 
     if (!name) {
-      return res.status(400).json({ error: 'Name is required' })
+      return res.status(400).json(withCode({ error: 'Name is required' }, 'ACCOUNT_NAME_REQUIRED'))
     }
 
     // 验证accountType的有效性
     if (accountType && !['shared', 'dedicated', 'group'].includes(accountType)) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果是分组类型，验证groupId或groupIds
     if (accountType === 'group' && !groupId && (!groupIds || groupIds.length === 0)) {
       return res
         .status(400)
-        .json({ error: 'Group ID or Group IDs are required for group type accounts' })
+        .json(
+          withCode(
+            { error: 'Group ID or Group IDs are required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     // 验证priority的有效性
@@ -654,17 +706,31 @@ router.post('/claude-accounts', authenticateAdmin, async (req, res) => {
       priority !== undefined &&
       (typeof priority !== 'number' || priority < 1 || priority > 100)
     ) {
-      return res.status(400).json({ error: 'Priority must be a number between 1 and 100' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Priority must be a number between 1 and 100' },
+            'ACCOUNT_PRIORITY_INVALID'
+          )
+        )
     }
 
-    const { normalized: normalizedTempUnavailablePolicy, error: tempUnavailablePolicyError } =
-      normalizeTempUnavailablePolicyPayload({
-        disableTempUnavailable,
-        tempUnavailable503TtlSeconds,
-        tempUnavailable5xxTtlSeconds
-      })
+    const {
+      normalized: normalizedTempUnavailablePolicy,
+      error: tempUnavailablePolicyError,
+      field: tempUnavailablePolicyField
+    } = normalizeTempUnavailablePolicyPayload({
+      disableTempUnavailable,
+      tempUnavailable503TtlSeconds,
+      tempUnavailable5xxTtlSeconds
+    })
     if (tempUnavailablePolicyError) {
-      return res.status(400).json({ error: tempUnavailablePolicyError })
+      return res.status(400).json(
+        withCode({ error: tempUnavailablePolicyError }, 'NON_NEGATIVE_INTEGER_REQUIRED', {
+          field: tempUnavailablePolicyField
+        })
+      )
     }
 
     const newAccount = await claudeAccountService.createAccount({
@@ -709,7 +775,7 @@ router.post('/claude-accounts', authenticateAdmin, async (req, res) => {
     logger.error('❌ Failed to create Claude account:', error)
     return res
       .status(500)
-      .json({ error: 'Failed to create Claude account', message: error.message })
+      .json(withCode({ error: 'Failed to create Claude account', message: error.message }, error))
   }
 })
 
@@ -729,13 +795,27 @@ router.put('/claude-accounts/:accountId', authenticateAdmin, async (req, res) =>
         mappedUpdates.priority < 1 ||
         mappedUpdates.priority > 100)
     ) {
-      return res.status(400).json({ error: 'Priority must be a number between 1 and 100' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Priority must be a number between 1 and 100' },
+            'ACCOUNT_PRIORITY_INVALID'
+          )
+        )
     }
 
-    const { normalized: normalizedTempUnavailablePolicy, error: tempUnavailablePolicyError } =
-      normalizeTempUnavailablePolicyPayload(mappedUpdates, { partial: true })
+    const {
+      normalized: normalizedTempUnavailablePolicy,
+      error: tempUnavailablePolicyError,
+      field: tempUnavailablePolicyField
+    } = normalizeTempUnavailablePolicyPayload(mappedUpdates, { partial: true })
     if (tempUnavailablePolicyError) {
-      return res.status(400).json({ error: tempUnavailablePolicyError })
+      return res.status(400).json(
+        withCode({ error: tempUnavailablePolicyError }, 'NON_NEGATIVE_INTEGER_REQUIRED', {
+          field: tempUnavailablePolicyField
+        })
+      )
     }
     Object.assign(mappedUpdates, normalizedTempUnavailablePolicy)
 
@@ -746,7 +826,12 @@ router.put('/claude-accounts/:accountId', authenticateAdmin, async (req, res) =>
     ) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果更新为分组类型，验证groupId或groupIds
@@ -757,13 +842,18 @@ router.put('/claude-accounts/:accountId', authenticateAdmin, async (req, res) =>
     ) {
       return res
         .status(400)
-        .json({ error: 'Group ID or Group IDs are required for group type accounts' })
+        .json(
+          withCode(
+            { error: 'Group ID or Group IDs are required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     // 获取账户当前信息以处理分组变更
     const currentAccount = await claudeAccountService.getAccount(accountId)
     if (!currentAccount) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 处理分组的变更
@@ -799,7 +889,7 @@ router.put('/claude-accounts/:accountId', authenticateAdmin, async (req, res) =>
     logger.error('❌ Failed to update Claude account:', error)
     return res
       .status(500)
-      .json({ error: 'Failed to update Claude account', message: error.message })
+      .json(withCode({ error: 'Failed to update Claude account', message: error.message }, error))
   }
 })
 
@@ -923,7 +1013,7 @@ router.put(
       const account = accounts.find((acc) => acc.id === accountId)
 
       if (!account) {
-        return res.status(404).json({ error: 'Account not found' })
+        return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
       }
 
       const newSchedulable = !account.schedulable
@@ -1032,53 +1122,85 @@ router.put('/claude-accounts/:accountId/test-config', authenticateAdmin, async (
   try {
     // 验证 enabled 参数
     if (typeof enabled !== 'boolean') {
-      return res.status(400).json({
-        error: 'Invalid parameter',
-        message: 'enabled must be a boolean'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid parameter',
+            message: 'enabled must be a boolean'
+          },
+          'TEST_ENABLED_INVALID'
+        )
+      )
     }
 
     // 验证 cronExpression 参数
     if (!cronExpression || typeof cronExpression !== 'string') {
-      return res.status(400).json({
-        error: 'Invalid parameter',
-        message: 'cronExpression is required and must be a string'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid parameter',
+            message: 'cronExpression is required and must be a string'
+          },
+          'TEST_CRON_EXPRESSION_REQUIRED'
+        )
+      )
     }
 
     // 限制 cronExpression 长度防止 DoS
     const MAX_CRON_LENGTH = 100
     if (cronExpression.length > MAX_CRON_LENGTH) {
-      return res.status(400).json({
-        error: 'Invalid parameter',
-        message: `cronExpression too long (max ${MAX_CRON_LENGTH} characters)`
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid parameter',
+            message: `cronExpression too long (max ${MAX_CRON_LENGTH} characters)`
+          },
+          'TEST_CRON_EXPRESSION_TOO_LONG',
+          { max: MAX_CRON_LENGTH }
+        )
+      )
     }
 
     // 使用 service 的方法验证 cron 表达式
     if (!accountTestSchedulerService.validateCronExpression(cronExpression)) {
-      return res.status(400).json({
-        error: 'Invalid parameter',
-        message: `Invalid cron expression: ${cronExpression}. Format: "minute hour day month weekday" (e.g., "0 8 * * *" for daily at 8:00)`
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid parameter',
+            message: `Invalid cron expression: ${cronExpression}. Format: "minute hour day month weekday" (e.g., "0 8 * * *" for daily at 8:00)`
+          },
+          'TEST_CRON_EXPRESSION_INVALID',
+          { expression: cronExpression }
+        )
+      )
     }
 
     // 验证模型参数
     const testModel = model || 'claude-sonnet-4-5-20250929'
     if (typeof testModel !== 'string' || testModel.length > 256) {
-      return res.status(400).json({
-        error: 'Invalid parameter',
-        message: 'model must be a valid string (max 256 characters)'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid parameter',
+            message: 'model must be a valid string (max 256 characters)'
+          },
+          'TEST_MODEL_INVALID'
+        )
+      )
     }
 
     // 检查账户是否存在
     const account = await claudeAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({
-        error: 'Account not found',
-        message: `Claude account ${accountId} not found`
-      })
+      return res
+        .status(404)
+        .json(
+          withCode(
+            { error: 'Account not found', message: `Claude account ${accountId} not found` },
+            'CLAUDE_ACCOUNT_ID_NOT_FOUND',
+            { accountId }
+          )
+        )
     }
 
     // 保存配置
@@ -1118,10 +1240,15 @@ router.post('/claude-accounts/:accountId/test-sync', authenticateAdmin, async (r
     // 检查账户是否存在
     const account = await claudeAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({
-        error: 'Account not found',
-        message: `Claude account ${accountId} not found`
-      })
+      return res
+        .status(404)
+        .json(
+          withCode(
+            { error: 'Account not found', message: `Claude account ${accountId} not found` },
+            'CLAUDE_ACCOUNT_ID_NOT_FOUND',
+            { accountId }
+          )
+        )
     }
 
     logger.info(`🧪 Manual sync test triggered for Claude account: ${accountId}`)
@@ -1156,10 +1283,15 @@ router.post('/claude-accounts/batch-test-history', authenticateAdmin, async (req
 
   try {
     if (!Array.isArray(accountIds) || accountIds.length === 0) {
-      return res.status(400).json({
-        error: 'Invalid parameter',
-        message: 'accountIds must be a non-empty array'
-      })
+      return res.status(400).json(
+        withCode(
+          {
+            error: 'Invalid parameter',
+            message: 'accountIds must be a non-empty array'
+          },
+          'ACCOUNT_IDS_REQUIRED'
+        )
+      )
     }
 
     // 限制批量查询数量

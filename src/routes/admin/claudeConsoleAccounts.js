@@ -13,6 +13,7 @@ const apiKeyService = require('../../services/apiKeyService')
 const redis = require('../../models/redis')
 const { authenticateAdmin } = require('../../middleware/auth')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 const webhookNotifier = require('../../utils/webhookNotifier')
 const { formatAccountExpiry, mapExpiryField } = require('./utils')
 
@@ -137,19 +138,36 @@ router.post('/claude-console-accounts', authenticateAdmin, async (req, res) => {
     } = req.body
 
     if (!name || !apiUrl || !apiKey) {
-      return res.status(400).json({ error: 'Name, API URL and API Key are required' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Name, API URL and API Key are required' },
+            'ACCOUNT_NAME_URL_KEY_REQUIRED'
+          )
+        )
     }
 
     // 验证priority的有效性（1-100）
     if (priority !== undefined && (priority < 1 || priority > 100)) {
-      return res.status(400).json({ error: 'Priority must be between 1 and 100' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Priority must be between 1 and 100' }, 'ACCOUNT_PRIORITY_INVALID'))
     }
 
     // 验证maxConcurrentTasks的有效性（非负整数）
     if (maxConcurrentTasks !== undefined && maxConcurrentTasks !== null) {
       const concurrent = Number(maxConcurrentTasks)
       if (!Number.isInteger(concurrent) || concurrent < 0) {
-        return res.status(400).json({ error: 'maxConcurrentTasks must be a non-negative integer' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'maxConcurrentTasks must be a non-negative integer' },
+              'NON_NEGATIVE_INTEGER_REQUIRED',
+              { field: 'maxConcurrentTasks' }
+            )
+          )
       }
     }
 
@@ -161,12 +179,24 @@ router.post('/claude-console-accounts', authenticateAdmin, async (req, res) => {
     if (accountType && !['shared', 'dedicated', 'group'].includes(accountType)) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果是分组类型，验证groupId
     if (accountType === 'group' && !groupId) {
-      return res.status(400).json({ error: 'Group ID is required for group type accounts' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Group ID is required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     const newAccount = await claudeConsoleAccountService.createAccount({
@@ -203,7 +233,12 @@ router.post('/claude-console-accounts', authenticateAdmin, async (req, res) => {
     logger.error('❌ Failed to create Claude Console account:', error)
     return res
       .status(500)
-      .json({ error: 'Failed to create Claude Console account', message: error.message })
+      .json(
+        withCode(
+          { error: 'Failed to create Claude Console account', message: error.message },
+          error
+        )
+      )
   }
 })
 
@@ -221,7 +256,9 @@ router.put('/claude-console-accounts/:accountId', authenticateAdmin, async (req,
       mappedUpdates.priority !== undefined &&
       (mappedUpdates.priority < 1 || mappedUpdates.priority > 100)
     ) {
-      return res.status(400).json({ error: 'Priority must be between 1 and 100' })
+      return res
+        .status(400)
+        .json(withCode({ error: 'Priority must be between 1 and 100' }, 'ACCOUNT_PRIORITY_INVALID'))
     }
 
     // 验证maxConcurrentTasks的有效性（非负整数）
@@ -231,7 +268,15 @@ router.put('/claude-console-accounts/:accountId', authenticateAdmin, async (req,
     ) {
       const concurrent = Number(mappedUpdates.maxConcurrentTasks)
       if (!Number.isInteger(concurrent) || concurrent < 0) {
-        return res.status(400).json({ error: 'maxConcurrentTasks must be a non-negative integer' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'maxConcurrentTasks must be a non-negative integer' },
+              'NON_NEGATIVE_INTEGER_REQUIRED',
+              { field: 'maxConcurrentTasks' }
+            )
+          )
       }
       // 转换为数字类型
       mappedUpdates.maxConcurrentTasks = concurrent
@@ -244,18 +289,30 @@ router.put('/claude-console-accounts/:accountId', authenticateAdmin, async (req,
     ) {
       return res
         .status(400)
-        .json({ error: 'Invalid account type. Must be "shared", "dedicated" or "group"' })
+        .json(
+          withCode(
+            { error: 'Invalid account type. Must be "shared", "dedicated" or "group"' },
+            'ACCOUNT_TYPE_INVALID'
+          )
+        )
     }
 
     // 如果更新为分组类型，验证groupId
     if (mappedUpdates.accountType === 'group' && !mappedUpdates.groupId) {
-      return res.status(400).json({ error: 'Group ID is required for group type accounts' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'Group ID is required for group type accounts' },
+            'ACCOUNT_GROUP_REQUIRED'
+          )
+        )
     }
 
     // 获取账户当前信息以处理分组变更
     const currentAccount = await claudeConsoleAccountService.getAccount(accountId)
     if (!currentAccount) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     // 规范化上游错误自动防护开关
@@ -300,7 +357,12 @@ router.put('/claude-console-accounts/:accountId', authenticateAdmin, async (req,
     logger.error('❌ Failed to update Claude Console account:', error)
     return res
       .status(500)
-      .json({ error: 'Failed to update Claude Console account', message: error.message })
+      .json(
+        withCode(
+          { error: 'Failed to update Claude Console account', message: error.message },
+          error
+        )
+      )
   }
 })
 
@@ -351,7 +413,7 @@ router.put('/claude-console-accounts/:accountId/toggle', authenticateAdmin, asyn
 
     const account = await claudeConsoleAccountService.getAccount(accountId)
     if (!account) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     const newStatus = !account.isActive
@@ -381,7 +443,7 @@ router.put(
 
       const account = await claudeConsoleAccountService.getAccount(accountId)
       if (!account) {
-        return res.status(404).json({ error: 'Account not found' })
+        return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
       }
 
       const newSchedulable = !account.schedulable
@@ -422,7 +484,7 @@ router.get('/claude-console-accounts/:accountId/usage', authenticateAdmin, async
     const usageStats = await claudeConsoleAccountService.getAccountUsageStats(accountId)
 
     if (!usageStats) {
-      return res.status(404).json({ error: 'Account not found' })
+      return res.status(404).json(withCode({ error: 'Account not found' }, 'ACCOUNT_NOT_FOUND'))
     }
 
     return res.json(usageStats)
@@ -488,7 +550,7 @@ router.post('/claude-console-accounts/:accountId/test', authenticateAdmin, async
   const model = typeof req.body?.model === 'string' ? req.body.model.trim() : ''
 
   if (!model) {
-    return res.status(400).json({ error: 'model is required' })
+    return res.status(400).json(withCode({ error: 'model is required' }, 'TEST_MODEL_REQUIRED'))
   }
 
   try {

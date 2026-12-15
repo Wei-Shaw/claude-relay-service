@@ -1,0 +1,46 @@
+{
+  "changeRole": {
+    "admin": "Amministratore",
+    "adminDescription": "Accesso completo alla gestione di utenti e sistema",
+    "current": "Attuale: {role}",
+    "failed": "Impossibile aggiornare il ruolo utente",
+    "newRole": "Nuovo ruolo",
+    "title": "Modifica ruolo utente",
+    "update": "Aggiorna ruolo",
+    "updated": "Ruolo utente aggiornato a {role}",
+    "user": "Utente",
+    "userDescription": "Utente standard con permessi di base",
+    "warningGrant": "Concedendo i privilegi di amministratore, questo utente avrà accesso completo al sistema, inclusa la gestione degli altri utenti e delle loro chiavi API.",
+    "warningRevoke": "Rimuovendo i privilegi di amministratore, questo utente potrà solo gestire le proprie chiavi API e consultare le proprie statistiche di utilizzo.",
+    "warningTitle": "Avviso di modifica del ruolo"
+  },
+  "userUsage": {
+    "active": "Abilitata",
+    "apiKeysUsage": "Utilizzo delle chiavi API",
+    "chartNote": "(È possibile integrare un grafico con Chart.js, D3.js o una libreria simile)",
+    "dailyTrends": "Andamento giornaliero dell'utilizzo (periodo: {period})",
+    "disabled": "Disabilitata",
+    "in": "Input: {value}",
+    "loadFailed": "Impossibile caricare le statistiche di utilizzo",
+    "loading": "Caricamento delle statistiche di utilizzo...",
+    "never": "Mai",
+    "noData": "Nessun dato di utilizzo",
+    "noDataHint": "Questo utente non ha effettuato richieste API nel periodo selezionato.",
+    "out": "Output: {value}",
+    "periodWord": {
+      "day": "giorno",
+      "month": "mese",
+      "quarter": "trimestre",
+      "week": "settimana"
+    },
+    "periods": {
+      "day": "Ultime 24 ore",
+      "month": "Ultimi 30 giorni",
+      "quarter": "Ultimi 90 giorni",
+      "week": "Ultimi 7 giorni"
+    },
+    "title": "Statistiche di utilizzo - {name}",
+    "usageChart": "Grafico di utilizzo",
+    "usageTrend": "Andamento dell'utilizzo"
+  }
+}

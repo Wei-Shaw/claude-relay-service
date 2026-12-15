@@ -1,0 +1,281 @@
+{
+  "actions": {
+    "disable": "Deaktivieren",
+    "editExpiry": "Ablaufdatum bearbeiten",
+    "enable": "Aktivieren",
+    "models": "Modelle",
+    "permanentDelete": "Endgültig löschen",
+    "renew": "Verlängern",
+    "restore": "Wiederherstellen",
+    "viewDetails": "Details anzeigen",
+    "viewDetailsTitle": "Detaillierte Statistiken anzeigen"
+  },
+  "binding": {
+    "apiDedicated": "🔒 API-dediziert: {name}",
+    "consoleMissing": "⚠️ Console-Konto nicht gefunden",
+    "dedicated": "🔒 Dediziert: {name}",
+    "group": "Gruppe: {name}",
+    "missing": "⚠️ {name} (Konto nicht gefunden)"
+  },
+  "columns": {
+    "account": "Konto",
+    "createdAt": "Erstellt am",
+    "creator": "Ersteller",
+    "deletedAt": "Gelöscht am",
+    "deletedBy": "Gelöscht von",
+    "expiresAt": "Ablaufdatum",
+    "indexUpdating": "Index wird aktualisiert",
+    "limits": "Limits",
+    "tags": "Tags"
+  },
+  "confirm": {
+    "batchDelete": {
+      "message": "Möchten Sie den ausgewählten API-Schlüssel löschen? Dieser Vorgang kann nicht rückgängig gemacht werden. | Möchten Sie die {count} ausgewählten API-Schlüssel löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
+      "title": "Ausgewählte API-Schlüssel löschen"
+    },
+    "clearAll": {
+      "confirm": "Alle entfernen",
+      "message": "Möchten Sie den gelöschten API-Schlüssel endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht. | Möchten Sie alle {count} gelöschten API-Schlüssel endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht.",
+      "title": "Alle gelöschten API-Schlüssel entfernen"
+    },
+    "delete": {
+      "message": "Möchten Sie diesen API-Schlüssel löschen? Dieser Vorgang kann nicht rückgängig gemacht werden."
+    },
+    "disable": {
+      "confirm": "Deaktivieren",
+      "message": "Möchten Sie den API-Schlüssel „{name}“ deaktivieren? Alle Anfragen mit diesem Schlüssel erhalten dann einen 401-Fehler.",
+      "title": "API-Schlüssel deaktivieren"
+    },
+    "permanentDelete": {
+      "confirm": "Endgültig löschen",
+      "message": "Möchten Sie diesen API-Schlüssel endgültig löschen? Dieser Vorgang kann nicht rückgängig gemacht werden, alle zugehörigen Daten werden dauerhaft gelöscht.",
+      "title": "API-Schlüssel endgültig löschen"
+    },
+    "restore": {
+      "confirm": "Wiederherstellen",
+      "message": "Möchten Sie diesen API-Schlüssel wiederherstellen? Danach kann er wieder verwendet werden.",
+      "title": "API-Schlüssel wiederherstellen"
+    }
+  },
+  "costSort": {
+    "calculating": "Sortierung nach Kosten wird berechnet, dies kann einige Sekunden dauern...",
+    "customHint": "Klicken, um nach Kosten zu sortieren (Live-Berechnung, kann einige Sekunden dauern)",
+    "fallback": "Der Index für die Kostensortierung ist für diesen Zeitraum nicht bereit. Es wurde zur Standardsortierung gewechselt.",
+    "notInitialized": "Index für die Kostensortierung nicht initialisiert",
+    "ready": "Klicken, um nach Kosten zu sortieren (Index aktualisiert: {time})",
+    "unknown": "Status des Index für die Kostensortierung unbekannt",
+    "updating": "Index für die Kostensortierung wird aktualisiert...",
+    "updatingRetry": "Der Index für die Sortierung nach Kosten wird aktualisiert. Bitte versuchen Sie es später erneut."
+  },
+  "deleted": {
+    "admin": "Admin",
+    "clearAll": "Alle gelöschten entfernen ({count})",
+    "empty": "Keine gelöschten API-Schlüssel",
+    "emptyHint": "Gelöschte API-Schlüssel werden hier angezeigt.",
+    "loading": "Gelöschte API-Schlüssel werden geladen...",
+    "permanentDeleteTitle": "API-Schlüssel endgültig löschen",
+    "restoreTitle": "API-Schlüssel wiederherstellen"
+  },
+  "export": {
+    "columns": {
+      "activated": "Aktivierung erfolgt",
+      "activatedAt": "Aktivierungsdatum",
+      "activationDays": "Aktivierungsdauer",
+      "activationUnit": "Aktivierungseinheit",
+      "allowedClients": "Zugelassene Clients",
+      "apiKey": "API-Schlüssel",
+      "azureOpenaiAccount": "Dediziertes Azure-OpenAI-Konto",
+      "bedrockAccount": "Dediziertes Bedrock-Konto",
+      "claudeAccount": "Dediziertes Claude-Konto",
+      "claudeConsoleAccount": "Claude-Console-Konto",
+      "clientRestriction": "Client-Beschränkungen aktiviert",
+      "concurrencyLimit": "Max. gleichzeitige Anfragen",
+      "cost": "Gesamtkosten ($)",
+      "createdAt": "Erstellt am",
+      "createdBy": "Ersteller",
+      "dailyCostLimit": "Tageskostenlimit ($)",
+      "description": "Beschreibung",
+      "droidAccount": "Dediziertes Droid-Konto",
+      "expirationMode": "Ablaufmodus",
+      "expiresAt": "Ablaufdatum",
+      "geminiAccount": "Dediziertes Gemini-Konto",
+      "grokAccount": "Dediziertes Grok-Konto",
+      "inputTokens": "Eingabetokens",
+      "lastUsedAccount": "Zuletzt verwendetes Konto",
+      "lastUsedAt": "Zuletzt verwendet",
+      "lastUsedType": "Typ des letzten Kontos",
+      "modelRestriction": "Modellbeschränkungen aktiviert",
+      "name": "Name",
+      "openaiAccount": "Dediziertes OpenAI-Konto",
+      "outputTokens": "Ausgabetokens",
+      "permissions": "Dienstberechtigungen",
+      "rateLimitRequests": "Anfragen pro Fenster",
+      "rateLimitWindow": "Ratenlimit-Fenster (Minuten)",
+      "requests": "Anfragen gesamt",
+      "restrictedModels": "Beschränkte Modelle",
+      "status": "Status",
+      "tags": "Tags",
+      "tokenLimit": "Token-Limit",
+      "tokens": "Tokens",
+      "totalCostLimit": "Gesamtkostenlimit ($)",
+      "userId": "Benutzer-ID",
+      "username": "Benutzername"
+    },
+    "customRange": "Benutzerdefiniert",
+    "expirationModes": {
+      "activation": "Aktivierung bei erster Nutzung",
+      "fixed": "Festes Datum"
+    },
+    "failed": "Export fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "fileName": "API_Keys_Nutzung_{range}_{timestamp}.xlsx",
+    "modelColumns": {
+      "cost": "Kosten ($)",
+      "inputTokens": "Eingabetokens",
+      "outputTokens": "Ausgabetokens",
+      "requests": "Anfragen",
+      "tokens": "Tokens"
+    },
+    "none": "Keine",
+    "sheetName": "Nutzungsstatistiken",
+    "success": "Nutzungsdaten für {count} API-Schlüssel exportiert | Nutzungsdaten für {count} API-Schlüssel exportiert",
+    "units": {
+      "days": "Tage",
+      "hours": "Stunden"
+    }
+  },
+  "filters": {
+    "allTags": "Alle Tags",
+    "endDate": "Enddatum",
+    "rangeSeparator": "bis",
+    "searchAccount": "Konto suchen...",
+    "searchModes": {
+      "apiKey": "Schlüsselname",
+      "bindingAccount": "Konto"
+    },
+    "searchName": "Name suchen...",
+    "searchNameOrOwner": "Name oder Besitzer...",
+    "searchType": "Suchart wählen",
+    "startDate": "Startdatum",
+    "timeRange": "Zeitraum wählen"
+  },
+  "lastUsage": {
+    "deleted": "Gelöscht",
+    "other": "Sonstige",
+    "unknown": "Unbekanntes Konto"
+  },
+  "limits": {
+    "daily": "Tageslimit",
+    "total": "Gesamtlimit",
+    "weeklyClaude": "Claude-Wochenlimit",
+    "window": "Fensterkosten",
+    "windowMinutes": "{count}-Min.-Fenster",
+    "windowNotStarted": "Nicht gestartet"
+  },
+  "list": {
+    "empty": "Keine API-Schlüssel",
+    "emptyHint": "Klicken Sie oben auf die Schaltfläche, um Ihren ersten API-Schlüssel zu erstellen.",
+    "loading": "API-Schlüssel werden geladen..."
+  },
+  "mobile": {
+    "account": "Konto",
+    "cumulative": "Kumulierte Nutzung",
+    "todayUsage": "Nutzung heute"
+  },
+  "modelStats": {
+    "cacheCreate": "Cache-Schreiben:",
+    "cacheRead": "Cache-Lesen:",
+    "cost": "Kosten:",
+    "count": "{count} Modell | {count} Modelle",
+    "empty": "Keine Modellnutzungsdaten",
+    "emptyHint": "Wählen Sie einen anderen Zeitraum oder klicken Sie auf „Aktualisieren“, um die Daten neu zu laden.",
+    "input": "Eingabe:",
+    "loading": "Modellstatistiken werden geladen...",
+    "output": "Ausgabe:",
+    "presets": {
+      "30days": "30 Tage",
+      "7days": "7 Tage",
+      "custom": "Benutzerdefiniert",
+      "today": "Heute"
+    },
+    "requests": "{count} Anfrage | {count} Anfragen",
+    "resetTitle": "Filter zurücksetzen und aktualisieren",
+    "summary": "Summen",
+    "title": "Nutzung nach Modell",
+    "totalRequests": "Anfragen gesamt:",
+    "totalTokens": "Tokens gesamt:"
+  },
+  "pagination": {
+    "perPage": "Anzeigen",
+    "perPageUnit": "pro Seite"
+  },
+  "relative": {
+    "daysAgo": "vor {count} Tag | vor {count} Tagen",
+    "hoursAgo": "vor {count} Stunde | vor {count} Stunden",
+    "minutesAgo": "vor {count} Minute | vor {count} Minuten"
+  },
+  "subtitle": "Verwalten und überwachen Sie Ihre API-Schlüssel",
+  "table": {
+    "expired": "Abgelaufen",
+    "neverUsed": "Nie verwendet",
+    "noTags": "Keine Tags",
+    "noUsageAccount": "Noch kein Konto verwendet",
+    "notActivatedDays": "Noch nicht aktiviert ({count} Tag) | Noch nicht aktiviert ({count} Tage)",
+    "notActivatedHours": "Noch nicht aktiviert ({count} Std.) | Noch nicht aktiviert ({count} Std.)",
+    "requestsUnit": "Anfr.",
+    "sharedPool": "Gemeinsamer Pool",
+    "stopped": "Deaktiviert",
+    "useSharedPool": "Nutzt gemeinsamen Pool"
+  },
+  "tabs": {
+    "active": "Aktiv",
+    "deleted": "Gelöscht",
+    "label": "Tabs"
+  },
+  "timeRange": {
+    "30days": "Letzte 30 Tage",
+    "7days": "Letzte 7 Tage",
+    "all": "Gesamter Zeitraum",
+    "custom": "Benutzerdefiniert",
+    "today": "Heute"
+  },
+  "title": "API-Schlüssel-Verwaltung",
+  "toast": {
+    "activated": "Aktivierung des API-Schlüssels abgeschlossen",
+    "batchAllFailed": "Keiner der API-Schlüssel konnte gelöscht werden",
+    "batchDeleteFailed": "Mehrfachlöschung fehlgeschlagen",
+    "batchDeleted": "{count} API-Schlüssel gelöscht | {count} API-Schlüssel gelöscht",
+    "batchPartialFailed": "{count} Schlüssel konnte nicht gelöscht werden:\n{errors} | {count} Schlüssel konnten nicht gelöscht werden:\n{errors}",
+    "clearFailed": "Entfernen fehlgeschlagen",
+    "clearPartialFailed": "{count} Schlüssel konnte nicht entfernt werden | {count} Schlüssel konnten nicht entfernt werden",
+    "cleared": "Alle gelöschten API-Schlüssel wurden entfernt",
+    "deleteFailed": "Löschen fehlgeschlagen",
+    "deleted": "API-Schlüssel gelöscht",
+    "disabled": "API-Schlüssel deaktiviert",
+    "enabled": "API-Schlüssel aktiviert",
+    "expiryUpdated": "Ablaufdatum aktualisiert",
+    "filtersReset": "Filter zurückgesetzt und Daten aktualisiert",
+    "loadDeletedFailed": "Gelöschte API-Schlüssel konnten nicht geladen werden",
+    "loadFailed": "API-Schlüssel konnten nicht geladen werden",
+    "modelStatsFailed": "Modellstatistiken konnten nicht geladen werden",
+    "nothingToClear": "Keine API-Schlüssel zum Entfernen",
+    "operationFailed": "Vorgang fehlgeschlagen",
+    "permanentDeleteFailed": "Endgültiges Löschen fehlgeschlagen",
+    "permanentlyDeleted": "API-Schlüssel endgültig gelöscht",
+    "renewed": "API-Schlüssel verlängert",
+    "restoreFailed": "Wiederherstellung fehlgeschlagen",
+    "restored": "API-Schlüssel wiederhergestellt",
+    "selectToDelete": "Wählen Sie zuerst die zu löschenden API-Schlüssel aus",
+    "selectToEdit": "Wählen Sie zuerst die zu bearbeitenden API-Schlüssel aus",
+    "updateFailed": "Aktualisierung fehlgeschlagen",
+    "updated": "API-Schlüssel aktualisiert"
+  },
+  "toolbar": {
+    "cancelSelect": "Auswahl aufheben",
+    "create": "Schlüssel erstellen",
+    "deleteSelected": "Auswahl löschen ({count})",
+    "editSelected": "Auswahl bearbeiten ({count})",
+    "export": "Daten exportieren",
+    "manageTags": "Tags verwalten",
+    "select": "Auswählen"
+  }
+}

@@ -8,6 +8,7 @@ const requestDetailService = require('./requestDetailService')
 const { isClaudeFamilyModel } = require('../utils/modelHelper')
 const { finalizeRequestDetailMeta } = require('../utils/requestDetailHelper')
 const requestBodyRuleService = require('./requestBodyRuleService')
+const { parseClaudeMode } = require('../utils/claudeSdkHelper')
 
 const ACCOUNT_TYPE_CONFIG = {
   claude: { prefix: 'claude:account:' },
@@ -181,6 +182,7 @@ class ApiKeyService {
       expiresAt = null,
       claudeAccountId = null,
       claudeConsoleAccountId = null,
+      claudeMode = 'direct', // Claude 模式：direct（默认）| sdk
       geminiAccountId = null,
       openaiAccountId = null,
       azureOpenaiAccountId = null,
@@ -241,6 +243,7 @@ class ApiKeyService {
       isActive: String(isActive),
       claudeAccountId: claudeAccountId || '',
       claudeConsoleAccountId: claudeConsoleAccountId || '',
+      claudeMode: parseClaudeMode(claudeMode),
       geminiAccountId: geminiAccountId || '',
       openaiAccountId: openaiAccountId || '',
       azureOpenaiAccountId: azureOpenaiAccountId || '',
@@ -318,6 +321,7 @@ class ApiKeyService {
       isActive: keyData.isActive === 'true',
       claudeAccountId: keyData.claudeAccountId,
       claudeConsoleAccountId: keyData.claudeConsoleAccountId,
+      claudeMode: keyData.claudeMode,
       geminiAccountId: keyData.geminiAccountId,
       openaiAccountId: keyData.openaiAccountId,
       azureOpenaiAccountId: keyData.azureOpenaiAccountId,
@@ -518,6 +522,7 @@ class ApiKeyService {
           expiresAt: keyData.expiresAt,
           claudeAccountId: keyData.claudeAccountId,
           claudeConsoleAccountId: keyData.claudeConsoleAccountId,
+          claudeMode: parseClaudeMode(keyData.claudeMode),
           geminiAccountId: keyData.geminiAccountId,
           openaiAccountId: keyData.openaiAccountId,
           azureOpenaiAccountId: keyData.azureOpenaiAccountId,
@@ -665,6 +670,7 @@ class ApiKeyService {
           activatedAt: keyData.activatedAt || null,
           claudeAccountId: keyData.claudeAccountId,
           claudeConsoleAccountId: keyData.claudeConsoleAccountId,
+          claudeMode: parseClaudeMode(keyData.claudeMode),
           geminiAccountId: keyData.geminiAccountId,
           openaiAccountId: keyData.openaiAccountId,
           azureOpenaiAccountId: keyData.azureOpenaiAccountId,
@@ -1344,6 +1350,7 @@ class ApiKeyService {
         'isActive',
         'claudeAccountId',
         'claudeConsoleAccountId',
+        'claudeMode',
         'geminiAccountId',
         'openaiAccountId',
         'azureOpenaiAccountId',

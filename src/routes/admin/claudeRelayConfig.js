@@ -8,6 +8,7 @@ const { authenticateAdmin } = require('../../middleware/auth')
 const claudeRelayConfigService = require('../../services/claudeRelayConfigService')
 const requestDetailService = require('../../services/requestDetailService')
 const logger = require('../../utils/logger')
+const { withCode } = require('../../utils/errorCodes')
 
 const router = express.Router()
 
@@ -57,24 +58,50 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
 
     // 验证输入
     if (claudeCodeOnlyEnabled !== undefined && typeof claudeCodeOnlyEnabled !== 'boolean') {
-      return res.status(400).json({ error: 'claudeCodeOnlyEnabled must be a boolean' })
+      return res.status(400).json(
+        withCode({ error: 'claudeCodeOnlyEnabled must be a boolean' }, 'FIELD_MUST_BE_BOOLEAN', {
+          field: 'claudeCodeOnlyEnabled'
+        })
+      )
     }
 
     if (
       globalSessionBindingEnabled !== undefined &&
       typeof globalSessionBindingEnabled !== 'boolean'
     ) {
-      return res.status(400).json({ error: 'globalSessionBindingEnabled must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'globalSessionBindingEnabled must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'globalSessionBindingEnabled' }
+          )
+        )
     }
 
     if (sessionBindingErrorMessage !== undefined) {
       if (typeof sessionBindingErrorMessage !== 'string') {
-        return res.status(400).json({ error: 'sessionBindingErrorMessage must be a string' })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'sessionBindingErrorMessage must be a string' },
+              'FIELD_MUST_BE_STRING',
+              { field: 'sessionBindingErrorMessage' }
+            )
+          )
       }
       if (sessionBindingErrorMessage.length > 500) {
         return res
           .status(400)
-          .json({ error: 'sessionBindingErrorMessage must be less than 500 characters' })
+          .json(
+            withCode(
+              { error: 'sessionBindingErrorMessage must be less than 500 characters' },
+              'FIELD_TOO_LONG',
+              { field: 'sessionBindingErrorMessage', max: 500 }
+            )
+          )
       }
     }
 
@@ -86,13 +113,27 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
       ) {
         return res
           .status(400)
-          .json({ error: 'sessionBindingTtlDays must be a number between 1 and 365' })
+          .json(
+            withCode(
+              { error: 'sessionBindingTtlDays must be a number between 1 and 365' },
+              'FIELD_NUMBER_OUT_OF_RANGE',
+              { field: 'sessionBindingTtlDays', min: 1, max: 365 }
+            )
+          )
       }
     }
 
     // 验证用户消息队列配置
     if (userMessageQueueEnabled !== undefined && typeof userMessageQueueEnabled !== 'boolean') {
-      return res.status(400).json({ error: 'userMessageQueueEnabled must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'userMessageQueueEnabled must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'userMessageQueueEnabled' }
+          )
+        )
     }
 
     if (userMessageQueueDelayMs !== undefined) {
@@ -103,7 +144,13 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
       ) {
         return res
           .status(400)
-          .json({ error: 'userMessageQueueDelayMs must be a number between 0 and 10000' })
+          .json(
+            withCode(
+              { error: 'userMessageQueueDelayMs must be a number between 0 and 10000' },
+              'FIELD_NUMBER_OUT_OF_RANGE',
+              { field: 'userMessageQueueDelayMs', min: 0, max: 10000 }
+            )
+          )
       }
     }
 
@@ -115,7 +162,13 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
       ) {
         return res
           .status(400)
-          .json({ error: 'userMessageQueueTimeoutMs must be a number between 1000 and 300000' })
+          .json(
+            withCode(
+              { error: 'userMessageQueueTimeoutMs must be a number between 1000 and 300000' },
+              'FIELD_NUMBER_OUT_OF_RANGE',
+              { field: 'userMessageQueueTimeoutMs', min: 1000, max: 300000 }
+            )
+          )
       }
     }
 
@@ -124,7 +177,15 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
       concurrentRequestQueueEnabled !== undefined &&
       typeof concurrentRequestQueueEnabled !== 'boolean'
     ) {
-      return res.status(400).json({ error: 'concurrentRequestQueueEnabled must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'concurrentRequestQueueEnabled must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'concurrentRequestQueueEnabled' }
+          )
+        )
     }
 
     if (concurrentRequestQueueMaxSize !== undefined) {
@@ -136,7 +197,13 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
       ) {
         return res
           .status(400)
-          .json({ error: 'concurrentRequestQueueMaxSize must be an integer between 1 and 100' })
+          .json(
+            withCode(
+              { error: 'concurrentRequestQueueMaxSize must be an integer between 1 and 100' },
+              'FIELD_INTEGER_OUT_OF_RANGE',
+              { field: 'concurrentRequestQueueMaxSize', min: 1, max: 100 }
+            )
+          )
       }
     }
 
@@ -147,9 +214,16 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
         concurrentRequestQueueMaxSizeMultiplier < 0 ||
         concurrentRequestQueueMaxSizeMultiplier > 10
       ) {
-        return res.status(400).json({
-          error: 'concurrentRequestQueueMaxSizeMultiplier must be a finite number between 0 and 10'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error:
+                'concurrentRequestQueueMaxSizeMultiplier must be a finite number between 0 and 10'
+            },
+            'FIELD_NUMBER_OUT_OF_RANGE',
+            { field: 'concurrentRequestQueueMaxSizeMultiplier', min: 0, max: 10 }
+          )
+        )
       }
     }
 
@@ -160,10 +234,16 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
         concurrentRequestQueueTimeoutMs < 5000 ||
         concurrentRequestQueueTimeoutMs > 300000
       ) {
-        return res.status(400).json({
-          error:
-            'concurrentRequestQueueTimeoutMs must be an integer between 5000 and 300000 (5 seconds to 5 minutes)'
-        })
+        return res.status(400).json(
+          withCode(
+            {
+              error:
+                'concurrentRequestQueueTimeoutMs must be an integer between 5000 and 300000 (5 seconds to 5 minutes)'
+            },
+            'FIELD_INTEGER_OUT_OF_RANGE',
+            { field: 'concurrentRequestQueueTimeoutMs', min: 5000, max: 300000 }
+          )
+        )
       }
     }
 
@@ -171,7 +251,15 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
       requestDetailCaptureEnabled !== undefined &&
       typeof requestDetailCaptureEnabled !== 'boolean'
     ) {
-      return res.status(400).json({ error: 'requestDetailCaptureEnabled must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'requestDetailCaptureEnabled must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'requestDetailCaptureEnabled' }
+          )
+        )
     }
 
     if (requestDetailRetentionHours !== undefined) {
@@ -181,9 +269,15 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
         requestDetailRetentionHours < 1 ||
         requestDetailRetentionHours > 720
       ) {
-        return res.status(400).json({
-          error: 'requestDetailRetentionHours must be an integer between 1 and 720'
-        })
+        return res
+          .status(400)
+          .json(
+            withCode(
+              { error: 'requestDetailRetentionHours must be an integer between 1 and 720' },
+              'FIELD_INTEGER_OUT_OF_RANGE',
+              { field: 'requestDetailRetentionHours', min: 1, max: 720 }
+            )
+          )
       }
     }
 
@@ -191,14 +285,30 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
       requestDetailBodyPreviewEnabled !== undefined &&
       typeof requestDetailBodyPreviewEnabled !== 'boolean'
     ) {
-      return res.status(400).json({ error: 'requestDetailBodyPreviewEnabled must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'requestDetailBodyPreviewEnabled must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'requestDetailBodyPreviewEnabled' }
+          )
+        )
     }
 
     if (
       purgeRequestDetailBodySnapshots !== undefined &&
       typeof purgeRequestDetailBodySnapshots !== 'boolean'
     ) {
-      return res.status(400).json({ error: 'purgeRequestDetailBodySnapshots must be a boolean' })
+      return res
+        .status(400)
+        .json(
+          withCode(
+            { error: 'purgeRequestDetailBodySnapshots must be a boolean' },
+            'FIELD_MUST_BE_BOOLEAN',
+            { field: 'purgeRequestDetailBodySnapshots' }
+          )
+        )
     }
 
     const updateData = {}

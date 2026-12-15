@@ -2,6 +2,7 @@ const redis = require('../models/redis')
 const crypto = require('crypto')
 const logger = require('../utils/logger')
 const config = require('../../config/config')
+const { CodedError } = require('../utils/errorCodes')
 
 class UserService {
   constructor() {
@@ -260,7 +261,7 @@ class UserService {
     try {
       const user = await this.getUserById(userId, false) // Skip usage calculation
       if (!user) {
-        throw new Error('User not found')
+        throw new CodedError('USER_NOT_FOUND', 'User not found')
       }
 
       user.isActive = isActive
@@ -295,7 +296,7 @@ class UserService {
     try {
       const user = await this.getUserById(userId, false) // Skip usage calculation
       if (!user) {
-        throw new Error('User not found')
+        throw new CodedError('USER_NOT_FOUND', 'User not found')
       }
 
       user.role = role

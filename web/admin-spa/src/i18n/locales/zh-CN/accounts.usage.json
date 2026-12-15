@@ -1,0 +1,46 @@
+{
+  "back": "← 返回",
+  "card": {
+    "cache": "缓存创/读：{create} / {read}",
+    "model": "模型：{value}",
+    "totalTokens": "总 Token：{value}"
+  },
+  "channel": "渠道：{name}",
+  "claudeOfficial": "Claude官方",
+  "columns": {
+    "cache": "缓存(创/读)",
+    "time": "时间",
+    "totalTokens": "总 Token"
+  },
+  "csv": {
+    "cacheCreateTokens": "缓存创建Token",
+    "cacheReadTokens": "缓存读取Token",
+    "inputTokens": "输入Token",
+    "outputTokens": "输出Token",
+    "time": "时间",
+    "totalTokens": "总Token"
+  },
+  "empty": "暂无记录",
+  "eyebrow": "账户请求详情时间线",
+  "filters": {
+    "allKeys": "所有 API Key",
+    "end": "结束时间",
+    "newest": "时间降序",
+    "oldest": "时间升序",
+    "sort": "排序",
+    "start": "开始时间"
+  },
+  "id": "ID: {id}",
+  "latestRecords": "显示近 {count} 条记录",
+  "messages": {
+    "exportFailed": "导出失败：{error}",
+    "loadFailed": "加载请求记录失败：{error}"
+  },
+  "summary": {
+    "avgCost": "平均费用/次",
+    "cost": "总费用",
+    "requests": "总请求",
+    "tokens": "总 Token"
+  },
+  "unknownKey": "未知 Key"
+}

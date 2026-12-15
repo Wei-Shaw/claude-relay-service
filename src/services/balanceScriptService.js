@@ -1,6 +1,7 @@
 const vm = require('vm')
 const axios = require('axios')
 const { isBalanceScriptEnabled } = require('../utils/featureFlags')
+const { CodedError } = require('../utils/errorCodes')
 
 /**
  * SSRF防护：检查URL是否访问内网或敏感地址
@@ -61,14 +62,15 @@ class BalanceScriptService {
    */
   async execute(options = {}) {
     if (!isBalanceScriptEnabled()) {
-      const error = new Error('余额脚本功能已禁用（可通过 BALANCE_SCRIPT_ENABLED=true 启用）')
-      error.code = 'BALANCE_SCRIPT_DISABLED'
-      throw error
+      throw new CodedError(
+        'BALANCE_SCRIPT_DISABLED',
+        '余额脚本功能已禁用（可通过 BALANCE_SCRIPT_ENABLED=true 启用）'
+      )
     }
 
     const scriptBody = options.scriptBody?.trim()
     if (!scriptBody) {
-      throw new Error('脚本内容为空')
+      throw new CodedError('BALANCE_SCRIPT_BODY_EMPTY', '脚本内容为空')
     }
 
     const timeoutMs = Math.max(1, (options.timeoutSeconds || 10) * 1000)
@@ -84,11 +86,16 @@ class BalanceScriptService {
       const script = new vm.Script(wrapped)
       scriptResult = script.runInNewContext(sandbox, { timeout: timeoutMs })
     } catch (error) {
-      throw new Error(`脚本解析失败: ${error.message}`)
+      throw new CodedError('BALANCE_SCRIPT_PARSE_FAILED', `脚本解析失败: ${error.message}`, {
+        detail: error.message
+      })
     }
 
     if (!scriptResult || typeof scriptResult !== 'object') {
-      throw new Error('脚本返回格式无效（需返回 { request, extractor }）')
+      throw new CodedError(
+        'BALANCE_SCRIPT_RESULT_INVALID',
+        '脚本返回格式无效（需返回 { request, extractor }）'
+      )
     }
 
     const variables = options.variables || {}
@@ -96,16 +103,19 @@ class BalanceScriptService {
     const { extractor } = scriptResult
 
     if (!request?.url || typeof request.url !== 'string') {
-      throw new Error('脚本 request.url 不能为空')
+      throw new CodedError('BALANCE_SCRIPT_URL_REQUIRED', '脚本 request.url 不能为空')
     }
 
     // SSRF防护：验证URL安全性
     if (!isUrlSafe(request.url)) {
-      throw new Error('脚本 request.url 不安全：禁止访问内网地址、localhost或使用非HTTP(S)协议')
+      throw new CodedError(
+        'BALANCE_SCRIPT_URL_UNSAFE',
+        '脚本 request.url 不安全：禁止访问内网地址、localhost或使用非HTTP(S)协议'
+      )
     }
 
     if (typeof extractor !== 'function') {
-      throw new Error('脚本 extractor 必须是函数')
+      throw new CodedError('BALANCE_SCRIPT_EXTRACTOR_INVALID', '脚本 extractor 必须是函数')
     }
 
     const axiosConfig = {
@@ -128,9 +138,8 @@ class BalanceScriptService {
     } catch (error) {
       const { response } = error || {}
       const { status, data } = response || {}
-      throw new Error(
-        `请求失败: ${status || ''} ${error.message}${data ? ` | ${JSON.stringify(data)}` : ''}`
-      )
+      const detail = `${status || ''} ${error.message}${data ? ` | ${JSON.stringify(data)}` : ''}`
+      throw new CodedError('BALANCE_SCRIPT_REQUEST_FAILED', `请求失败: ${detail}`, { detail })
     }
 
     const responseData = httpResponse?.data
@@ -139,7 +148,11 @@ class BalanceScriptService {
     try {
       extracted = extractor(responseData) || {}
     } catch (error) {
-      throw new Error(`extractor 执行失败: ${error.message}`)
+      throw new CodedError(
+        'BALANCE_SCRIPT_EXTRACTOR_FAILED',
+        `extractor 执行失败: ${error.message}`,
+        { detail: error.message }
+      )
     }
 
     const mapped = this.mapExtractorResult(extracted, responseData)

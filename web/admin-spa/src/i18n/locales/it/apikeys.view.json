@@ -1,0 +1,281 @@
+{
+  "actions": {
+    "disable": "Disabilita",
+    "editExpiry": "Modifica data di scadenza",
+    "enable": "Abilita",
+    "models": "Modelli",
+    "permanentDelete": "Elimina definitivamente",
+    "renew": "Rinnova",
+    "restore": "Ripristina",
+    "viewDetails": "Visualizza dettagli",
+    "viewDetailsTitle": "Visualizza statistiche dettagliate"
+  },
+  "binding": {
+    "apiDedicated": "🔒 API dedicato-{name}",
+    "consoleMissing": "⚠️ Account Console inesistente",
+    "dedicated": "🔒 Dedicato-{name}",
+    "group": "Gruppo-{name}",
+    "missing": "⚠️ {name} (account inesistente)"
+  },
+  "columns": {
+    "account": "Account",
+    "createdAt": "Creata il",
+    "creator": "Creatore",
+    "deletedAt": "Eliminata il",
+    "deletedBy": "Eliminata da",
+    "expiresAt": "Data di scadenza",
+    "indexUpdating": "Aggiornamento indice",
+    "limits": "Limiti",
+    "tags": "Tag"
+  },
+  "confirm": {
+    "batchDelete": {
+      "message": "Eliminare {count} chiave API selezionata? L'operazione è irreversibile. | Eliminare le {count} chiavi API selezionate? L'operazione è irreversibile.",
+      "title": "Eliminazione in blocco delle chiavi API"
+    },
+    "clearAll": {
+      "confirm": "Rimuovi tutte",
+      "message": "Eliminare definitivamente {count} chiave API eliminata? L'operazione è irreversibile e tutti i dati associati verranno eliminati definitivamente. | Eliminare definitivamente tutte le {count} chiavi API eliminate? L'operazione è irreversibile e tutti i dati associati verranno eliminati definitivamente.",
+      "title": "Rimuovi tutte le chiavi API eliminate"
+    },
+    "delete": {
+      "message": "Eliminare questa chiave API? L'operazione è irreversibile."
+    },
+    "disable": {
+      "confirm": "Disabilita",
+      "message": "Disabilitare la chiave API «{name}»? Tutte le richieste che la usano restituiranno un errore 401.",
+      "title": "Disabilita chiave API"
+    },
+    "permanentDelete": {
+      "confirm": "Elimina definitivamente",
+      "message": "Eliminare definitivamente questa chiave API? L'operazione è irreversibile e tutti i dati associati verranno eliminati definitivamente.",
+      "title": "Elimina definitivamente la chiave API"
+    },
+    "restore": {
+      "confirm": "Ripristina",
+      "message": "Ripristinare questa chiave API? Potrà essere di nuovo utilizzata.",
+      "title": "Ripristina chiave API"
+    }
+  },
+  "costSort": {
+    "calculating": "Ordinamento per costo in corso, potrebbe richiedere alcuni secondi...",
+    "customHint": "Fare clic per ordinare per costo (calcolo in tempo reale, può richiedere alcuni secondi)",
+    "fallback": "L'indice di ordinamento per costo di questo periodo non è pronto: ripristinato l'ordinamento predefinito.",
+    "notInitialized": "Indice di ordinamento per costo non inizializzato",
+    "ready": "Fare clic per ordinare per costo (indice aggiornato il {time})",
+    "unknown": "Stato dell'indice di ordinamento per costo sconosciuto",
+    "updating": "Aggiornamento dell'indice di ordinamento per costo...",
+    "updatingRetry": "L'indice di ordinamento per costo è in aggiornamento. Riprovare più tardi."
+  },
+  "deleted": {
+    "admin": "Amministratore",
+    "clearAll": "Rimuovi tutte le eliminate ({count})",
+    "empty": "Nessuna chiave API eliminata",
+    "emptyHint": "Le chiavi API eliminate compaiono qui.",
+    "loading": "Caricamento delle chiavi API eliminate...",
+    "permanentDeleteTitle": "Elimina definitivamente la chiave API",
+    "restoreTitle": "Ripristina chiave API"
+  },
+  "export": {
+    "columns": {
+      "activated": "Attivata",
+      "activatedAt": "Data di attivazione",
+      "activationDays": "Periodo di attivazione",
+      "activationUnit": "Unità di attivazione",
+      "allowedClients": "Client consentiti",
+      "apiKey": "Chiave API",
+      "azureOpenaiAccount": "Account Azure OpenAI dedicato",
+      "bedrockAccount": "Account Bedrock dedicato",
+      "claudeAccount": "Account Claude dedicato",
+      "claudeConsoleAccount": "Account Claude Console",
+      "clientRestriction": "Restrizioni client abilitate",
+      "concurrencyLimit": "Limite di richieste simultanee",
+      "cost": "Costo totale ($)",
+      "createdAt": "Data di creazione",
+      "createdBy": "Creatore",
+      "dailyCostLimit": "Limite di costo giornaliero ($)",
+      "description": "Descrizione",
+      "droidAccount": "Account Droid dedicato",
+      "expirationMode": "Modalità di scadenza",
+      "expiresAt": "Data di scadenza",
+      "geminiAccount": "Account Gemini dedicato",
+      "grokAccount": "Account Grok dedicato",
+      "inputTokens": "Token di input",
+      "lastUsedAccount": "Ultimo account utilizzato",
+      "lastUsedAt": "Ultimo utilizzo",
+      "lastUsedType": "Tipo dell'ultimo account",
+      "modelRestriction": "Restrizioni sui modelli abilitate",
+      "name": "Nome",
+      "openaiAccount": "Account OpenAI dedicato",
+      "outputTokens": "Token di output",
+      "permissions": "Permessi dei servizi",
+      "rateLimitRequests": "Richieste per finestra",
+      "rateLimitWindow": "Finestra limite di frequenza (minuti)",
+      "requests": "Richieste totali",
+      "restrictedModels": "Modelli con restrizioni",
+      "status": "Stato",
+      "tags": "Tag",
+      "tokenLimit": "Limite di token",
+      "tokens": "Token",
+      "totalCostLimit": "Limite di costo totale ($)",
+      "userId": "ID utente",
+      "username": "Nome utente"
+    },
+    "customRange": "Periodo personalizzato",
+    "expirationModes": {
+      "activation": "Attivazione al primo utilizzo",
+      "fixed": "Data fissa"
+    },
+    "failed": "Esportazione non riuscita. Riprovare.",
+    "fileName": "API_Keys_utilizzo_{range}_{timestamp}.xlsx",
+    "modelColumns": {
+      "cost": "Costo ($)",
+      "inputTokens": "Token di input",
+      "outputTokens": "Token di output",
+      "requests": "Richieste",
+      "tokens": "Token"
+    },
+    "none": "Nessuno",
+    "sheetName": "Statistiche di utilizzo",
+    "success": "Dati di utilizzo esportati per {count} chiave API | Dati di utilizzo esportati per {count} chiavi API",
+    "units": {
+      "days": "giorni",
+      "hours": "ore"
+    }
+  },
+  "filters": {
+    "allTags": "Tutti i tag",
+    "endDate": "Data di fine",
+    "rangeSeparator": "a",
+    "searchAccount": "Cerca account...",
+    "searchModes": {
+      "apiKey": "Nome chiave",
+      "bindingAccount": "Account associato"
+    },
+    "searchName": "Cerca nome...",
+    "searchNameOrOwner": "Nome o proprietario...",
+    "searchType": "Tipo di ricerca",
+    "startDate": "Data di inizio",
+    "timeRange": "Seleziona periodo"
+  },
+  "lastUsage": {
+    "deleted": "Eliminato",
+    "other": "Altro",
+    "unknown": "Account sconosciuto"
+  },
+  "limits": {
+    "daily": "Limite giornaliero",
+    "total": "Limite di costo totale",
+    "weeklyClaude": "Limite sett. Claude",
+    "window": "Costo finestra",
+    "windowMinutes": "Finestra di {count} min",
+    "windowNotStarted": "Non avviata"
+  },
+  "list": {
+    "empty": "Nessuna chiave API",
+    "emptyHint": "Fare clic sul pulsante qui sopra per creare la prima chiave API.",
+    "loading": "Caricamento delle chiavi API..."
+  },
+  "mobile": {
+    "account": "Account",
+    "cumulative": "Utilizzo cumulativo",
+    "todayUsage": "Utilizzo di oggi"
+  },
+  "modelStats": {
+    "cacheCreate": "Scrittura cache:",
+    "cacheRead": "Lettura cache:",
+    "cost": "Costo:",
+    "count": "{count} modello | {count} modelli",
+    "empty": "Nessun dato di utilizzo dei modelli",
+    "emptyHint": "Provare un altro periodo o fare clic su Aggiorna per ricaricare i dati.",
+    "input": "Input:",
+    "loading": "Caricamento statistiche dei modelli...",
+    "output": "Output:",
+    "presets": {
+      "30days": "30 g",
+      "7days": "7 g",
+      "custom": "Personalizzato",
+      "today": "Oggi"
+    },
+    "requests": "{count} richiesta | {count} richieste",
+    "resetTitle": "Reimposta filtri e aggiorna",
+    "summary": "Totali",
+    "title": "Utilizzo per modello",
+    "totalRequests": "Richieste totali:",
+    "totalTokens": "Token totali:"
+  },
+  "pagination": {
+    "perPage": "Mostra",
+    "perPageUnit": "per pagina"
+  },
+  "relative": {
+    "daysAgo": "{count} giorno fa | {count} giorni fa",
+    "hoursAgo": "{count} ora fa | {count} ore fa",
+    "minutesAgo": "{count} minuto fa | {count} minuti fa"
+  },
+  "subtitle": "Gestione e monitoraggio delle chiavi API",
+  "table": {
+    "expired": "Scaduta",
+    "neverUsed": "Mai utilizzata",
+    "noTags": "Nessun tag",
+    "noUsageAccount": "Nessun account utilizzato",
+    "notActivatedDays": "In attesa di attivazione ({count} g) | In attesa di attivazione ({count} g)",
+    "notActivatedHours": "In attesa di attivazione ({count} h) | In attesa di attivazione ({count} h)",
+    "requestsUnit": "rich.",
+    "sharedPool": "Pool condiviso",
+    "stopped": "Disabilitata",
+    "useSharedPool": "Usa il pool condiviso"
+  },
+  "tabs": {
+    "active": "Attive",
+    "deleted": "Eliminate",
+    "label": "Schede"
+  },
+  "timeRange": {
+    "30days": "Ultimi 30 giorni",
+    "7days": "Ultimi 7 giorni",
+    "all": "Tutto il periodo",
+    "custom": "Intervallo personalizzato",
+    "today": "Oggi"
+  },
+  "title": "Gestione chiavi API",
+  "toast": {
+    "activated": "Chiave API attivata",
+    "batchAllFailed": "Nessuna chiave API è stata eliminata",
+    "batchDeleteFailed": "Eliminazione in blocco non riuscita",
+    "batchDeleted": "{count} chiave API eliminata | {count} chiavi API eliminate",
+    "batchPartialFailed": "Impossibile eliminare {count} chiave:\n{errors} | Impossibile eliminare {count} chiavi:\n{errors}",
+    "clearFailed": "Rimozione non riuscita",
+    "clearPartialFailed": "Impossibile rimuovere {count} chiave | Impossibile rimuovere {count} chiavi",
+    "cleared": "Tutte le chiavi API eliminate sono state rimosse",
+    "deleteFailed": "Eliminazione non riuscita",
+    "deleted": "Chiave API eliminata",
+    "disabled": "Chiave API disabilitata",
+    "enabled": "Chiave API abilitata",
+    "expiryUpdated": "Data di scadenza aggiornata",
+    "filtersReset": "Filtri reimpostati e dati aggiornati",
+    "loadDeletedFailed": "Impossibile caricare le chiavi API eliminate",
+    "loadFailed": "Impossibile caricare le chiavi API",
+    "modelStatsFailed": "Impossibile caricare le statistiche dei modelli",
+    "nothingToClear": "Nessuna chiave API da rimuovere",
+    "operationFailed": "Operazione non riuscita",
+    "permanentDeleteFailed": "Eliminazione definitiva non riuscita",
+    "permanentlyDeleted": "Chiave API eliminata definitivamente",
+    "renewed": "Chiave API rinnovata",
+    "restoreFailed": "Ripristino non riuscito",
+    "restored": "Chiave API ripristinata",
+    "selectToDelete": "Selezionare prima le chiavi API da eliminare",
+    "selectToEdit": "Selezionare prima le chiavi API da modificare",
+    "updateFailed": "Aggiornamento non riuscito",
+    "updated": "Chiave API aggiornata"
+  },
+  "toolbar": {
+    "cancelSelect": "Annulla selezione",
+    "create": "Crea chiave",
+    "deleteSelected": "Elimina selezionate ({count})",
+    "editSelected": "Modifica selezionate ({count})",
+    "export": "Esporta dati",
+    "manageTags": "Gestisci tag",
+    "select": "Seleziona"
+  }
+}

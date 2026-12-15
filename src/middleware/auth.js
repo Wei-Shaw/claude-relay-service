@@ -10,6 +10,8 @@ const ClaudeCodeValidator = require('../validators/clients/claudeCodeValidator')
 const claudeRelayConfigService = require('../services/claudeRelayConfigService')
 const { calculateWaitTimeStats } = require('../utils/statsHelper')
 const { isClaudeFamilyModel } = require('../utils/modelHelper')
+const { withCode } = require('../utils/errorCodes')
+const { runWithClaudeMode } = require('../utils/claudeSdkHelper')
 
 // 工具函数
 function sleep(ms) {
@@ -1300,6 +1302,7 @@ const authenticateApiKey = async (req, res, next) => {
       tokenLimit: validation.keyData.tokenLimit,
       claudeAccountId: validation.keyData.claudeAccountId,
       claudeConsoleAccountId: validation.keyData.claudeConsoleAccountId, // 添加 Claude Console 账号ID
+      claudeMode: validation.keyData.claudeMode, // Claude 模式：direct | sdk
       geminiAccountId: validation.keyData.geminiAccountId,
       openaiAccountId: validation.keyData.openaiAccountId, // 添加 OpenAI 账号ID
       bedrockAccountId: validation.keyData.bedrockAccountId, // 添加 Bedrock 账号ID
@@ -1329,7 +1332,8 @@ const authenticateApiKey = async (req, res, next) => {
     )
     logger.api(`   User-Agent: "${userAgent}"`)
 
-    return next()
+    // sdk 模式的 Key 为后续调度建立请求上下文；direct Key 直接 next()
+    return runWithClaudeMode(req, next)
   } catch (error) {
     authErrored = true
     const authDuration = Date.now() - startTime
@@ -1369,19 +1373,29 @@ const authenticateAdmin = async (req, res, next) => {
 
     if (!token) {
       logger.security(`Missing admin token attempt from ${req.ip || 'unknown'}`)
-      return res.status(401).json({
-        error: 'Missing admin token',
-        message: 'Please provide an admin token'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Missing admin token',
+            message: 'Please provide an admin token'
+          },
+          'ADMIN_TOKEN_MISSING'
+        )
+      )
     }
 
     // 基本token格式验证
     if (typeof token !== 'string' || token.length < 32 || token.length > 512) {
       logger.security(`Invalid admin token format from ${req.ip || 'unknown'}`)
-      return res.status(401).json({
-        error: 'Invalid admin token format',
-        message: 'Admin token format is invalid'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid admin token format',
+            message: 'Admin token format is invalid'
+          },
+          'ADMIN_TOKEN_INVALID_FORMAT'
+        )
+      )
     }
 
     // 获取管理员会话（带超时处理）
@@ -1394,10 +1408,15 @@ const authenticateAdmin = async (req, res, next) => {
 
     if (!adminSession || Object.keys(adminSession).length === 0) {
       logger.security(`Invalid admin token attempt from ${req.ip || 'unknown'}`)
-      return res.status(401).json({
-        error: 'Invalid admin token',
-        message: 'Invalid or expired admin session'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid admin token',
+            message: 'Invalid or expired admin session'
+          },
+          'ADMIN_SESSION_INVALID'
+        )
+      )
     }
 
     // 🔒 安全修复：验证会话必须字段（防止伪造会话绕过认证）
@@ -1406,10 +1425,15 @@ const authenticateAdmin = async (req, res, next) => {
         `🔒 Corrupted admin session from ${req.ip || 'unknown'} - missing required fields (username: ${!!adminSession.username}, loginTime: ${!!adminSession.loginTime})`
       )
       await redis.deleteSession(token) // 清理无效/伪造的会话
-      return res.status(401).json({
-        error: 'Invalid session',
-        message: 'Session data corrupted or incomplete'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid session',
+            message: 'Session data corrupted or incomplete'
+          },
+          'SESSION_CORRUPTED'
+        )
+      )
     }
 
     // 检查会话活跃性（可选：检查最后活动时间）
@@ -1423,10 +1447,15 @@ const authenticateAdmin = async (req, res, next) => {
         `🔒 Expired admin session for ${adminSession.username} from ${req.ip || 'unknown'}`
       )
       await redis.deleteSession(token) // 清理过期会话
-      return res.status(401).json({
-        error: 'Session expired',
-        message: 'Admin session has expired due to inactivity'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Session expired',
+            message: 'Admin session has expired due to inactivity'
+          },
+          'ADMIN_SESSION_EXPIRED'
+        )
+      )
     }
 
     // 更新最后活动时间（异步，不阻塞请求）
@@ -1464,10 +1493,15 @@ const authenticateAdmin = async (req, res, next) => {
       url: req.originalUrl
     })
 
-    return res.status(500).json({
-      error: 'Authentication error',
-      message: 'Internal server error during admin authentication'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Authentication error',
+          message: 'Internal server error during admin authentication'
+        },
+        'ADMIN_AUTH_ERROR'
+      )
+    )
   }
 }
 
@@ -1484,19 +1518,29 @@ const authenticateUser = async (req, res, next) => {
 
     if (!sessionToken) {
       logger.security(`Missing user session token attempt from ${req.ip || 'unknown'}`)
-      return res.status(401).json({
-        error: 'Missing user session token',
-        message: 'Please login to access this resource'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Missing user session token',
+            message: 'Please login to access this resource'
+          },
+          'USER_SESSION_MISSING'
+        )
+      )
     }
 
     // 基本token格式验证
     if (typeof sessionToken !== 'string' || sessionToken.length < 32 || sessionToken.length > 128) {
       logger.security(`Invalid user session token format from ${req.ip || 'unknown'}`)
-      return res.status(401).json({
-        error: 'Invalid session token format',
-        message: 'Session token format is invalid'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid session token format',
+            message: 'Session token format is invalid'
+          },
+          'USER_SESSION_INVALID_FORMAT'
+        )
+      )
     }
 
     // 验证用户会话
@@ -1504,10 +1548,15 @@ const authenticateUser = async (req, res, next) => {
 
     if (!sessionValidation) {
       logger.security(`Invalid user session token attempt from ${req.ip || 'unknown'}`)
-      return res.status(401).json({
-        error: 'Invalid session token',
-        message: 'Invalid or expired user session'
-      })
+      return res.status(401).json(
+        withCode(
+          {
+            error: 'Invalid session token',
+            message: 'Invalid or expired user session'
+          },
+          'USER_SESSION_INVALID'
+        )
+      )
     }
 
     const { session, user } = sessionValidation
@@ -1517,10 +1566,15 @@ const authenticateUser = async (req, res, next) => {
       logger.security(
         `🔒 Disabled user login attempt: ${user.username} from ${req.ip || 'unknown'}`
       )
-      return res.status(403).json({
-        error: 'Account disabled',
-        message: 'Your account has been disabled. Please contact administrator.'
-      })
+      return res.status(403).json(
+        withCode(
+          {
+            error: 'Account disabled',
+            message: 'Your account has been disabled. Please contact administrator.'
+          },
+          'USER_ACCOUNT_DISABLED'
+        )
+      )
     }
 
     // 设置用户信息（只包含必要信息）
@@ -1549,10 +1603,15 @@ const authenticateUser = async (req, res, next) => {
       url: req.originalUrl
     })
 
-    return res.status(500).json({
-      error: 'Authentication error',
-      message: 'Internal server error during user authentication'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Authentication error',
+          message: 'Internal server error during user authentication'
+        },
+        'USER_AUTH_ERROR'
+      )
+    )
   }
 }
 
@@ -1637,10 +1696,15 @@ const authenticateUserOrAdmin = async (req, res, next) => {
 
     // 如果都失败了，返回未授权
     logger.security(`Authentication failed from ${req.ip || 'unknown'}`)
-    return res.status(401).json({
-      error: 'Authentication required',
-      message: 'Please login as user or admin to access this resource'
-    })
+    return res.status(401).json(
+      withCode(
+        {
+          error: 'Authentication required',
+          message: 'Please login as user or admin to access this resource'
+        },
+        'USER_OR_ADMIN_LOGIN_REQUIRED'
+      )
+    )
   } catch (error) {
     const authDuration = Date.now() - startTime
     logger.error(`❌ User/Admin authentication error (${authDuration}ms):`, {
@@ -1650,10 +1714,15 @@ const authenticateUserOrAdmin = async (req, res, next) => {
       url: req.originalUrl
     })
 
-    return res.status(500).json({
-      error: 'Authentication error',
-      message: 'Internal server error during authentication'
-    })
+    return res.status(500).json(
+      withCode(
+        {
+          error: 'Authentication error',
+          message: 'Internal server error during authentication'
+        },
+        'USER_OR_ADMIN_AUTH_ERROR'
+      )
+    )
   }
 }
 
@@ -1702,10 +1771,15 @@ const requireAdmin = (req, res, next) => {
   logger.security(
     `🚫 Admin access denied for ${req.user?.username || 'unknown'} from ${req.ip || 'unknown'}`
   )
-  return res.status(403).json({
-    error: 'Admin access required',
-    message: 'This resource requires administrator privileges'
-  })
+  return res.status(403).json(
+    withCode(
+      {
+        error: 'Admin access required',
+        message: 'This resource requires administrator privileges'
+      },
+      'ADMIN_PRIVILEGES_REQUIRED'
+    )
+  )
 }
 
 // 注意：使用统计现在直接在/api/v1/messages路由中处理，
