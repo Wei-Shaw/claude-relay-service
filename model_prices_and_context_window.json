@@ -4425,13 +4425,12 @@
   },
   "gemini-decision-2": {
     "input_cost_per_token": 1e-07,
-    "input_cost_per_token_priority": 1.8e-07,
-    "litellm_provider": "vertex_ai",
+    "litellm_provider": "gemini",
     "max_input_tokens": 262144,
     "mode": "decisions",
     "output_cost_per_token": 0.0,
-    "regional_endpoint_uplift_multiplier": 1.1,
-    "source": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
+    "rpm": 4500,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
     "supported_endpoints": [
       "/v1/decisions"
     ],
@@ -4450,12 +4449,12 @@
     "supports_prompt_caching": false,
     "supports_reasoning": false,
     "supports_response_schema": false,
-    "supports_system_messages": false,
     "supports_tool_choice": false,
     "supports_url_context": false,
     "supports_video_input": true,
     "supports_vision": true,
-    "supports_web_search": false
+    "supports_web_search": false,
+    "tpm": 3000000
   },
   "gemini-embedding-001": {
     "deprecation_source": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
