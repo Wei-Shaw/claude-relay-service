@@ -4732,7 +4732,7 @@
     "tpm": 250000
   },
   "gemini-live-2.5-flash-native-audio": {
-    "deprecation_date": "2026-12-13",
+    "deprecation_date": "2027-03-31",
     "deprecation_source": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
     "gemini_native_audio": true,
     "input_cost_per_audio_token": 3e-06,
@@ -6359,6 +6359,8 @@
   },
   "gpt-4o-mini-search-preview": {
     "cache_read_input_token_cost": 7.5e-08,
+    "deprecation_date": "2026-07-23",
+    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
     "fedramp_uplift_multiplier": 1.1,
     "input_cost_per_token": 1.5e-07,
     "input_cost_per_token_batches": 7.5e-08,
@@ -6373,6 +6375,7 @@
       "search_context_size_low": 0.025,
       "search_context_size_medium": 0.025
     },
+    "successor_model": "gpt-5.6-terra",
     "supports_function_calling": true,
     "supports_parallel_function_calling": true,
     "supports_pdf_input": true,
@@ -6532,6 +6535,8 @@
   },
   "gpt-4o-search-preview": {
     "cache_read_input_token_cost": 1.25e-06,
+    "deprecation_date": "2026-07-23",
+    "deprecation_source": "https://developers.openai.com/api/docs/deprecations",
     "fedramp_uplift_multiplier": 1.1,
     "input_cost_per_token": 2.5e-06,
     "input_cost_per_token_batches": 1.25e-06,
@@ -6546,6 +6551,7 @@
       "search_context_size_low": 0.025,
       "search_context_size_medium": 0.025
     },
+    "successor_model": "gpt-5.6-terra",
     "supports_function_calling": true,
     "supports_parallel_function_calling": true,
     "supports_pdf_input": true,
