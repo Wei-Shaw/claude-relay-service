@@ -2039,7 +2039,7 @@
     "supports_web_search": true
   },
   "gemini-2.5-flash-preview-tts": {
-    "deprecation_date": "2026-12-18",
+    "deprecation_date": "2027-01-30",
     "deprecation_source": "https://ai.google.dev/gemini-api/docs/deprecations",
     "input_cost_per_token": 5e-07,
     "input_cost_per_token_batches": 2.5e-07,
@@ -2817,7 +2817,7 @@
     "supports_web_search": true
   },
   "gemini-3.1-flash-tts-preview": {
-    "deprecation_date": "2026-12-18",
+    "deprecation_date": "2027-01-30",
     "deprecation_source": "https://ai.google.dev/gemini-api/docs/deprecations",
     "input_cost_per_token": 1e-06,
     "input_cost_per_token_batches": 5e-07,
