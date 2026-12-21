@@ -1167,7 +1167,7 @@
     "thinking_always_on": true
   },
   "claude-opus-latest": {
-    "alias_of": "claude-opus-5-5"
+    "alias_of": "claude-opus-5-6"
   },
   "claude-sonnet-4-5": {
     "anthropic_chat_model_config": {
@@ -1542,7 +1542,7 @@
     "thinking_always_on": true
   },
   "claude-sonnet-latest": {
-    "alias_of": "claude-sonnet-5-5"
+    "alias_of": "claude-sonnet-5-6"
   },
   "codex-auto-review": {
     "cache_creation_input_token_cost": 2.5e-07,
