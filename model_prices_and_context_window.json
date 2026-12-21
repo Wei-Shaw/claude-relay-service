@@ -7542,7 +7542,7 @@
     "alias_of": "glm-5.3-flash"
   },
   "glm-latest": {
-    "alias_of": "glm-5.3"
+    "alias_of": "glm-5.4"
   },
   "gpt-3.5-turbo": {
     "deprecation_date": "2026-10-23",
