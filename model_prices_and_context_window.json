@@ -6792,6 +6792,7 @@
     "cache_read_input_token_cost": 1.5e-07,
     "cache_read_input_token_cost_batches": 7.5e-08,
     "cache_read_input_token_cost_priority": 2.7e-07,
+    "gemini_max_image_size": "8K",
     "gemini_requires_thought_signature": true,
     "gemini_supports_function_call_id": true,
     "gemini_supports_integer_enums": true,
