@@ -203,6 +203,11 @@
     "output_cost_per_token": 5e-06,
     "output_cost_per_token_batches": 2.5e-06,
     "prompt_cache_min_tokens": 4096,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
     "source": "https://platform.claude.com/docs/en/about-claude/pricing",
     "supports_assistant_prefill": true,
     "supports_computer_use": true,
@@ -213,7 +218,8 @@
     "supports_reasoning": true,
     "supports_response_schema": true,
     "supports_tool_choice": true,
-    "supports_vision": true
+    "supports_vision": true,
+    "supports_web_search": true
   },
   "claude-haiku-4-5-20251001": {
     "anthropic_chat_model_config": {
@@ -236,6 +242,11 @@
     "output_cost_per_token": 5e-06,
     "output_cost_per_token_batches": 2.5e-06,
     "prompt_cache_min_tokens": 4096,
+    "search_context_cost_per_query": {
+      "search_context_size_high": 0.01,
+      "search_context_size_low": 0.01,
+      "search_context_size_medium": 0.01
+    },
     "supports_assistant_prefill": true,
     "supports_computer_use": true,
     "supports_function_calling": true,
