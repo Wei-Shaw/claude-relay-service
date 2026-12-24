@@ -55,7 +55,7 @@
     "bcryptjs": "^2.4.3",
     "chalk": "^4.1.2",
     "commander": "^11.1.0",
-    "compression": "^1.7.4",
+    "compression": "^1.8.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
