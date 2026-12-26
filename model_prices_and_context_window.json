@@ -7396,7 +7396,7 @@
       "supports_function_call_id": true,
       "supports_integer_enums": true,
       "supports_media_in_tool_response": null,
-      "supports_part_media_resolution": null,
+      "supports_part_media_resolution": false,
       "supports_penalty_parameters": false,
       "supports_response_json_schema": true,
       "uses_thinking_level": true
@@ -7440,6 +7440,7 @@
       "video"
     ],
     "supports_audio_input": true,
+    "supports_part_media_resolution": false,
     "supports_reasoning": true,
     "supports_system_messages": true,
     "supports_video_input": true,
@@ -7504,7 +7505,7 @@
       "supports_function_call_id": true,
       "supports_integer_enums": true,
       "supports_media_in_tool_response": null,
-      "supports_part_media_resolution": null,
+      "supports_part_media_resolution": false,
       "supports_penalty_parameters": false,
       "supports_response_json_schema": true,
       "uses_thinking_level": true
@@ -7547,6 +7548,7 @@
     ],
     "supports_audio_input": false,
     "supports_audio_output": true,
+    "supports_part_media_resolution": false,
     "supports_reasoning": true,
     "supports_system_messages": false,
     "supports_video_input": true,
