@@ -9251,7 +9251,7 @@
     "output_cost_per_token": 5e-06,
     "output_cost_per_token_batches": 2.5e-06,
     "source": "https://developers.openai.com/api/docs/pricing",
-    "successor_model": "gpt-live-transcribe",
+    "successor_model": "gpt-transcribe",
     "supported_endpoints": [
       "/v1/audio/transcriptions"
     ]
@@ -9293,7 +9293,7 @@
     "output_cost_per_token": 5e-06,
     "output_cost_per_token_batches": 2.5e-06,
     "source": "https://developers.openai.com/api/docs/pricing",
-    "successor_model": "gpt-live-transcribe",
+    "successor_model": "gpt-transcribe",
     "supported_endpoints": [
       "/v1/audio/transcriptions"
     ]
@@ -9454,7 +9454,7 @@
     "output_cost_per_token": 1e-05,
     "output_cost_per_token_batches": 5e-06,
     "source": "https://developers.openai.com/api/docs/pricing",
-    "successor_model": "gpt-live-transcribe",
+    "successor_model": "gpt-transcribe",
     "supported_endpoints": [
       "/v1/audio/transcriptions"
     ]
@@ -9475,7 +9475,7 @@
     "output_cost_per_token": 1e-05,
     "output_cost_per_token_batches": 5e-06,
     "source": "https://developers.openai.com/api/docs/pricing",
-    "successor_model": "gpt-live-transcribe",
+    "successor_model": "gpt-transcribe",
     "supported_endpoints": [
       "/v1/audio/transcriptions"
     ]
